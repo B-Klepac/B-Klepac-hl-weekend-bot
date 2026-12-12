@@ -1,9 +1,16 @@
-# Runs the paper trader every 15 minutes from Friday to Monday (UTC). Simulated only: public market data,
-# no keys, no orders. State, trade log and STATUS.md are committed to the `paper-state` branch.
+# Runs the paper trader from Friday evening to Monday afternoon (UTC): hourly, plus every 15 minutes from Sunday 21:00
+# to Monday 04:00 UTC, when the stock trades open and close and the crypto window ends. Stops are checked on 1-minute
+# bars between runs. In a private repo each run (~30 s) is billed as a whole minute of the account's Actions allowance:
+# this schedule is about 90 runs a weekend.
+# Simulated only: public market data, no keys, no orders. State, trade log and STATUS.md are committed to `paper-state`.
 name: paper-trader
 on:
   schedule:
-    - cron: "7,22,37,52 * * * 5,6,0,1"
+    - cron: "7 20-23 * * 5"          # Fri 20:07-23:07 UTC (crypto window opens Fri 16:00 New York)
+    - cron: "7 * * * 6,0"            # Sat and Sun, hourly
+    - cron: "7 0-16 * * 1"           # Mon to 16:07 UTC (US exit Mon 10:00 New York = 14:00/15:00 UTC)
+    - cron: "22,37,52 21-23 * * 0"   # Sun 21-24 UTC every 15 min: Asia and US entries, crypto window end
+    - cron: "22,37,52 0-3 * * 1"     # Mon 00-04 UTC every 15 min: Asia exits
   workflow_dispatch:
 permissions:
   contents: write

@@ -59,7 +59,10 @@ funding is applied from real funding history.
 
 ## Paper trading (running on GitHub Actions)
 
-`.github/workflows/paper.yml` runs `python paper.py --once` every 15 minutes from Friday to Monday (UTC).
+`.github/workflows/paper.yml` runs `python paper.py --once` hourly from Friday 20:00 to Monday 16:00 UTC, and
+every 15 minutes from Sunday 21:00 to Monday 04:00 UTC, when the stock trades open and close and the crypto window
+ends. Between runs, stops are checked on 1-minute bars and fill at the stop (or the bar's open if price gapped through),
+plus slippage. That is about 90 runs a weekend; in a private repo each run is billed as one minute of Actions time.
 State, the trade log and a status page are committed to the **`paper-state`** branch: see
 `paper/STATUS.md` there. Run it by hand from the Actions tab ("paper-trader" > Run workflow).
 Simulated account $10k: crypto $1k per trade (max 6 open); us_weekend $5k split across the weekend's

@@ -2,7 +2,7 @@
 It reads public market data only. It has no private key, no signing code, and cannot place orders.
 
     python paper.py            # loop forever (checks every 60 s; idle outside its windows)
-    python paper.py --once     # one pass (this is what the GitHub Actions schedule runs every 15 min)
+    python paper.py --once     # one pass (this is what the GitHub Actions schedule runs)
     python paper.py --status   # print open positions and P&L
 """
 from __future__ import annotations
@@ -18,6 +18,7 @@ from hlwb.windows import weekend_windows
 
 P = CONFIG["paper"]
 BAR = pd.Timedelta(hours=1)
+STOP_BAR, STOP_TD = "1m", pd.Timedelta(minutes=1)   # stops are checked on 1-minute bars between runs
 MAX_PRICE_JUMP = 0.5      # a >50% move inside one trade is treated as a split/corporate action and voided
 MAX_WEEKEND_MOVE_BPS = 2500  # skip signals above 25%: almost always a corporate action or bad data
 
@@ -90,10 +91,11 @@ class Paper:
             log_line(f"skip {coin}: {sleeve} hit its ${limit} weekend loss limit"); return
         fill = px * (1 + side * slip / 1e4)
         self.s["positions"][coin] = dict(sleeve=sleeve, side=side, entry=fill, notional=round(notional, 2), opened=str(now_utc()),
-                                         fee_bps=fee_bps, slip_bps=slip, weekend=wk, **meta)
+                                         checked=str(now_utc().ceil(STOP_TD)), fee_bps=fee_bps, slip_bps=slip, weekend=wk, **meta)
         log_line(f"{now_utc():%Y-%m-%d %H:%M}Z OPEN  {sleeve:12s} {coin:12s} {'LONG' if side > 0 else 'SHORT'} ${notional:,.0f} @ {fill:.6g}  {meta}")
 
-    def close(self, coin, px, reason):
+    def close(self, coin, px, reason, at=None):
+        when = at if at is not None else now_utc()
         p = self.s["positions"].pop(coin)
         fill = px * (1 - p["side"] * p["slip_bps"] / 1e4)
         ret = p["side"] * (fill / p["entry"] - 1)
@@ -106,9 +108,44 @@ class Paper:
         k = f"{p['sleeve']}|{p['weekend']}"
         swp = self.s.setdefault("sleeve_weekend_pnl", {})
         swp[k] = swp.get(k, 0.0) + pnl
-        log_trade(dict(weekend=p["weekend"], coin=coin, sleeve=p["sleeve"], side=p["side"], notional=p["notional"], opened=p["opened"], closed=str(now_utc()),
+        log_trade(dict(weekend=p["weekend"], coin=coin, sleeve=p["sleeve"], side=p["side"], notional=p["notional"], opened=p["opened"], closed=str(when),
                        entry=p["entry"], exit=fill, reason=reason, pnl_usd=round(pnl, 2), net_bps=round(pnl / p["notional"] * 1e4, 1)))
-        log_line(f"{now_utc():%Y-%m-%d %H:%M}Z CLOSE {p['sleeve']:12s} {coin:12s} @ {fill:.6g} {reason}  pnl ${pnl:+.2f}")
+        log_line(f"{when:%Y-%m-%d %H:%M}Z CLOSE {p['sleeve']:12s} {coin:12s} @ {fill:.6g} {reason}  pnl ${pnl:+.2f}")
+
+    # ---- exits ---------------------------------------------------------------------------------------
+    def stop_hit(self, coin, pos, t):
+        """First 1-minute bar since the last check whose range crossed the stop, before the planned exit.
+        Runs can be an hour apart, so this is what keeps stops honest. A live bot would rest a stop order on the
+        exchange: it fills at the stop, or at the bar's open if price gapped through (close() adds slippage)."""
+        since = pd.Timestamp(pos.get("checked") or pd.Timestamp(pos["opened"]).ceil(STOP_TD))
+        until = min(t, pd.Timestamp(pos["exit_by"]))
+        if until <= since:
+            return None
+        try:
+            df = self.hl.candles(coin, STOP_BAR, int((since - STOP_TD).timestamp() * 1000))
+        except Exception as e:
+            log_line(f"  {coin}: {STOP_BAR} candle fetch failed ({e!r}); checking the stop on the current price only")
+            return None
+        df = df[(df.index + STOP_TD > since) & (df.index < until)]
+        hit = df[df["low"] <= pos["stop"]] if pos["side"] > 0 else df[df["high"] >= pos["stop"]]
+        if not len(hit):
+            return None
+        o = float(hit["open"].iloc[0])
+        return (min(pos["stop"], o) if pos["side"] > 0 else max(pos["stop"], o)), hit.index[0]
+
+    def stop_or_time(self, coin, pos, t, px) -> bool:
+        """Close on a stop hit since the last check, or at the planned exit time. True if the position was closed."""
+        hit = self.stop_hit(coin, pos, t)
+        if hit:
+            self.close(coin, hit[0], "stop", at=hit[1])
+        elif pos["side"] * (px - pos["stop"]) <= 0:
+            self.close(coin, px, "stop")
+        elif t >= pd.Timestamp(pos["exit_by"]):
+            self.close(coin, px, "time")
+        else:
+            pos["checked"] = str(t)
+            return False
+        return True
 
     # ---- crypto weekend shock fade -------------------------------------------------------------
     def crypto(self, t, mids):
@@ -118,13 +155,8 @@ class Paper:
         for coin, pos in list(self.s["positions"].items()):
             if pos["sleeve"] != "crypto_shock" or coin not in mids:
                 continue
-            px = mids[coin]
-            if pos["side"] * (px - pos["stop"]) <= 0:
-                self.close(coin, px, "stop")
-            elif t >= pd.Timestamp(pos["exit_by"]):
-                self.close(coin, px, "time")
-            elif win is None or t >= win[1] - pd.Timedelta(minutes=20):
-                self.close(coin, px, "window_end")
+            if not self.stop_or_time(coin, pos, t, mids[coin]) and (win is None or t >= win[1] - pd.Timedelta(minutes=20)):
+                self.close(coin, mids[coin], "window_end")
         if win is None:
             return
         for coin in cs["coins"]:
@@ -155,11 +187,7 @@ class Paper:
         for coin, pos in list(self.s["positions"].items()):
             if pos["sleeve"] != name or coin not in mids:
                 continue
-            px = mids[coin]
-            if pos["side"] * (px - pos["stop"]) <= 0:
-                self.close(coin, px, "stop")
-            elif t >= pd.Timestamp(pos["exit_by"]):
-                self.close(coin, px, "time")
+            self.stop_or_time(coin, pos, t, mids[coin])
         # coins due for a decision now, grouped by entry time (each home market has its own clock).
         # GitHub's scheduler can run late, so accept the first tick within 2h of the entry time.
         due = defaultdict(list)
