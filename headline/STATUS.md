@@ -1,16 +1,24 @@
 # Headline bot status
 
-Updated 2026-12-12 09:21Z (Sat 04:21 NY) = Sat 12 Dec 20:21 Sydney. Paper trading only: no keys, no real orders.
+Updated 2026-12-12 09:23Z (Sat 04:23 NY) = Sat 12 Dec 20:23 Sydney. Paper trading only: no keys, no real orders.
 
 Window for weekend of Fri 2026-12-11: reading headlines and opening trades 2026-12-11 21:00Z (Fri 16:00 NY) to 2026-12-13 23:00Z (Sun 18:00 NY) (Sat 12 Dec 08:00 Sydney to Mon 14 Dec 10:00 Sydney). Crypto closed by 2026-12-13 23:00Z (Sun 18:00 NY); stock/index/commodity trades held to 2026-12-14 15:00Z (Mon 10:00 NY). Now: **entry**.
 
 Realized P&L: **$+0.00** on a $10,000 simulated account (since 2026-12-12T08:25 UTC).
 
-This weekend: 375 new headlines queued, 242 waiting to be read, 0 readings, 85 markets tradable. Headlines are read by an hourly scheduled Claude session on the Claude plan (session mode, no API cost).
+This weekend: 406 new headlines queued, 31 waiting to be read, 1 readings, 85 markets tradable. Headlines are read by an hourly scheduled Claude session on the Claude plan (session mode, no API cost).
 
 ## Open positions
 
-None.
+| market | side | notional | entry | now | unrealized | stop | exit by | headline |
+|---|---|---|---|---|---|---|---|---|
+| xyz:BRENTOIL | LONG | $300 | 83.0241 | 83.0205 | $-0.01 | 80.5334 | 2026-12-14T15:00Z | Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says |
+
+## Claude's latest calls
+
+| time (UTC) | headline | market | dir | conf | exp move | result |
+|---|---|---|---|---|---|---|
+| 12-12T09:23 | Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says | xyz:BRENTOIL | long | 0.60 | 3.0% | open |
 
 Feeds: 41 of 43 have worked. Failing: CoinDesk (HTTPError: 429 Client Error: Too Many Requests for); Guardian Business (HTTPError: 403 Client Error: Forbidden for url: ht).
 

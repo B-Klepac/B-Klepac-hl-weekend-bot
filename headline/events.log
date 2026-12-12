@@ -6,3 +6,6 @@
 2026-12-12 09:03:49Z Claude call failed: BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChwZbGmDwmntfE9Ndhut6, path: /v1/messages, type: invali
 2026-12-12 09:17:49Z 49 queued headlines dropped (backlog)
 2026-12-12 09:17:49Z Claude call failed: BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChwafDsKi3bkLHeqqcwec, path: /v1/messages, type: invali
+2026-12-12 09:23:28Z feed Guardian Business: HTTPError: 403 Client Error: Forbidden for url: https://www.theguardian.com/business/rss
+2026-12-12 09:23:36Z OPEN  xyz:BRENTOIL LONG $300 @ 83.0241 (slip 0.4 bps, conf 0.60, exp 3.0%, moved +0.01% since headline, stop 3.0%, exit 2026-12-14 15:00Z (Mon 10:00 NY)) on: Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says
+2026-12-12 09:23:36Z Claude session read 242 queued headlines through 09:21Z: 17 relevant, 1 calls, 1 opened
