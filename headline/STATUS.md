@@ -1,12 +1,12 @@
 # Headline bot status
 
-Updated 2026-12-12 08:25Z (Sat 03:25 NY) = Sat 12 Dec 19:25 Sydney. Paper trading only: no keys, no real orders.
+Updated 2026-12-12 09:03Z (Sat 04:03 NY) = Sat 12 Dec 20:03 Sydney. Paper trading only: no keys, no real orders.
 
 Window for weekend of Fri 2026-12-11: reading headlines and opening trades 2026-12-11 21:00Z (Fri 16:00 NY) to 2026-12-13 23:00Z (Sun 18:00 NY) (Sat 12 Dec 08:00 Sydney to Mon 14 Dec 10:00 Sydney). Crypto closed by 2026-12-13 23:00Z (Sun 18:00 NY); stock/index/commodity trades held to 2026-12-14 15:00Z (Mon 10:00 NY). Now: **entry**.
 
 Realized P&L: **$+0.00** on a $10,000 simulated account (since 2026-12-12T08:25 UTC).
 
-This weekend: 230 new headlines queued, 0 Claude calls, $0.00 of $20 budget, 85 markets tradable. Model: claude-opus-5-5 (effort medium).
+This weekend: 324 new headlines queued, 0 Claude calls, $0.00 of $20 budget, 85 markets tradable. Model: claude-opus-5-5 (effort medium).
 
 ## Open positions
 
