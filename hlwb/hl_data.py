@@ -18,11 +18,11 @@ class HL:
         wait = self.min_gap - (time.time() - self._last)
         if wait > 0:
             time.sleep(wait)  # stay far below the 1200 weight/min IP budget
-        for attempt in range(5):
-            r = self.s.post(self.url, json=body, timeout=20)
+        for attempt in range(8):  # shared IPs (e.g. GitHub runners) can hit the per-IP budget: back off up to ~2 min
+            r = self.s.post(self.url, json=body, timeout=30)
             self._last = time.time()
-            if r.status_code == 429:
-                time.sleep(2 ** attempt)
+            if r.status_code == 429 or r.status_code >= 500:
+                time.sleep(min(2 ** attempt, 30))
                 continue
             r.raise_for_status()
             return r.json()
