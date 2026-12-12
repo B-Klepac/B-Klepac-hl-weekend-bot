@@ -65,6 +65,26 @@ class Batch(BaseModel):
     relevant: list[Assessment]  # only headlines with new, market-relevant information; the rest are left out
 
 
+def _obj(title: str, props: dict) -> dict:
+    return {"type": "object", "title": title, "properties": props, "additionalProperties": False, "required": list(props)}
+
+
+# The JSON schema the SDK sends for Batch (output_config.format). The live bot lets messages.parse() build it; the
+# backtest needs it spelled out for Message Batches requests. A test checks it against the SDK's own conversion.
+BATCH_SCHEMA = {
+    "$defs": {
+        "Assessment": _obj("Assessment", {"id": {"type": "integer", "title": "Id"}, "reason": {"type": "string", "title": "Reason"},
+                                          "calls": {"type": "array", "title": "Calls", "items": {"$ref": "#/$defs/Call"}}}),
+        "Call": _obj("Call", {"market": {"type": "string", "title": "Market"},
+                              "direction": {"enum": ["long", "short"], "title": "Direction"},
+                              "expected_move_pct": {"type": "number", "title": "Expected Move Pct"},
+                              "confidence": {"type": "number", "title": "Confidence"},
+                              "horizon_hours": {"type": "number", "title": "Horizon Hours"}}),
+    },
+    **_obj("Batch", {"relevant": {"type": "array", "title": "Relevant", "items": {"$ref": "#/$defs/Assessment"}}}),
+}
+
+
 def market_block(universe: dict) -> str:
     lines = ["Markets you may name (symbol: what it is, 24h volume):"]
     for cls, title in CLASS_TITLES:
