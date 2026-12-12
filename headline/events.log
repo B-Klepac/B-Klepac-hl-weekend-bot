@@ -17,3 +17,5 @@
 2026-12-12 12:30:02Z Claude session read 163 queued headlines through 12:26Z: 10 relevant, 0 calls, 0 opened
 2026-12-12 13:33:39Z Claude session read 184 queued headlines through 13:25Z: 21 relevant, 0 calls, 0 opened
 2026-12-12 14:31:08Z Claude session read 143 queued headlines through 14:26Z: 9 relevant, 0 calls, 0 opened
+2026-12-12 15:31:52Z feed Google: oil/OPEC: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28OPEC+OR+%22oil+prices%22+OR+refiner
+2026-12-12 15:31:57Z Claude session read 164 queued headlines through 15:26Z: 11 relevant, 0 calls, 0 opened
