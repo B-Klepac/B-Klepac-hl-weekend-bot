@@ -10,3 +10,5 @@
 2026-12-12 09:23:36Z OPEN  xyz:BRENTOIL LONG $300 @ 83.0241 (slip 0.4 bps, conf 0.60, exp 3.0%, moved +0.01% since headline, stop 3.0%, exit 2026-12-14 15:00Z (Mon 10:00 NY)) on: Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says
 2026-12-12 09:23:36Z Claude session read 242 queued headlines through 09:21Z: 17 relevant, 1 calls, 1 opened
 2026-12-12 10:31:01Z Claude session read 246 queued headlines through 10:26Z: 14 relevant, 0 calls, 0 opened
+2026-12-12 10:40:14Z feed CoinDesk: HTTPError: 429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/
+2026-12-12 10:40:17Z feed Google: tariffs/sanctions: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28tariff+OR+tariffs+OR+sanctions+OR+e
