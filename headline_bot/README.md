@@ -69,6 +69,26 @@ run late); running `python -m headline_bot.run --loop 55` on an always-on machin
 Locally: `pip install -r headline_bot/requirements.txt`, then `python -m headline_bot.run --once` (or `--loop 55`,
 `--status`, `--check`). Tests: `python -m pytest headline_bot/tests -q`.
 
+## Backtest on past weekends (`backtest.py`)
+
+Headlines from GDELT's raw 15-minute files (articles it saw, with source and page title) for the last 8 weekends
+since July 2026, kept only from a list of established outlets, then read by the same Claude prompt through the
+Message Batches API (half price), one request per 20 minutes of each weekend, then the same trading rules replayed
+on Hyperliquid candles. GDELT does not carry Reuters, AP, Bloomberg, WSJ, FT or CoinDesk, but syndicated wire
+stories appear on AOL, ABC Australia, LA Times and others within minutes. Steps, each a manual run of the workflow:
+
+1. `bt-history`: fetch the headlines (GDELT files only, no Claude cost, about a minute).
+2. `bt-pilot`: send the latest weekend only, to measure what a request really costs.
+3. `bt-collect`: fetch the results (batches usually finish within an hour).
+4. `bt-submit`: send the other weekends, newest first, as many as keep the total under $30; then `bt-collect` again.
+5. `python -m headline_bot.backtest simulate` with the `backtest/` folder copied to `headline_bot/state/backtest/`:
+   writes `report.md`, `trades.csv` and `calls.csv`.
+
+`python -m headline_bot.backtest estimate` prints the requests and a rough cost per weekend without sending anything.
+The report's key table is whether Claude's calls pointed the right way 1, 4 and 12 hours later, before any rules or
+costs. Differences from live: other sources than the bot's feeds, titles only, batch requests can't see open
+positions, and the market list is today's.
+
 ## Caveats
 
 - Claude's knowledge ends in mid-2026; the prompt says so and asks it to judge each headline on its own text.

@@ -13,12 +13,12 @@ import argparse, copy, json, os, shutil, subprocess, sys, time
 from datetime import datetime, timedelta
 from .clock import Weekend, fmt, utcnow, weekend_for
 from .config import CONFIG
-from .llm import FakeInterpreter, Interpreter, market_block, user_message
+from .llm import FakeInterpreter, Interpreter, api_key, market_block, user_message
 from .news import SOURCES, Poller, fetch
 
 
 def interpreter():
-    if not os.environ.get("ANTHROPIC_API_KEY"):
+    if not api_key():
         return None
     return Interpreter(CONFIG)
 
@@ -114,7 +114,7 @@ def check(out_dir: str, smoke: bool):
             f"first user message: {len(text)} characters.", "", "### First user message (as Claude would see it)", "", "```", text[:6000], "```"]
     if smoke:
         rep += ["", "## Claude smoke test", ""]
-        if not os.environ.get("ANTHROPIC_API_KEY"):
+        if not api_key():
             rep.append("Skipped: no ANTHROPIC_API_KEY.")
         else:
             try:

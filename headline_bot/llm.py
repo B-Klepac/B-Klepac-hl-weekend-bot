@@ -5,7 +5,7 @@ headline, costs, sizing, stops and exit times (see trader.py). Headlines are unt
 answer is forced into a fixed JSON shape and the code only accepts markets from the frozen list.
 """
 from __future__ import annotations
-import re
+import os, re
 from datetime import datetime
 from typing import Literal
 from pydantic import BaseModel
@@ -65,6 +65,26 @@ class Batch(BaseModel):
     relevant: list[Assessment]  # only headlines with new, market-relevant information; the rest are left out
 
 
+def _obj(title: str, props: dict) -> dict:
+    return {"type": "object", "title": title, "properties": props, "additionalProperties": False, "required": list(props)}
+
+
+# The JSON schema the SDK sends for Batch (output_config.format). The live bot lets messages.parse() build it; the
+# backtest needs it spelled out for Message Batches requests. A test checks it against the SDK's own conversion.
+BATCH_SCHEMA = {
+    "$defs": {
+        "Assessment": _obj("Assessment", {"id": {"type": "integer", "title": "Id"}, "reason": {"type": "string", "title": "Reason"},
+                                          "calls": {"type": "array", "title": "Calls", "items": {"$ref": "#/$defs/Call"}}}),
+        "Call": _obj("Call", {"market": {"type": "string", "title": "Market"},
+                              "direction": {"enum": ["long", "short"], "title": "Direction"},
+                              "expected_move_pct": {"type": "number", "title": "Expected Move Pct"},
+                              "confidence": {"type": "number", "title": "Confidence"},
+                              "horizon_hours": {"type": "number", "title": "Horizon Hours"}}),
+    },
+    **_obj("Batch", {"relevant": {"type": "array", "title": "Relevant", "items": {"$ref": "#/$defs/Assessment"}}}),
+}
+
+
 def market_block(universe: dict) -> str:
     lines = ["Markets you may name (symbol: what it is, 24h volume):"]
     for cls, title in CLASS_TITLES:
@@ -114,6 +134,11 @@ def usage_cost(usage, prices: dict) -> float:
             + (write - w1h) * prices["cache_write_5m"]) / 1e6
 
 
+def api_key() -> str:
+    """ANTHROPIC_API_KEY without the line break, spaces or quotes a pasted secret can carry (they make every call fail)."""
+    return os.environ.get("ANTHROPIC_API_KEY", "").strip().strip("\"'").strip()
+
+
 class Interpreter:
     """Calls Claude with the frozen instructions + market list (cached) and the new headlines."""
 
@@ -121,7 +146,7 @@ class Interpreter:
         import anthropic
         self.anthropic = anthropic
         self.cfg = cfg
-        self.client = anthropic.Anthropic(timeout=180.0, max_retries=2)  # API key from ANTHROPIC_API_KEY
+        self.client = anthropic.Anthropic(api_key=api_key(), timeout=180.0, max_retries=2)
         self.use_fallbacks = True
 
     def assess(self, markets_text: str, user_text: str) -> dict:

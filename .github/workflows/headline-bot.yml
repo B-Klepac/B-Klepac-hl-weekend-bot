@@ -15,9 +15,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "once = one normal pass; check = fetch every feed and dry-run with keyword rules; smoke = check plus one real Claude call (about $0.05)"
+        description: "once = one normal pass; check = fetch every feed and dry-run with keyword rules; smoke = check plus one real Claude call (about $0.05); bt-* = backtest steps (see headline_bot/backtest.py)"
         type: choice
-        options: [once, check, smoke]
+        options: [once, check, smoke, bt-history, bt-pilot, bt-collect, bt-submit]
         default: once
 permissions:
   contents: write
@@ -27,7 +27,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: ${{ inputs.mode == 'bt-history' && 20 || 10 }}
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       MODE: ${{ inputs.mode || 'once' }}
@@ -45,16 +45,18 @@ jobs:
       - name: Load state
         run: bash headline_bot/ci/load_state.sh
       - name: Run
-        env:
-          SAVE_ONLY: ${{ env.MODE != 'once' && 'checks' || '' }}
         run: |
           case "$MODE" in
             once)  python -m headline_bot.run --once ;;
             check) python -m headline_bot.run --check ;;
             smoke) python -m headline_bot.run --check --smoke ;;
+            bt-history) python -m headline_bot.backtest history --weekends 8 --budget-min 15 ;;  # GDELT files, no Claude cost
+            bt-pilot)   python -m headline_bot.backtest submit --pilot ;;                    # Claude: latest weekend only
+            bt-collect) python -m headline_bot.backtest collect ;;
+            bt-submit)  python -m headline_bot.backtest submit --max-usd 30 ;;               # Claude: the rest, under the cap
           esac
       - name: Save state
         if: always()
         env:
-          SAVE_ONLY: ${{ env.MODE != 'once' && 'checks' || '' }}
+          SAVE_ONLY: ${{ startsWith(env.MODE, 'bt-') && 'backtest' || env.MODE != 'once' && 'checks' || '' }}
         run: bash headline_bot/ci/save_state.sh
