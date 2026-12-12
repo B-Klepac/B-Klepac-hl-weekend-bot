@@ -1,0 +1,60 @@
+# Headline bot (separate from paper-trader): over the weekend, Claude reads news headlines and the bot paper trades
+# Hyperliquid perps on its reading. Simulated only: public market data, no Hyperliquid keys, no orders.
+# Needs the repository secret ANTHROPIC_API_KEY; without it a run only manages open positions.
+# State, trade log and STATUS.md live on the `headline-state` branch (folder headline/).
+#
+# Actions minutes: the repository is private, so every run (about 1 minute) counts against the account's allowance,
+# shared with paper-trader. One pass every 20 minutes from Fri 20:00 UTC to the end of Sunday UTC, then hourly on
+# Monday until the 10:00 New York exit: about 170 runs, roughly 200 minutes per weekend.
+name: headline-bot
+on:
+  schedule:
+    - cron: "*/20 20-23 * * 5"   # Friday from 20:00 UTC (the window opens 21:00 UTC Nov-Mar, 20:00 Mar-Nov)
+    - cron: "*/20 * * * 6,0"     # Saturday and Sunday
+    - cron: "7 0-15 * * 1"       # Monday hourly: stops, then the Mon 10:00 New York exit (15:00 UTC Nov-Mar)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "once = one normal pass; check = fetch every feed and dry-run with keyword rules; smoke = check plus one real Claude call (about $0.05)"
+        type: choice
+        options: [once, check, smoke]
+        default: once
+permissions:
+  contents: write
+concurrency:
+  group: headline-bot-${{ (github.event_name == 'schedule' || inputs.mode == 'once') && 'live' || github.run_id }}
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      MODE: ${{ inputs.mode || 'once' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: headline_bot/requirements.txt
+      - run: pip install -q -r headline_bot/requirements.txt
+      - name: Offline tests
+        if: env.MODE != 'once'
+        run: pip install -q pytest && python -m pytest headline_bot/tests -q -p no:cacheprovider
+      - name: Load state
+        run: bash headline_bot/ci/load_state.sh
+      - name: Run
+        env:
+          SAVE_ONLY: ${{ env.MODE != 'once' && 'checks' || '' }}
+        run: |
+          case "$MODE" in
+            once)  python -m headline_bot.run --once ;;
+            check) python -m headline_bot.run --check ;;
+            smoke) python -m headline_bot.run --check --smoke ;;
+          esac
+      - name: Save state
+        if: always()
+        env:
+          SAVE_ONLY: ${{ env.MODE != 'once' && 'checks' || '' }}
+        run: bash headline_bot/ci/save_state.sh
