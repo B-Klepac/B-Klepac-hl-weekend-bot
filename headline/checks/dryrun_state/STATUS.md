@@ -1,10 +1,10 @@
 # Headline bot status
 
-Updated 2026-12-12 07:37Z (Sat 02:37 NY) = Sat 12 Dec 18:37 Sydney. Paper trading only: no keys, no real orders.
+Updated 2026-12-12 07:40Z (Sat 02:40 NY) = Sat 12 Dec 18:40 Sydney. Paper trading only: no keys, no real orders.
 
-Window for weekend of Fri dry-run: reading headlines and opening trades 2026-12-11 07:37Z (Fri 02:37 NY) to 2026-12-12 17:37Z (Sat 12:37 NY) (Fri 11 Dec 18:37 Sydney to Sun 13 Dec 04:37 Sydney). Crypto closed by 2026-12-12 17:37Z (Sat 12:37 NY); stock/index/commodity trades held to 2026-12-13 13:37Z (Sun 08:37 NY). Now: **entry**.
+Window for weekend of Fri dry-run: reading headlines and opening trades 2026-12-11 07:40Z (Fri 02:40 NY) to 2026-12-12 17:40Z (Sat 12:40 NY) (Fri 11 Dec 18:40 Sydney to Sun 13 Dec 04:40 Sydney). Crypto closed by 2026-12-12 17:40Z (Sat 12:40 NY); stock/index/commodity trades held to 2026-12-13 13:40Z (Sun 08:40 NY). Now: **entry**.
 
-Realized P&L: **$-0.53** on a $10,000 simulated account (since 2026-12-12T07:37 UTC).
+Realized P&L: **$-0.53** on a $10,000 simulated account (since 2026-12-12T07:40 UTC).
 
 This weekend: 0 new headlines queued, 1 Claude calls, $0.00 of $20 budget, 85 markets tradable. Model: claude-opus-5-5 (effort medium).
 
@@ -22,7 +22,7 @@ None.
 
 | time (UTC) | headline | market | dir | conf | exp move | result |
 |---|---|---|---|---|---|---|
-| 12-12T07:37 | Hackers drain $400 million in bitcoin and ether from a major exchange in weekend | BTC | short | 0.70 | 2.0% | open |
+| 12-12T07:40 | Hackers drain $400 million in bitcoin and ether from a major exchange in weekend | BTC | short | 0.70 | 2.0% | open |
 
 Feeds: 0 of 0 have worked.
 
