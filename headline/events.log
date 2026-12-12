@@ -13,3 +13,4 @@
 2026-12-12 10:40:14Z feed CoinDesk: HTTPError: 429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/
 2026-12-12 10:40:17Z feed Google: tariffs/sanctions: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28tariff+OR+tariffs+OR+sanctions+OR+e
 2026-12-12 11:30:15Z Claude session read 168 queued headlines through 11:26Z: 17 relevant, 0 calls, 0 opened
+2026-12-12 12:26:14Z feed Google: crypto: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28bitcoin+OR+ethereum+OR+crypto%29+%2
