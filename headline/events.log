@@ -1,0 +1,4 @@
+2026-12-12 08:25:36Z weekend 2026-12-11: 85 markets; window 2026-12-11 21:00Z (Fri 16:00 NY) -> 2026-12-13 23:00Z (Sun 18:00 NY)
+2026-12-12 08:25:36Z feed CoinDesk: HTTPError: 429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/
+2026-12-12 08:25:37Z feed Guardian Business: HTTPError: 403 Client Error: Forbidden for url: https://www.theguardian.com/business/rss
+2026-12-12 08:25:45Z Claude call failed: APIConnectionError: Connection to api.anthropic.com failed: LocalProtocolError
