@@ -16,7 +16,6 @@ CONFIG = {
     "dexes": ["xyz"],                # HIP-3 venues to read prices from (besides native perps)
     "paper": {
         "equity_usd": 10_000,          # simulated account
-        "weekend_loss_limit_usd": 500, # stop opening new trades for the rest of the weekend past this loss
         "state_file": "paper/state.json",
         "trade_log": "paper/trades.csv",
         "event_log": "paper/events.log",
@@ -29,6 +28,7 @@ CONFIG = {
         "costs": {"taker_bps": 4.5, "slip_bps": 3.0},
         "notional_per_trade_usd": 1_000,
         "max_open": 6,
+        "weekend_loss_limit_usd": 500,  # no new trades in this strategy for the rest of the weekend past this loss
     },
     # Weekend-lag sleeves on HIP-3 stock perps. Times are relative to each stock's home-market Monday open
     # (US 09:30 New York; Korea/Japan 09:00, Hong Kong/China 09:30 local). Reference price = Friday close.
@@ -38,6 +38,7 @@ CONFIG = {
         "us_follow": {
             "enabled": True, "mode": "follow", "lead_h": 11.5, "lag_h": 1.5, "min_move_bps": 100.0, "stop_bps": 400.0,
             "min_adv_usd": 1_000_000, "taker_bps": 9.0, "sleeve_gross_usd": 5_000, "max_per_trade_usd": 1_000,
+            "weekend_loss_limit_usd": 500,
             "coins": [
                 "xyz:NVDA", "xyz:SOXL", "xyz:SNDK", "xyz:MU", "xyz:DRAM", "xyz:GOOGL", "xyz:AMD", "xyz:NBIS",
                 "xyz:TSLA", "xyz:KORU", "xyz:AAPL", "xyz:EWY", "xyz:CRCL", "xyz:INTC", "xyz:META", "xyz:MSTR",
@@ -53,6 +54,7 @@ CONFIG = {
         "asia_fade": {
             "enabled": True, "mode": "fade", "lead_h": 2.0, "lag_h": 1.5, "min_move_bps": 100.0, "stop_bps": 400.0,
             "min_adv_usd": 0, "taker_bps": 9.0, "sleeve_gross_usd": 3_000, "max_per_trade_usd": 500,
+            "weekend_loss_limit_usd": 300,
             "coins": [
                 "xyz:SKHX", "xyz:SMSN", "xyz:KIOXIA", "xyz:ZHIPU", "xyz:MINIMAX", "xyz:GIGADEV", "xyz:HYUNDAI",
                 "xyz:SOFTBANK", "xyz:CAMBRICON",

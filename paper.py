@@ -29,7 +29,8 @@ def now_utc() -> pd.Timestamp:
 def load_state() -> dict:
     if os.path.exists(P["state_file"]):
         return json.load(open(P["state_file"]))
-    return {"positions": {}, "last_bar": {}, "lag_done": [], "realized_usd": 0.0, "weekend_pnl": {}, "started": str(now_utc())}
+    return {"positions": {}, "last_bar": {}, "lag_done": [], "realized_usd": 0.0, "weekend_pnl": {}, "sleeve_weekend_pnl": {},
+            "started": str(now_utc())}
 
 
 def save_state(s: dict):
@@ -67,6 +68,13 @@ def weekend_key(t: pd.Timestamp) -> str:
     return str(friday_close_utc(t).tz_convert(NY).date())
 
 
+def sleeve_cfg(name: str) -> dict:
+    return CONFIG["crypto_shock"] if name == "crypto_shock" else CONFIG["lag_sleeves"][name]
+
+
+SLEEVES = ["crypto_shock"] + list(CONFIG["lag_sleeves"])
+
+
 class Paper:
     def __init__(self):
         self.hl = HL(min_gap=1.0)
@@ -77,8 +85,9 @@ class Paper:
         if coin in self.s["positions"]:
             return
         wk = weekend_key(now_utc())
-        if self.s["weekend_pnl"].get(wk, 0.0) <= -P["weekend_loss_limit_usd"]:
-            log_line(f"skip {coin}: weekend loss limit hit"); return
+        limit = sleeve_cfg(sleeve).get("weekend_loss_limit_usd", 0)
+        if limit and self.s.setdefault("sleeve_weekend_pnl", {}).get(f"{sleeve}|{wk}", 0.0) <= -limit:
+            log_line(f"skip {coin}: {sleeve} hit its ${limit} weekend loss limit"); return
         fill = px * (1 + side * slip / 1e4)
         self.s["positions"][coin] = dict(sleeve=sleeve, side=side, entry=fill, notional=round(notional, 2), opened=str(now_utc()),
                                          fee_bps=fee_bps, slip_bps=slip, weekend=wk, **meta)
@@ -94,7 +103,10 @@ class Paper:
             ret, pnl, reason = 0.0, 0.0, "void_price_jump"
         self.s["realized_usd"] += pnl
         self.s["weekend_pnl"][p["weekend"]] = self.s["weekend_pnl"].get(p["weekend"], 0.0) + pnl
-        log_trade(dict(coin=coin, sleeve=p["sleeve"], side=p["side"], notional=p["notional"], opened=p["opened"], closed=str(now_utc()),
+        k = f"{p['sleeve']}|{p['weekend']}"
+        swp = self.s.setdefault("sleeve_weekend_pnl", {})
+        swp[k] = swp.get(k, 0.0) + pnl
+        log_trade(dict(weekend=p["weekend"], coin=coin, sleeve=p["sleeve"], side=p["side"], notional=p["notional"], opened=p["opened"], closed=str(now_utc()),
                        entry=p["entry"], exit=fill, reason=reason, pnl_usd=round(pnl, 2), net_bps=round(pnl / p["notional"] * 1e4, 1)))
         log_line(f"{now_utc():%Y-%m-%d %H:%M}Z CLOSE {p['sleeve']:12s} {coin:12s} @ {fill:.6g} {reason}  pnl ${pnl:+.2f}")
 
@@ -190,18 +202,39 @@ class Paper:
         self.s["lag_done"] = self.s["lag_done"][-3000:]
 
     def write_status(self, mids):
-        lines = [f"# Paper trader status\n", f"Updated {now_utc():%Y-%m-%d %H:%M} UTC. Simulated only: no keys, no real orders.\n",
-                 f"Realized P&L: **${self.s['realized_usd']:+,.2f}** on a ${P['equity_usd']:,} simulated account (since {self.s.get('started', '?')[:16]} UTC)\n"]
-        w = current_window(now_utc())
-        lines.append(f"Crypto weekend window: {'OPEN until ' + str(w[1])[:16] + ' UTC' if w else 'closed'}\n")
-        if self.s["weekend_pnl"]:
-            lines.append("\n## P&L by weekend (Friday date, New York)\n\n| weekend | P&L |\n|---|---|")
-            lines += [f"| {k} | ${v:+,.2f} |" for k, v in sorted(self.s["weekend_pnl"].items())]
+        now = now_utc()
+        tr = pd.read_csv(P["trade_log"]) if os.path.exists(P["trade_log"]) else pd.DataFrame(columns=["sleeve", "weekend", "pnl_usd", "net_bps"])
+        unreal = {}
+        for c, p in self.s["positions"].items():
+            unreal[p["sleeve"]] = unreal.get(p["sleeve"], 0.0) + p["notional"] * p["side"] * (mids.get(c, p["entry"]) / p["entry"] - 1)
+        w = current_window(now)
+        lines = ["# Paper trader status\n",
+                 f"Updated {now:%Y-%m-%d %H:%M} UTC. Simulated only: no keys, no real orders. One ${P['equity_usd']:,} paper account "
+                 f"shared by {len(SLEEVES)} strategies, each with its own budget and weekend loss limit. Running since {self.s.get('started', '?')[:16]} UTC.\n",
+                 f"**Total realized P&L: ${self.s['realized_usd']:+,.2f}**, unrealized ${sum(unreal.values()):+,.2f}\n",
+                 f"Crypto weekend window: {'OPEN until ' + str(w[1])[:16] + ' UTC' if w else 'closed'}\n",
+                 "\n## By strategy\n",
+                 "| strategy | trades | win rate | avg per trade | realized P&L | open | unrealized | weekend loss limit |",
+                 "|---|---|---|---|---|---|---|---|"]
+        for sl in SLEEVES:
+            cfg = sleeve_cfg(sl)
+            t = tr[tr.sleeve == sl]
+            n_open = sum(1 for p in self.s["positions"].values() if p["sleeve"] == sl)
+            on = "" if cfg.get("enabled", True) else " (off)"
+            lines.append(f"| {sl}{on} | {len(t)} | {((t.pnl_usd > 0).mean() if len(t) else 0):.0%} | "
+                         f"{(t.net_bps.mean() if len(t) else 0):+.0f} bps | ${t.pnl_usd.sum():+,.2f} | {n_open} | ${unreal.get(sl, 0.0):+,.2f} | "
+                         f"${cfg.get('weekend_loss_limit_usd', 0):,} |")
+        if len(tr):
+            pv = tr.pivot_table(index="weekend", columns="sleeve", values="pnl_usd", aggfunc="sum").fillna(0.0)
+            lines += ["\n## By weekend (Friday date, New York)\n", "| weekend | " + " | ".join(pv.columns) + " | total |",
+                      "|---|" + "---|" * (len(pv.columns) + 1)]
+            for wk, r in pv.iterrows():
+                lines.append(f"| {wk} | " + " | ".join(f"${v:+,.2f}" for v in r.values) + f" | ${r.sum():+,.2f} |")
         lines.append("\n## Open positions\n")
         if not self.s["positions"]:
             lines.append("None.")
         else:
-            lines.append("| market | sleeve | side | notional | entry | now | unrealized | exit by (UTC) |\n|---|---|---|---|---|---|---|---|")
+            lines.append("| market | strategy | side | notional | entry | now | unrealized | exit by (UTC) |\n|---|---|---|---|---|---|---|---|")
             for c, p in self.s["positions"].items():
                 m = mids.get(c, p["entry"])
                 u = p["notional"] * p["side"] * (m / p["entry"] - 1)

@@ -56,7 +56,7 @@ funding is applied from real funding history.
 State, the trade log and a status page are committed to the **`paper-state`** branch: see
 `paper/STATUS.md` there. Run it by hand from the Actions tab ("paper-trader" > Run workflow).
 Simulated account $10k: crypto $1k per trade (max 6 open); us_follow $5k split across the weekend's
-signals (max $1k each); asia_fade $3k split (max $500 each); no new trades after a $500 weekend loss.
+signals (max $1k each); asia_fade $3k split (max $500 each); each strategy stops opening trades for the weekend after its own loss limit ($500 crypto, $500 US, $300 Asia). STATUS.md shows P&L per strategy and per weekend.
 
 ## Use
 
