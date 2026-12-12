@@ -83,13 +83,14 @@ class PathHL:
         return out
 
 
-def write_headlines(d, rows):
+def write_headlines(d, rows, fri=FRI):
+    wk = bt.weekend_of(fri)
     os.makedirs(os.path.join(d, "headlines"), exist_ok=True)
-    with open(os.path.join(d, "headlines", f"{FRI}.csv"), "w", newline="") as f:
+    with open(os.path.join(d, "headlines", f"{fri}.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["seen", "domain", "title", "url", "group"])
         w.writeheader()
         for mins, title in rows:
-            w.writerow({"seen": (WK.open + timedelta(minutes=mins)).isoformat(), "domain": "reuters.com", "title": title, "url": "", "group": "news"})
+            w.writerow({"seen": (wk.open + timedelta(minutes=mins)).isoformat(), "domain": "reuters.com", "title": title, "url": "", "group": "news"})
 
 
 HEADLINES = [(5, "Hackers drain $400 million from major Ethereum bridge"),
@@ -186,6 +187,16 @@ def test_pilot_collect_simulate_end_to_end(tmp_path, monkeypatch):
     meta = bt.load_meta()
     assert meta["batches"][0]["collected"]["succeeded"] == 3 and meta["batches"][0]["collected"]["output_tokens"] == 6000
     assert abs(meta["batches"][0]["collected"]["cost_usd"] - round(3 * 0.5 * (1000 * 4 + 2000 * 20 + 3000 * 0.2) / 1e6, 2)) < 0.006
+    write_headlines(str(tmp_path), HEADLINES, "2026-11-27")  # a second, older weekend
+    logs.clear()
+    bt.submit(pilot=False, max_usd=0.08, force=False, log=logs.append)
+    assert "nothing fits under the cap" in logs[-1] and len(BatchServer.created) == 1
+    bt.estimate(log=logs.append)
+    assert logs[-1].startswith("total estimated $")
+    bt.submit(pilot=False, max_usd=30, force=False, log=logs.append)
+    assert len(BatchServer.created) == 2 and all(r["custom_id"].startswith("2026-11-27_") for r in BatchServer.created[-1])
+    bt.collect(log=logs.append)
+    assert sorted(os.listdir(tmp_path / "llm")) == ["2026-11-27.jsonl", "2026-12-04.jsonl"]
     bt.simulate(log=logs.append, hl=PathHL())
     trades = {t["market"]: t for t in csv.DictReader(open(tmp_path / "trades.csv"))}
     assert trades["ETH"]["reason"] == "stop" and -40 < float(trades["ETH"]["pnl_usd"]) < -25  # 3% stop on $860

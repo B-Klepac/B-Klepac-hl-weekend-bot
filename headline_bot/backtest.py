@@ -5,9 +5,10 @@ Claude reads them through the Message Batches API (half price, and no runner tim
 20 minutes of each weekend, like the live schedule. The bot's trading rules are then replayed on Hyperliquid candles.
 
   python -m headline_bot.backtest history --weekends 8   # needs open internet (GitHub Actions): GDELT -> headlines/
+  python -m headline_bot.backtest estimate               # requests and rough Claude cost per weekend, sends nothing
   python -m headline_bot.backtest submit --pilot         # needs ANTHROPIC_API_KEY: the latest weekend only, to measure cost
   python -m headline_bot.backtest collect                # needs ANTHROPIC_API_KEY: batch results -> llm/<friday>.jsonl
-  python -m headline_bot.backtest submit [--max-usd 30]  # the other weekends, if the measured cost fits under --max-usd
+  python -m headline_bot.backtest submit [--max-usd 30]  # the other weekends, newest first, as many as fit under the cap
   python -m headline_bot.backtest simulate               # Hyperliquid candles -> trades.csv, calls.csv, report.md
 
 Files live in headline_bot/state/backtest/ (the workflow keeps them on the headline-state branch).
@@ -251,23 +252,44 @@ def submit(pilot: bool, max_usd: float, force: bool, log=print):
         return
     if "universe" not in meta:  # frozen with the first batch, so every request sees the same market list
         meta["universe"] = build_universe(HL(), CONFIG["universe"])
-    reqs, index = build_requests(CONFIG, meta["universe"], todo)
     measured = [b["collected"] for b in batches if b.get("collected", {}).get("succeeded")]
     n_ok = sum(c["succeeded"] for c in measured)
     out_tok = 1.15 * sum(c["output_tokens"] for c in measured) / n_ok if n_ok else OUT_TOKENS_GUESS
-    est = estimate_usd(reqs, CONFIG["usd_per_mtok"], out_tok)
     spent = sum(c.get("cost_usd", 0) for c in measured)
-    log(f"{', '.join(todo)}: {len(reqs)} requests, {sum(len(v['uids']) for v in index.values())} headlines, "
-        f"{out_tok:,.0f} output tokens per request {'(measured, +15%)' if n_ok else '(guess)'}: estimated ${est:.2f}; "
+    log(f"{out_tok:,.0f} output tokens per request {'(measured, +15%)' if n_ok else '(guess)'}; "
         f"already spent ${spent:.2f}; cap ${max_usd:.2f}")
-    if spent + est > max_usd:
-        log("over the cap; not submitting (raise --max-usd, or fetch fewer weekends)")
+    reqs, index, chosen, est = [], {}, [], 0.0
+    for fri in sorted(todo, reverse=True):  # newest first: they have the finest candles
+        r, ix = build_requests(CONFIG, meta["universe"], [fri])
+        e = estimate_usd(r, CONFIG["usd_per_mtok"], out_tok)
+        fits = spent + est + e <= max_usd
+        log(f"{fri}: {len(r)} requests, {sum(len(v['uids']) for v in ix.values())} headlines, estimated ${e:.2f}"
+            f"{'' if fits else ' - left out, over the cap'}")
+        if fits:
+            reqs, chosen, est = reqs + r, chosen + [fri], est + e
+            index |= ix
+    if not reqs:
+        log("nothing fits under the cap; not submitting")
         return
+    todo = sorted(chosen)
     b = anthropic.Anthropic().messages.batches.create(requests=reqs)
     batches.append({"id": b.id, "fris": todo, "n": len(reqs), "estimate_usd": round(est, 2), "submitted": utcnow().isoformat()})
     meta.setdefault("index", {}).update(index)
     save_meta(meta)
     log(f"submitted batch {b.id}; results usually within an hour (at most 24h)")
+
+
+def estimate(log=print):
+    """Requests and rough cost per fetched weekend, without sending anything (no API key needed)."""
+    meta = load_meta()
+    universe = meta.get("universe") or build_universe(HL(), CONFIG["universe"])
+    tot = 0.0
+    for fn in sorted(f for f in os.listdir(path("headlines")) if f.endswith(".csv")):
+        r, ix = build_requests(CONFIG, universe, [fn[:-4]])
+        e = estimate_usd(r, CONFIG["usd_per_mtok"], OUT_TOKENS_GUESS)
+        tot += e
+        log(f"{fn[:-4]}: {len(r)} requests, {sum(len(v['uids']) for v in ix.values())} headlines, estimated ${e:.2f}")
+    log(f"total estimated ${tot:.2f} at {OUT_TOKENS_GUESS:,} output tokens per request (a guess until the pilot measures it)")
 
 
 def collect(log=print):
@@ -577,7 +599,7 @@ def report(meta: dict, per_wk: dict, sim: Sim, log=print):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["history", "submit", "collect", "simulate"])
+    ap.add_argument("step", choices=["history", "estimate", "submit", "collect", "simulate"])
     ap.add_argument("--weekends", type=int, default=8)
     ap.add_argument("--budget-min", type=float, default=30.0, help="history: stop starting new weekends after this long")
     ap.add_argument("--pilot", action="store_true", help="submit: only the latest weekend, to measure the real cost")
@@ -585,6 +607,6 @@ if __name__ == "__main__":
     ap.add_argument("--force", action="store_true")
     a = ap.parse_args()
     os.makedirs(DIR, exist_ok=True)
-    {"history": lambda: history(a.weekends, a.budget_min), "submit": lambda: submit(a.pilot, a.max_usd, a.force),
+    {"history": lambda: history(a.weekends, a.budget_min), "estimate": estimate, "submit": lambda: submit(a.pilot, a.max_usd, a.force),
      "collect": collect, "simulate": simulate}[a.step]()
     sys.exit(0)
