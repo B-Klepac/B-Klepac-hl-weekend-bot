@@ -1,0 +1,12 @@
+Stocks: follow weekend move (Fri 16:00 -> entry), exit Mon 11:00 NY. thr=|move|>=50/100bps. net after 28bps round trip
+entry Sun 17:00 NY | thr50: n= 87 net= -13.0 hit=0.55 t=+0.28 wkndsPos=0.52 | thr100: n= 42 net= +31.8 hit=0.60 t=+0.61 wkndsPos=0.45
+entry Sun 18:00 NY | thr50: n= 84 net= -10.8 hit=0.56 t=+0.33 wkndsPos=0.48 | thr100: n= 39 net= +52.6 hit=0.64 t=+0.79 wkndsPos=0.48
+entry Sun 19:00 NY | thr50: n= 86 net= -17.5 hit=0.56 t=+0.21 wkndsPos=0.41 | thr100: n= 44 net= +39.1 hit=0.66 t=+0.76 wkndsPos=0.43
+entry Sun 20:00 NY | thr50: n= 94 net= +22.5 hit=0.60 t=+1.18 wkndsPos=0.55 | thr100: n= 48 net=+134.5 hit=0.75 t=+2.21 wkndsPos=0.68
+entry Sun 21:00 NY | thr50: n= 97 net= +96.1 hit=0.74 t=+3.11 wkndsPos=0.70 | thr100: n= 51 net=+165.9 hit=0.76 t=+2.81 wkndsPos=0.71
+entry Sun 22:00 NY | thr50: n=103 net=+119.7 hit=0.76 t=+3.78 wkndsPos=0.79 | thr100: n= 52 net=+207.0 hit=0.83 t=+3.46 wkndsPos=0.82
+entry Mon 00:00 NY | thr50: n=111 net= +88.8 hit=0.70 t=+3.48 wkndsPos=0.69 | thr100: n= 69 net=+129.7 hit=0.72 t=+3.18 wkndsPos=0.72
+entry Mon 02:00 NY | thr50: n=109 net= +81.4 hit=0.67 t=+3.10 wkndsPos=0.63 | thr100: n= 69 net= +82.8 hit=0.68 t=+2.14 wkndsPos=0.67
+entry Mon 04:00 NY | thr50: n=111 net= +60.9 hit=0.66 t=+2.66 wkndsPos=0.66 | thr100: n= 69 net= +82.3 hit=0.70 t=+2.22 wkndsPos=0.62
+entry Mon 06:00 NY | thr50: n=113 net= +54.4 hit=0.65 t=+2.53 wkndsPos=0.69 | thr100: n= 80 net= +73.8 hit=0.69 t=+2.37 wkndsPos=0.65
+entry Mon 08:00 NY | thr50: n=121 net= +44.8 hit=0.64 t=+2.41 wkndsPos=0.72 | thr100: n= 88 net= +88.4 hit=0.69 t=+3.05 wkndsPos=0.74
