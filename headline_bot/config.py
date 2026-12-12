@@ -15,8 +15,8 @@ CONFIG = {
     "model": "claude-opus-5-5",
     "effort": "medium",                 # GUESS: low | medium | high. Higher = more thinking, slower, dearer
     "max_tokens": 16000,
-    "llm_min_interval_s": 150,          # GUESS: new headlines are batched; at most one Claude call per 2.5 min
-    "llm_max_batch": 25,                # headlines per call; overflow waits for the next call
+    "llm_min_interval_s": 300,          # GUESS: new headlines are batched; at most one Claude call per 5 min
+    "llm_max_batch": 40,                # headlines per call; overflow waits for the next call
     "llm_budget_usd_per_weekend": 20.0, # GUESS: stop reading headlines (no new trades) past this spend
     "usd_per_mtok": {"input": 4.0, "output": 20.0, "cache_read": 0.20, "cache_write_5m": 5.0, "cache_write_1h": 8.0},
     "recent_context": 25,               # earlier headlines shown to Claude so it can tell new news from repeats
@@ -27,7 +27,7 @@ CONFIG = {
         "open": (4, 16, 0),             # Fri 16:00: US cash close
         "entry_close": (6, 18, 0),      # Sun 18:00: CME futures reopen; no new trades after this
         "crypto_exit": (6, 18, 0),      # crypto positions closed by then
-        "stock_exit": (0, 11, 0),       # Mon 11:00: stock/index/commodity/pre-IPO positions closed (held into the open)
+        "stock_exit": (0, 11, 0),       # Mon 11:00: stock/index/commodity positions closed (held into the open)
     },
 
     # ---- what Claude may trade ----------------------------------------------------------------------

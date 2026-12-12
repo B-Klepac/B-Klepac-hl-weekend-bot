@@ -36,9 +36,8 @@ _OTHER = {
     "WTIOIL": ("commodity", "WTI crude oil"), "BRENTOIL": ("commodity", "Brent crude oil"),
     "NATGAS": ("commodity", "US natural gas"), "COPPER": ("commodity", "copper"), "PLATINUM": ("commodity", "platinum"),
     "PALLADIUM": ("commodity", "palladium"),
-    "ANT": ("pre_ipo", "Anthropic (private; pre-IPO valuation perp, always priced by its own order book)"),
-    "OAI": ("pre_ipo", "OpenAI (private; pre-IPO valuation perp, always priced by its own order book)"),
-    "SPCX": ("pre_ipo", "SpaceX (private; pre-IPO valuation perp, always priced by its own order book)"),
+    # Listed after mid-2026 or still private: the bot can't tell which, so the prompt says so.
+    "ANT": ("new_or_pre_ipo", "Anthropic"), "OAI": ("new_or_pre_ipo", "OpenAI"), "SPCX": ("new_or_pre_ipo", "SpaceX"),
 }
 XYZ_KNOWN: dict[str, tuple[str, str]] = {k: ("us_stock", v) for k, v in _STOCKS.items()}
 XYZ_KNOWN |= {k: ("us_etf", v) for k, v in _ETFS.items()}

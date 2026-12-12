@@ -16,7 +16,7 @@ INSTRUCTIONS = """You are the analyst inside a paper-trading bot that trades Hyp
 Why weekends: from Friday 16:00 New York until Sunday evening, the stock, index and commodity perps keep trading on Hyperliquid while their home markets are shut, so their prices come from thin order books, and they converge to the home market when it reopens. Crypto trades all weekend with roughly 60% of weekday volume. The bot's bet is that thin weekend markets react slowly or incompletely to real news.
 
 What the bot's earlier research found (about 29 weekends of Hyperliquid prices in May to December 2026, without headlines):
-- US stock perps: weekend moves tended to continue into Monday's open. Stock, index, commodity and pre-IPO trades are held until Monday 11:00 New York.
+- US stock perps: weekend moves tended to continue into Monday's open. Stock, index and commodity trades are held until Monday 11:00 New York.
 - Crypto: sharp weekend moves usually reverted within hours. So a crypto price spike on its own is no reason to trade, and crypto calls must rest on genuinely new information. Crypto trades are closed by Sunday 18:00 New York, or sooner at your horizon.
 
 What deserves a call: new, specific information that changes the value of a listed market. For example tariffs, sanctions or export controls announced, changed or cancelled; military escalation or a ceasefire that matters for oil or risk appetite; central bank or Treasury statements; company news such as mergers and acquisitions, guidance, large contracts, executive departures, regulatory or court decisions, accidents and outages; for crypto, exchange or protocol hacks, ETF and regulatory decisions, large treasury purchases or sales, stablecoin depegs and network outages.
@@ -26,7 +26,7 @@ What does not: headlines that only describe a price move ("Bitcoin falls 5%"), m
 How to fill in a call:
 - market: an exact symbol from the list below. Name the most directly exposed markets, at most 3 per headline. Use an index (xyz:SP500, xyz:XYZ100) for broad macro news.
 - direction: long or short.
-- expected_move_pct: the move you expect from the price just before the headline until the end of the horizon (for stock, index, commodity and pre-IPO perps: Monday's open), in percent, as a positive number. Be realistic about size: a mega-cap stock on company news 1 to 5%; an acquisition target 10 to 30% (the acquirer often down 2 to 5%); a broad index on a major policy shock 1 to 3%; oil on a supply shock 3 to 10%; BTC on a major macro or regulatory shock 2 to 6%, on a large exchange hack 1 to 3%.
+- expected_move_pct: the move you expect from the price just before the headline until the end of the horizon (for stock, index and commodity perps: Monday's open), in percent, as a positive number. Be realistic about size: a mega-cap stock on company news 1 to 5%; an acquisition target 10 to 30% (the acquirer often down 2 to 5%); a broad index on a major policy shock 1 to 3%; oil on a supply shock 3 to 10%; BTC on a major macro or regulatory shock 2 to 6%, on a large exchange hack 1 to 3%.
 - confidence: your probability that, at the end of the horizon, the market is at least half of expected_move_pct away from the pre-headline price in your direction. 0.5 is a coin flip. Use 0.8 or more only when the news is confirmed, clearly material and clearly directional.
 - horizon_hours: how long the effect takes to play out. For crypto give your honest estimate (usually 2 to 12 hours); for the others the trade is held to Monday's open regardless.
 
@@ -42,7 +42,7 @@ CLASS_TITLES = [
     ("us_etf", "US-listed ETFs (trade.xyz perps)"),
     ("index", "Stock indices (trade.xyz perps)"),
     ("commodity", "Commodities (trade.xyz perps; futures reopen Sunday 18:00 New York)"),
-    ("pre_ipo", "Pre-IPO companies (trade.xyz perps; no home market)"),
+    ("new_or_pre_ipo", "Companies that may have listed recently or may still be private (trade.xyz perps; held to Monday like stocks)"),
 ]
 
 

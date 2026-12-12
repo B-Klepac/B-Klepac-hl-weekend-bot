@@ -25,7 +25,6 @@ SOURCES = [
     ("Cointelegraph", "https://cointelegraph.com/rss", "crypto"),
     ("The Block", "https://www.theblock.co/rss.xml", "crypto"),
     ("Decrypt", "https://decrypt.co/feed", "crypto"),
-    ("Blockworks", "https://blockworks.co/feed", "crypto"),
     ("CryptoSlate", "https://cryptoslate.com/feed/", "crypto"),
     ("Bitcoin Magazine", "https://bitcoinmagazine.com/.rss/full/", "crypto"),
     # markets and business
@@ -44,7 +43,6 @@ SOURCES = [
     ("WSJ World", "https://feeds.content.dowjones.io/public/rss/RSSWorldNews", "markets"),
     ("WSJ Business", "https://feeds.content.dowjones.io/public/rss/WSJcomUSBusiness", "markets"),
     ("WSJ Tech", "https://feeds.content.dowjones.io/public/rss/RSSWSJD", "markets"),
-    ("Yahoo Finance", "https://finance.yahoo.com/news/rssindex", "markets"),
     ("FT Home", "https://www.ft.com/rss/home", "markets"),
     ("Seeking Alpha Market Currents", "https://seekingalpha.com/market_currents.xml", "markets"),
     ("Investing.com Stocks", "https://www.investing.com/rss/news_25.rss", "markets"),
@@ -54,7 +52,7 @@ SOURCES = [
     ("NYT World", "https://rss.nytimes.com/services/xml/rss/nyt/World.xml", "world"),
     ("BBC Business", "https://feeds.bbci.co.uk/news/business/rss.xml", "world"),
     ("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml", "world"),
-    ("Guardian Business", "https://www.theguardian.com/uk/business/rss", "world"),
+    ("Guardian Business", "https://www.theguardian.com/business/rss", "world"),
     ("Al Jazeera", "https://www.aljazeera.com/xml/rss/all.xml", "world"),
     ("Politico", "https://rss.politico.com/politics-news.xml", "world"),
     ("Federal Reserve", "https://www.federalreserve.gov/feeds/press_all.xml", "official"),
@@ -63,14 +61,12 @@ SOURCES = [
     # Google News: wire services and topic searches
     ("Reuters via Google", gnews("site:reuters.com when:2h"), "google"),
     ("AP via Google", gnews("site:apnews.com when:2h"), "google"),
-    ("Bloomberg via Google", gnews("site:bloomberg.com when:2h"), "google"),
     ("Google: tariffs/sanctions", gnews("(tariff OR tariffs OR sanctions OR embargo OR export controls) when:2h"), "google"),
     ("Google: oil/OPEC", gnews("(OPEC OR \"oil prices\" OR refinery OR pipeline OR \"Strait of Hormuz\") when:2h"), "google"),
     ("Google: conflict", gnews("(ceasefire OR invasion OR missile OR airstrike OR \"military strike\") when:2h"), "google"),
     ("Google: central banks", gnews("(\"Federal Reserve\" OR Powell OR \"Treasury Secretary\" OR \"interest rates\") when:2h"), "google"),
     ("Google: crypto", gnews("(bitcoin OR ethereum OR crypto) (hack OR exploit OR ETF OR SEC OR stablecoin OR treasury) when:2h"), "google"),
     ("Google: deals", gnews("(merger OR acquisition OR \"to acquire\" OR takeover OR buyout) when:2h"), "google"),
-    ("Google: megacaps", gnews("(Nvidia OR Tesla OR Apple OR Microsoft OR Meta OR Alphabet OR Amazon OR OpenAI OR Anthropic) when:2h"), "google"),
 ]
 
 _TAG = re.compile(r"<[^>]+>")
@@ -147,15 +143,16 @@ class Poller:
         self.meta = state.setdefault("feeds", {})
 
     def due(self, now: float) -> list[tuple[str, str, str]]:
-        out = []
+        out, google = [], []
         for name, url, group in self.sources:
             m = self.meta.setdefault(name, {})
             every = self.poll_s["google" if group == "google" else "rss"]
             if m.get("errors", 0) >= 5:  # back off on a broken feed: retry every 30 min
                 every = max(every, 1800)
-            if now - m.get("last", 0) >= every:
-                out.append((name, url, group))
-        return out
+            if now - m.get("last", 0) >= every and now >= m.get("skip_until", 0):
+                (google if group == "google" else out).append((m.get("last", 0), (name, url, group)))
+        # Google rate-limits bursts from shared IPs: at most 3 searches per poll, most overdue first
+        return [x for _, x in out] + [x for _, x in sorted(google)[:3]]
 
     def poll(self, now: float, log=print) -> list[dict]:
         items = []
@@ -167,6 +164,8 @@ class Poller:
                 items += got
             except Exception as e:  # one broken feed must not stop the others
                 m["errors"] = m.get("errors", 0) + 1
+                if "429" in str(e):  # rate limited: leave this source alone for 10 minutes
+                    m["skip_until"] = now + 600
                 m["last_error"] = f"{type(e).__name__}: {str(e)[:120]}"
                 if m["errors"] in (1, 5):
                     log(f"feed {name}: {m['last_error']}")
