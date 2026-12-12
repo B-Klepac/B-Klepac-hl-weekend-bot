@@ -83,7 +83,7 @@ class Trader:
         phase = wk.phase(now)
         mids = self.mids() if (self.s["positions"] or phase in ("entry", "hold")) else {}
         self.manage(now, mids)
-        if phase == "entry":
+        if phase == "entry" and self.llm is not None:  # without Claude there is nothing to do with headlines
             self.start_weekend(now, wk)
             self.collect(now, wk)
             if self.s["pending"]:
@@ -308,8 +308,8 @@ class Trader:
             L.append(f"This weekend: {w.get('headlines', 0)} new headlines queued, {w.get('llm_calls', 0)} Claude calls, "
                      f"${w.get('llm_usd', 0):.2f} of ${self.cfg['llm_budget_usd_per_weekend']:.0f} budget, "
                      f"{len(w.get('universe', {}))} markets tradable. Model: {self.cfg['model']} (effort {self.cfg['effort']}).")
-            if self.llm is None:
-                L.append("\n**No ANTHROPIC_API_KEY secret, so headlines are not being read and no trades open.**")
+        if self.llm is None:
+            L.append("**No ANTHROPIC_API_KEY secret, so headlines are not being read and no trades open.**")
         if s["weekend_pnl"]:
             L += ["", "## P&L by weekend (Friday date)", "", "| weekend | P&L |", "|---|---|"]
             L += [f"| {k} | ${v:+,.2f} |" for k, v in sorted(s["weekend_pnl"].items())]

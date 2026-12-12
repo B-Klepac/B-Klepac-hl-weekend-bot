@@ -1,17 +1,18 @@
 """Headline sources (free RSS feeds, no keys) and de-duplication.
 
 Reuters and AP have no public feeds, so they are read through Google News searches restricted to their sites.
-Every source here is a GUESS at what moves markets on a weekend; `python -m headline_bot.run --check-feeds`
+Every source here is a GUESS at what moves markets on a weekend; `python -m headline_bot.run --check`
 fetches all of them and reports which ones work and how many items each returns.
 """
 from __future__ import annotations
 import calendar, hashlib, html, re, time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from urllib.parse import quote_plus
 import feedparser
 import requests
 
-UA = "Mozilla/5.0 (compatible; hl-headline-bot/0.1; +https://github.com/B-Klepac/B-Klepac-hl-weekend-bot)"
+UA = "Mozilla/5.0 (compatible; headline-reader/0.1)"  # generic on purpose: no account or repo details
 
 
 def gnews(q: str) -> str:
@@ -143,30 +144,42 @@ class Poller:
         self.meta = state.setdefault("feeds", {})
 
     def due(self, now: float) -> list[tuple[str, str, str]]:
-        out, google = [], []
+        out = []
         for name, url, group in self.sources:
             m = self.meta.setdefault(name, {})
             every = self.poll_s["google" if group == "google" else "rss"]
             if m.get("errors", 0) >= 5:  # back off on a broken feed: retry every 30 min
                 every = max(every, 1800)
             if now - m.get("last", 0) >= every and now >= m.get("skip_until", 0):
-                (google if group == "google" else out).append((m.get("last", 0), (name, url, group)))
-        # Google rate-limits bursts from shared IPs: at most 3 searches per poll, most overdue first
-        return [x for _, x in out] + [x for _, x in sorted(google)[:3]]
+                out.append((name, url, group))
+        return out
+
+    def _one(self, src: tuple[str, str, str], now: float, log) -> list[dict]:
+        name, url, group = src
+        m = self.meta[name]
+        try:
+            got = fetch(name, url, group, m)
+            m["errors"], m["ok"] = 0, m.get("ok", 0) + 1
+            return got
+        except Exception as e:  # one broken feed must not stop the others
+            m["last"] = now
+            m["errors"] = m.get("errors", 0) + 1
+            if "429" in str(e):  # rate limited: leave this source alone for 10 minutes
+                m["skip_until"] = now + 600
+            m["last_error"] = f"{type(e).__name__}: {str(e)[:120]}"
+            if m["errors"] in (1, 5):
+                log(f"feed {name}: {m['last_error']}")
+            return []
 
     def poll(self, now: float, log=print) -> list[dict]:
+        """RSS feeds in parallel (different hosts); Google searches one at a time, since Google rate-limits bursts."""
+        due = self.due(now)
+        rss = [d for d in due if d[2] != "google"]
         items = []
-        for name, url, group in self.due(now):
-            m = self.meta[name]
-            try:
-                got = fetch(name, url, group, m)
-                m["errors"], m["ok"] = 0, m.get("ok", 0) + 1
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            for got in ex.map(lambda d: self._one(d, now, log), rss):
                 items += got
-            except Exception as e:  # one broken feed must not stop the others
-                m["errors"] = m.get("errors", 0) + 1
-                if "429" in str(e):  # rate limited: leave this source alone for 10 minutes
-                    m["skip_until"] = now + 600
-                m["last_error"] = f"{type(e).__name__}: {str(e)[:120]}"
-                if m["errors"] in (1, 5):
-                    log(f"feed {name}: {m['last_error']}")
+        for d in (d for d in due if d[2] == "google"):
+            items += self._one(d, now, log)
+            time.sleep(0.5)
         return items

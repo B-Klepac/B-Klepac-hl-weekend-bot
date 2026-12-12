@@ -55,7 +55,7 @@ def test_weekend_clock_winter_and_summer():
     assert wk.key == "2026-12-11"
     assert wk.open == datetime(2026, 12, 11, 21, 0, tzinfo=UTC)          # Fri 16:00 EST
     assert wk.entry_close == datetime(2026, 12, 13, 23, 0, tzinfo=UTC)   # Sun 18:00 EST
-    assert wk.stock_exit == datetime(2026, 12, 14, 16, 0, tzinfo=UTC)    # Mon 11:00 EST
+    assert wk.stock_exit == datetime(2026, 12, 14, 15, 0, tzinfo=UTC)    # Mon 10:00 EST
     assert wk.phase(datetime(2026, 12, 12, 7, 18, tzinfo=UTC)) == "entry"
     assert wk.phase(datetime(2026, 12, 14, 3, 0, tzinfo=UTC)) == "hold"
     summer = weekend_for(datetime(2026, 7, 11, 12, 0, tzinfo=UTC), CONFIG["window"])

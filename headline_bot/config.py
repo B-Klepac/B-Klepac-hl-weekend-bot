@@ -7,7 +7,7 @@ Window (same weekend definition as the first bot's crypto sleeve):
                                      = Fri 21:00 -> Sun 23:00 UTC (Nov-Mar) / Fri 20:00 -> Sun 22:00 UTC (Mar-Nov)
                                      = Sat 08:00 -> Mon 10:00 Sydney (AEDT, Oct-Apr)
     crypto trades closed by          Sun 18:00 NY (or sooner, at the horizon Claude gives)
-    stock/index/commodity trades     held into the Monday open, closed Mon 11:00 NY (= Mon 16:00 UTC / Tue 03:00 Sydney in Dec)
+    stock/index/commodity trades     held into the Monday open, closed Mon 10:00 NY (= Mon 15:00 UTC / Tue 02:00 Sydney in Dec)
 """
 
 CONFIG = {
@@ -15,8 +15,8 @@ CONFIG = {
     "model": "claude-opus-5-5",
     "effort": "medium",                 # GUESS: low | medium | high. Higher = more thinking, slower, dearer
     "max_tokens": 16000,
-    "llm_min_interval_s": 300,          # GUESS: new headlines are batched; at most one Claude call per 5 min
-    "llm_max_batch": 40,                # headlines per call; overflow waits for the next call
+    "llm_min_interval_s": 300,          # GUESS: at most one Claude call per 5 min (GitHub runs come every 20 min anyway)
+    "llm_max_batch": 80,                # headlines per call; overflow waits for the next call
     "llm_budget_usd_per_weekend": 20.0, # GUESS: stop reading headlines (no new trades) past this spend
     "usd_per_mtok": {"input": 4.0, "output": 20.0, "cache_read": 0.20, "cache_write_5m": 5.0, "cache_write_1h": 8.0},
     "recent_context": 25,               # earlier headlines shown to Claude so it can tell new news from repeats
@@ -27,7 +27,7 @@ CONFIG = {
         "open": (4, 16, 0),             # Fri 16:00: US cash close
         "entry_close": (6, 18, 0),      # Sun 18:00: CME futures reopen; no new trades after this
         "crypto_exit": (6, 18, 0),      # crypto positions closed by then
-        "stock_exit": (0, 11, 0),       # Mon 11:00: stock/index/commodity positions closed (held into the open)
+        "stock_exit": (0, 10, 0),       # Mon 10:00: stock/index/commodity positions closed, 30 min after the US open
     },
 
     # ---- what Claude may trade ----------------------------------------------------------------------

@@ -13,11 +13,12 @@ from .clock import NY, Weekend, fmt
 
 INSTRUCTIONS = """You are the analyst inside a paper-trading bot that trades Hyperliquid perpetual futures over the weekend. Every few minutes you get the news headlines that appeared since the last call. For each one, decide whether it is new information that should move one or more of the listed markets, and if so which way, by how much and how sure you are. The bot's code turns your answer into trades: it checks how much the market has already moved since the headline, applies costs, position sizes and stops, and closes positions on a schedule.
 
-Why weekends: from Friday 16:00 New York until Sunday evening, the stock, index and commodity perps keep trading on Hyperliquid while their home markets are shut, so their prices come from thin order books, and they converge to the home market when it reopens. Crypto trades all weekend with roughly 60% of weekday volume. The bot's bet is that thin weekend markets react slowly or incompletely to real news.
+Why weekends: from Friday 16:00 New York until Sunday evening, the stock, index and commodity perps keep trading on Hyperliquid while their home markets are shut, so their prices come from thin order books, and they converge to the home market when it reopens. Crypto trades all weekend with roughly 60% of weekday volume. The bot's bet is that thin weekend markets are slow to price real news that arrives while the home markets are shut.
 
-What the bot's earlier research found (about 29 weekends of Hyperliquid prices in May to December 2026, without headlines):
-- US stock perps: weekend moves tended to continue into Monday's open. Stock, index and commodity trades are held until Monday 11:00 New York.
-- Crypto: sharp weekend moves usually reverted within hours. So a crypto price spike on its own is no reason to trade, and crypto calls must rest on genuinely new information. Crypto trades are closed by Sunday 18:00 New York, or sooner at your horizon.
+What the bot's earlier research found (about 29 weekends of Hyperliquid prices in May to December 2026, prices only, no headlines):
+- US stock perps: large weekend moves tended to partly reverse by Monday's US open. Following them lost money and fading them made money, so thin weekend books tend to overshoot.
+- Crypto: sharp weekend moves usually reverted within hours.
+So a weekend price move on its own is no reason to trade. Make calls only for genuinely new information whose effect should last until the home market reopens, and size the expected move for what the home market should do, not for what a thin weekend book might do. Stock, index and commodity trades are held until Monday 10:00 New York, half an hour after the US open; crypto trades are closed by Sunday 18:00 New York, or sooner at your horizon.
 
 What deserves a call: new, specific information that changes the value of a listed market. For example tariffs, sanctions or export controls announced, changed or cancelled; military escalation or a ceasefire that matters for oil or risk appetite; central bank or Treasury statements; company news such as mergers and acquisitions, guidance, large contracts, executive departures, regulatory or court decisions, accidents and outages; for crypto, exchange or protocol hacks, ETF and regulatory decisions, large treasury purchases or sales, stablecoin depegs and network outages.
 
