@@ -188,3 +188,52 @@ def test_interpreter_request_shape(monkeypatch):
     call = res["batch"].relevant[0].calls[0]
     assert call.market == "BTC" and call.direction == "short"
     assert abs(res["cost_usd"] - (1000 * 4 + 500 * 20 + 3000 * 0.2) / 1e6) < 1e-9
+
+
+def test_session_mode_queues_then_applies_answer(tmp_path):
+    from headline_bot.llm import SessionReader
+    bot, hl = make_bot(tmp_path, {"BTC": 90_000.0, "xyz:SP500": 6_000.0})
+    bot.llm = SessionReader()
+    wk = weekend_for(T0, CONFIG["window"])
+    bot.start_weekend(T0, wk)
+    h1 = headline("Hackers drain $400 million in bitcoin from a major exchange")
+    h2 = headline("Local football club wins the cup", T0 + timedelta(minutes=1))
+    h3 = headline("Later headline the session has not read", T0 + timedelta(minutes=40))
+    bot.s["pending"] = [h1, h2]
+    bot.tick(T0 + timedelta(minutes=2))  # session mode: a run keeps the queue for the session, no API call
+    assert [h["uid"] for h in bot.s["pending"]] == [h1["uid"], h2["uid"]] and not bot.s["positions"]
+    bot.s["pending"].append(h3)
+    call = {"market": "BTC", "direction": "short", "expected_move_pct": 2.0, "confidence": 0.75, "horizon_hours": 6}
+    payload = {"read_through": h2["seen"], "model": "test",
+               "relevant": [{"headline": h1, "reason": "exchange hack", "calls": [call]}, {"headline": {"uid": "x"}, "calls": []}]}
+    bot.apply_external(payload, now=T0 + timedelta(minutes=30))
+    assert [h["uid"] for h in bot.s["pending"]] == [h3["uid"]]   # read ones leave the queue, unread ones stay
+    assert bot.s["positions"]["BTC"]["side"] == -1
+    rec = json.loads(open(bot.path("decisions.jsonl")).read().splitlines()[-1])
+    assert rec["via"] == "scheduled Claude session" and rec["actions"][0]["action"] == "open" and len(rec["headlines"]) == 2
+    assert "1 malformed entries ignored" in open(bot.path("events.log")).read()
+    assert "hourly scheduled Claude session" in open(bot.path("STATUS.md")).read()
+    # an answer that arrives after the window closed trades nothing and still clears what it read
+    bot.apply_external({"read_through": h3["seen"], "relevant": [{"headline": h3, "reason": "x", "calls": [call | {"market": "xyz:SP500"}]}]},
+                       now=wk.entry_close + timedelta(minutes=5))
+    assert not bot.s["pending"] and "xyz:SP500" not in bot.s["positions"]
+
+
+def test_session_prompt_and_answer_checks():
+    from headline_bot import session
+    wk = weekend_for(T0, CONFIG["window"])
+    universe = {"BTC": {"cls": "crypto", "desc": "", "adv_usd": 1e9}, "xyz:NVDA": {"cls": "us_stock", "desc": "NVIDIA", "adv_usd": 2e8}}
+    pend = [headline("Nvidia wins export licence for China chips"), headline("Bitcoin ETF approved", T0 + timedelta(minutes=5))]
+    state = {"pending": list(reversed(pend)), "recent": [], "positions": {}, "weekend": {"key": wk.key, "universe": universe}}
+    text, got = session.prompt(state, T0 + timedelta(minutes=10))
+    assert [h["uid"] for h in got] == [h["uid"] for h in pend]                 # oldest first, numbered from 1
+    assert "[1] published" in text and "xyz:NVDA: NVIDIA" in text and "session push" in text and text.startswith("You are the analyst")
+    ok = json.dumps({"relevant": [{"id": 1, "reason": "licence", "calls": [{"market": "NVDA", "direction": "long", "expected_move_pct": 3,
+                                                                              "confidence": 0.7, "horizon_hours": 40}]}]})
+    p, errs = session.payload(ok, got, set(universe), "test")
+    assert not errs and p["read_through"] == pend[1]["seen"] and p["relevant"][0]["headline"]["uid"] == pend[0]["uid"]
+    bad = json.dumps({"relevant": [{"id": 3, "reason": "x", "calls": []}, {"id": 2, "reason": "x", "calls": [
+        {"market": "DOGE", "direction": "long", "expected_move_pct": 3, "confidence": 1.4, "horizon_hours": 4}]}]})
+    p, errs = session.payload(bad, got, set(universe), "test")
+    assert p is None and len(errs) == 3 and "no such headline" in errs[0] and "not in the market list" in errs[1]
+    assert session.payload("not json", got, set(universe), "test")[0] is None

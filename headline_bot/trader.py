@@ -6,7 +6,7 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from .clock import NY, UTC, Weekend, fmt, utcnow, weekend_for
 from .hl import HL
-from .llm import market_block, user_message
+from .llm import Assessment, Call, market_block, user_message
 from .markets import build_universe, fee_bps, fill, price_at, unknown_hip3
 from .news import Poller, similar, tokens
 
@@ -30,6 +30,11 @@ class Trader:
         self.s = self._load()
         self.poller = Poller(self.s, cfg["poll_s"], **({"sources": sources} if sources is not None else {}))
         self.changed = False  # a trade opened or closed since the last save
+
+    @property
+    def external(self) -> bool:
+        """Session mode: headlines are queued for a scheduled Claude session instead of being sent to the API."""
+        return bool(getattr(self.llm, "external", False))
 
     # ---- persistence --------------------------------------------------------------------------------
     def _load(self) -> dict:
@@ -86,7 +91,7 @@ class Trader:
         if phase == "entry" and self.llm is not None:  # without Claude there is nothing to do with headlines
             self.start_weekend(now, wk)
             self.collect(now, wk)
-            if self.s["pending"]:
+            if self.s["pending"] and not self.external:  # in session mode a scheduled Claude session reads them later
                 self.decide(now, wk, mids)
         elif self.s["pending"]:
             self.s["pending"] = []  # window closed: unread headlines are dropped
@@ -123,7 +128,7 @@ class Trader:
             recent.append(tk)
             self.s["pending"].append(it | {"published": pub.isoformat(), "seen": now.isoformat()})
             n_new += 1
-        cap = 3 * self.cfg["llm_max_batch"]
+        cap = self.cfg["session_pending_cap"] if self.external else 3 * self.cfg["llm_max_batch"]
         if len(self.s["pending"]) > cap:
             self.log(f"{len(self.s['pending']) - cap} queued headlines dropped (backlog)")
             self.s["pending"] = self.s["pending"][-cap:]
@@ -160,15 +165,7 @@ class Trader:
         w["llm_usd"] += res["cost_usd"]
         w["llm_calls"] += 1
         views = {a.id: a for a in res["batch"].relevant} if res["batch"] else {}
-        actions = []
-        for i, h in enumerate(batch, 1):
-            a = views.get(i)
-            self.s["recent"].append({"seen": h["seen"], "source": h["source"], "title": h["title"], "uid": h["uid"],
-                                     "relevant": a is not None, "reason": a.reason if a else ""})
-            for c in (a.calls if a else []):
-                act = self.consider(c, h, now, wk, mids)
-                actions.append(act)
-                self.s["last_calls"].append({"t": now.isoformat(), "title": h["title"][:120], "source": h["source"], **act})
+        actions = self._act(now, wk, mids, [(h, views.get(i)) for i, h in enumerate(batch, 1)])
         if res["stop_reason"] != "end_turn":
             self.log(f"Claude stopped with {res['stop_reason']}; {len(batch)} headlines not assessed")
         self._append_jsonl("decisions.jsonl", {
@@ -178,6 +175,62 @@ class Trader:
         n_calls = sum(len(a.calls) for a in views.values())
         self.log(f"Claude read {len(batch)} headlines (${res['cost_usd']:.3f}, weekend ${w['llm_usd']:.2f}): {n_calls} calls, "
                  f"{sum(1 for a in actions if a['action'] == 'open')} opened")
+
+    def _act(self, now: datetime, wk: Weekend, mids: dict, pairs: list) -> list[dict]:
+        """Remember each read headline (context for later readings) and turn its calls into paper trades."""
+        actions = []
+        for h, a in pairs:
+            self.s["recent"].append({"seen": h["seen"], "source": h["source"], "title": h["title"], "uid": h["uid"],
+                                     "relevant": a is not None, "reason": a.reason if a else ""})
+            for c in (a.calls if a else []):
+                act = self.consider(c, h, now, wk, mids)
+                actions.append(act)
+                self.s["last_calls"].append({"t": now.isoformat(), "title": h["title"][:120], "source": h["source"], **act})
+        return actions
+
+    def apply_external(self, payload: dict, now: datetime | None = None):
+        """Session mode: the answer of a scheduled Claude session that read the queued headlines (see session.py).
+        Everything queued up to payload['read_through'] (a 'seen' time) counts as read, whether or not it got a call.
+        Calls carry their headline, so they still act if a bot run dropped that headline from the queue meanwhile."""
+        now = now or utcnow()
+        wk = weekend_for(now, self.cfg["window"])
+        try:
+            upto = datetime.fromisoformat(str(payload.get("read_through")))
+        except ValueError:
+            upto = None
+        read = [h for h in self.s["pending"] if upto and datetime.fromisoformat(h["seen"]) <= upto]
+        self.s["pending"] = [h for h in self.s["pending"] if h not in read]
+        views, bad = {}, 0
+        for a in payload.get("relevant", []) or []:
+            try:
+                h = {k: str(a["headline"][k]) for k in ("uid", "title", "source", "published", "seen")}
+                datetime.fromisoformat(h["published"]), datetime.fromisoformat(h["seen"])
+                views[h["uid"]] = (h, Assessment(id=0, reason=str(a.get("reason", ""))[:300],
+                                                 calls=[Call.model_validate(c) for c in (a.get("calls") or [])][:5]))
+            except Exception:
+                bad += 1
+        if wk.phase(now) != "entry" or self.s["weekend"].get("key") != wk.key:
+            self.log(f"Claude session answer arrived outside the entry window: {len(read)} headlines dropped, no trades")
+            self.save()
+            return
+        mids = self.mids()
+        uids = {h["uid"] for h in read}
+        pairs = [(h, views[h["uid"]][1] if h["uid"] in views else None) for h in read]
+        pairs += [v for u, v in views.items() if u not in uids]  # headline left the queue before the answer arrived
+        actions = self._act(now, wk, mids, pairs)
+        w = self.s["weekend"]
+        w["llm_calls"] = w.get("llm_calls", 0) + 1
+        self._append_jsonl("decisions.jsonl", {
+            "t": now.isoformat(), "model": str(payload.get("model") or "Claude session")[:60], "via": "scheduled Claude session",
+            "stop_reason": "end_turn", "cost_usd": 0.0, "usage": {},
+            "headlines": [{k: h[k] for k in ("uid", "source", "title", "published", "seen")} for h, _ in pairs],
+            "assessments": [{"uid": u, **a.model_dump(exclude={"id"})} for u, (_, a) in views.items()], "actions": actions})
+        n_calls = sum(len(a.calls) for _, a in views.values())
+        self.log(f"Claude session read {len(read)} queued headlines{f' through {upto:%H:%M}Z' if upto else ''}: "
+                 f"{len(views)} relevant, {n_calls} calls, {sum(1 for x in actions if x['action'] == 'open')} opened"
+                 + (f"; {bad} malformed entries ignored" if bad else ""))
+        self.save()
+        self.write_status(now, wk, mids)
 
     # ---- turning a call into a paper trade ----------------------------------------------------------
     def consider(self, c, h: dict, now: datetime, wk: Weekend, mids: dict) -> dict:
@@ -306,9 +359,14 @@ class Trader:
              f"held to {fmt(wk.stock_exit)}. Now: **{wk.phase(now)}**.", "",
              f"Realized P&L: **${s['realized_usd']:+,.2f}** on a ${self.T['equity_usd']:,} simulated account (since {s['started'][:16]} UTC).", ""]
         if w.get("key"):
-            L.append(f"This weekend: {w.get('headlines', 0)} new headlines queued, {w.get('llm_calls', 0)} Claude calls, "
-                     f"${w.get('llm_usd', 0):.2f} of ${self.cfg['llm_budget_usd_per_weekend']:.0f} budget, "
-                     f"{len(w.get('universe', {}))} markets tradable. Model: {self.cfg['model']} (effort {self.cfg['effort']}).")
+            if self.external:
+                L.append(f"This weekend: {w.get('headlines', 0)} new headlines queued, {len(s['pending'])} waiting to be read, "
+                         f"{w.get('llm_calls', 0)} readings, {len(w.get('universe', {}))} markets tradable. Headlines are read by an "
+                         "hourly scheduled Claude session on the Claude plan (session mode, no API cost).")
+            else:
+                L.append(f"This weekend: {w.get('headlines', 0)} new headlines queued, {w.get('llm_calls', 0)} Claude calls, "
+                         f"${w.get('llm_usd', 0):.2f} of ${self.cfg['llm_budget_usd_per_weekend']:.0f} budget, "
+                         f"{len(w.get('universe', {}))} markets tradable. Model: {self.cfg['model']} (effort {self.cfg['effort']}).")
         if self.llm is None:
             L.append("**No ANTHROPIC_API_KEY secret, so headlines are not being read and no trades open.**")
         if s["weekend_pnl"]:
