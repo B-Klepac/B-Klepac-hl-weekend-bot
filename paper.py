@@ -238,7 +238,7 @@ class Paper:
         w = current_window(now)
         lines = ["# Paper trader status\n",
                  f"Updated {now:%Y-%m-%d %H:%M} UTC. Simulated only: no keys, no real orders. One ${P['equity_usd']:,} paper account "
-                 f"shared by {len(SLEEVES)} strategies, each with its own budget and weekend loss limit. Running since {self.s.get('started', '?')[:16]} UTC.\n",
+                 f"shared by {sum(sleeve_cfg(x).get('enabled', True) for x in SLEEVES)} active strategies, each with its own budget and weekend loss limit. Running since {self.s.get('started', '?')[:16]} UTC.\n",
                  f"**Total realized P&L: ${self.s['realized_usd']:+,.2f}**, unrealized ${sum(unreal.values()):+,.2f}\n",
                  f"Crypto weekend window: {'OPEN until ' + str(w[1])[:16] + ' UTC' if w else 'closed'}\n",
                  "\n## By strategy\n",
