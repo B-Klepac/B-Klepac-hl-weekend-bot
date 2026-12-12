@@ -3,7 +3,8 @@
 The scheduled session runs, in a checkout of this repository:
     pip install -q -r headline_bot/requirements.txt
     python -m headline_bot.session collect     # one normal bot pass on GitHub now, so the queue holds fresh headlines
-    python -m headline_bot.session pull        # prints the bot's instructions, market list and every queued headline
+    python -m headline_bot.session pull        # writes the bot's instructions, market list and every queued headline
+                                               # to /tmp/headline_session/prompt.txt
     ... Claude writes its answer, in the bot's JSON shape, to /tmp/headline_session/answer.json ...
     python -m headline_bot.session push        # checks the answer, hands it to the bot (mode=apply), shows what it did
 
@@ -21,6 +22,7 @@ from .llm import INSTRUCTIONS, Batch, market_block, user_message
 WORKFLOW = "headline-bot.yml"
 WORK = "/tmp/headline_session"
 ANSWER_FILE = os.path.join(WORK, "answer.json")
+PROMPT_FILE = os.path.join(WORK, "prompt.txt")
 MAX_INPUT = 60_000  # GitHub caps workflow_dispatch inputs at 65,535 characters in total
 VIA = "scheduled Claude session"
 REF = os.environ.get("HEADLINE_SESSION_REF", "main")  # branch whose workflow runs; another branch only for testing
@@ -160,7 +162,9 @@ def cmd_pull():
     os.makedirs(WORK, exist_ok=True)
     json.dump({"pulled": now.isoformat(), "pending": pend, "universe": sorted(st["weekend"]["universe"])},
               open(os.path.join(WORK, "batch.json"), "w"))
-    print(text)
+    open(PROMPT_FILE, "w").write(text)
+    print(f"{len(pend)} new headlines to read. The bot's instructions, market list and the headlines are in {PROMPT_FILE} "
+          f"({len(text.splitlines())} lines, {len(text):,} characters): read all of it, then answer as its last section says.")
 
 
 def cmd_push(path: str, model: str):
