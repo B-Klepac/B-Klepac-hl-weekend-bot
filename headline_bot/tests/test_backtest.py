@@ -1,6 +1,6 @@
 """Offline tests for the backtest: fake GDELT, fake Claude batch server, fake candles. No network."""
 from __future__ import annotations
-import copy, csv, json, os, re, threading
+import copy, csv, io, json, os, re, threading, zipfile
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from types import SimpleNamespace
@@ -25,74 +25,47 @@ def test_past_weekends():
     keys = lambda now, n: [w.key for w in bt.past_weekends(n, now)]
     assert keys(datetime(2026, 12, 12, 8, tzinfo=UTC), 3) == ["2026-12-04", "2026-11-27", "2026-11-20"]
     assert keys(datetime(2026, 12, 14, 1, tzinfo=UTC), 1) == ["2026-12-11"]  # Monday: the weekend's entries are over
-    assert len(bt.past_weekends(30, datetime(2026, 12, 12, tzinfo=UTC))) == 12  # GDELT only keeps about 3 months
+    assert len(bt.past_weekends(30, datetime(2026, 12, 12, tzinfo=UTC))) == 23  # Jul 3 to Dec 4: after Claude's knowledge ends
 
 
-class FakeGdelt:
-    """Articles in 15-minute steps: 100, 200, 300 (more than one page holds), 10."""
-
-    def __init__(self, a):
-        self.arts, self.calls = [], 0
-        for slot, n in enumerate((100, 200, 300, 10)):
-            t = a + timedelta(minutes=15 * slot)
-            self.arts += [{"url": f"https://www.reuters.com/business/{slot}-{i}", "title": f"Headline {slot} {i}", "domain": "reuters.com",
-                           "language": "English", "seendate": t.strftime("%Y%m%dT%H%M%SZ")} for i in range(n)]
-
-    def get(self, url, params, timeout):
-        self.calls += 1
-        a, b = (datetime.strptime(params[k], "%Y%m%d%H%M%S").replace(tzinfo=UTC) for k in ("startdatetime", "enddatetime"))
-        page = [x for x in self.arts if a <= bt._seen(x) < b][:250]
-        return SimpleNamespace(status_code=200, text=json.dumps({"articles": page}) if page else "{}")
+def gkg_line(dom, url, title=None):
+    f = [""] * 27
+    f[0], f[1], f[3], f[4] = "1", "20261205000000", dom, url
+    f[26] = f"<PAGE_LINKS>x</PAGE_LINKS><PAGE_TITLE>{title}</PAGE_TITLE>" if title else "<PAGE_LINKS>x</PAGE_LINKS>"
+    return "\t".join(f)
 
 
-def test_gdelt_pages_on_first_seen_time(monkeypatch):
-    monkeypatch.setattr(bt, "GDELT_GAP_S", 0)
-    g, logs = FakeGdelt(WK.open), []
-    got = bt.gdelt_window(g, "q", WK.open, WK.open + timedelta(hours=3), logs.append)
-    assert len(got) == len({x["url"] for x in got}) == 560  # 50 of the 300 in one step can't be reached
-    assert g.calls == 4 and any("some missed" in m for m in logs)
-    assert bt.keep({"title": "x", "url": "https://www.bbc.com/sport/football/1"}) is False
-    assert bt.keep({"title": "x", "url": "https://www.reuters.com/business/energy/opec-1"}) is True
+class FakeGkg:
+    """15-minute GKG files: the 03:00 UTC windows are missing; each other file holds 6 articles, 3 of them usable."""
+
+    def get(self, url, timeout):
+        ts = url.rsplit("/", 1)[1][:14]
+        if ts[8:] == "030000":
+            return SimpleNamespace(status_code=404, content=b"")
+        lines = [gkg_line("aol.com", f"https://www.aol.com/finance/oil-{ts}", f"Oil jumps as Gulf tensions rise ({ts})"),
+                 gkg_line("iheart.com", f"https://www.iheart.com/x/{ts}", "Not a listed outlet"),
+                 gkg_line("indiatimes.com", f"https://timesofindia.indiatimes.com/city/{ts}", "General site: left out"),
+                 gkg_line("indiatimes.com", f"https://economictimes.indiatimes.com/markets/{ts}", f"Sensex futures slip ({ts})"),
+                 gkg_line("bbc.co.uk", f"https://www.bbc.co.uk/sport/football/{ts}", "A football result"),
+                 gkg_line("cointelegraph.com", f"https://cointelegraph.com/news/a-{ts}"),  # no title
+                 gkg_line("cointelegraph.com", f"https://cointelegraph.com/news/b-{ts}", f"Bitcoin ETF outflows grow ({ts})")]
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as z:
+            z.writestr(f"{ts}.gkg.csv", "\n".join(lines) + "\n")
+        return SimpleNamespace(status_code=200, content=buf.getvalue())
 
 
-class FakeGdeltDomains:
-    """Refuses OR lists longer than 4 domains, and ft.com; otherwise one story per domain every 3 hours (the first in /sport/)."""
-
-    def __init__(self):
-        self.calls = 0
-
-    def get(self, url, params, timeout):
-        self.calls += 1
-        doms = re.findall(r"domain:([\w.]+)", params["query"])
-        if len(doms) > 4 or "ft.com" in doms:
-            return SimpleNamespace(status_code=200, text="Your query was too short or too long.")
-        a, b = (datetime.strptime(params[k], "%Y%m%d%H%M%S").replace(tzinfo=UTC) for k in ("startdatetime", "enddatetime"))
-        arts = []
-        for d in doms:
-            for k in range(int((b - a) / timedelta(hours=3)) + 1):
-                t = a + timedelta(hours=3 * k)
-                if t < b:
-                    arts.append({"url": f"https://www.{d}/{'sport' if k == 0 else 'business'}/{t:%d%H%M}", "domain": d, "language": "English",
-                                 "title": f"{d} reports market story number {t:%d%H%M}", "seendate": t.strftime("%Y%m%dT%H%M%SZ")})
-        arts.sort(key=lambda x: x["seendate"])
-        return SimpleNamespace(status_code=200, text=json.dumps({"articles": arts[:250]}) if arts else "{}")
-
-
-def test_history_splits_refused_queries_and_drops_sections(tmp_path, monkeypatch):
+def test_history_from_gkg_files(tmp_path, monkeypatch):
     monkeypatch.setattr(bt, "DIR", str(tmp_path))
-    monkeypatch.setattr(bt, "GDELT_GAP_S", 0)
     monkeypatch.setattr(bt, "utcnow", lambda: datetime(2026, 12, 12, 8, tzinfo=UTC))
-    fake = FakeGdeltDomains()
-    monkeypatch.setattr(bt.requests, "Session", lambda: SimpleNamespace(get=fake.get, headers={}))
     logs = []
-    bt.history(2, 5, log=logs.append)
-    assert sorted(os.listdir(tmp_path / "headlines")) == ["2026-11-27.csv", "2026-12-04.csv"]
-    rows = list(csv.DictReader(open(tmp_path / "headlines" / "2026-12-04.csv")))
-    doms = {r["domain"] for r in rows}
-    assert "ft.com" not in doms and {"reuters.com", "coindesk.com", "investing.com"} <= doms
-    assert not any("/sport/" in r["url"] for r in rows) and len(rows) == len(doms) * 16  # 17 slots of 3h in 50h, first dropped
-    assert any("GDELT refuses ft.com" in m for m in logs) and any(m.startswith("2026-12-04: ") for m in logs)
-    bt.history(2, 5, log=logs.append)
+    bt.history(1, 5, log=logs.append, sess=FakeGkg())
+    rows = list(csv.DictReader(open(tmp_path / "headlines" / f"{FRI}.csv")))
+    assert len(rows) == 198 * 3  # 200 windows from Fri 21:15 to Sun 23:00 UTC, two missing, 3 usable articles each
+    assert {(r["domain"], r["group"]) for r in rows} == {("aol.com", "news"), ("indiatimes.com", "news"), ("cointelegraph.com", "crypto")}
+    assert rows[0]["seen"] == "2026-12-04T21:15:00+00:00" and rows[-1]["seen"] == "2026-12-06T23:00:00+00:00"
+    assert any("2 of 200 GDELT windows missing" in m for m in logs)
+    bt.history(1, 5, log=logs.append, sess=FakeGkg())
     assert logs[-1].startswith("0 weekends to fetch")
 
 

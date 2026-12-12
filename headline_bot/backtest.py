@@ -1,10 +1,12 @@
 """Backtest the headline bot on past weekends.
 
-Headlines come from GDELT, which records when it first saw each article (15-minute steps, about 3 months back).
-Claude reads them through the Message Batches API (half price, and no runner time spent waiting), one request per
+Headlines come from GDELT's raw Global Knowledge Graph files: every 15 minutes GDELT publishes the articles it saw
+in that window, with source, URL and page title. Only a list of established news outlets is kept (GDELT does not
+carry Reuters, AP, Bloomberg, WSJ, FT or CoinDesk, but syndicated wire stories show up on AOL, ABC Australia, LA
+Times and others within minutes). Claude reads them through the Message Batches API (half price), one request per
 20 minutes of each weekend, like the live schedule. The bot's trading rules are then replayed on Hyperliquid candles.
 
-  python -m headline_bot.backtest history --weekends 8   # needs open internet (GitHub Actions): GDELT -> headlines/
+  python -m headline_bot.backtest history --weekends 8   # GDELT files -> headlines/ (any network that reaches Google Cloud Storage)
   python -m headline_bot.backtest estimate               # requests and rough Claude cost per weekend, sends nothing
   python -m headline_bot.backtest submit --pilot         # needs ANTHROPIC_API_KEY: the latest weekend only, to measure cost
   python -m headline_bot.backtest collect                # needs ANTHROPIC_API_KEY: batch results -> llm/<friday>.jsonl
@@ -14,16 +16,17 @@ Claude reads them through the Message Batches API (half price, and no runner tim
 Files live in headline_bot/state/backtest/ (the workflow keeps them on the headline-state branch).
 
 Differences from live, on purpose or unavoidable:
-- GDELT sees articles some minutes after publication, so entries come later than a live bot reading RSS would get.
-  GDELT also returns every section of a site; sections with no market news (sport, culture, opinion...) are dropped.
+- Different sources: the outlets GDELT carries, not the bot's RSS feeds, and titles only (no summaries).
+  A headline counts as seen at the end of the 15-minute GDELT window it appeared in.
 - Each request shows Claude the previous 30 raw headlines as context (live shows the previous relevant ones), and
-  no open positions, because batch requests can't depend on each other. No RSS summaries, only titles.
+  no open positions, because batch requests can't depend on each other.
 - The market list is today's, so it holds markets that are liquid now (survivorship).
 - Fills use candle opens plus slippage by daily volume instead of the live order book.
-Claude Opus 5.5's knowledge ends in June 2026, so these Sep to Dec 2026 headlines carry no hindsight.
+Only weekends from July 2026 on are used: Claude Opus 5.5's knowledge ends in June 2026, so there is no hindsight.
 """
 from __future__ import annotations
-import argparse, csv, json, os, re, sys, time
+import argparse, csv, io, json, os, re, sys, time, zipfile
+from concurrent.futures import ThreadPoolExecutor
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlparse
@@ -37,15 +40,21 @@ from .news import clean, norm_title, similar, tokens, uid
 
 UTC = timezone.utc
 DIR = os.path.join(CONFIG["state_dir"], "backtest")
-GDELT = "https://api.gdeltproject.org/api/v2/doc/doc"
-GDELT_GAP_S = 5.5      # GDELT asks for at most one request every 5 seconds
-GDELT_MAX_PAGES = 80   # per weekend and source group (20,000 articles): a guard on Actions minutes
-DOMAINS = {
-    "news": ["reuters.com", "apnews.com", "bloomberg.com", "cnbc.com", "wsj.com", "ft.com", "marketwatch.com", "barrons.com",
-             "nytimes.com", "bbc.com", "bbc.co.uk", "theguardian.com", "aljazeera.com", "politico.com", "axios.com",
-             "investing.com", "seekingalpha.com"],
-    "crypto": ["coindesk.com", "cointelegraph.com", "theblock.co", "decrypt.co", "cryptoslate.com", "bitcoinmagazine.com"],
-}
+GKG_URL = "https://storage.googleapis.com/data.gdeltproject.org/gdeltv2/{:%Y%m%d%H%M%S}.gkg.csv.zip"
+TITLE_RE = re.compile(rb"<PAGE_TITLE>(.*?)</PAGE_TITLE>", re.S)
+NO_HINDSIGHT_FROM = datetime(2026, 7, 1, tzinfo=timezone.utc)  # Claude Opus 5.5's knowledge ends in June 2026
+# Established outlets GDELT carries (checked on the Dec 4-6, 2026 files), by group. AOL, ABC Australia, LA Times,
+# CBS and others republish AP and Reuters stories.
+OUTLETS = {d: "news" for d in """
+    aol.com yahoo.com cnbc.com foxbusiness.com businessinsider.com fortune.com forbes.com seekingalpha.com fool.com
+    247wallst.com rttnews.com zerohedge.com econotimes.com oilprice.com kitco.com rigzone.com nypost.com newsweek.com
+    time.com foxnews.com cbsnews.com nbcnews.com cnn.com latimes.com theverge.com techcrunch.com wired.com
+    bbc.co.uk bbc.com theguardian.com independent.co.uk irishtimes.com euronews.com dw.com cbc.ca globalnews.ca
+    theglobeandmail.com abc.net.au smh.com.au theage.com.au afr.com nzherald.co.nz rnz.co.nz aljazeera.com arabnews.com
+    thenationalnews.com jpost.com aa.com.tr straitstimes.com channelnewsasia.com scmp.com taipeitimes.com focustaiwan.tw
+    koreaherald.com koreatimes.co.kr nikkei.com english.news.cn chinadaily.com.cn globaltimes.cn livemint.com
+    moneycontrol.com thehindubusinessline.com indiatimes.com""".split()} | {d: "crypto" for d in "cointelegraph.com decrypt.co newsbtc.com".split()}
+HOSTS = {"indiatimes.com": {"economictimes.indiatimes.com"}}  # big general sites: only their business site
 # URL path segments of sections without market news. The live bot reads markets/business/world/crypto feeds only.
 NOISE = {"sport", "sports", "football", "soccer", "cricket", "tennis", "golf", "rugby-union", "rugby-league", "boxing",
          "nfl", "nba", "mlb", "nhl", "f1", "formula1", "formulaone", "olympics", "lifestyle", "lifeandstyle", "style",
@@ -56,7 +65,7 @@ NOISE = {"sport", "sports", "football", "soccer", "cricket", "tennis", "golf", "
 STEP = timedelta(minutes=20)       # one Claude request per 20 minutes of headlines, like the live schedule
 CONTEXT = 30                       # earlier headlines shown with each request
 LATENCY = timedelta(minutes=2)     # decision to entry
-GDELT_LAG = timedelta(minutes=15)  # GDELT first-seen times trail publication; the pre-headline price is taken this much earlier
+GDELT_LAG = timedelta(minutes=15)  # a headline was published up to 15 minutes before its GDELT window ended
 BATCH_DISCOUNT = 0.5               # Message Batches API: half of list price
 CHARS_PER_TOKEN = 3.2              # rough, on the safe side
 OUT_TOKENS_GUESS = 2500            # thinking plus answer per request, until the pilot measures it
@@ -72,11 +81,11 @@ def weekend_of(fri: str) -> Weekend:
 
 
 def past_weekends(n: int, now: datetime) -> list[Weekend]:
-    """The n most recent weekends whose trading window is over and that GDELT still covers (about 90 days)."""
+    """The n most recent weekends whose trading window is over, from July 2026 on (no hindsight for Claude)."""
     out, t = [], now
     while len(out) < n:
         wk = weekend_for(t, CONFIG["window"])
-        if wk.open < now - timedelta(days=88):
+        if wk.open < NO_HINDSIGHT_FROM:
             break
         if wk.entry_close <= now:
             out.append(wk)
@@ -93,124 +102,73 @@ def save_meta(meta: dict):
 
 
 # ---- step 1: headlines from GDELT ---------------------------------------------------------------------------
-def _seen(art: dict) -> datetime:
-    return datetime.strptime(art["seendate"], "%Y%m%dT%H%M%SZ").replace(tzinfo=UTC)
-
-
-def _loads(text: str) -> dict:
-    try:
-        return json.loads(text, strict=False)
-    except ValueError:  # GDELT sometimes leaves stray backslashes in titles
-        return json.loads(re.sub(r'\\(?!["\\/bfnrtu])', r"\\\\", text), strict=False)
-
-
-class Rejected(Exception):
-    """GDELT refused the query itself (it answers "too short or too long" to long OR lists)."""
-
-
-def gdelt(sess: requests.Session, query: str, a: datetime, b: datetime, log=print) -> list[dict]:
-    params = {"query": query, "mode": "artlist", "maxrecords": "250", "format": "json", "sort": "DateAsc",
-              "startdatetime": a.strftime("%Y%m%d%H%M%S"), "enddatetime": b.strftime("%Y%m%d%H%M%S")}
-    for attempt in range(5):
-        time.sleep(GDELT_GAP_S)
-        t0 = time.time()
-        try:
-            r = sess.get(GDELT, params=params, timeout=60)
-        except requests.RequestException as e:
-            log(f"  GDELT {type(e).__name__} after {time.time() - t0:.0f}s; retrying")
-            time.sleep(15 * (attempt + 1))
+def parse_gkg(data: bytes, t: datetime) -> list[dict]:
+    """Articles from listed outlets in one GKG file, with their page titles; t is the end of the file's window."""
+    out = []
+    for line in data.split(b"\n"):
+        f = line.split(b"\t", 5)
+        if len(f) < 6:
             continue
-        text = r.text.strip()
-        if r.status_code == 429 or r.status_code >= 500 or "limit requests" in text[:300].lower():
-            log(f"  GDELT {r.status_code} after {time.time() - t0:.0f}s: {text[:120]!r}; waiting")
-            time.sleep(20 * (attempt + 1))
+        dom = f[3].decode("utf-8", "replace").lower()
+        group = OUTLETS.get(dom)
+        if not group:
             continue
-        if not text or text == "{}":
-            return []
-        if not text.startswith("{"):
-            raise Rejected(f"{r.status_code}: {text[:200]}")
-        return _loads(text).get("articles", [])
-    raise RuntimeError("GDELT kept refusing (rate limit or timeouts); try again later")
-
-
-def domain_query(doms: list[str]) -> str:
-    q = " OR ".join(f"domain:{d}" for d in doms)
-    return f"({q})" if len(doms) > 1 else q
-
-
-def accepted_chunks(sess, doms: list[str], at: datetime, log) -> list[list[str]]:
-    """Split the domain list until GDELT accepts each query; leave out single domains it refuses."""
-    out, todo = [], [list(doms)]
-    while todo:
-        d = todo.pop(0)
-        try:
-            gdelt(sess, domain_query(d), at, at + timedelta(hours=1), log)
-            out.append(d)
-        except Rejected as e:
-            if len(d) == 1:
-                log(f"  GDELT refuses {d[0]} ({e}); left out")
-            else:
-                todo += [d[: len(d) // 2], d[len(d) // 2:]]
-    log(f"  query groups: {[len(d) for d in out]} domains")
+        url = f[4].decode("utf-8", "replace")
+        if dom in HOSTS and urlparse(url).netloc.lower().removeprefix("www.") not in HOSTS[dom]:
+            continue
+        m = TITLE_RE.search(line.rsplit(b"\t", 1)[-1])
+        if m and not set(urlparse(url).path.lower().split("/")) & NOISE:
+            out.append({"seen": t.isoformat(), "domain": dom, "title": clean(m.group(1).decode("utf-8", "replace")), "url": url, "group": group})
     return out
 
 
-def gdelt_window(sess, query: str, a: datetime, b: datetime, log) -> list[dict]:
-    """Every article first seen in [a, b). GDELT returns at most 250 per request, oldest first, so page on that time."""
-    out, urls, start = [], set(), a
-    for _ in range(GDELT_MAX_PAGES):
-        arts = gdelt(sess, query, start, b, log)
-        for x in arts:
-            if x.get("url") not in urls:
-                urls.add(x.get("url"))
-                out.append(x)
-        if len(arts) < 250:
-            return out
-        nxt = max(_seen(x) for x in arts) - timedelta(minutes=1)  # re-read the last 15-minute step; repeats drop by URL
-        if nxt <= start:
-            log(f"  {start:%m-%d %H:%M}: over 250 articles in one 15-minute step; some missed")
-            nxt = start + timedelta(minutes=15)
-        start = nxt
-    log(f"  stopped after {GDELT_MAX_PAGES} pages at {start:%m-%d %H:%M}")
-    return out
+def gkg_window(sess: requests.Session, t: datetime) -> list[dict] | None:
+    """One 15-minute GKG file, filtered; None if GDELT has no file for that window."""
+    url = GKG_URL.format(t)
+    for attempt in range(4):
+        try:
+            r = sess.get(url, timeout=120)
+        except requests.RequestException:
+            time.sleep(5 * (attempt + 1))
+            continue
+        if r.status_code == 404:
+            return None
+        if r.status_code != 200:
+            time.sleep(5 * (attempt + 1))
+            continue
+        try:
+            z = zipfile.ZipFile(io.BytesIO(r.content))
+            return parse_gkg(z.read(z.namelist()[0]), t)
+        except (zipfile.BadZipFile, IndexError):
+            return None
+    raise RuntimeError(f"GDELT file kept failing: {url}")
 
 
-def keep(art: dict) -> bool:
-    if art.get("language", "English") != "English" or not art.get("title"):
-        return False
-    return not set(urlparse(art.get("url", "")).path.lower().split("/")) & NOISE
-
-
-def history(n_weekends: int, budget_min: float, log=print):
+def history(n_weekends: int, budget_min: float, log=print, sess=None):
     os.makedirs(path("headlines"), exist_ok=True)
-    sess = requests.Session()
-    sess.headers["User-Agent"] = "Mozilla/5.0 (compatible; headline-reader/0.1)"
+    sess = sess or requests.Session()
     stop_at = time.time() + budget_min * 60
     weekends = [wk for wk in past_weekends(n_weekends, utcnow()) if not os.path.exists(path("headlines", f"{wk.key}.csv"))]
     log(f"{len(weekends)} weekends to fetch: {', '.join(wk.key for wk in weekends) or 'none'}")
-    if not weekends:
-        return
-    groups = {g: accepted_chunks(sess, doms, weekends[0].open, log) for g, doms in DOMAINS.items()}
     for wk in weekends:
         if time.time() > stop_at:
             log(f"time budget of {budget_min:.0f} minutes used; run again for the remaining weekends")
             break
-        rows, dropped, t0 = [], 0, time.time()
-        for group, chunks in groups.items():
-            for doms in chunks:
-                for art in gdelt_window(sess, domain_query(doms), wk.open, wk.entry_close, log):
-                    if not keep(art):
-                        dropped += 1
-                        continue
-                    rows.append({"seen": _seen(art).isoformat(), "domain": art.get("domain", ""), "title": clean(art["title"]),
-                                 "url": art.get("url", ""), "group": group})
-        rows.sort(key=lambda r: r["seen"])
+        t0, slots = time.time(), []
+        t = wk.open + timedelta(minutes=15)
+        while t <= wk.entry_close:
+            slots.append(t)
+            t += timedelta(minutes=15)
+        with ThreadPoolExecutor(8) as ex:
+            got = list(ex.map(lambda t: gkg_window(sess, t), slots))
+        rows = [r for g in got if g for r in g]
         with open(path("headlines", f"{wk.key}.csv"), "w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=["seen", "domain", "title", "url", "group"])
             w.writeheader()
             w.writerows(rows)
-        top = ", ".join(f"{d} {n}" for d, n in Counter(r["domain"] for r in rows).most_common(12))
-        log(f"{wk.key}: {len(rows)} headlines kept, {dropped} from other sections dropped, {time.time() - t0:.0f}s. {top}")
+        top = ", ".join(f"{d} {n}" for d, n in Counter(r["domain"] for r in rows).most_common(10))
+        log(f"{wk.key}: {len(rows)} articles from listed outlets, {sum(g is None for g in got)} of {len(slots)} GDELT windows "
+            f"missing, {time.time() - t0:.0f}s. {top}")
 
 
 def load_headlines(fri: str) -> list[dict]:
