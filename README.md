@@ -12,44 +12,64 @@ no order code. Going live is a separate step that needs the owner's explicit go-
 | Stock sleeve entry | Sun 22:00 | Mon 03:00 | Mon 02:00 | Mon 14:00 |
 | Stock sleeve exit | Mon 11:00 | Mon 16:00 | Mon 15:00 | Tue 03:00 |
 
-## Strategies (from research on ~30 weekends of Hyperliquid 1h data, May to Dec 2026)
+## Strategies (research on 1h Hyperliquid data, May to Dec 2026, about 29 weekends)
 
 1. **crypto_shock (fade)**: BTC, ETH, SOL, HYPE, XRP, DOGE. Within the window, a closed 1h bar with
    |return| >= 3x its one-week hourly sigma is faded (bet it snaps back), held up to 12h, stop at 4 sigma,
    forced flat before the window ends. Weekend volume is ~60% of weekday on BTC/ETH/HYPE.
-   Backtest: 88 trades, +68 bps avg net, 66% winners, t = 2.2, 16 of 20 weekends positive. Same rule on
-   weekdays loses (-31 bps, t = -2.7). Following the shock instead (the under-reaction idea) lost badly.
-   Fragile: z = 2.5 is weak and z = 4 is negative, and signals cluster on a few volatile weekends.
-2. **stock_lag (follow)**: trade.xyz HIP-3 stock perps (NVDA, TSLA, GOOGL, META, AAPL, MU). These
-   price off Hyperliquid's own book while Nasdaq is shut. If a stock perp has moved >= 100 bps from
-   Friday's close by Sunday 22:00 NY, go with the move and exit Monday 11:00 NY.
-   Backtest: 53 trades, +203 bps avg net (median +189), 74% winners, t = 3.1, 17 of 22 weekends positive.
-   The same rule on weekdays (prior close to 08:00, then 08:00 to 11:00) shows nothing. The edge appears
-   once entry is after about Sun 20:00 NY and holds for every later entry time tested, which is less
-   likely to be a cherry-picked hour. Index/commodity perps (SP500, gold, oil) showed no edge.
+   Backtest: 88 trades, +68 bps avg net, 66% winners, 16 of 20 weekends positive. Same rule on weekdays
+   loses (-31 bps). Following the shock instead lost badly. Fragile: z = 2.5 is weak and z = 4 is negative.
+2. **us_follow**: every trade.xyz US stock/ETF perp with >= $1M/day volume (55 markets, picked by that
+   rule, not by past results). If a perp has moved >= 1% from Friday's 16:00 NY close by Sunday 22:00 NY,
+   go with the move; exit Monday 11:00 NY. Backtest: 671 trades, +1.0% avg net per trade (median +0.34%),
+   56% winners; as a portfolio +0.6% per weekend, +17.6% over 29 weekends, Sharpe 1.5, max drawdown -10%.
+   **Not proven:** at the weekend level t = 1.1; one weekend (Nov 20 to 23) did most of it, without the best
+   two weekends it is ~0, and the first half of the sample lost money. Entering before Sun 21:00 NY loses.
+3. **asia_fade (experiment)**: trade.xyz Korean, Japanese, Hong Kong and Chinese stock perps (9 markets).
+   Their weekend moves tended to reverse at the local Monday open, so fade a >= 1% move: enter 2h before
+   the local open, exit 1.5h after. Backtest: 157 trades, +0.84% avg net, 19 of 29 weekends up, +26% over
+   the period, Sharpe 3.6, max drawdown -3.6%, weekend-level t = 2.7, positive in both halves of the sample.
 
-Costs assumed: native perps 4.5 bps taker + 3 bps slippage per side; HIP-3 9 bps taker (standard
-HIP-3 fee, 2x native) + 5 bps slippage per side. Crypto funding is applied from real funding history.
+Full stock study (every stock perp on every live HIP-3 venue, 137 markets): `results/all_stocks_report.md`,
+made by `fetch_all_hip3.py` + `research_all_stocks.py`. Thin venues (para, io) and US stocks that are priced
+internally until Monday's open lose money on the follow rule.
+
+Costs assumed: native perps 4.5 bps taker + 3 bps slippage per side; HIP-3 9 bps taker (standard HIP-3
+fee) + slippage by daily volume (3 bps above $20M/day up to 40 bps below $0.25M/day) per side. Crypto
+funding is applied from real funding history.
 
 ## Caveats
 
-- Only ~30 weekends of hourly data exist via the API (5000-bar limit). Stocks are correlated, so the
-  real sample is closer to 22 weekends than 53 trades. Treat these as hypotheses for paper trading.
-- No order-book depth model: fills assume mid +/- fixed slippage. Weekend p99 fill cost is much worse.
-- HIP-3 discovery bounds (+-1/max leverage around Friday close) can cap weekend moves.
-- The stock trade is held past the weekend into Monday's US open.
+- Only ~29 weekends of hourly data exist via the API (5000-bar limit). Trades in the same weekend move
+  together, so judge results per weekend, not per trade.
+- Fills assume mid +/- fixed slippage. Backtest stops fill exactly at the stop price; on gaps (Monday open)
+  real losses are bigger, as the paper replay shows.
+- trade.xyz US stocks are externally priced 24/5 (Sun 20:05 to Fri 20:00 NY), so the us_follow entry sits
+  in the overnight session; Asian stocks are internally priced from Friday evening to the Monday open.
+- Corporate actions (splits) distort prices: known ones are excluded in research, and the paper trader
+  skips >25% weekend moves and voids trades with a >50% price jump.
+- The stock trades are held past the weekend into Monday's home-market open.
+
+## Paper trading (running on GitHub Actions)
+
+`.github/workflows/paper.yml` runs `python paper.py --once` every 15 minutes from Friday to Monday (UTC).
+State, the trade log and a status page are committed to the **`paper-state`** branch: see
+`paper/STATUS.md` there. Run it by hand from the Actions tab ("paper-trader" > Run workflow).
+Simulated account $10k: crypto $1k per trade (max 6 open); us_follow $5k split across the weekend's
+signals (max $1k each); asia_fade $3k split (max $500 each); no new trades after a $500 weekend loss.
 
 ## Use
 
 ```
-pip install pandas numpy requests
-python fetch_data.py          # download/refresh history into data/ (grows the local cache each run)
-python backtest.py            # summary -> results/summary.json, trades -> results/trades_*.csv
-python research_crypto.py     # parameter grid + weekday control
-python research_hip3.py       # stock/index/commodity weekend-to-reopen study
-python paper.py               # paper trader loop (or --once from cron, --status to inspect)
+pip install -r requirements.txt
+python fetch_data.py          # download/refresh history into data/ (not in git; grows the cache each run)
+python backtest.py            # every sleeve in config.py -> results/summary.json, results/trades_*.csv
+python fetch_all_hip3.py      # every live HIP-3 market (slow: ~20 min)
+python research_all_stocks.py # full stock study -> results/all_stocks_*.csv, all_stocks_report.md
+python research_crypto.py     # crypto parameter grid + weekday control
+python paper.py               # paper trader loop (or --once, --status)
 ```
-Settings are in `config.py`. Paper state and trade log go to `paper/`.
+Settings are in `config.py`. Locally, paper state goes to `paper/`.
 
 ## Path to live (not built; needs the owner's approval)
 1. Run the paper trader for several weekends and compare with the backtest.

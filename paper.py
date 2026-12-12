@@ -2,7 +2,7 @@
 It reads public market data only. It has no private key, no signing code, and cannot place orders.
 
     python paper.py            # loop forever (checks every 60 s; idle outside its windows)
-    python paper.py --once     # one pass, e.g. from cron every 5 minutes
+    python paper.py --once     # one pass (this is what the GitHub Actions schedule runs every 15 min)
     python paper.py --status   # print open positions and P&L
 """
 from __future__ import annotations
@@ -11,11 +11,15 @@ import numpy as np, pandas as pd
 from config import CONFIG
 from hlwb.hl_data import HL
 from hlwb.strategy import ShockParams, shock_features, shock_signal
-from hlwb.stock_lag import LagParams, lag_signal, schedule, friday_close_utc, NY
+from collections import defaultdict
+from hlwb.stock_lag import lag_signal, schedule, friday_close_utc, params_for, NY
+from hlwb.universe import classify, slip_bps
 from hlwb.windows import weekend_windows
 
 P = CONFIG["paper"]
 BAR = pd.Timedelta(hours=1)
+MAX_PRICE_JUMP = 0.5      # a >50% move inside one trade is treated as a split/corporate action and voided
+MAX_WEEKEND_MOVE_BPS = 2500  # skip signals above 25%: almost always a corporate action or bad data
 
 
 def now_utc() -> pd.Timestamp:
@@ -25,7 +29,7 @@ def now_utc() -> pd.Timestamp:
 def load_state() -> dict:
     if os.path.exists(P["state_file"]):
         return json.load(open(P["state_file"]))
-    return {"positions": {}, "last_bar": {}, "lag_done": [], "realized_usd": 0.0, "weekend_pnl": {}}
+    return {"positions": {}, "last_bar": {}, "lag_done": [], "realized_usd": 0.0, "weekend_pnl": {}, "started": str(now_utc())}
 
 
 def save_state(s: dict):
@@ -45,6 +49,13 @@ def log_trade(row: dict):
         w.writerow(row)
 
 
+def log_line(msg: str):
+    print(msg, flush=True)
+    os.makedirs(os.path.dirname(P["event_log"]), exist_ok=True)
+    with open(P["event_log"], "a") as f:
+        f.write(msg + "\n")
+
+
 def current_window(t: pd.Timestamp):
     for a, b in weekend_windows(t - pd.Timedelta(days=3), t + pd.Timedelta(days=3), CONFIG["window_mode"]):
         if a <= t < b:
@@ -58,36 +69,34 @@ def weekend_key(t: pd.Timestamp) -> str:
 
 class Paper:
     def __init__(self):
-        self.hl = HL()
+        self.hl = HL(min_gap=1.0)
         self.s = load_state()
 
     # ---- fills -------------------------------------------------------------------------------
-    def open(self, coin, side, px, sleeve, fee_bps, slip_bps, meta):
+    def open(self, coin, side, px, sleeve, notional, fee_bps, slip, meta):
         if coin in self.s["positions"]:
             return
-        if len(self.s["positions"]) >= P["max_open_positions"]:
-            print(f"skip {coin}: max positions"); return
-        gross = sum(p["notional"] for p in self.s["positions"].values())
-        if gross + P["notional_per_trade_usd"] > P["max_gross_exposure_usd"]:
-            print(f"skip {coin}: exposure cap"); return
         wk = weekend_key(now_utc())
         if self.s["weekend_pnl"].get(wk, 0.0) <= -P["weekend_loss_limit_usd"]:
-            print(f"skip {coin}: weekend loss limit hit"); return
-        fill = px * (1 + side * slip_bps / 1e4)
-        self.s["positions"][coin] = dict(sleeve=sleeve, side=side, entry=fill, notional=P["notional_per_trade_usd"],
-                                         opened=str(now_utc()), fee_bps=fee_bps, slip_bps=slip_bps, weekend=wk, **meta)
-        print(f"{now_utc():%Y-%m-%d %H:%M}Z OPEN  {sleeve:12s} {coin:10s} {'LONG' if side > 0 else 'SHORT'} @ {fill:.6g}  {meta}")
+            log_line(f"skip {coin}: weekend loss limit hit"); return
+        fill = px * (1 + side * slip / 1e4)
+        self.s["positions"][coin] = dict(sleeve=sleeve, side=side, entry=fill, notional=round(notional, 2), opened=str(now_utc()),
+                                         fee_bps=fee_bps, slip_bps=slip, weekend=wk, **meta)
+        log_line(f"{now_utc():%Y-%m-%d %H:%M}Z OPEN  {sleeve:12s} {coin:12s} {'LONG' if side > 0 else 'SHORT'} ${notional:,.0f} @ {fill:.6g}  {meta}")
 
     def close(self, coin, px, reason):
         p = self.s["positions"].pop(coin)
         fill = px * (1 - p["side"] * p["slip_bps"] / 1e4)
         ret = p["side"] * (fill / p["entry"] - 1)
         pnl = p["notional"] * ret - p["notional"] * 2 * p["fee_bps"] / 1e4
+        if abs(fill / p["entry"] - 1) > MAX_PRICE_JUMP:   # split / corporate action / bad print, not a real P&L
+            log_line(f"  {coin}: price moved {fill / p['entry'] - 1:+.0%} during the trade; voiding it as a likely corporate action")
+            ret, pnl, reason = 0.0, 0.0, "void_price_jump"
         self.s["realized_usd"] += pnl
         self.s["weekend_pnl"][p["weekend"]] = self.s["weekend_pnl"].get(p["weekend"], 0.0) + pnl
-        log_trade(dict(coin=coin, sleeve=p["sleeve"], side=p["side"], opened=p["opened"], closed=str(now_utc()),
-                       entry=p["entry"], exit=fill, reason=reason, pnl_usd=round(pnl, 2), ret_bps=round(ret * 1e4, 1)))
-        print(f"{now_utc():%Y-%m-%d %H:%M}Z CLOSE {p['sleeve']:12s} {coin:10s} @ {fill:.6g} {reason}  pnl ${pnl:+.2f}")
+        log_trade(dict(coin=coin, sleeve=p["sleeve"], side=p["side"], notional=p["notional"], opened=p["opened"], closed=str(now_utc()),
+                       entry=p["entry"], exit=fill, reason=reason, pnl_usd=round(pnl, 2), net_bps=round(pnl / p["notional"] * 1e4, 1)))
+        log_line(f"{now_utc():%Y-%m-%d %H:%M}Z CLOSE {p['sleeve']:12s} {coin:12s} @ {fill:.6g} {reason}  pnl ${pnl:+.2f}")
 
     # ---- crypto weekend shock fade -------------------------------------------------------------
     def crypto(self, t, mids):
@@ -95,19 +104,22 @@ class Paper:
         p = ShockParams(**cs["params"])
         win = current_window(t)
         for coin, pos in list(self.s["positions"].items()):
-            if pos["sleeve"] != "crypto_shock":
+            if pos["sleeve"] != "crypto_shock" or coin not in mids:
                 continue
             px = mids[coin]
             if pos["side"] * (px - pos["stop"]) <= 0:
                 self.close(coin, px, "stop")
             elif t >= pd.Timestamp(pos["exit_by"]):
                 self.close(coin, px, "time")
-            elif win is None or t >= win[1] - pd.Timedelta(minutes=5):
+            elif win is None or t >= win[1] - pd.Timedelta(minutes=20):
                 self.close(coin, px, "window_end")
         if win is None:
             return
         for coin in cs["coins"]:
-            df = self.hl.candles(coin, "1h", int((t - pd.Timedelta(hours=p.lookback + 30)).timestamp() * 1000))
+            try:
+                df = self.hl.candles(coin, "1h", int((t - pd.Timedelta(hours=p.lookback + 30)).timestamp() * 1000))
+            except Exception as e:
+                log_line(f"{coin}: candle fetch failed: {e}"); continue
             df = df[df.index + BAR <= t]                     # closed bars only
             if len(df) < p.lookback // 2:
                 continue
@@ -119,59 +131,108 @@ class Paper:
                 continue                                     # bar opened before the weekend started
             f = shock_features(df, p).iloc[-1]
             side = shock_signal(f, p)
-            if side and t + BAR <= win[1]:
+            n_open = sum(1 for q in self.s["positions"].values() if q["sleeve"] == "crypto_shock")
+            if side and t + BAR <= win[1] and n_open < cs["max_open"]:
                 px = mids[coin]
-                exit_by = min(t + p.hold_bars * BAR, win[1] - pd.Timedelta(minutes=5))
-                self.open(coin, side, px, "crypto_shock", cs["costs"]["taker_bps"], cs["costs"]["slip_bps"],
+                exit_by = min(t + p.hold_bars * BAR, win[1] - pd.Timedelta(minutes=20))
+                self.open(coin, side, px, "crypto_shock", cs["notional_per_trade_usd"], cs["costs"]["taker_bps"], cs["costs"]["slip_bps"],
                           dict(z=round(float(f["z"]), 2), stop=px * (1 - side * p.stop_sigma * float(f["sigma"])), exit_by=str(exit_by)))
 
-    # ---- HIP-3 stock weekend lag ---------------------------------------------------------------
-    def stocks(self, t, mids):
-        sl = CONFIG["stock_lag"]
-        lp = LagParams(**sl["params"])
+    # ---- HIP-3 stock weekend-lag sleeves (us_follow, asia_fade) -------------------------------------
+    def lag_sleeve(self, name, cfg, t, mids):
         for coin, pos in list(self.s["positions"].items()):
-            if pos["sleeve"] != "stock_lag":
+            if pos["sleeve"] != name or coin not in mids:
                 continue
             px = mids[coin]
             if pos["side"] * (px - pos["stop"]) <= 0:
                 self.close(coin, px, "stop")
             elif t >= pd.Timestamp(pos["exit_by"]):
                 self.close(coin, px, "time")
-        fri_ny = friday_close_utc(t).tz_convert(NY).date()
-        f_utc, e_utc, x_utc = schedule(fri_ny, lp)
-        key = str(fri_ny)
-        if not (e_utc <= t < e_utc + pd.Timedelta(minutes=30)) or key in self.s["lag_done"]:
-            return
-        self.s["lag_done"].append(key)
-        for coin in sl["coins"]:
-            df = self.hl.candles(coin, "1h", int((f_utc - pd.Timedelta(hours=6)).timestamp() * 1000))
-            fc = df["close"][df.index + BAR <= f_utc]
-            if not len(fc) or coin not in mids:
+        # coins due for a decision now, grouped by entry time (each home market has its own clock).
+        # GitHub's scheduler can run late, so accept the first tick within 2h of the entry time.
+        due = defaultdict(list)
+        for coin in cfg["coins"]:
+            cl = classify(coin)
+            if cl is None:
                 continue
-            side, move = lag_signal(float(fc.iloc[-1]), mids[coin], lp)
-            print(f"  {coin:10s} weekend move {move:+.0f} bps -> {['SHORT', 'flat', 'LONG'][side + 1]}")
-            if side:
+            p = params_for(cl[1], cfg["lead_h"], cfg["lag_h"], cfg["min_move_bps"], cfg["stop_bps"], cfg["mode"])
+            fri = friday_close_utc(t, p).tz_convert(p.tz).date()
+            f_utc, e_utc, x_utc = schedule(fri, p)
+            key = f"{name}|{coin}|{fri}"
+            if e_utc <= t < e_utc + pd.Timedelta(hours=2) and key not in self.s["lag_done"]:
+                due[e_utc].append((coin, p, f_utc, x_utc, key))
+        for e_utc, items in sorted(due.items()):
+            log_line(f"{t:%Y-%m-%d %H:%M}Z {name}: deciding {len(items)} markets (scheduled {e_utc:%Y-%m-%d %H:%M}Z)")
+            signals = []
+            for coin, p, f_utc, x_utc, key in items:
+                self.s["lag_done"].append(key)
+                try:
+                    df = self.hl.candles(coin, "1h", int((f_utc - pd.Timedelta(days=30)).timestamp() * 1000))
+                except Exception as e:
+                    log_line(f"  {coin}: candle fetch failed: {e}"); continue
+                fc = df["close"][df.index + BAR <= f_utc]
+                if not len(fc) or coin not in mids:
+                    log_line(f"  {coin}: no Friday close or no live price, skipped"); continue
+                adv = float((df["volume"] * df["close"]).resample("1D").sum().tail(30).mean())
+                side, move = lag_signal(float(fc.iloc[-1]), mids[coin], p)
+                if adv < cfg["min_adv_usd"] or abs(move) > MAX_WEEKEND_MOVE_BPS:
+                    side = 0
+                log_line(f"  {coin:14s} weekend move {move:+6.0f} bps  ADV ${adv / 1e6:7.1f}M -> {['SHORT', 'flat', 'LONG'][side + 1]}")
+                if side:
+                    signals.append((coin, side, move, slip_bps(adv), p, x_utc))
+            if not signals:
+                continue
+            notional = min(cfg["max_per_trade_usd"], cfg["sleeve_gross_usd"] / len(signals))
+            for coin, side, move, slip, p, x_utc in signals:
                 px = mids[coin]
-                self.open(coin, side, px, "stock_lag", sl["taker_bps"], sl["slip_bps"],
-                          dict(weekend_move_bps=round(move), stop=px * (1 - side * lp.stop_bps / 1e4), exit_by=str(x_utc)))
+                self.open(coin, side, px, name, notional, cfg["taker_bps"], slip,
+                          dict(weekend_move_bps=round(move), stop=px * (1 - side * p.stop_bps / 1e4), exit_by=str(x_utc)))
+        self.s["lag_done"] = self.s["lag_done"][-3000:]
+
+    def write_status(self, mids):
+        lines = [f"# Paper trader status\n", f"Updated {now_utc():%Y-%m-%d %H:%M} UTC. Simulated only: no keys, no real orders.\n",
+                 f"Realized P&L: **${self.s['realized_usd']:+,.2f}** on a ${P['equity_usd']:,} simulated account (since {self.s.get('started', '?')[:16]} UTC)\n"]
+        w = current_window(now_utc())
+        lines.append(f"Crypto weekend window: {'OPEN until ' + str(w[1])[:16] + ' UTC' if w else 'closed'}\n")
+        if self.s["weekend_pnl"]:
+            lines.append("\n## P&L by weekend (Friday date, New York)\n\n| weekend | P&L |\n|---|---|")
+            lines += [f"| {k} | ${v:+,.2f} |" for k, v in sorted(self.s["weekend_pnl"].items())]
+        lines.append("\n## Open positions\n")
+        if not self.s["positions"]:
+            lines.append("None.")
+        else:
+            lines.append("| market | sleeve | side | notional | entry | now | unrealized | exit by (UTC) |\n|---|---|---|---|---|---|---|---|")
+            for c, p in self.s["positions"].items():
+                m = mids.get(c, p["entry"])
+                u = p["notional"] * p["side"] * (m / p["entry"] - 1)
+                lines.append(f"| {c} | {p['sleeve']} | {'LONG' if p['side'] > 0 else 'SHORT'} | ${p['notional']:,.0f} | {p['entry']:.6g} | {m:.6g} | ${u:+,.2f} | {p['exit_by'][:16]} |")
+        lines.append("\nClosed trades: `trades.csv`. Decisions and fills: `events.log`.\n")
+        with open(P["status_file"], "w") as f:
+            f.write("\n".join(lines))
+
+    def mids(self):
+        m = self.hl.mids()
+        for d in CONFIG.get("dexes", ["xyz"]):
+            m.update(self.hl.mids(d))
+        return m
 
     def tick(self):
         t = now_utc()
-        mids = {**self.hl.mids(), **self.hl.mids("xyz")}
-        if CONFIG["crypto_shock"]["enabled"]:
-            self.crypto(t, mids)
-        if CONFIG["stock_lag"]["enabled"]:
-            self.stocks(t, mids)
+        mids = self.mids()
+        jobs = [("crypto_shock", lambda: self.crypto(t, mids))] if CONFIG["crypto_shock"]["enabled"] else []
+        jobs += [(n, (lambda n=n, c=c: self.lag_sleeve(n, c, t, mids))) for n, c in CONFIG["lag_sleeves"].items() if c["enabled"]]
+        for name, fn in jobs:
+            try:
+                fn()
+            except Exception as e:  # one sleeve failing must not stop the others or lose state
+                log_line(f"{t:%Y-%m-%d %H:%M}Z {name} error: {e!r}")
         save_state(self.s)
+        self.write_status(mids)
 
     def status(self):
-        mids = {**self.hl.mids(), **self.hl.mids("xyz")}
-        print(f"realized ${self.s['realized_usd']:+.2f}  by weekend {self.s['weekend_pnl']}")
-        for c, p in self.s["positions"].items():
-            u = p["notional"] * p["side"] * (mids[c] / p["entry"] - 1)
-            print(f"  {c:10s} {p['sleeve']:12s} {'LONG' if p['side'] > 0 else 'SHORT'} entry {p['entry']:.6g} now {mids[c]:.6g} uPnL ${u:+.2f} exit_by {p['exit_by']}")
-        w = current_window(now_utc())
-        print("crypto window:", f"OPEN until {w[1]}" if w else "closed")
+        mids = self.mids()
+        self.write_status(mids)
+        print(open(P["status_file"]).read())
 
 
 if __name__ == "__main__":

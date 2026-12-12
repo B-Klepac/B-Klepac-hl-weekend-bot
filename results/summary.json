@@ -23,17 +23,32 @@
     "worst_bps": -492.0,
     "best_bps": 753.0
   },
-  "stock_lag": {
-    "trades": 53,
-    "win_rate": 0.736,
-    "avg_gross_bps": 231.2,
-    "avg_net_bps": 203.2,
-    "median_net_bps": 189.1,
-    "total_net_bps": 10768.0,
-    "t_stat": 3.08,
-    "worst_bps": -428.0,
-    "best_bps": 2728.0,
-    "weekends_traded": 22,
-    "weekends_positive": 17
+  "us_follow": {
+    "trades": 671,
+    "win_rate": 0.559,
+    "avg_gross_bps": 132.1,
+    "avg_net_bps": 101.5,
+    "median_net_bps": 34.1,
+    "total_net_bps": 68089.0,
+    "t_stat": 5.34,
+    "worst_bps": -438.0,
+    "best_bps": 2939.0,
+    "markets": 55,
+    "weekends_traded": 29,
+    "weekends_positive": 15
+  },
+  "asia_fade": {
+    "trades": 157,
+    "win_rate": 0.548,
+    "avg_gross_bps": 120.1,
+    "avg_net_bps": 83.5,
+    "median_net_bps": 32.6,
+    "total_net_bps": 13113.0,
+    "t_stat": 2.54,
+    "worst_bps": -498.0,
+    "best_bps": 1802.0,
+    "markets": 9,
+    "weekends_traded": 29,
+    "weekends_positive": 19
   }
 }

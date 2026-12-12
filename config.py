@@ -5,32 +5,58 @@ Weekend window (crypto sleeve, window_mode="tradfi_closed"):
     Fri 16:00 NY -> Sun 18:00 NY
     = Fri 21:00 UTC -> Sun 23:00 UTC (Nov-Mar)  /  Fri 20:00 UTC -> Sun 22:00 UTC (Mar-Nov)
     = Sat 08:00 -> Mon 10:00 Sydney (AEDT, Oct-Apr)
-Stock sleeve: decide + enter Sun 22:00 NY (= Mon 03:00 UTC / Mon 14:00 Sydney in Dec),
-              exit Mon 11:00 NY (= Mon 16:00 UTC / Tue 03:00 Sydney in Dec).
+us_follow:  decide + enter Sun 22:00 NY (= Mon 03:00 UTC / Mon 14:00 Sydney in Dec),
+            exit Mon 11:00 NY (= Mon 16:00 UTC / Tue 03:00 Sydney in Dec).
+asia_fade:  Korea/Japan enter Mon 07:00 local (= Sun 22:00 UTC / Mon 09:00 Sydney), exit Mon 10:30 local;
+            Hong Kong/China enter Mon 07:30 local (= Sun 23:30 UTC / Mon 10:30 Sydney), exit Mon 11:00 local.
 """
 CONFIG = {
     "network": "mainnet",            # market data source; the bot never sends orders
     "window_mode": "tradfi_closed",
+    "dexes": ["xyz"],                # HIP-3 venues to read prices from (besides native perps)
     "paper": {
         "equity_usd": 10_000,          # simulated account
-        "notional_per_trade_usd": 1_000,
-        "max_open_positions": 6,
-        "max_gross_exposure_usd": 6_000,
-        "weekend_loss_limit_usd": 400, # stop opening new trades for the rest of the weekend past this loss
+        "weekend_loss_limit_usd": 500, # stop opening new trades for the rest of the weekend past this loss
         "state_file": "paper/state.json",
         "trade_log": "paper/trades.csv",
+        "event_log": "paper/events.log",
+        "status_file": "paper/STATUS.md",
     },
     "crypto_shock": {
         "enabled": True,
         "coins": ["BTC", "ETH", "SOL", "HYPE", "XRP", "DOGE"],
         "params": {"z_entry": 3.0, "vol_ratio": 1.0, "hold_bars": 12, "stop_sigma": 4.0, "mode": "fade", "lookback": 168},
         "costs": {"taker_bps": 4.5, "slip_bps": 3.0},
+        "notional_per_trade_usd": 1_000,
+        "max_open": 6,
     },
-    "stock_lag": {
-        "enabled": True,
-        "coins": ["xyz:NVDA", "xyz:TSLA", "xyz:GOOGL", "xyz:META", "xyz:AAPL", "xyz:MU"],
-        "params": {"min_move_bps": 100.0, "entry_ny": (6, 22, 0), "exit_ny": (0, 11, 0), "stop_bps": 400.0},
-        "taker_bps": 9.0,              # HIP-3 standard taker is 2x native (0.09%); lower if the market is in growth mode
-        "slip_bps": 5.0,
+    # Weekend-lag sleeves on HIP-3 stock perps. Times are relative to each stock's home-market Monday open
+    # (US 09:30 New York; Korea/Japan 09:00, Hong Kong/China 09:30 local). Reference price = Friday close.
+    "lag_sleeves": {
+        # US: if a stock moved >= 1% from Friday close by Sun 22:00 NY, go with it; exit Mon 11:00 NY.
+        # Universe = every trade.xyz US stock/ETF perp with >= $1M/day volume (a fixed rule, not past winners).
+        "us_follow": {
+            "enabled": True, "mode": "follow", "lead_h": 11.5, "lag_h": 1.5, "min_move_bps": 100.0, "stop_bps": 400.0,
+            "min_adv_usd": 1_000_000, "taker_bps": 9.0, "sleeve_gross_usd": 5_000, "max_per_trade_usd": 1_000,
+            "coins": [
+                "xyz:NVDA", "xyz:SOXL", "xyz:SNDK", "xyz:MU", "xyz:DRAM", "xyz:GOOGL", "xyz:AMD", "xyz:NBIS",
+                "xyz:TSLA", "xyz:KORU", "xyz:AAPL", "xyz:EWY", "xyz:CRCL", "xyz:INTC", "xyz:META", "xyz:MSTR",
+                "xyz:AMZN", "xyz:MSFT", "xyz:SOXS", "xyz:CRWV", "xyz:SNXX", "xyz:MRVL", "xyz:COIN", "xyz:NET",
+                "xyz:IREN", "xyz:BE", "xyz:ORCL", "xyz:MRNA", "xyz:TSM", "xyz:HOOD", "xyz:AVGO", "xyz:RKLB",
+                "xyz:DELL", "xyz:ARM", "xyz:STRC", "xyz:PURRDAT", "xyz:LITE", "xyz:PLTR", "xyz:COST", "xyz:BABA",
+                "xyz:USAR", "xyz:BB", "xyz:GME", "xyz:TTWO", "xyz:AAOI", "xyz:EWZ", "xyz:WDC", "xyz:SHAZ",
+                "xyz:CRWD", "xyz:MUU", "xyz:LLY", "xyz:NFLX", "xyz:IBM", "xyz:QCOM", "xyz:SMH",
+            ],
+        },
+        # EXPERIMENT. Asia (Korea, Japan, Hong Kong, China): weekend moves tended to reverse at the local open,
+        # so fade a >= 1% move: enter 2h before the local Monday open, exit 1.5h after.
+        "asia_fade": {
+            "enabled": True, "mode": "fade", "lead_h": 2.0, "lag_h": 1.5, "min_move_bps": 100.0, "stop_bps": 400.0,
+            "min_adv_usd": 0, "taker_bps": 9.0, "sleeve_gross_usd": 3_000, "max_per_trade_usd": 500,
+            "coins": [
+                "xyz:SKHX", "xyz:SMSN", "xyz:KIOXIA", "xyz:ZHIPU", "xyz:MINIMAX", "xyz:GIGADEV", "xyz:HYUNDAI",
+                "xyz:SOFTBANK", "xyz:CAMBRICON",
+            ],
+        },
     },
 }

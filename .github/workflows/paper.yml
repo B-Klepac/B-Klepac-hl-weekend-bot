@@ -1,0 +1,45 @@
+# Runs the paper trader every 15 minutes from Friday to Monday (UTC). Simulated only: public market data,
+# no keys, no orders. State, trade log and STATUS.md are committed to the `paper-state` branch.
+name: paper-trader
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * 5,6,0,1"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: paper-trader
+  cancel-in-progress: false
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Load paper state
+        run: |
+          if git ls-remote --exit-code --heads origin paper-state >/dev/null; then
+            git fetch --depth=1 origin paper-state
+            git worktree add state FETCH_HEAD
+          else
+            git worktree add --detach state
+            git -C state checkout --orphan paper-state
+            git -C state rm -rf --quiet .
+          fi
+          mkdir -p state/paper
+          rm -rf paper && cp -r state/paper paper
+      - name: Tick
+        run: python paper.py --once
+      - name: Save paper state
+        run: |
+          cp -r paper/. state/paper/
+          cd state
+          git add paper
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git -c user.name="paper-trader" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "paper tick $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push origin HEAD:refs/heads/paper-state
