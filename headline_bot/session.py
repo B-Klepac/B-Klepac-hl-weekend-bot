@@ -23,6 +23,7 @@ WORK = "/tmp/headline_session"
 ANSWER_FILE = os.path.join(WORK, "answer.json")
 MAX_INPUT = 60_000  # GitHub caps workflow_dispatch inputs at 65,535 characters in total
 VIA = "scheduled Claude session"
+REF = os.environ.get("HEADLINE_SESSION_REF", "main")  # branch whose workflow runs; another branch only for testing
 
 HOW_TO_ANSWER = f"""
 ---
@@ -51,10 +52,10 @@ def gh(args: list[str], body: dict | None = None):
 
 
 def dispatch(mode: str, calls: str = "") -> int | None:
-    """Start the workflow on main; return its run id, found by a one-off tag in the run's name."""
+    """Start the workflow (on main by default); return its run id, found by a one-off tag in the run's name."""
     tag = uuid.uuid4().hex[:10]
     gh(["-X", "POST", f"repos/{repo()}/actions/workflows/{WORKFLOW}/dispatches"],
-       {"ref": "main", "inputs": {"mode": mode, "calls": calls, "tag": tag}})
+       {"ref": REF, "inputs": {"mode": mode, "calls": calls, "tag": tag}})
     for _ in range(36):
         time.sleep(5)
         runs = gh([f"repos/{repo()}/actions/workflows/{WORKFLOW}/runs?event=workflow_dispatch&per_page=20"])["workflow_runs"]
