@@ -1,6 +1,6 @@
 # Paper trader status
 
-Updated 2026-12-12 07:24 UTC. Simulated only: no keys, no real orders. One $10,000 paper account shared by 3 strategies, each with its own budget and weekend loss limit. Running since 2026-12-12 07:15 UTC.
+Updated 2026-12-12 07:34 UTC. Simulated only: no keys, no real orders. One $10,000 paper account shared by 4 strategies, each with its own budget and weekend loss limit. Running since 2026-12-12 07:15 UTC.
 
 **Total realized P&L: $+0.00**, unrealized $+0.00
 
@@ -12,7 +12,8 @@ Crypto weekend window: OPEN until 2026-12-13 23:00 UTC
 | strategy | trades | win rate | avg per trade | realized P&L | open | unrealized | weekend loss limit |
 |---|---|---|---|---|---|---|---|
 | crypto_shock | 0 | 0% | +0 bps | $+0.00 | 0 | $+0.00 | $500 |
-| us_follow | 0 | 0% | +0 bps | $+0.00 | 0 | $+0.00 | $500 |
+| us_weekend | 0 | 0% | +0 bps | $+0.00 | 0 | $+0.00 | $500 |
+| us_follow (off) | 0 | 0% | +0 bps | $+0.00 | 0 | $+0.00 | $500 |
 | asia_fade | 0 | 0% | +0 bps | $+0.00 | 0 | $+0.00 | $300 |
 
 ## Open positions
