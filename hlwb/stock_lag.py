@@ -112,9 +112,10 @@ def backtest_lag(df: pd.DataFrame, p: LagParams, cost_bps_round_trip: float, coi
 
 
 def params_for(market: str, lead_h: float = 11.5, lag_h: float = 1.5, min_move_bps: float = 100.0,
-               stop_bps: float = 400.0, mode: str = "follow") -> LagParams:
-    """LagParams for a home market (see hlwb.universe.MARKETS): reference = Friday close, entry = Monday open
-    minus lead_h hours, exit = Monday open plus lag_h hours, all in the market's local time."""
+               stop_bps: float = 400.0, mode: str = "follow", ref: tuple | None = None) -> LagParams:
+    """LagParams for a home market (see hlwb.universe.MARKETS): reference = Friday close (or `ref`, a local
+    Friday (hour, minute)), entry = Monday open minus lead_h hours, exit = Monday open plus lag_h hours, all in the
+    market's local time."""
     from .universe import MARKETS
     m = MARKETS[market]
     oh, om = m["open"]
@@ -128,4 +129,4 @@ def params_for(market: str, lead_h: float = 11.5, lag_h: float = 1.5, min_move_b
             mins -= 1440; wd = (wd + 1) % 7
         return (wd, mins // 60, mins % 60)
     return LagParams(min_move_bps=min_move_bps, entry_ny=rel(-lead_h), exit_ny=rel(lag_h), stop_bps=stop_bps, mode=mode,
-                     tz=m["tz"], fri_close=m["close"])
+                     tz=m["tz"], fri_close=tuple(ref) if ref else m["close"])

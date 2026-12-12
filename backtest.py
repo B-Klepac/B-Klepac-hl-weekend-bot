@@ -50,12 +50,12 @@ if __name__ == "__main__":
             df, cl = load(c), classify(c)
             if df is None or cl is None:
                 missing.append(c); continue
-            lp = params_for(cl[1], cfg["lead_h"], cfg["lag_h"], cfg["min_move_bps"], cfg["stop_bps"], cfg["mode"])
-            trs.append(backtest_lag(df, lp, 2 * (cfg["taker_bps"] + slip_bps(adv_usd(df))), coin=c))
+            lp = params_for(cl[1], cfg["lead_h"], cfg["lag_h"], cfg["min_move_bps"], cfg["stop_bps"], cfg["mode"], cfg.get("ref_close"))
+            trs.append(backtest_lag(df, lp, 2 * (cfg["taker_bps"] + cfg.get("slip_mult", 1.0) * slip_bps(adv_usd(df))), coin=c))
         tr = pd.concat(trs, ignore_index=True)
         tr = tr[[(c.split(":")[-1], str(f)) not in CORP_ACTIONS for c, f in zip(tr.coin, tr.friday)]]  # known splits
         tr.to_csv(f"results/trades_{name}.csv", index=False)
-        summary[name] = summarize(tr)
+        summary[name] = summarize(tr) | {"enabled": cfg["enabled"], "mode": cfg["mode"]}
         w = per_weekend(tr, "entry_time")
         summary[name].update(markets=len(cfg["coins"]) - len(missing), weekends_traded=int(len(w)), weekends_positive=int((w > 0).sum()))
         if missing:

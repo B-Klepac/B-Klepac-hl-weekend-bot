@@ -9,8 +9,8 @@ no order code. Going live is a separate step that needs the owner's explicit go-
 | Window | New York | UTC (Nov to Mar) | UTC (Mar to Nov) | Sydney (AEDT, Oct to Apr) |
 |---|---|---|---|---|
 | Crypto sleeve trades | Fri 16:00 to Sun 18:00 | Fri 21:00 to Sun 23:00 | Fri 20:00 to Sun 22:00 | Sat 08:00 to Mon 10:00 |
-| Stock sleeve entry | Sun 22:00 | Mon 03:00 | Mon 02:00 | Mon 14:00 |
-| Stock sleeve exit | Mon 11:00 | Mon 16:00 | Mon 15:00 | Tue 03:00 |
+| US stock entry (us_weekend) | Sun 18:00 | Sun 23:00 | Sun 22:00 | Mon 10:00 |
+| US stock exit (us_weekend) | Mon 10:00 | Mon 15:00 | Mon 14:00 | Tue 02:00 |
 
 ## Strategies (research on 1h Hyperliquid data, May to Dec 2026, about 29 weekends)
 
@@ -19,12 +19,19 @@ no order code. Going live is a separate step that needs the owner's explicit go-
    forced flat before the window ends. Weekend volume is ~60% of weekday on BTC/ETH/HYPE.
    Backtest: 88 trades, +68 bps avg net, 66% winners, 16 of 20 weekends positive. Same rule on weekdays
    loses (-31 bps). Following the shock instead lost badly. Fragile: z = 2.5 is weak and z = 4 is negative.
-2. **us_follow**: every trade.xyz US stock/ETF perp with >= $1M/day volume (55 markets, picked by that
-   rule, not by past results). If a perp has moved >= 1% from Friday's 16:00 NY close by Sunday 22:00 NY,
-   go with the move; exit Monday 11:00 NY. Backtest: 671 trades, +1.0% avg net per trade (median +0.34%),
-   56% winners; as a portfolio +0.6% per weekend, +17.6% over 29 weekends, Sharpe 1.5, max drawdown -10%.
-   **Not proven:** at the weekend level t = 1.1; one weekend (Nov 20 to 23) did most of it, without the best
-   two weekends it is ~0, and the first half of the sample lost money. Entering before Sun 21:00 NY loses.
+2. **us_weekend (main stock strategy)**: open during the weekend, close as the US market opens. trade.xyz US
+   stock perps price off Hyperliquid's own book from Fri 20:00 to Sun 20:05 NY. At Sun 18:00 NY, any of the 55
+   liquid US stock/ETF perps (>= $1M/day volume, a fixed rule) that has moved >= 2% since Fri 20:00 NY (its last
+   real price) is traded until Mon 10:00 NY (30 min after the open). `mode` picks the direction:
+   - **follow** (the original idea: the weekend under-reacts) lost in all 48 timing/threshold variations tested,
+     e.g. -0.27% per trade, 8 of 29 weekends up, -25% over the period (`results/weekend_entry_open_exit_grid.csv`).
+   - **fade** (bet the weekend move partly reverses when real prices return) made +1.0% per trade net,
+     16 of 27 traded weekends up, +54% over the period, Sharpe 2.4, max drawdown -8.5%, weekend-level t = 1.8.
+     Not proven: the first half of the sample was flat. Paper trading uses fade unless changed in `config.py`.
+   Trades that open and close entirely inside the weekend (drift, lead-lag vs BTC or the index) all lose after
+   costs: weekend moves are too small (`results/weekend_stocks_grid.csv`).
+   **us_follow (off)**: the earlier version entered Sun 22:00 NY, after real overnight prices are back, and
+   exited Mon 11:00 NY. +1.0% per trade but weekend-level t = 1.1, driven by one weekend.
 3. **asia_fade (experiment)**: trade.xyz Korean, Japanese, Hong Kong and Chinese stock perps (9 markets).
    Their weekend moves tended to reverse at the local Monday open, so fade a >= 1% move: enter 2h before
    the local open, exit 1.5h after. Backtest: 157 trades, +0.84% avg net, 19 of 29 weekends up, +26% over
@@ -55,8 +62,8 @@ funding is applied from real funding history.
 `.github/workflows/paper.yml` runs `python paper.py --once` every 15 minutes from Friday to Monday (UTC).
 State, the trade log and a status page are committed to the **`paper-state`** branch: see
 `paper/STATUS.md` there. Run it by hand from the Actions tab ("paper-trader" > Run workflow).
-Simulated account $10k: crypto $1k per trade (max 6 open); us_follow $5k split across the weekend's
-signals (max $1k each); asia_fade $3k split (max $500 each); each strategy stops opening trades for the weekend after its own loss limit ($500 crypto, $500 US, $300 Asia). STATUS.md shows P&L per strategy and per weekend.
+Simulated account $10k: crypto $1k per trade (max 6 open); us_weekend $5k split across the weekend's
+signals (max $1k each); asia_fade $3k split (max $500 each); each strategy stops opening trades for the weekend after its own loss limit ($500 crypto, $500 US weekend, $300 Asia). STATUS.md shows P&L per strategy and per weekend.
 
 ## Use
 

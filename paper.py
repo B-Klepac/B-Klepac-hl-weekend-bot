@@ -167,7 +167,7 @@ class Paper:
             cl = classify(coin)
             if cl is None:
                 continue
-            p = params_for(cl[1], cfg["lead_h"], cfg["lag_h"], cfg["min_move_bps"], cfg["stop_bps"], cfg["mode"])
+            p = params_for(cl[1], cfg["lead_h"], cfg["lag_h"], cfg["min_move_bps"], cfg["stop_bps"], cfg["mode"], cfg.get("ref_close"))
             fri = friday_close_utc(t, p).tz_convert(p.tz).date()
             f_utc, e_utc, x_utc = schedule(fri, p)
             key = f"{name}|{coin}|{fri}"
@@ -191,7 +191,7 @@ class Paper:
                     side = 0
                 log_line(f"  {coin:14s} weekend move {move:+6.0f} bps  ADV ${adv / 1e6:7.1f}M -> {['SHORT', 'flat', 'LONG'][side + 1]}")
                 if side:
-                    signals.append((coin, side, move, slip_bps(adv), p, x_utc))
+                    signals.append((coin, side, move, slip_bps(adv) * cfg.get("slip_mult", 1.0), p, x_utc))
             if not signals:
                 continue
             notional = min(cfg["max_per_trade_usd"], cfg["sleeve_gross_usd"] / len(signals))
