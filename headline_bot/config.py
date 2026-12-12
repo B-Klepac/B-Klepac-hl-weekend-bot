@@ -20,6 +20,7 @@ CONFIG = {
     "llm_budget_usd_per_weekend": 20.0, # GUESS: stop reading headlines (no new trades) past this spend
     "usd_per_mtok": {"input": 4.0, "output": 20.0, "cache_read": 0.20, "cache_write_5m": 5.0, "cache_write_1h": 8.0},
     "recent_context": 25,               # earlier headlines shown to Claude so it can tell new news from repeats
+    "session_pending_cap": 600,         # session mode: headlines kept for the hourly Claude reading (oldest drop first)
     "max_headline_age_min": 180,        # ignore items first seen more than 3h after their publish time (stale)
 
     # ---- weekend clock (New York time; weekday 4 = Friday) --------------------------------------------

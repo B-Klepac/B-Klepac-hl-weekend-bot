@@ -49,22 +49,31 @@ Every threshold above is a **guess**, set in `config.py`.
 ## Running it
 
 It runs on GitHub Actions (`.github/workflows/headline-bot.yml`): one pass every 20 minutes from Friday 20:00 UTC to
-the end of Sunday UTC, then hourly on Monday until the 10:00 New York exit. Each pass polls the feeds, sends the new
-headlines to Claude in one call and checks stops and exit times. The repository is private, so runs count against the
-account's GitHub Actions minutes (shared with the first bot): about 170 runs, roughly 200 minutes a weekend.
-Polling every 20 minutes means a headline is acted on 10 to 30 minutes after it appears (more if GitHub starts a
-run late); running `python -m headline_bot.run --loop 55` on an always-on machine polls every minute instead.
+the end of Sunday UTC, then hourly on Monday until the 10:00 New York exit. Each pass polls the feeds, queues the new
+headlines and checks stops and exit times. The repository is public, so the runs cost no Actions minutes.
 
-- **Claude needs an API key.** Add a repository secret named `ANTHROPIC_API_KEY` (Settings > Secrets and variables >
-  Actions). Without it a run only manages open positions and reads no headlines. Create the key in the Claude
-  Console under API keys (https://platform.claude.com/keys/api-keys).
-- **Claude spend** is capped at $20 per weekend (`llm_budget_usd_per_weekend`); after that the bot stops reading
-  headlines until the next weekend. Each call is logged with its cost.
+Who reads the queued headlines is set by the repository variable `HEADLINE_INTERPRETER` (Settings > Secrets and
+variables > Actions > Variables); without the variable it is `session`:
+
+- **`session` (default): an hourly scheduled Claude session, on the Claude plan, with no API cost.** Every hour of the
+  weekend window a fresh Claude Code session starts a bot pass (`python -m headline_bot.session collect`), prints the
+  bot's own instructions, market list and every queued headline (`pull`), writes its answer in the bot's JSON shape and
+  sends it back (`push`), which starts a run with `mode=apply`. That run marks the headlines read and turns the calls
+  into paper trades with the same rules as below. The session never commits: GitHub Actions stays the only writer of
+  `headline-state`. Hourly reading means a headline is acted on up to about 80 minutes after it appears, so more news
+  is already priced in by then (the priced-in check skips it).
+- **`api`: Claude through the Anthropic API on every pass**, a headline acted on 10 to 30 minutes after it appears.
+  Needs the repository secret `ANTHROPIC_API_KEY` (Settings > Secrets and variables > Actions) on an account with
+  credit; create the key in the Claude Console under API keys (https://platform.claude.com/keys/api-keys). Spend is
+  capped at $20 per weekend (`llm_budget_usd_per_weekend`); after that the bot stops reading headlines until the next
+  weekend. Each call is logged with its cost.
+
 - Results are on the `headline-state` branch, folder `headline/`: `STATUS.md` (open positions, P&L, Claude's latest
-  calls, feed health, spend), `trades.csv`, `decisions.jsonl` (every Claude call: headlines in, calls out, what the
-  bot did and why) and `events.log`.
-- Manual runs from the Actions tab: `once` (one normal pass), `check` (fetch every feed and dry-run the pipeline with
-  keyword rules in place of Claude, report in `headline/checks/check.md`), `smoke` (the same plus one real Claude call).
+  calls, feed health), `trades.csv`, `decisions.jsonl` (every reading: headlines in, calls out, what the bot did and
+  why) and `events.log`.
+- Manual runs from the Actions tab: `once` (one normal pass), `apply` (a pass plus a session's answer in the `calls`
+  input), `check` (fetch every feed and dry-run the pipeline with keyword rules in place of Claude, report in
+  `headline/checks/check.md`), `smoke` (the same plus one real Claude API call).
 
 Locally: `pip install -r headline_bot/requirements.txt`, then `python -m headline_bot.run --once` (or `--loop 55`,
 `--status`, `--check`). Tests: `python -m pytest headline_bot/tests -q`.

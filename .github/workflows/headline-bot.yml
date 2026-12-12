@@ -1,12 +1,16 @@
 # Headline bot (separate from paper-trader): over the weekend, Claude reads news headlines and the bot paper trades
 # Hyperliquid perps on its reading. Simulated only: public market data, no Hyperliquid keys, no orders.
-# Needs the repository secret ANTHROPIC_API_KEY; without it a run only manages open positions.
 # State, trade log and STATUS.md live on the `headline-state` branch (folder headline/).
 #
-# Actions minutes: the repository is private, so every run (about 1 minute) counts against the account's allowance,
-# shared with paper-trader. One pass every 20 minutes from Fri 20:00 UTC to the end of Sunday UTC, then hourly on
-# Monday until the 10:00 New York exit: about 170 runs, roughly 200 minutes per weekend.
+# Who reads the headlines: repository variable HEADLINE_INTERPRETER (default `session`).
+#   session  an hourly scheduled Claude session on the Claude plan reads the queue and sends its answer back with
+#            mode=apply (headline_bot/session.py); these runs only collect headlines and manage positions.
+#   api      each run sends new headlines to Claude through the API (needs the ANTHROPIC_API_KEY secret with credit).
+#
+# One pass every 20 minutes from Fri 20:00 UTC to the end of Sunday UTC, then hourly on Monday until the 10:00 New York
+# exit. The repository is public, so Actions minutes are free.
 name: headline-bot
+run-name: "headline-bot ${{ inputs.mode || 'scheduled' }} ${{ inputs.tag }}"
 on:
   schedule:
     - cron: "*/20 20-23 * * 5"   # Friday from 20:00 UTC (the window opens 21:00 UTC Nov-Mar, 20:00 Mar-Nov)
@@ -15,14 +19,22 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "once = one normal pass; check = fetch every feed and dry-run with keyword rules; smoke = check plus one real Claude call (about $0.05); bt-* = backtest steps (see headline_bot/backtest.py)"
+        description: "once = one normal pass; apply = one pass plus a Claude session's answer (calls input); check = fetch every feed and dry-run with keyword rules; smoke = check plus one real Claude API call (about $0.05); bt-* = backtest steps (see headline_bot/backtest.py)"
         type: choice
-        options: [once, check, smoke, bt-history, bt-pilot, bt-collect, bt-submit]
+        options: [once, apply, check, smoke, bt-history, bt-pilot, bt-collect, bt-submit]
         default: once
+      calls:
+        description: "apply: the Claude session's answer, as JSON (written by python -m headline_bot.session push)"
+        type: string
+        default: ""
+      tag:
+        description: "shown in the run name, so the session can find its run"
+        type: string
+        default: ""
 permissions:
   contents: write
 concurrency:
-  group: headline-bot-${{ (github.event_name == 'schedule' || inputs.mode == 'once') && 'live' || github.run_id }}
+  group: headline-bot-${{ (github.event_name == 'schedule' || inputs.mode == 'once' || inputs.mode == 'apply') && 'live' || github.run_id }}
   cancel-in-progress: false
 jobs:
   run:
@@ -31,6 +43,8 @@ jobs:
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       MODE: ${{ inputs.mode || 'once' }}
+      HEADLINE_INTERPRETER: ${{ vars.HEADLINE_INTERPRETER || 'session' }}
+      CALLS: ${{ inputs.calls }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -40,7 +54,7 @@ jobs:
           cache-dependency-path: headline_bot/requirements.txt
       - run: pip install -q -r headline_bot/requirements.txt
       - name: Offline tests
-        if: env.MODE != 'once'
+        if: env.MODE != 'once' && env.MODE != 'apply'
         run: pip install -q pytest && python -m pytest headline_bot/tests -q -p no:cacheprovider
       - name: Load state
         run: bash headline_bot/ci/load_state.sh
@@ -48,6 +62,7 @@ jobs:
         run: |
           case "$MODE" in
             once)  python -m headline_bot.run --once ;;
+            apply) python -m headline_bot.run --apply-env CALLS ;;                           # a Claude session's answer
             check) python -m headline_bot.run --check ;;
             smoke) python -m headline_bot.run --check --smoke ;;
             bt-history) python -m headline_bot.backtest history --weekends 8 --budget-min 15 ;;  # GDELT files, no Claude cost
@@ -58,5 +73,5 @@ jobs:
       - name: Save state
         if: always()
         env:
-          SAVE_ONLY: ${{ startsWith(env.MODE, 'bt-') && 'backtest' || env.MODE != 'once' && 'checks' || '' }}
+          SAVE_ONLY: ${{ startsWith(env.MODE, 'bt-') && 'backtest' || (env.MODE != 'once' && env.MODE != 'apply') && 'checks' || '' }}
         run: bash headline_bot/ci/save_state.sh

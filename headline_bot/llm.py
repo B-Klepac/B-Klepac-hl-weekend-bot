@@ -173,6 +173,12 @@ class Interpreter:
         return out
 
 
+class SessionReader:
+    """Session mode: a scheduled Claude session (on the Claude plan, no API credit) reads the queued headlines instead of
+    the API. Bot runs only queue them; the session's answer comes back through `run.py --apply-env` (see session.py)."""
+    external = True
+
+
 class FakeInterpreter:
     """Keyword rules standing in for Claude in tests and dry runs. Not a strategy."""
 

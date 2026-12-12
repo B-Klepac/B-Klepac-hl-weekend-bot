@@ -5,19 +5,24 @@
     python -m headline_bot.run --status          # rewrite STATUS.md and print it
     python -m headline_bot.run --check           # fetch every feed, dry-run the pipeline with fake rules, write checks/
     python -m headline_bot.run --check --smoke   # ... and make one real Claude call (needs ANTHROPIC_API_KEY)
+    python -m headline_bot.run --apply-env CALLS # session mode: one pass, then apply the Claude session's answer in $CALLS
 
-Claude is used only when ANTHROPIC_API_KEY is set. Without it the bot still manages open positions but reads nothing.
+Who reads the headlines (environment variable HEADLINE_INTERPRETER):
+    api      Claude through the Anthropic API (needs ANTHROPIC_API_KEY with credit). Without a key nothing is read.
+    session  an hourly scheduled Claude session on the Claude plan reads the queue (see session.py); runs only queue.
 """
 from __future__ import annotations
 import argparse, copy, json, os, shutil, subprocess, sys, time
 from datetime import datetime, timedelta
 from .clock import Weekend, fmt, utcnow, weekend_for
 from .config import CONFIG
-from .llm import FakeInterpreter, Interpreter, api_key, market_block, user_message
+from .llm import FakeInterpreter, Interpreter, SessionReader, api_key, market_block, user_message
 from .news import SOURCES, Poller, fetch
 
 
 def interpreter():
+    if os.environ.get("HEADLINE_INTERPRETER", "api").strip().lower() == "session":
+        return SessionReader()
     if not api_key():
         return None
     return Interpreter(CONFIG)
@@ -140,8 +145,18 @@ if __name__ == "__main__":
     ap.add_argument("--check-dir", default=os.path.join(CONFIG["state_dir"], "checks"))
     ap.add_argument("--save-cmd", default=os.environ.get("HEADLINE_SAVE_CMD"))
     ap.add_argument("--save-every", type=float, default=10.0, help="minutes between state pushes in --loop")
+    ap.add_argument("--apply-env", metavar="VAR", help="session mode: environment variable holding the session's answer (JSON)")
     a = ap.parse_args()
-    if a.check:
+    if a.apply_env:
+        from .trader import Trader
+        try:
+            payload = json.loads(os.environ.get(a.apply_env) or "{}")
+        except json.JSONDecodeError as e:
+            sys.exit(f"--apply-env {a.apply_env}: not JSON ({e})")
+        bot = Trader(CONFIG, interpreter())
+        bot.tick()                      # stops and exits first, and queue anything new
+        bot.apply_external(payload)
+    elif a.check:
         check(a.check_dir, a.smoke)
     elif a.loop:
         loop(a.loop, a.every, a.save_cmd, a.save_every)
