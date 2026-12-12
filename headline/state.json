@@ -8167,200 +8167,200 @@
    "last_error": "HTTPError: 429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
   },
   "Cointelegraph": {
-   "last": 1797117688.0738235,
+   "last": 1797117960.8356917,
    "etag": null,
-   "modified": "Sat, 12 Dec 2026 23:17:31 GMT",
+   "modified": "Sat, 12 Dec 2026 23:21:07 GMT",
    "errors": 0,
-   "ok": 42
+   "ok": 43
   },
   "The Block": {
-   "last": 1797117688.0805316,
+   "last": 1797117960.81783,
    "etag": "W/\"1e0e8ebe3e609394e78a5cdaf03ab279\"",
    "modified": "Sat, 12 Dec 2026 21:12:07 GMT",
    "errors": 0,
-   "ok": 42
+   "ok": 43
   },
   "Decrypt": {
-   "last": 1797117688.071412,
+   "last": 1797117960.8045819,
    "etag": null,
-   "modified": "Sat, 12 Dec 2026 23:19:32 GMT",
+   "modified": "Sat, 12 Dec 2026 23:21:27 GMT",
    "errors": 0,
-   "ok": 42
+   "ok": 43
   },
   "CryptoSlate": {
-   "last": 1797117688.1489472,
+   "last": 1797117960.8586643,
    "etag": null,
    "modified": "Sat, 12 Dec 2026 23:10:21 GMT",
    "errors": 0,
-   "ok": 42
+   "ok": 43
   },
   "Bitcoin Magazine": {
-   "last": 1797117688.3144753,
+   "last": 1797117960.9962888,
    "etag": "\"5f40430e2a8ad5f24bcd5aca3fdea4fa\"",
    "modified": "Sat, 12 Dec 2026 15:00:16 GMT",
    "errors": 0,
-   "ok": 42
+   "ok": 43
   },
   "Bloomberg Markets": {
-   "last": 1797117688.3294196,
-   "etag": "W/\"43f4-iDFsG3K45MaPK/1JC9W9rTLscw8\"",
+   "last": 1797117961.1397717,
+   "etag": "W/\"43f4-jSmQgqHmxTZBM+dSClp6ngPXFQA\"",
    "modified": null,
    "errors": 0,
-   "ok": 42
+   "ok": 43
   },
   "Bloomberg Politics": {
-   "last": 1797117688.3597126,
-   "etag": "W/\"3dac-ME4UBzSiAJagULkLzxQh//3EFjQ\"",
+   "last": 1797117961.1508803,
+   "etag": "W/\"3dac-YdNc7aRhEEbjnYJwgZzfz5AD4ms\"",
    "modified": null,
    "errors": 0,
-   "ok": 42
+   "ok": 43
   },
   "Bloomberg Technology": {
-   "last": 1797117688.3425717,
-   "etag": "W/\"25d7-RQ5o95m3kZeoQpFvgMQHpWcOaF8\"",
+   "last": 1797117961.2604756,
+   "etag": "W/\"233d-83NlDLClrW/Ni6J8EoLGEvpQSCs\"",
    "modified": null,
    "errors": 0,
-   "ok": 42
+   "ok": 43
   },
   "Bloomberg Economics": {
-   "last": 1797117688.3532648,
-   "etag": "W/\"1443-U9yvmBhQoJCOuE5n/RJ3xQzVMX8\"",
+   "last": 1797117961.1599672,
+   "etag": "W/\"1443-6mbZeLiD9v8gNRW+/QU8LZomAm8\"",
    "modified": null,
    "errors": 0,
-   "ok": 42
+   "ok": 43
   },
   "CNBC Top News": {
-   "last": 1797117688.2854881,
+   "last": 1797117961.1206954,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 42
+   "ok": 43
   },
   "CNBC Business": {
-   "last": 1797117688.3027382,
+   "last": 1797117961.1754968,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 42
+   "ok": 43
   },
   "CNBC Economy": {
-   "last": 1797117688.2676535,
+   "last": 1797117961.245658,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 42
+   "ok": 43
   },
   "CNBC Finance": {
-   "last": 1797117688.4824712,
+   "last": 1797117961.2689745,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 42
+   "ok": 43
   },
   "CNBC Technology": {
-   "last": 1797117688.5763466,
+   "last": 1797117961.3898988,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 42
+   "ok": 43
   },
   "MarketWatch Top": {
-   "last": 1797117688.3956008,
-   "etag": "W/\"1f85-Q7CDQcPkGy9g471+RIBb1zdbDNM\"",
+   "last": 1797117961.219476,
+   "etag": "W/\"1f85-GD0gUxyvSE9s8VydQkZe6fS5VFs\"",
    "modified": null,
    "errors": 0,
-   "ok": 42
+   "ok": 43
   },
   "MarketWatch Bulletins": {
-   "last": 1797117688.4272807,
-   "etag": "W/\"1275-K9ZZZFFlrvtqpyd6yFhhoI2mKMw\"",
+   "last": 1797117961.2391675,
+   "etag": "W/\"1275-pLIG/fJzSAsgEGMac30AgqwIQxg\"",
    "modified": null,
    "errors": 0,
-   "ok": 42
+   "ok": 43
   },
   "WSJ Markets": {
-   "last": 1797117688.4054797,
-   "etag": "W/\"9e18-Y1Ud7GmUf8SILhDjQkVfqddUKDg\"",
+   "last": 1797117961.2085073,
+   "etag": "W/\"9e18-weHOMO3l4eSfYt1+DgVAWeLkBpY\"",
    "modified": null,
    "errors": 0,
-   "ok": 42
+   "ok": 43
   },
   "WSJ World": {
-   "last": 1797117688.4215813,
-   "etag": "W/\"c704-+SJ/gdQJvdwpfIQPR14zHGa3QVs\"",
+   "last": 1797117961.3195994,
+   "etag": "W/\"c704-oUYqPYk21MGGBBjzWJ6l+qxvDkA\"",
    "modified": null,
    "errors": 0,
-   "ok": 42
+   "ok": 43
   },
   "WSJ Business": {
-   "last": 1797117688.529947,
-   "etag": "W/\"e795-Loy/3i94lV6hUTO0PZHOWiKbyJQ\"",
+   "last": 1797117961.28511,
+   "etag": "W/\"e795-k6mPWi7Zf3EEwx18amraPKVg8p4\"",
    "modified": null,
    "errors": 0,
-   "ok": 42
+   "ok": 43
   },
   "WSJ Tech": {
-   "last": 1797117688.4996397,
-   "etag": "W/\"6d9b-oDhwkcyku2mA6znmoworEylaQjk\"",
+   "last": 1797117961.335738,
+   "etag": "W/\"6d9b-TwLse5wvxOHTDUaPuJhdMQXJejk\"",
    "modified": null,
    "errors": 0,
-   "ok": 42
+   "ok": 43
   },
   "FT Home": {
-   "last": 1797117688.8892722,
-   "etag": "W/\"1bca-YUuBR8EVUbh1+mtRwtNFLfWYpN4\"",
+   "last": 1797117962.1979725,
+   "etag": "W/\"1bca-wPbavH/Ptfd5f6ZdyDjTZRq9Oyc\"",
    "modified": null,
    "errors": 0,
-   "ok": 42
+   "ok": 43
   },
   "Seeking Alpha Market Currents": {
-   "last": 1797117688.5596576,
+   "last": 1797117961.4108424,
    "etag": "W/\"b81750da9e8befaca03f551420110221\"",
    "modified": null,
    "errors": 0,
-   "ok": 42
+   "ok": 43
   },
   "Investing.com Stocks": {
-   "last": 1797117688.611259,
+   "last": 1797117961.482618,
    "etag": "W/\"1312-66277fb52912f\"",
    "modified": "Sat, 12 Dec 2026 23:15:17 GMT",
    "errors": 0,
-   "ok": 42
+   "ok": 43
   },
   "Investing.com Commodities": {
-   "last": 1797117688.6831686,
+   "last": 1797117961.506854,
    "etag": "W/\"12b9-66277fb526a1e\"",
    "modified": "Sat, 12 Dec 2026 23:15:17 GMT",
    "errors": 0,
-   "ok": 42
+   "ok": 43
   },
   "NYT Business": {
-   "last": 1797117688.6869693,
+   "last": 1797117961.456772,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 42
+   "ok": 43
   },
   "NYT World": {
-   "last": 1797117688.624973,
+   "last": 1797117961.4148855,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 42
+   "ok": 43
   },
   "BBC Business": {
-   "last": 1797117688.7456563,
+   "last": 1797117961.576301,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 42
+   "ok": 43
   },
   "BBC World": {
-   "last": 1797117688.7512107,
+   "last": 1797117961.569202,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 42
+   "ok": 43
   },
   "Guardian Business": {
    "last": 1797117688.0196261,
@@ -8368,39 +8368,39 @@
    "last_error": "HTTPError: 403 Client Error: Forbidden for url: https://www.theguardian.com/business/rss"
   },
   "Al Jazeera": {
-   "last": 1797117688.8751867,
+   "last": 1797117961.5976782,
    "etag": "W/\"1a1b49b78ffd780e8732c98dd5fdb503\"",
    "modified": "Sat, 12 Dec 2026 23:06:58 GMT",
    "errors": 0,
-   "ok": 42
+   "ok": 43
   },
   "Politico": {
-   "last": 1797117688.8040748,
+   "last": 1797117961.6229153,
    "etag": null,
-   "modified": "Sat, 12 Dec 2026 23:20:57 GMT",
+   "modified": "Sat, 12 Dec 2026 23:25:57 GMT",
    "errors": 0,
-   "ok": 42
+   "ok": 43
   },
   "Federal Reserve": {
-   "last": 1797117688.7986307,
+   "last": 1797117961.5640247,
    "etag": "W/\"9ee4cab48889dd1:0\"",
    "modified": "Fri, 11 Dec 2026 16:00:13 GMT",
    "errors": 0,
-   "ok": 42
+   "ok": 43
   },
   "White House": {
-   "last": 1797117688.8983586,
+   "last": 1797117961.6068382,
    "etag": "W/\"b2556452fc2b23c3bd32a43e5a21956f\"",
    "modified": "Sat, 12 Dec 2026 22:49:34 GMT",
    "errors": 0,
-   "ok": 42
+   "ok": 43
   },
   "Trump Truth Social (mirror)": {
-   "last": 1797117688.9517252,
+   "last": 1797117961.7097287,
    "etag": "W/\"3719f-66274ceacc85d\"",
    "modified": "Sat, 12 Dec 2026 19:28:03 GMT",
    "errors": 0,
-   "ok": 42
+   "ok": 43
   },
   "Reuters via Google": {
    "last": 1797117689.3728957,

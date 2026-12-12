@@ -1,6 +1,6 @@
 # Headline bot status
 
-Updated 2026-12-12 23:21Z (Sat 18:21 NY) = Sun 13 Dec 10:21 Sydney. Paper trading only: no keys, no real orders.
+Updated 2026-12-12 23:26Z (Sat 18:26 NY) = Sun 13 Dec 10:26 Sydney. Paper trading only: no keys, no real orders.
 
 Window for weekend of Fri 2026-12-11: reading headlines and opening trades 2026-12-11 21:00Z (Fri 16:00 NY) to 2026-12-13 23:00Z (Sun 18:00 NY) (Sat 12 Dec 08:00 Sydney to Mon 14 Dec 10:00 Sydney). Crypto closed by 2026-12-13 23:00Z (Sun 18:00 NY); stock/index/commodity trades held to 2026-12-14 15:00Z (Mon 10:00 NY). Now: **entry**.
 
@@ -12,7 +12,7 @@ This weekend: 2508 new headlines queued, 106 waiting to be read, 14 readings, 85
 
 | market | side | notional | entry | now | unrealized | stop | exit by | headline |
 |---|---|---|---|---|---|---|---|---|
-| xyz:BRENTOIL | LONG | $300 | 83.0241 | 83.0215 | $-0.01 | 80.5334 | 2026-12-14T15:00Z | Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says |
+| xyz:BRENTOIL | LONG | $300 | 83.0241 | 83.0315 | $+0.03 | 80.5334 | 2026-12-14T15:00Z | Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says |
 
 ## Claude's latest calls
 
