@@ -143,7 +143,7 @@ def test_prompt_pieces():
     assert "[1] published Sat 10:00 NY" in msg and "New headlines to assess:" in msg
 
 
-def test_interpreter_request_shape():
+def test_interpreter_request_shape(monkeypatch):
     """Runs the real SDK against a local fake API server and checks what would be sent to Anthropic."""
     seen = {}
     reply = {"id": "msg_1", "type": "message", "role": "assistant", "model": "claude-opus-5-5", "stop_reason": "end_turn",
@@ -170,14 +170,16 @@ def test_interpreter_request_shape():
     srv = HTTPServer(("127.0.0.1", 0), H)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     try:
-        import anthropic
+        monkeypatch.setenv("ANTHROPIC_API_KEY", ' "test-key"\n')  # pasted with quotes and a line break: still works
+        monkeypatch.setenv("ANTHROPIC_BASE_URL", f"http://127.0.0.1:{srv.server_port}")
         it = Interpreter(CONFIG)
-        it.client = anthropic.Anthropic(api_key="test", base_url=f"http://127.0.0.1:{srv.server_port}", max_retries=0)
         res = it.assess("Markets you may name: BTC", "New headlines to assess:\n[1] x | y | z")
     finally:
         srv.shutdown()
     b = seen["body"]
     assert seen["path"].startswith("/v1/messages")
+    hdr = {k.lower(): v for k, v in seen["headers"].items()}
+    assert hdr.get("x-api-key", hdr.get("authorization", "").removeprefix("Bearer ")) == "test-key"
     assert b["model"] == "claude-opus-5-5"
     assert b["output_config"]["effort"] == "medium" and b["output_config"]["format"]["type"] == "json_schema"
     assert b["system"][1]["cache_control"] == {"type": "ephemeral", "ttl": "1h"}

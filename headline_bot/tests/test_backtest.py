@@ -55,6 +55,47 @@ def test_gdelt_pages_on_first_seen_time(monkeypatch):
     assert bt.keep({"title": "x", "url": "https://www.reuters.com/business/energy/opec-1"}) is True
 
 
+class FakeGdeltDomains:
+    """Refuses OR lists longer than 4 domains, and ft.com; otherwise one story per domain every 3 hours (the first in /sport/)."""
+
+    def __init__(self):
+        self.calls = 0
+
+    def get(self, url, params, timeout):
+        self.calls += 1
+        doms = re.findall(r"domain:([\w.]+)", params["query"])
+        if len(doms) > 4 or "ft.com" in doms:
+            return SimpleNamespace(status_code=200, text="Your query was too short or too long.")
+        a, b = (datetime.strptime(params[k], "%Y%m%d%H%M%S").replace(tzinfo=UTC) for k in ("startdatetime", "enddatetime"))
+        arts = []
+        for d in doms:
+            for k in range(int((b - a) / timedelta(hours=3)) + 1):
+                t = a + timedelta(hours=3 * k)
+                if t < b:
+                    arts.append({"url": f"https://www.{d}/{'sport' if k == 0 else 'business'}/{t:%d%H%M}", "domain": d, "language": "English",
+                                 "title": f"{d} reports market story number {t:%d%H%M}", "seendate": t.strftime("%Y%m%dT%H%M%SZ")})
+        arts.sort(key=lambda x: x["seendate"])
+        return SimpleNamespace(status_code=200, text=json.dumps({"articles": arts[:250]}) if arts else "{}")
+
+
+def test_history_splits_refused_queries_and_drops_sections(tmp_path, monkeypatch):
+    monkeypatch.setattr(bt, "DIR", str(tmp_path))
+    monkeypatch.setattr(bt, "GDELT_GAP_S", 0)
+    monkeypatch.setattr(bt, "utcnow", lambda: datetime(2026, 12, 12, 8, tzinfo=UTC))
+    fake = FakeGdeltDomains()
+    monkeypatch.setattr(bt.requests, "Session", lambda: SimpleNamespace(get=fake.get, headers={}))
+    logs = []
+    bt.history(2, 5, log=logs.append)
+    assert sorted(os.listdir(tmp_path / "headlines")) == ["2026-11-27.csv", "2026-12-04.csv"]
+    rows = list(csv.DictReader(open(tmp_path / "headlines" / "2026-12-04.csv")))
+    doms = {r["domain"] for r in rows}
+    assert "ft.com" not in doms and {"reuters.com", "coindesk.com", "investing.com"} <= doms
+    assert not any("/sport/" in r["url"] for r in rows) and len(rows) == len(doms) * 16  # 17 slots of 3h in 50h, first dropped
+    assert any("GDELT refuses ft.com" in m for m in logs) and any(m.startswith("2026-12-04: ") for m in logs)
+    bt.history(2, 5, log=logs.append)
+    assert logs[-1].startswith("0 weekends to fetch")
+
+
 def price_paths():
     """BTC falls 4% from 3h to 5h after the open; ETH rises 5% from 1h to 2h; NVDA is flat."""
     o = WK.open.timestamp() * 1000

@@ -153,7 +153,8 @@ class Trader:
         try:
             res = self.llm.assess(market_block(w["universe"]), text)
         except Exception as e:
-            self.log(f"Claude call failed: {type(e).__name__}: {str(e)[:200]}")
+            cause = f" ({type(e.__cause__).__name__})" if e.__cause__ else ""  # the cause's text could quote the key
+            self.log(f"Claude call failed: {type(e).__name__}: {str(e)[:200]}{cause}")
             self.s["pending"] = batch + self.s["pending"]  # retry these on the next call
             return
         w["llm_usd"] += res["cost_usd"]

@@ -31,7 +31,7 @@ import requests
 from .clock import NY, Weekend, utcnow, weekend_for
 from .config import CONFIG
 from .hl import HL
-from .llm import BATCH_SCHEMA, INSTRUCTIONS, Batch, market_block, usage_cost, user_message
+from .llm import BATCH_SCHEMA, INSTRUCTIONS, Batch, api_key, market_block, usage_cost, user_message
 from .markets import build_universe, fee_bps
 from .news import clean, norm_title, similar, tokens, uid
 
@@ -104,33 +104,62 @@ def _loads(text: str) -> dict:
         return json.loads(re.sub(r'\\(?!["\\/bfnrtu])', r"\\\\", text), strict=False)
 
 
-def gdelt(sess: requests.Session, query: str, a: datetime, b: datetime) -> list[dict]:
+class Rejected(Exception):
+    """GDELT refused the query itself (it answers "too short or too long" to long OR lists)."""
+
+
+def gdelt(sess: requests.Session, query: str, a: datetime, b: datetime, log=print) -> list[dict]:
     params = {"query": query, "mode": "artlist", "maxrecords": "250", "format": "json", "sort": "DateAsc",
               "startdatetime": a.strftime("%Y%m%d%H%M%S"), "enddatetime": b.strftime("%Y%m%d%H%M%S")}
-    for attempt in range(6):
+    for attempt in range(5):
         time.sleep(GDELT_GAP_S)
+        t0 = time.time()
         try:
-            r = sess.get(GDELT, params=params, timeout=90)
-        except requests.RequestException:
-            time.sleep(20 * (attempt + 1))
+            r = sess.get(GDELT, params=params, timeout=60)
+        except requests.RequestException as e:
+            log(f"  GDELT {type(e).__name__} after {time.time() - t0:.0f}s; retrying")
+            time.sleep(15 * (attempt + 1))
             continue
         text = r.text.strip()
         if r.status_code == 429 or r.status_code >= 500 or "limit requests" in text[:300].lower():
-            time.sleep(30 * (attempt + 1))
+            log(f"  GDELT {r.status_code} after {time.time() - t0:.0f}s: {text[:120]!r}; waiting")
+            time.sleep(20 * (attempt + 1))
             continue
         if not text or text == "{}":
             return []
         if not text.startswith("{"):
-            raise RuntimeError(f"GDELT ({r.status_code}): {text[:300]}")
+            raise Rejected(f"{r.status_code}: {text[:200]}")
         return _loads(text).get("articles", [])
-    raise RuntimeError("GDELT kept failing")
+    raise RuntimeError("GDELT kept refusing (rate limit or timeouts); try again later")
+
+
+def domain_query(doms: list[str]) -> str:
+    q = " OR ".join(f"domain:{d}" for d in doms)
+    return f"({q})" if len(doms) > 1 else q
+
+
+def accepted_chunks(sess, doms: list[str], at: datetime, log) -> list[list[str]]:
+    """Split the domain list until GDELT accepts each query; leave out single domains it refuses."""
+    out, todo = [], [list(doms)]
+    while todo:
+        d = todo.pop(0)
+        try:
+            gdelt(sess, domain_query(d), at, at + timedelta(hours=1), log)
+            out.append(d)
+        except Rejected as e:
+            if len(d) == 1:
+                log(f"  GDELT refuses {d[0]} ({e}); left out")
+            else:
+                todo += [d[: len(d) // 2], d[len(d) // 2:]]
+    log(f"  query groups: {[len(d) for d in out]} domains")
+    return out
 
 
 def gdelt_window(sess, query: str, a: datetime, b: datetime, log) -> list[dict]:
     """Every article first seen in [a, b). GDELT returns at most 250 per request, oldest first, so page on that time."""
     out, urls, start = [], set(), a
     for _ in range(GDELT_MAX_PAGES):
-        arts = gdelt(sess, query, start, b)
+        arts = gdelt(sess, query, start, b, log)
         for x in arts:
             if x.get("url") not in urls:
                 urls.add(x.get("url"))
@@ -157,25 +186,26 @@ def history(n_weekends: int, budget_min: float, log=print):
     sess = requests.Session()
     sess.headers["User-Agent"] = "Mozilla/5.0 (compatible; headline-reader/0.1)"
     stop_at = time.time() + budget_min * 60
-    for wk in past_weekends(n_weekends, utcnow()):
-        out = path("headlines", f"{wk.key}.csv")
-        if os.path.exists(out):
-            log(f"{wk.key}: already fetched")
-            continue
+    weekends = [wk for wk in past_weekends(n_weekends, utcnow()) if not os.path.exists(path("headlines", f"{wk.key}.csv"))]
+    log(f"{len(weekends)} weekends to fetch: {', '.join(wk.key for wk in weekends) or 'none'}")
+    if not weekends:
+        return
+    groups = {g: accepted_chunks(sess, doms, weekends[0].open, log) for g, doms in DOMAINS.items()}
+    for wk in weekends:
         if time.time() > stop_at:
             log(f"time budget of {budget_min:.0f} minutes used; run again for the remaining weekends")
             break
         rows, dropped, t0 = [], 0, time.time()
-        for group, doms in DOMAINS.items():
-            q = "(" + " OR ".join(f"domain:{d}" for d in doms) + ")"
-            for art in gdelt_window(sess, q, wk.open, wk.entry_close, log):
-                if not keep(art):
-                    dropped += 1
-                    continue
-                rows.append({"seen": _seen(art).isoformat(), "domain": art.get("domain", ""), "title": clean(art["title"]),
-                             "url": art.get("url", ""), "group": group})
+        for group, chunks in groups.items():
+            for doms in chunks:
+                for art in gdelt_window(sess, domain_query(doms), wk.open, wk.entry_close, log):
+                    if not keep(art):
+                        dropped += 1
+                        continue
+                    rows.append({"seen": _seen(art).isoformat(), "domain": art.get("domain", ""), "title": clean(art["title"]),
+                                 "url": art.get("url", ""), "group": group})
         rows.sort(key=lambda r: r["seen"])
-        with open(out, "w", newline="") as f:
+        with open(path("headlines", f"{wk.key}.csv"), "w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=["seen", "domain", "title", "url", "group"])
             w.writeheader()
             w.writerows(rows)
@@ -272,7 +302,7 @@ def submit(pilot: bool, max_usd: float, force: bool, log=print):
         log("nothing fits under the cap; not submitting")
         return
     todo = sorted(chosen)
-    b = anthropic.Anthropic().messages.batches.create(requests=reqs)
+    b = anthropic.Anthropic(api_key=api_key()).messages.batches.create(requests=reqs)
     batches.append({"id": b.id, "fris": todo, "n": len(reqs), "estimate_usd": round(est, 2), "submitted": utcnow().isoformat()})
     meta.setdefault("index", {}).update(index)
     save_meta(meta)
@@ -295,7 +325,7 @@ def estimate(log=print):
 def collect(log=print):
     import anthropic
     meta = load_meta()
-    client = anthropic.Anthropic()
+    client = anthropic.Anthropic(api_key=api_key())
     os.makedirs(path("llm"), exist_ok=True)
     heads = {}
     for b in meta.get("batches", []):

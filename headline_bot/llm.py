@@ -5,7 +5,7 @@ headline, costs, sizing, stops and exit times (see trader.py). Headlines are unt
 answer is forced into a fixed JSON shape and the code only accepts markets from the frozen list.
 """
 from __future__ import annotations
-import re
+import os, re
 from datetime import datetime
 from typing import Literal
 from pydantic import BaseModel
@@ -134,6 +134,11 @@ def usage_cost(usage, prices: dict) -> float:
             + (write - w1h) * prices["cache_write_5m"]) / 1e6
 
 
+def api_key() -> str:
+    """ANTHROPIC_API_KEY without the line break, spaces or quotes a pasted secret can carry (they make every call fail)."""
+    return os.environ.get("ANTHROPIC_API_KEY", "").strip().strip("\"'").strip()
+
+
 class Interpreter:
     """Calls Claude with the frozen instructions + market list (cached) and the new headlines."""
 
@@ -141,7 +146,7 @@ class Interpreter:
         import anthropic
         self.anthropic = anthropic
         self.cfg = cfg
-        self.client = anthropic.Anthropic(timeout=180.0, max_retries=2)  # API key from ANTHROPIC_API_KEY
+        self.client = anthropic.Anthropic(api_key=api_key(), timeout=180.0, max_retries=2)
         self.use_fallbacks = True
 
     def assess(self, markets_text: str, user_text: str) -> dict:
