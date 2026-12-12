@@ -455,7 +455,7 @@
   ],
   "llm_usd": 0.0,
   "llm_calls": 0,
-  "headlines": 324,
+  "headlines": 373,
   "started": "2026-12-12T08:25:34.379957+00:00"
  },
  "weekend_pnl": {},
@@ -1694,451 +1694,62 @@
   "c58cbdc69ea0492c": "2026-12-12T09:03:40.960704+00:00",
   "dda22a8ebf607953": "2026-12-12T09:03:40.960704+00:00",
   "d6af4617e98d4b3b": "2026-12-12T09:03:40.960704+00:00",
-  "ba54e0163926a295": "2026-12-12T09:03:40.960704+00:00"
+  "ba54e0163926a295": "2026-12-12T09:03:40.960704+00:00",
+  "9adeb7492aea8999": "2026-12-12T09:17:41.993250+00:00",
+  "c51a587b3e52d4ec": "2026-12-12T09:17:41.993250+00:00",
+  "e987b40081f76120": "2026-12-12T09:17:41.993250+00:00",
+  "2ec398519e7c6a4a": "2026-12-12T09:17:41.993250+00:00",
+  "d37f0aba8110d144": "2026-12-12T09:17:41.993250+00:00",
+  "5df821cd63aeea67": "2026-12-12T09:17:41.993250+00:00",
+  "f469d2b62f0592ec": "2026-12-12T09:17:41.993250+00:00",
+  "d6ef7376e2c4718c": "2026-12-12T09:17:41.993250+00:00",
+  "c7aa2e36e8210af5": "2026-12-12T09:17:41.993250+00:00",
+  "18a30cd21cf81a5d": "2026-12-12T09:17:41.993250+00:00",
+  "28f82271f0c2cb59": "2026-12-12T09:17:41.993250+00:00",
+  "83dd5ae7a3156fa4": "2026-12-12T09:17:41.993250+00:00",
+  "02ee8a3df0d0345e": "2026-12-12T09:17:41.993250+00:00",
+  "7f852e8ef8354f01": "2026-12-12T09:17:41.993250+00:00",
+  "0f83b873cf11c086": "2026-12-12T09:17:41.993250+00:00",
+  "c6059acef68b8841": "2026-12-12T09:17:41.993250+00:00",
+  "024317d247b9af2d": "2026-12-12T09:17:41.993250+00:00",
+  "0efcdb644b3dcad4": "2026-12-12T09:17:41.993250+00:00",
+  "00a2758f7a406daf": "2026-12-12T09:17:41.993250+00:00",
+  "742efe3b6ad82614": "2026-12-12T09:17:41.993250+00:00",
+  "2d97befddb7ba203": "2026-12-12T09:17:41.993250+00:00",
+  "eda595e4f8e10011": "2026-12-12T09:17:41.993250+00:00",
+  "8bb8328ed20877f8": "2026-12-12T09:17:41.993250+00:00",
+  "e25e2e3f70de48c4": "2026-12-12T09:17:41.993250+00:00",
+  "8003a4bddc5c191f": "2026-12-12T09:17:41.993250+00:00",
+  "0a4832ae40ea234f": "2026-12-12T09:17:41.993250+00:00",
+  "abb08e8be3b2b17d": "2026-12-12T09:17:41.993250+00:00",
+  "bd9e55b9fa79ea45": "2026-12-12T09:17:41.993250+00:00",
+  "f77b2171f190a4af": "2026-12-12T09:17:41.993250+00:00",
+  "de573dece966de76": "2026-12-12T09:17:41.993250+00:00",
+  "759fe29cde2acc31": "2026-12-12T09:17:41.993250+00:00",
+  "e2cfce0ea1a4662e": "2026-12-12T09:17:41.993250+00:00",
+  "f9d8acd68a82b997": "2026-12-12T09:17:41.993250+00:00",
+  "d8d1b65c186511cb": "2026-12-12T09:17:41.993250+00:00",
+  "f2577697b4ec2baa": "2026-12-12T09:17:41.993250+00:00",
+  "c1df0da0eb2bf900": "2026-12-12T09:17:41.993250+00:00",
+  "47e473a3c6df70f8": "2026-12-12T09:17:41.993250+00:00",
+  "5eac330d36e1b349": "2026-12-12T09:17:41.993250+00:00",
+  "08b7875bad12f12f": "2026-12-12T09:17:41.993250+00:00",
+  "63f0ee45a612fedf": "2026-12-12T09:17:41.993250+00:00",
+  "d7eb65dd43db566e": "2026-12-12T09:17:41.993250+00:00",
+  "01110133aa0d7fdb": "2026-12-12T09:17:41.993250+00:00",
+  "31e5c9a52724ead2": "2026-12-12T09:17:41.993250+00:00",
+  "4482a5af64f1ef3c": "2026-12-12T09:17:41.993250+00:00",
+  "607ff91e69e21a36": "2026-12-12T09:17:41.993250+00:00",
+  "1cb86cb6fa6e4e31": "2026-12-12T09:17:41.993250+00:00",
+  "1df6ab3a13ac225d": "2026-12-12T09:17:41.993250+00:00",
+  "556380fc873ea145": "2026-12-12T09:17:41.993250+00:00",
+  "19dd3481a32aa2c0": "2026-12-12T09:17:41.993250+00:00",
+  "994da2494e410429": "2026-12-12T09:17:41.993250+00:00",
+  "b05346e7c441e1d1": "2026-12-12T09:17:41.993250+00:00",
+  "896234037c009d69": "2026-12-12T09:17:41.993250+00:00"
  },
  "recent": [],
  "pending": [
-  {
-   "uid": "437ac3b374d2e3a1",
-   "title": "IRGC calls US humanitarian proposal an \u2018insult\u2019 amid Iran medicine shortages",
-   "source": "Free Press Kashmir (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOTUZkWTBKYWVrT0g4a2RCZ2plVHktVjU5UWRRdDU4UTNHdmV0MjMzdnF4ZzBYZTBZbFQ4MG55MnBjb0Y3RXEwUFdhNjFJaXM2RzNiT0E2aTlmTVNoWDJEQzd2TDc2TTRaa2NfT1QtZjhkWkRHR1JPWm1VTFdyVnY1c3paTzNhSXVvTXVRbTRjTmxNS1E4U0J4V2dPSjhDaXB3Njg4eEhicVl6UVE2YVZzeTdrcEdTUmvSAbwBQVVfeXFMUG1MUUVkT25ZNDJneEw4blJTaU5vWjM1QlVyYWk2VzIwbnlfYVF5YW9PQ1c5c25DUTdxUGFlUldtSXJUWlJpVDBlV296dkJlUjh5YVg0NjRPekwzaG9weno2WTNpUV9manpwS0hPNnhGbldCVE4xVFhWN1ZWSGMtcHg5U05TcTlIT0k5VS1TWE5ZZ0RMdzJxVVZITDZjakFvZDczZDA2T0VabVB0SXhBaWo1WDRnbVZPbEk1Tl8?oc=5",
-   "published": "2026-12-12T07:27:45+00:00",
-   "summary": "IRGC calls US humanitarian proposal an \u2018insult\u2019 amid Iran medicine shortages Free Press Kashmir",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "357762f42a5142a8",
-   "title": "FG targets first gas delivery from AKK pipeline before year-end \u2013 Ekpo",
-   "source": "Realnews Magazine (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNMExBMzJVRzF0NGtPUTBHODg1WHVGenNZVnNsNGhva0dPQWo4NHpRMmppLUZTd1VRUFBHY0doYkU3bUlQVWNyZzFyUGVVckFwZzdtVjNUZi1aSmRMXzFPNE9rWUN1aS1FN3ViZWhBVHZWZWNFUFYxTFU1WTFaTGRCcTdlUkw4TUl5TEktdzZTM1FmZFZYSC1BcTZpVWFqNE0?oc=5",
-   "published": "2026-12-12T07:12:02+00:00",
-   "summary": "FG targets first gas delivery from AKK pipeline before year-end \u2013 Ekpo Realnews Magazine",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "90bd4e09b106fa65",
-   "title": "Pakistan\u2019s Refinery Margins Fall 28pc to $11.8 per Barrel in November",
-   "source": "Energy Update (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNTDVEOFA1azBOQXZlSjU4YVoxUW9oeFljWVRJb3BfVUFuRjgxYWc2eVp0WXA5T0theEVSd2swNWlXdUVpeWZmTmxkRzFGVUJIQ3NSeFdsYWNJbDZpWUFCQVR1VU5ZOTdsYXRFYl9kTlBDM3lXcFh6QnJXM3N1c2x5NU1sS2dNMWFkTHAzYTNxSWkzTzNIeUwybnZ5YmZ2OFRtU2c?oc=5",
-   "published": "2026-12-12T08:19:20+00:00",
-   "summary": "Pakistan\u2019s Refinery Margins Fall 28pc to $11.8 per Barrel in November Energy Update",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "88e46308fa0f37a1",
-   "title": "Federal Govt Targets Gas Delivery From AKK Pipeline Before Year-end, Eyes $30bn Investments",
-   "source": "LEADERSHIP Newspapers (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNcjFUYnRpTm5zNnpiUUZPT3dDN0NGRXNxZVFxdVNoLW9nS0ttNFg0ekxEMTNkcUhBbEUxNVItUG1oUmpVNk5NcnJIUE5YRHpodFdHeVVCYUN2N19sbDAxN2oyMGdVQzVEbGtkMUNuYVp5ZGJIUXZpYXp2aVdYTnlPUGdDVFc2RnJOTFI0SGthQXc4UUJ3aGFMYmIxNkRSdjhQOXJTRE1ZeHZNbHUzRzM5cEJn?oc=5",
-   "published": "2026-12-12T07:05:32+00:00",
-   "summary": "Federal Govt Targets Gas Delivery From AKK Pipeline Before Year-end, Eyes $30bn Investments LEADERSHIP Newspapers",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "0b78178a948eb277",
-   "title": "Over P4/liter diesel, P0.10/liter gasoline rollback expected next week",
-   "source": "GMA Network (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNdnlkaXlKRlB3bjBwUzZBY0RwNVpfTkl2bzFhVUhUcUJvRlRFa3lZT2ZhaEhucUNtRDgyOUZpdno1dnZWbHBKTU0wRUFDQ1FjYWtUQVVIcktjQk1nN2RINDZ0WU4tVEZoYnNZbXFfU1N1eWl0ekFuX2VmZ3Q0NU5jUGpCXzlnVk9XdjVjaEZqc2t2dUtiWTh2SGtXZ2k1ei10eHh3aGRKZUkxdDNmYWw3cUc0TWhqWTBRdDNLMnFpbVMzQWZVcUNCeGZB0gHPAUFVX3lxTE9aWExkYzNxZjBsVWRZQ2FwSXA2ejRPVE9nVmVyOXFjXzdUZlNCTnpoTG9fcjhuSUlqZ3NMNnVXUVhSZG5uZVVlbVR1VGp4WEk0Z0FDbWZMZUZHRExNVWpnRllaUm9tYjVZbVZLdVI2TE1KRGpYWGJXeDJVWVk4QVBZaEJ3YW9YS1hReTI0S3Z3SnhYemI5aklZNDNhM2ZFZS1KU3hzNzhkWVBUS3FUX1FfMjBRQ2RCT0ZXRk8wU1lraTBhczZOWWtKOUhEX3JYZw?oc=5",
-   "published": "2026-12-12T07:44:55+00:00",
-   "summary": "Over P4/liter diesel, P0.10/liter gasoline rollback expected next week GMA Network",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "5149d466359a4bfd",
-   "title": "NYMEX: Precious Metals Prices Up - 11-12-26",
-   "source": "Armenpress (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1qUUFlZkRlRXh6MjdlZzRIRGY2VWtLUDRjQXhXNk9LQl9ibkl2ZVA1cGlKUlljbDl1WEtNMEZxWVpkYmxvazdMbHoyZGR2S0RpTEHSAVdBVV95cUxQYUpRRkw0aHpQc2hBNVd1X0VJenZINXozbHI5YTRaOVpqMFZENVZrbHBRZ2Zab0ctVzhDR016cXpSS0hHNE01d2xORmtBTjZ2bEJGZ0ZTOG8?oc=5",
-   "published": "2026-12-12T06:56:00+00:00",
-   "summary": "NYMEX: Precious Metals Prices Up - 11-12-26 Armenpress",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "e9a28e11b286edcc",
-   "title": "Refineries Warn of Rs45bn Losses as Govt's Petrol Pricing Formula Threatens $5bn Modernisation Plan",
-   "source": "Energy Update (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNTUlDck9ZREU3azA4bmwzcU9lRFFmYkFtMlEtbDdCRWJVN3lVeEZ6eGJlUDhLVENiUDIwWWpKTE5Ya0hCWmlTTDk4WklmMGVOS21IczJGdV9YOTUtZG9IMk0xd01fVHRmSFdBVGpZajhvZzV1VVJnQ3V3TUhyWHNrWS1tOVptdUVCY09FQjFhQm1UbzJWeWh5WTczWHZtaUhBZGJnRE9FaDFyOVA3ZG1xZEQ4aHVFbERIa1Z3YVBOV0FCQ1paR3JaV1FB?oc=5",
-   "published": "2026-12-12T08:22:36+00:00",
-   "summary": "Refineries Warn of Rs45bn Losses as Govt's Petrol Pricing Formula Threatens $5bn Modernisation Plan Energy Update",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "59e870655c32c7e6",
-   "title": "US stocks - 11-12-26",
-   "source": "Armenpress (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9yWUdudFZ2X1R5NGpZSm81d2dYeHlfUlBreHBmVHVVeXdfZXBtdHd0RG4yRnhUR2FQb0JOc2hUWEt4a1BnYzg0eVl0dGt2S3hxd3fSAVdBVV95cUxNMGVaWFZfWXpGc3pheldWRzhZdjFHVXRSSmdUa2NPbjFnS1QyUV8wbm9uQjY1UEFGdU5sM2Y2OE1rSy1tM3Zwa3hEQzFjZXRtMVJXZXlRLWM?oc=5",
-   "published": "2026-12-12T06:56:00+00:00",
-   "summary": "US stocks - 11-12-26 Armenpress",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "0d7f437bea8f58fb",
-   "title": "Russia plans to raise gas supplies to Uzbekistan to 11 bcm",
-   "source": "UzDaily.uz (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPY3hGTzIzbThmcjVHT3NpRGdoMjBvd1lJTndXeWJycUNWMmwxN2ZGTVYwTm5zSEtUWm11Qi0xNE9OTnJ4MzBLWHRSaklaZnFEMFZUUFJlbGNoOWM5d01vemJERjhzQzRfVUdmRk5KZ3dIcm1qRk40ckFiQXNha0pQYmhfLUFmUmFuaFRUdURR?oc=5",
-   "published": "2026-12-12T07:07:21+00:00",
-   "summary": "Russia plans to raise gas supplies to Uzbekistan to 11 bcm UzDaily.uz",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "337def2667e5cd83",
-   "title": "Iraq, Saudi Arabia, and UAE expand oil pipelines to bypass Strait of Hormuz",
-   "source": "IraqiNews (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQSVFUTURjaWNGcmV4TzQ5N2pVUVEtU0t3MlRQSG54ZnFLMU9KTm0wdW52NjhwRTJXbS0wNFEzMVZZZmYxZkNod3hWcVlKcjNmS2hVM18ySkVWZjc0UnQya0tnbHV4X2FfUXU4cVNLVlFPdUs1T3U4Yi1GaFBZMDJNVVVMMXZGWmxCSUh3Rm1qcFV0SzhYbnp1OE02QkFxNVUtNTlaY3V1Zk1mUmsxUVRjTFVuNk9jRkFk?oc=5",
-   "published": "2026-12-12T08:24:19+00:00",
-   "summary": "Iraq, Saudi Arabia, and UAE expand oil pipelines to bypass Strait of Hormuz IraqiNews",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "52b2e1c4f98d2224",
-   "title": "AKK Gas Pipeline to Begin Initial Delivery by 2026 as Nigeria Seeks $30B Investment for Sector Expansion",
-   "source": "Head Topics (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQTVY3UHZ4bWZnamhmc2t3bkNLVjM0anE5VUFfa0V5WlBSTERRNjBxRWlNSFM2ZG5YNXMwTnJjU3BKTV9tYVA0OUNJdnh3eWJrQmFKWkx2M2tMOU5OOWJIX0pkZmNrOVRIemtCSVI3RWxCWGhmWWFOVTJOLTlHVUpta0NnOHBNQ2FMWjdlYnJ0NXZBbHFKY3RIdQ?oc=5",
-   "published": "2026-12-12T07:13:00+00:00",
-   "summary": "AKK Gas Pipeline to Begin Initial Delivery by 2026 as Nigeria Seeks $30B Investment for Sector Expansion Head Topics",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "838ab3079b270980",
-   "title": "IRGC reports seizing US drones, two tankers explosion for violating Strait of Hormuz rules",
-   "source": "Pars Today (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOMzNyeWVFYkpDUXU2MXctcWpkOVplTjFWanBMZWM2X29QN3hDa2VvWUxFTzlhN3ZETXVTMC0wNGtGcE83ZW9kcWFqNDVBVTVUcHZaR09RTTI2RzRqNkU3eWNBbzhMV0ZfSGJrUEdkUmZwOTk3a3ZiRjFUcTQ3S3Ntbjh4eFhBQnJrTzNBQzlJN3BUTmZyVG00czdEWklBYW5wOGNzbTRYaHVkVG56N3NhYzlodDh3T3JPa2s2d3Y4UVJaeG5MVzhBOEhVQQ?oc=5",
-   "published": "2026-12-12T07:00:00+00:00",
-   "summary": "IRGC reports seizing US drones, two tankers explosion for violating Strait of Hormuz rules Pars Today",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "786b721821a100e7",
-   "title": "Global Oil Prices Decline Ahead Of EPRA Fuel Price Review",
-   "source": "The Kenya Times (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBTdUlfejIwTHVKZ1dHLTMtMmxmNldZMktzcm1QSEhTTE9jemJ0QkR5S2VwcWJGOEJ6blVxS1VxU3VVOWRFbTRhNG92WWI4UHVMbEF0V0xQSlNXV1BxV2gyZ3k0SVpKTjJYZWc?oc=5",
-   "published": "2026-12-12T07:05:26+00:00",
-   "summary": "Global Oil Prices Decline Ahead Of EPRA Fuel Price Review The Kenya Times",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "910f8b77322df067",
-   "title": "Sinkhole opens on Hayathnagar road after 9-km sewer pipeline deteriorates",
-   "source": "Telangana Today (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1RN2d0bFZ6amUzMkQ4NVZ6dHJlN3pkTDU5bVZ1ZkRKYmpGR2RPc2hGN1BxczFTZU1rR2VDN0VnNUNvOVhnZHhYNTAxRHhLZDlXNVB1YUtkaVU5VnZ1c3k2S0ZMY2hrUjFsSmtvQ3EzbUNkZDQ?oc=5",
-   "published": "2026-12-12T08:05:27+00:00",
-   "summary": "Sinkhole opens on Hayathnagar road after 9-km sewer pipeline deteriorates Telangana Today",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "08a54596f0c42cca",
-   "title": "Oil Prices Fall to August Lows on Iran Peace Hopes",
-   "source": "cwibc.co.id (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFB4bXFzSEJheS1RYTRtMjBIYVEzZUlzOU04WGsyMVJueHpqNExkcGFKVHlscDFWcmpSU29lSlRXQ19ITUdPMUNxTU9hYVBxbmJGcXI0SFYwWUNZZ0pmUDJLMDFhVEFndw?oc=5",
-   "published": "2026-12-12T08:09:07+00:00",
-   "summary": "Oil Prices Fall to August Lows on Iran Peace Hopes cwibc.co.id",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "5f751f903112276d",
-   "title": "Contaminated water reaches households at Alappuzha's Kommady Junction after pipeline burst",
-   "source": "Onmanorama (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOX3E5MmMtTmlEdXV4V3plbjlrQ3I5ZGFkRGM0TWMtd0dEMjk4TlBKVG0zdERUaVhrLVdONThKSnpDOVlLTXFwNFlpb1RVYzg3MWhPbFdOczlFcDA3UWhNZmxiQUlrOE1lR0szTmVCeUNaYXRtQTJrZ2xIT3B5TjFCWHZoOHhDNnYySE9mU3JEN1NWMnNQek5sanhLMXk4RmdrdEJSZEtsTFpOWjc0WUVRWGF1OTlENEZGN0pPbnU1UEdhVi0xM3c?oc=5",
-   "published": "2026-12-12T07:27:57+00:00",
-   "summary": "Contaminated water reaches households at Alappuzha's Kommady Junction after pipeline burst Onmanorama",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "61ff825ee49d731f",
-   "title": "UKMTO Reports Projectile Strike Near Strait of Hormuz",
-   "source": "Daily Beirut (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOSG80VlhROXFfMklkazR0TGJyb05fSE5Oa2ljOU5xN3ZQd2diWFFxMVA2UVNDMTZwOC1yeXhKMGpETk1tSGxkSVBUWG12My1IRmxBSEJyTXZyNkhDblU1LXlwZXUyQlZGYjF2dXNzSVB4OXlxQW9MejRjaTVKWDV4VTVIcjNfSkQwbW81MVl1djJNYkhjblBNRVlWdGFSREE?oc=5",
-   "published": "2026-12-12T06:35:13+00:00",
-   "summary": "UKMTO Reports Projectile Strike Near Strait of Hormuz Daily Beirut",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "b6084e34f685914b",
-   "title": "Oil prices hit four-month lows after Iran vote",
-   "source": "NewsGhana (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5Db0FmZFo4Y2Y3WFoyS3oydHZITTJRVHdjVTQ0RVpzUFhlMUN6N25PNEpFNXcyWkJucXhhQl9SXzNna0Y1dEVhS2x2eUc5aFoxRTl1ODBWWThtb09rY24xUTEtZXdnZ3lqbER4bVZMbTdsRVpyS1dxczJzb0Y?oc=5",
-   "published": "2026-12-12T07:37:22+00:00",
-   "summary": "Oil prices hit four-month lows after Iran vote NewsGhana",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "1b02dc755a88bec4",
-   "title": "Oil Prices Drop 6% as Iran War De Escalation Hopes Grow",
-   "source": "Peradaban.id (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBIX2RILWVReXNNWW9abFYtQUhYdGVsTEgyQ3R0SWc0M0ZfRnltWnJNaEdRcnRHZDNLanBtdndPZ2YtaWFMUVU1Y1A0UlBaeUJCUmdNSDhPTkZuLW9MSFR2Z1UwcWkxU0Vt?oc=5",
-   "published": "2026-12-12T07:39:40+00:00",
-   "summary": "Oil Prices Drop 6% as Iran War De Escalation Hopes Grow Peradaban.id",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "466a93cbc2e0131b",
-   "title": "Oil Prices Drop to Lowest Level Since August on Peace Hopes",
-   "source": "BeritaJejaring.co.id (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE96ZDZQMDJMV2liVE1lZGlpVld3X0lDZDBxNUw0UHNYX2RQSENYOUJuQjZEc0ZabUYzazAyR0ZRY1RmN2lIX05LVk84ZjZpVVN2M19vajBKbS03YzJUY1FwOWdNYjhPRUNDMkdZ?oc=5",
-   "published": "2026-12-12T08:08:42+00:00",
-   "summary": "Oil Prices Drop to Lowest Level Since August on Peace Hopes BeritaJejaring.co.id",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "9dc5a52a3117a969",
-   "title": "Why Vitol is weighing a $1.5bn bet on a South Korean refinery",
-   "source": "Crisis Monitor (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOZngyNEN1VERUU3pUQ2NFelhNTzdySmdIUGVzUkNnS1pCMlh5dkZYdXRRNVVkendSRzdULWVlRmdrQVZGVnZnWkVDNzY3SEhmWFM5eHA0TFdISzBQcTgxNU5TQ1c5NGc1dmtVYXY3Y2QyU0NQOHRHQVRHWHFXLUxuWDZ6SS1JVWNDLUJxMUlEVER2RXhSa05kXzlRckI?oc=5",
-   "published": "2026-12-12T07:32:16+00:00",
-   "summary": "Why Vitol is weighing a $1.5bn bet on a South Korean refinery Crisis Monitor",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "89b17e0e7bc850ba",
-   "title": "Oil Prices Drop to August Low on Iran Peace Hopes",
-   "source": "SuaraGarut.ID (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE53UXVYd0JlWUltOUdaVlM4bC02Z1BuT1hKVkFvSjVSalVWWkxNNkRlR1BvdnI5WktLaEdWM0ZTREVEYU9jYVBSUkpoNmpKRm9aQUFlVHQ1VHBrMzAzOHpYWg?oc=5",
-   "published": "2026-12-12T07:38:30+00:00",
-   "summary": "Oil Prices Drop to August Low on Iran Peace Hopes SuaraGarut.ID",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "237b323288c6f17b",
-   "title": "Erin Napier Recalls How Ben Won Her Heart in 2004",
-   "source": "bsinews.id (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5SV2xRLUlrTWNnRDJ6eEFUajdFcDduZUVMS2tQQ2F3Y2NoNWwxUHBKbG4yY3htMS01ZmRYVkxPVTRBLTZsZHI3cWFkaWFIdGdXb0w0VWRPazVlb2RS?oc=5",
-   "published": "2026-12-12T07:58:47+00:00",
-   "summary": "Erin Napier Recalls How Ben Won Her Heart in 2004 bsinews.id",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "7e350b1752384e84",
-   "title": "Crude Oil Rates Drop Sharply, What About Petrol and Diesel Prices?",
-   "source": "Sakshi Post (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPQmFsLXRIU2Q0NDQ4Vjh1LWVJRmdCWWhPOVFTM2VJbk44Ry0zVEJ5TkpnakdVcUZpN1hkVmNWVE9QNXRqVHVlblgyOUgtRm9DT1F1aTYxVUY0Y29PRWlQQXFMMFNndGF5OTEySkJLRDVTekR2eVNqcXNRa2hyeHZ5NDZNM05SSE1OQW00a1d2U2F4LWtsMlVpOGhyUnVlU3hseVI5NFhKdV9GbjBOOFk3WEY1Yw?oc=5",
-   "published": "2026-12-12T06:58:49+00:00",
-   "summary": "Crude Oil Rates Drop Sharply, What About Petrol and Diesel Prices? Sakshi Post",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "9ebaf29709d42eea",
-   "title": "Weekly wrap: SENSEX gains 1%, NIFTY50 ends at 25,921 this week; large-cap stocks outperform; check top movers",
-   "source": "Dailyhunt (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxPVDZYRWZvWG5IcV9sRDE4MUZXdjJydGVkUXNUbDlTUXJzb0JSSU1CSDExMU9sSTVrWWxBZWJ5d09NYTdqelF4anQ3eHhaTXpTVnpkR3Q2ZDh1TEhTZ2tGRWxkMVJTX21DUDFTN2F3bVFZanFPY3dqb04tcUU0RnluM0ltNk5WSVBWUHBRUVNYTGcyNThGMnJod3RISUZFakNLRDRLZjFwZ3hfTEg5cUdfbEhwQTVfR0FPUDA0d1ZGQ09PREl1TU5jWGNTWnZ0cWZCMXBmVzNJUndxTkJGTnpxSFJDekRiR0x2YzJPSENFMTdxNC14eFVDUWhFQmVOcmVjdk40aUh4LVJZWldyXzVJ?oc=5",
-   "published": "2026-12-12T07:10:01+00:00",
-   "summary": "Weekly wrap: SENSEX gains 1%, NIFTY50 ends at 25,921 this week; large-cap stocks outperform; check top movers Dailyhunt",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "9402817dacaa4d21",
-   "title": "Trump says Putin agrees to holiday ceasefire with Ukraine",
-   "source": "VOV World (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQQm13SkxfRHBVX2tBRTZjLUZIUWstVHV2V3hRYXgtUF96OUczMTU1eWUySVhSX1RpcW9lWEU2MS1fQTY5c0ZrQmZtam0wMU5JTjlqcGdkU2U5R2wta0o2TENaVF85aHd3NmlyY2R6WHpxSUFZTDg0XzBJRWJCT01LaHcyVFh3WlY5YXRWUUFNT19SQ1dUYXUyMVBrVQ?oc=5",
-   "published": "2026-12-12T08:17:00+00:00",
-   "summary": "Trump says Putin agrees to holiday ceasefire with Ukraine VOV World",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "94283cd1cb714045",
-   "title": "Drones and Missiles Strike Russian Planeta Electronics and Azot Chemical Plants Overnight",
-   "source": "Kyiv Post (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFAxVVh6OEFBaUhkN09DQkdRS01rY2gxbDhvYUJhdUNhQV9IYmc5SVpiZlRCcVd2R0tuYy1BdzZlajFPTmdNZDRlT3RxSQ?oc=5",
-   "published": "2026-12-12T08:20:49+00:00",
-   "summary": "Drones and Missiles Strike Russian Planeta Electronics and Azot Chemical Plants Overnight Kyiv Post",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "dc848cc45f57a205",
-   "title": "Trump announces holiday ceasefire between Russia and Ukraine, prisoner swap",
-   "source": "Free Press Kashmir (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPY3NUbExSWldOYklmb3FPaWJvT2ItUGlXNzAxNS05R2hERE8xb3B0ZExxd240dndIc1Y4dTlKdXluYjBGbmo0TnN2T0VDeW9kdEJ2Q0RoQ0N5bWJGSlVtVTRaUWd5RkcyV3oxbHAyQWhQRXk4VWxfWWp3Z3RyRDVrRldNVW9LWjV6cVNIY2xET1VFZEZqRFlJUkU0UDE1WC1UekxYT1k3RlNnZTNsZ3J6NE5YU1RZMk3SAbwBQVVfeXFMUG1oRjlUd0JEM3pJb2t0SDU5VmNzVXYyRnNoclp3ZTFuWWRYNm4yTDhBcHpXaVZBVExSczI3Z2FyZUlBbWJUUTA2bi1qZHNIMGM1N09ia3NyUlZYMkVpbTRJblpCZHdZaHI2THNJVmd1OHBpY3NBc0xmTkpHNXV1UWlwc3hJZzRmN2pCVXVFcmt0bEkzVkl4OUx2ZmU5aWcxRk40SkdEQjVUUTRQdE1IVkZOVnlHUmtneENScXM?oc=5",
-   "published": "2026-12-12T07:27:45+00:00",
-   "summary": "Trump announces holiday ceasefire between Russia and Ukraine, prisoner swap Free Press Kashmir",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "fac2d1eb6214ce9b",
-   "title": "Putin Agrees To New Year, Orthodox Christmas Ceasefire In Ukraine War, Trump Says",
-   "source": "Arise News (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNeFg3OFd2R1hZVDJHTHFXZGFFbmVpa2t4dWVuY1lBMVdfcldOQ21qdnZzaFA4eVJxN0JLbFdXZm85OXE5dDZmNXFONng2YVV6UE5kem5ndU5JUWZWVDdaZ3NXMG5Ud2F2ck0xTTJNclVDTGJEZWJoNU9ELXpnRGNnS0drWGxoRE1aRk96bjJkSnRwUG1LVzFxczU3VlQ1c0xZbmVZ?oc=5",
-   "published": "2026-12-12T08:18:50+00:00",
-   "summary": "Putin Agrees To New Year, Orthodox Christmas Ceasefire In Ukraine War, Trump Says Arise News",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "3e917257a05eac57",
-   "title": "Zelensky says Ukraine backs Trump\u2019s proposal for a holiday ceasefire with Russia",
-   "source": "\u0633\u0627\u0646\u0627 (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBjMEloS1hSdzNVSmllak1HdjB1STVubnNYQi1Rd281MlZuNHpHbDNHbS1pTkRDaHl2UUE3YmpqbHhVcHZ4Q29XYV84Q0Y?oc=5",
-   "published": "2026-12-12T07:25:13+00:00",
-   "summary": "Zelensky says Ukraine backs Trump\u2019s proposal for a holiday ceasefire with Russia \u0633\u0627\u0646\u0627",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "39378ae728d8f064",
-   "title": "Latest US military strike on a boat accused of smuggling drugs in the eastern Pacific kills 2 people",
-   "source": "Benzie County Record Patriot (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNcmpiWDJDc3drcTBHQkRzaWRfWVZLblE2eVNBNXRYZEtULVdubDRFSTBCejZkOFRwV19JSlEzNWlwWmEyWFZ0N3dDNURtUE9ad3lYeDNPaDdMc183TDhMTUxZUFlpRFM4MHZneGFZWG9TOF9qMC1RM1lqQ19lOUgzaW9YSkV1VFd0OU5FSHVpUVQ0eHFDNG13eFJNNkFrSHRNNnF0LQ?oc=5",
-   "published": "2026-12-12T07:16:15+00:00",
-   "summary": "Latest US military strike on a boat accused of smuggling drugs in the eastern Pacific kills 2 people Benzie County Record Patriot",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "2f98b672edf90f09",
-   "title": "Russia agrees to holiday ceasefire in Ukraine after Trump-Putin call",
-   "source": "The Washington Post (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQdjBnT1F6NlF5Nko1QnZqSkxEd1RGZFBBcWJLVFpXbG5oNUE3R1c2M0laZ3R3UkNBNHpLZ2N2S1BSQS1pZGVEM0FJbmlDMTM0QmZ6VC1IdXNjbVdrZDgtMjJTU0ZKWm00WEYtLWV6WUEwVDFRNUthZVB1WUd6c3VXZjhiTm9ELV81d1VKamtXalRLSk4yNHB0WERyaUh1dkhCb2VzZ3B6TVIzNWJNVXdGWQ?oc=5",
-   "published": "2026-12-12T07:05:00+00:00",
-   "summary": "Russia agrees to holiday ceasefire in Ukraine after Trump-Putin call The Washington Post",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "ed86cdad8f8fc9a4",
-   "title": "Putin\u2019s Proposed Holiday Ceasefire Tests the Credibility of Washington\u2019s Peace Diplomacy",
-   "source": "EU Today (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBYWVdJdG5CdkFlVElvOTBVZFV5dWNxXzVhODUxeFA5QWo2M29vcmZ0a3JFNHpEazc4bUs5U0UyY0FBdkZRRXZSSDd1UjVWV05pc1lySzZvV0VlWVp4OVhCeFZGcXlRLWwzSWRFb3lMS1M0bmFMWVdqa01oWUNLZw?oc=5",
-   "published": "2026-12-12T07:00:00+00:00",
-   "summary": "Putin\u2019s Proposed Holiday Ceasefire Tests the Credibility of Washington\u2019s Peace Diplomacy EU Today",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "7c68638bc50d29df",
-   "title": "The U.S. ambassador to NATO allows for a broader agreement after a ceasefire between Ukraine and Russia",
-   "source": "\u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0456 \u041d\u0430\u0446\u0456\u043e\u043d\u0430\u043b\u044c\u043d\u0456 \u041d\u043e\u0432\u0438\u043d\u0438 (\u0423\u041d\u041d) (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQai1LcTBKZExnd1pVX3F3NXNmcEZaZUExdFlFMzkwMzk4cHc1YUxQTVpqbnpaYThNNDBBYnBLWEdlSTlySHhVWlBaMl9qRGxFUmFTSkdUVkh5UlNmcWtzdktGd3plenltcWdoejZPTWRLUEo3eGp2R3dYcjh1ZzR4QUl3RXBoZzRKekE0YUE3NjIzaGJMTmF0eG9oVXhGVVZZR0Z6RUprdzNTdXFMaXZab2ttTDZ5eVJaQkVGQXZKWFpaUdIBwAFBVV95cUxPOFlrWHBDUWZlcjJlLVlKaUNrd0JDR1RBMndNWnlmR0c1YlRwNlh0WmdTX2lKZkdELW9kTWN2MEx3WWhxRzY2bm1VdktJMlQtaHNVblYxN25fTUo5V0x5a3h5VW1sYThOalBKMjVIMl9NVkpBRFB4S2FRN1lHMXhYTjB2MlMzcjllekdvVDlKZUZha0tiWWVtNVhfanVZMnlVX2ZVQzF0R0xfQmk2Rjh0NzR5MHM5dkVkLU4zUDZGbEs?oc=5",
-   "published": "2026-12-12T07:55:40+00:00",
-   "summary": "The U.S. ambassador to NATO allows for a broader agreement after a ceasefire between Ukraine and Russia \u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0456 \u041d\u0430\u0446\u0456\u043e\u043d\u0430\u043b\u044c\u043d\u0456 \u041d\u043e\u0432\u0438\u043d\u0438 (\u0423\u041d\u041d)",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "a1ae938c87244340",
-   "title": "Ukraine ready for nine-day Christmas and New Year ceasefire, Zelenskyy says",
-   "source": "The New Voice of Ukraine (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOaWRJYXN1UU52WF8yUG14cVBodm1mRnhadXI1QnBXbV9ycU5sTE83Sl9YZmxVbFY4YUlDcjdYYVZLMEV6X3NCaFRidjhlcjZVNGt0R29lb3dVOW0ybFd3bXVPZnNkX0hFbWNtOW5icVluX2xGZjdLdWREMHNpU2h4aGZpX2I4ZkJWNVpJbFFmclF0Vjlna3BVRThzWWE2ZGV2RjRRSThtZ2k3WmpH0gGiAUFVX3lxTE04Q3QxOXNpMUVzdExBdEhRNlFpVnNDVTJlUGhsVGtWT2s3RTR6RXRlbmJHZnUyNEdpQXcxNzFkOTZyWDFJcEJXX1dRZDQtREZScXU0eFF3ZFJEaFdRR3FXWjloN1cyaG5mWlBjV1RLTllvclU1QktqOG5Nc2UzTWRxY0RPS25qODJiYWg3V3F0UDRzcnREZ2VkOExYX2ZKS0hZQQ?oc=5",
-   "published": "2026-12-12T07:27:00+00:00",
-   "summary": "Ukraine ready for nine-day Christmas and New Year ceasefire, Zelenskyy says The New Voice of Ukraine",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "2452eb8175fde165",
-   "title": "Bus strikes kill 25 in Ukraine, as holiday truce takes shape",
-   "source": "The Straits Times (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNWHF6M1Z3NXdLWTlQOXRPMHVESzhRVnUxVmZVeEEtZDY0ZmhaZko2R0h4NE9OUTMtVnBYNU9xYU5xN21BRjEwTmlPSTRKTjJsM0l6clNvUTBGUDYzX3RsVWRxS2lydFhtOVo1elpURHFMZ0NiOUNJSlhHWVE4OHA3cVRkOFEwWjN3c0Z2NkJGOGFMMHpSYWI3Sl96LTVSS21QVlhCbTJYYzVTSUQ2UWZyNmI3aXdyOGw1cDJZMFdvWQ?oc=5",
-   "published": "2026-12-12T08:21:00+00:00",
-   "summary": "Bus strikes kill 25 in Ukraine, as holiday truce takes shape The Straits Times",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "4f9ec0bdd18028b0",
-   "title": "MBDA and French DGA Launch NCM Mk2",
-   "source": "Joint Forces News (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQaEtkOWpLYzFrZXJZdTZlN1JZa2h3T3dOYXBRQnpQU0RNbXc2NnYyYzlZZlBFaDhGMjlxdGNvbm9xY29OOHpXNUxKREtjU1NwXzJQcVVyNjlScEdOWDJ6cW4wc2I5c2FaTTRJN3phMEYyYTRnTWFTTzN2bmVtUDVxRjhZZk5xRV9iZTQ0cll1WTNmYlFsRWx3?oc=5",
-   "published": "2026-12-12T07:43:31+00:00",
-   "summary": "MBDA and French DGA Launch NCM Mk2 Joint Forces News",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "71af58ba48ae3738",
-   "title": "Trump: Agreed with Putin on holiday ceasefire",
-   "source": "The Copenhagen Post (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQZmVmWXA2cVNCNzRxWkIyQmhHZmN4eThEM0dKSm1EYkZkZFBtZ1BHNnA3UUJ3WGJtSlJZWUxXdEFuTE0wWG9YWnluX3h4QkhOcGxial83VDhpVjVTblcyaDctZkU3U3F3bmNFb2lHNkQ5cks5d1VvcmVydjhUUXB6MHVPY3V4S0NpZ0E?oc=5",
-   "published": "2026-12-12T07:33:32+00:00",
-   "summary": "Trump: Agreed with Putin on holiday ceasefire The Copenhagen Post",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "c4941e796a3b0964",
-   "title": "Trump-Putin talks yield holiday ceasefire proposal",
-   "source": "News Today (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxONGMxeG1oT2FwaEduaGt3ZzNWTW9TNW5iY2NuYnY2b0tHbTFpdFByODl2TEVEV0ZTY09aUHJER2VSbHRBYUEtOHRKOFR6aVV0N0tlNFVlRUJJNkNFYXhCOWRHQzMxN3pFdkdXdW9IRjZDQklfSHdKUzIwdms5bzFsT2ZfTlp3WTRVUE5HVmhhVFU?oc=5",
-   "published": "2026-12-12T07:50:53+00:00",
-   "summary": "Trump-Putin talks yield holiday ceasefire proposal News Today",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "356ba2dce90c924c",
-   "title": "Trump's conversation with Zelenskyy was \"difficult\": Axios revealed the details",
-   "source": "\u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0456 \u041d\u0430\u0446\u0456\u043e\u043d\u0430\u043b\u044c\u043d\u0456 \u041d\u043e\u0432\u0438\u043d\u0438 (\u0423\u041d\u041d) (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNemIzdGdpek1mU3RYQ3BSdkJRSk1vMGRJZHZ5QVctdG9uYnM5OEFMSmJOcm5PVFFwMG45UnREVmZpS2VkUXU3ck1xc0tXcS04ejZxOTljZjdnN0JCdzdHZFVBTGNqYmx3R1ZsRlZjVUNvUWVQTTMtS0xrNjBxc0ZrT2xBcTl1SGItR2lESlFHal83cWptbWg0VdIBlwFBVV95cUxOaXV3bEdrV2xob2V5azZtSEVFcVQ5Y1Y3aGpJRlJtVmhTajZRem1xR2dHa1hNNUUxXzNwWXYtcFNRTHhwUTVrZTRKemswaEdsVTRBa0dBMUZnRkhWYldGNHU1bjZRcnY1VTBrcGd2V3RZSVhkY0dkbVNHaVZVODFsLVhxeDRCV204NUFIOW1NZHk4MVVOZkRJ?oc=5",
-   "published": "2026-12-12T06:50:33+00:00",
-   "summary": "Trump's conversation with Zelenskyy was \"difficult\": Axios revealed the details \u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0456 \u041d\u0430\u0446\u0456\u043e\u043d\u0430\u043b\u044c\u043d\u0456 \u041d\u043e\u0432\u0438\u043d\u0438 (\u0423\u041d\u041d)",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "7fe925bebe1a01e9",
-   "title": "Two Bangladeshi men from same Tangail village killed in Saudi missile strike",
-   "source": "bdnews24.com (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1sdGdJYzQ4RGNRcXJOQkVEVDl0V2Y0c2NoUDU3VjRLM1FzRXhveUZROHc1OXhpbWZEQUdqS1pPRjR3MzNNWS10VmJ0X3JqdXdkYnpjVQ?oc=5",
-   "published": "2026-12-12T07:31:00+00:00",
-   "summary": "Two Bangladeshi men from same Tangail village killed in Saudi missile strike bdnews24.com",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "99c5d44c3ef0f1c4",
-   "title": "Trump says Putin agrees to holiday truce as Zelenskyy backs ceasefire",
-   "source": "Tert.am (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBYYi1sSTZGVFZodlVqZ1BGWXplekc3NUp3S2l2X1dLX1JXUm5aYmF2OE0yOTNCZWFZLUpuakFvXzFycHVFamZkMkFmT0huYWFaQVktaGYwVTNtYjdjSXBrai1n?oc=5",
-   "published": "2026-12-12T06:30:52+00:00",
-   "summary": "Trump says Putin agrees to holiday truce as Zelenskyy backs ceasefire Tert.am",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "1db67645c51cbd3e",
-   "title": "US sees possibility of broader peace deal on Ukraine in coming months",
-   "source": "RBC-Ukraine (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPNHRGUEQyaFo1RXZEbE40WWUzZGZuSGlnd2NmeWNKdWdyRUpKS0RFdDhxWUVzQ0JZWnQyS2Rqd3dibndxeWJWVTNfUWY2X2g5Q3U2akduUnVqRFk2V3d0SkZCQzJWNS1ucWZkT1JsR3E3Y0YtblY0ejVTam82T3VpNi1OZGg2QlRLMk1ULWFNbVhNQ28?oc=5",
-   "published": "2026-12-12T06:34:43+00:00",
-   "summary": "US sees possibility of broader peace deal on Ukraine in coming months RBC-Ukraine",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "588477c30a886fcc",
-   "title": "Ukrainian diplomat on ceasefire: Peace in Ukraine unlikely without additional pressure on Russia",
-   "source": "RBC-Ukraine (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPalJSZldzS0RYd1pTTXBwTDFGOGlPRHJoNWx3NExtSjJOaDgxMWFQMHhMc3FJLTlqSy1vY1JidUNGT24waHVseTdWYkx0Q1pwTEtyeEV1QzQ4LVE5TEJaNkxIOEpHX2htcnkzTDBoS0RjMVFfNVFwa3hZV2RvUUdFOHVnWTVaa0YxdjFRYWlhOC1HUQ?oc=5",
-   "published": "2026-12-12T07:03:37+00:00",
-   "summary": "Ukrainian diplomat on ceasefire: Peace in Ukraine unlikely without additional pressure on Russia RBC-Ukraine",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "dca95ce709857890",
-   "title": "Kyiv car bomb kills a senior Ukrainian commander in an attack Russians say was an overdue response",
-   "source": "\u6bce\u65e5\u65b0\u805e (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE80cXh5Vi13ZF9ZX2pzQTVRYm9QVHAtNFNudHptSGNBQktRTXNBQUlyZWdLalVYNDdOS2xmTTFyejg3c1N6NG41ZjlfLXhBYzlULWtnSDdCNTZ2NGFUSHlqNk1DLTd3YzZ2TDBiT0U0UERPSkE?oc=5",
-   "published": "2026-12-12T07:54:41+00:00",
-   "summary": "Kyiv car bomb kills a senior Ukrainian commander in an attack Russians say was an overdue response \u6bce\u65e5\u65b0\u805e",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "270121ffac7f83fb",
-   "title": "Eisenkot vows to fulfill Trump\u2019s plan, then Israeli strikes kill 10",
-   "source": "The Mary Sue (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOajhpVHNfREJnVFFrXzhDazhlTDZaOU5pSUM2eGtDUmVFb0JPNWIwdjFDY0ktQWxwQUZMMjdqTnIwNFRyYU94WW16N3d4ZjNFbnFkN0pnWFBqbkUzZThlbDZmVTBpcWl2ZzNPOFBFQWhxeUFGXzdVOE9PUU1NUUdQRkhkZjY0WmFfNjZoazVWS1llM3hQc0pjVUo0OXpZdnl4aUR4cjJxVlpid3FJUEJFNEh3MlJDMEJkaEpxVGpwT2xMaU92aU5kWnA3TGRlaHFHTkpudEFURTFwc0dIX19ha1JRNWwzVWNpQWkwOGh6N0d4bFNCWXNfeFlR?oc=5",
-   "published": "2026-12-12T07:30:00+00:00",
-   "summary": "Eisenkot vows to fulfill Trump\u2019s plan, then Israeli strikes kill 10 The Mary Sue",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "ec5236d5fdff92a7",
-   "title": "Trump Announces Putin Agrees to Temporary Ceasefires with Ukraine",
-   "source": "Ratopati (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPZVBKTzFWUUJtVnZNbnZHdks4MEYyRFFzNFBVc281ZTN2X2taemZQeG5ncGJBajYxWGIyUXJFRHdUUE1qUDNROEEtY253LXFZcENwWHVGYm1fbDlDWFo4YmhhemRIV3Vtc2VVU2JNUzJMOE01UllMeGw3cXJsWHp0cC1fWGdhczQtN2ROdUJJOElrSFUzS3AtZ2QxTDVZM2VNTDJyUGhCa2V3Zk1Yd1dFOUZ0TlpIODFZby1CaDRpaXo4ZU0?oc=5",
-   "published": "2026-12-12T06:54:43+00:00",
-   "summary": "Trump Announces Putin Agrees to Temporary Ceasefires with Ukraine Ratopati",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "4a21a14dfc450481",
-   "title": "Zelenskyy says he supports end-of-year ceasefires proposed by Trump and Kremlin",
-   "source": "The Journal (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9kbXplRU4ybVUtLTVoWThfRlJJM1lJTlg1VExGaFhqcTV3NjU0VE53UkI5RUlaV3hwcXU0NUpyR01zMHhIZnprbC11dXpvYUZKaUhZeHIzZ3hNODJpTzFWRkNfZ1R3VThSNDY1RENiWklrcWhFMjdTQ1FzbENicGM?oc=5",
-   "published": "2026-12-12T07:19:00+00:00",
-   "summary": "Zelenskyy says he supports end-of-year ceasefires proposed by Trump and Kremlin The Journal",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
-  {
-   "uid": "893abe236d10a7ee",
-   "title": "SRIJAN: DRDO Missile Start-Up Village Opens in Hyderabad",
-   "source": "HinduPost (Google News)",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPOHdabFVleUZ3MDc3SUQtc0JFa2JEcUFselI3UW8yaF9wZlJPZ3JxQ0NuY1BwZ1pxMlZheDkwZTJ0TXczUjVLVmdIeWR4cHpBbVJJcWh0RExuVFZ0bHQ3eGN6YVFQSEdTVElCZTgtbVlla0MyZlF2SjVQUHJiWHRtdw?oc=5",
-   "published": "2026-12-12T07:00:00+00:00",
-   "summary": "SRIJAN: DRDO Missile Start-Up Village Opens in Hyderabad HinduPost",
-   "seen": "2026-12-12T08:25:34.379957+00:00"
-  },
   {
    "uid": "7e113d72d350fdf2",
    "title": "Volodymyr Zelenskyy accepts Donald Trump's proposed holiday ceasefire / The announcement follows a phone call between the two leaders",
@@ -3857,308 +3468,749 @@
    "published": "2026-12-12T08:41:45+00:00",
    "summary": "Vedanta Iron And Steel To Merge 3 Subsidiaries, Bring Mining And Steel Businesses Under One Roof Times Now",
    "seen": "2026-12-12T09:03:40.960704+00:00"
+  },
+  {
+   "uid": "9adeb7492aea8999",
+   "title": "Scaramucci says Bitcoin\u2019s price may drop into the low-$30,000 range: Report",
+   "source": "Cointelegraph",
+   "link": "https://cointelegraph.com/news/scaramucci-says-bitcoin-price-may-drop-into-the-low-30000-range-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "published": "2026-12-12T09:13:00+00:00",
+   "summary": "As Bitcoin faces a crisis, a post-quantum and post-AI upgrade is being explored.",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "c51a587b3e52d4ec",
+   "title": "BlackRock, Pictet See European Stocks Trailing in AI Revival",
+   "source": "Bloomberg Markets",
+   "link": "https://www.bloomberg.com/news/articles/2026-12-12/blackrock-pictet-see-european-stocks-trailing-in-ai-revival",
+   "published": "2026-12-12T09:00:00+00:00",
+   "summary": "Europe\u2019s role as a hedge against the AI volatility that\u2019s roiling global markets helped regional stocks outperform this year. Some of the world\u2019s biggest asset managers are skeptical of a repeat in 2027.",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "e987b40081f76120",
+   "title": "Data breaches hit European budget airlines including Ryanair and Wizz Air",
+   "source": "CNBC Top News",
+   "link": "https://www.cnbc.com/2026/12/12/data-breaches-hit-european-budget-airlines-including-ryanair-wizz-air.html",
+   "published": "2026-12-12T09:02:13+00:00",
+   "summary": "Ryanair said the data theft at a payment processor involved passenger names, contact details and booking references, but no payment information.",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "2ec398519e7c6a4a",
+   "title": "OpenAI unveils GPT-6.3 Astra as it seeks to keep pace with Anthropic",
+   "source": "Investing.com Stocks",
+   "link": "https://www.investing.com/news/stock-market-news/openai-unveils-gpt63-astra-as-it-seeks-to-keep-pace-with-anthropic-5082524",
+   "published": "2026-12-12T09:00:19+00:00",
+   "summary": "",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "d37f0aba8110d144",
+   "title": "Food bank fears closure could lead to shoplifting",
+   "source": "BBC Business",
+   "link": "https://www.bbc.co.uk/news/articles/c6regp77nw8ro?at_medium=RSS&at_campaign=rss",
+   "published": "2026-12-12T09:07:35+00:00",
+   "summary": "Rising demand and falling donations put increasing pressure on food banks across East Yorkshire.",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "f469d2b62f0592ec",
+   "title": "More than just a game? Ukrainian brings defence of Kyiv's skies to computer screens",
+   "source": "Reuters (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPZFFXTnRfZlI4amM1Qm1LMFhFenh6X3ZTVnZvTTJIMGhHSnlSTGZEYklobllCZnpxenNNOXFwTTZNZEtRbHlMc3BsYUcyMFhtc2tmRUVBczZpSUxaaUlWZWdMOG1kaGI4VmYyN2ZaSHlLR0ZxRHV0dzhaZWNoOGg3WldGU1JhSDJRNjBmdUVsRjFaaXc4aHhNRGVlZ2pNNFYxb0dJSHRMenNfVEFCd2FTbktIVTdxempReWt3cG5ZYjZoRzNXNnNmbFpSaUtaeDd2T0E?oc=5",
+   "published": "2026-12-12T09:03:43+00:00",
+   "summary": "More than just a game? Ukrainian brings defence of Kyiv's skies to computer screens Reuters",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "d6ef7376e2c4718c",
+   "title": "Venezuela earthquakes",
+   "source": "AP News (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE56OWlES0NYaUdyWnkzVFByOVkwbmEwaDEta042U0FYX3dpZ0wtYmN4UEthWllMLUZOT2ktemxzNzdFX1Z0ZUI4TmdnOFBjeE5XanBERTFoQQ?oc=5",
+   "published": "2026-12-12T08:27:44+00:00",
+   "summary": "Venezuela earthquakes AP News",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "c7aa2e36e8210af5",
+   "title": "Europe News | Breaking European News Today",
+   "source": "AP News (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE8zbFZLTmlvQV92TXBRZ1JoakZqWFA1NGJTWGxTTGVvVmJWNVhnNmItd0VuOGpmb0Z4eUZ5REhnWURuelU?oc=5",
+   "published": "2026-12-12T09:04:48+00:00",
+   "summary": "Europe News | Breaking European News Today AP News",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "18a30cd21cf81a5d",
+   "title": "World News: Top & Breaking World News Today",
+   "source": "AP News (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE1PRFY2SmRjOGtzcEdoNlUzaU5aR2c4MnhydnlTTm9ZR3lOaEFNbzVhZGd3Zmh2S0IySTVERXRBX3pfTjA?oc=5",
+   "published": "2026-12-12T08:29:32+00:00",
+   "summary": "World News: Top & Breaking World News Today AP News",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "28f82271f0c2cb59",
+   "title": "Trump lawsuits",
+   "source": "AP News (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5fUnNRWEZzMy1LU2hpcHJ1bkg3cExpVjZVTzVfUTBrT0Zya0lfSGx0U1RmcnpNYzBWTUk2LTE4ZkNWU0NfY3YwNjVmMG1SUQ?oc=5",
+   "published": "2026-12-12T09:04:48+00:00",
+   "summary": "Trump lawsuits AP News",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "83dd5ae7a3156fa4",
+   "title": "Greek firefighters dressed as Santa deliver presents to cancer patients at children\u2019s hospital",
+   "source": "AP News (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPeFc0MnkwRGMwcFJaM3duYWY2S1E0UTBZNUZ3OWVxbzF1QlJTTndBVkczYm9pRUwtZVJVbHBqZEhxYWFsZUloRktjUGRCVGFDRkRyOEJTakxQMlhLWkJyTVF0bFRaRDkyTDU0OUJHRXkxRUpfU3hLMnRua3duVERGVVZncU1uMzdCWGhrRnF6M1d0RlAtajlpNVdPNnZseDNCSlJWdlJBWE5NdFF5Zmc2V1ZabmxPRzZUTGVzNmpuUDFzc1RKTXR1S2tYLWZIM2Q4elkyalJkcHFLWEZ1Z0lWcUszQ0dZdw?oc=5",
+   "published": "2026-12-12T07:57:00+00:00",
+   "summary": "Greek firefighters dressed as Santa deliver presents to cancer patients at children\u2019s hospital AP News",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "02ee8a3df0d0345e",
+   "title": "Inflation and retail sales in focus this week as the holiday shopping season heats up",
+   "source": "AP News (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNczNYV1pzVjhIUDB5bloyT3BpdzFqa0JWX2oybk1DNTdPUEpjbTdVN1BlMDJaU19ybk9MN1JSTzFtcFhleW5IN2Q2ZzAyQ0dkNlhqUXBEYl9MTTRFWlJDdDVrMjYtSzFlYWlIMTFzYlBjQ01BakxGakxRdERTcUNWRW5CTkZnUklBNThBbzVGQUhjTVgtd0tKODQ1OA?oc=5",
+   "published": "2026-12-12T09:00:00+00:00",
+   "summary": "Inflation and retail sales in focus this week as the holiday shopping season heats up AP News",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "7f852e8ef8354f01",
+   "title": "What our grief over Punch the monkey tells us about ourselves",
+   "source": "AP News (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQY3pRUjZoU0U2QTJvRDV2b2dvMHJTalR2cDI2R0VpcWpyT3QxRmgwN04wMDg0LXZuTjhXemFTQWNzRmFOVHJGdUVoenkydHJ6RjVmbVhuMi0xWmdfYl9jbEVoa29vZGd1UlNJZVdBX01qQnJoNldUM0tTeEZxZjFueE92VFhjdklHWF90ZGRlU3FZOHRjQWJJeVJDbWoxRUc3SDdaLWkzZVhaSF8zUzl2bld4c0d0WWhrV0xaWWFR?oc=5",
+   "published": "2026-12-12T08:47:00+00:00",
+   "summary": "What our grief over Punch the monkey tells us about ourselves AP News",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "0f83b873cf11c086",
+   "title": "In a tech-driven world, a Filipino clockmaker finds joy in timeless craftsmanship",
+   "source": "AP News (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQaGdtandXaXVFRHpvMWQ1UG9SUE9Xa0pTQU96SlhETjB6SkVEUDgyWVRoQjdwN2Z6OVM5ejFkLUVqeUIyN1l2T0NoRDhZUUExdmpsSzQtMnBzcmdBR1RYZG5DdUFpQWxGaUZVS0l3LTNWUWlueEkxeE11cnJTb3ZuUHRqaHA?oc=5",
+   "published": "2026-12-12T07:53:30+00:00",
+   "summary": "In a tech-driven world, a Filipino clockmaker finds joy in timeless craftsmanship AP News",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "c6059acef68b8841",
+   "title": "Anwar hails China\u2019s \u2018fairer\u2019 trade as Malaysia opens a major Beijing-backed rail link",
+   "source": "AP News (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQZ3A0QVBLLUpPLWFaQWdvZ2RjUm1sRVNLcHpWMnJTSlYySVB1UzJTWGlxN2lfY0JHUl9tRTV1MWp3aFdlN3JkUDhZa2otUHdoMlNpVWw0YUU0QnpDUU4wOEl5clhMZWxGLTlYc3Y2azRRbGhVSUp6VTdNQi1QbDlSb054cWd0SHpzSnhCdTYzbw?oc=5",
+   "published": "2026-12-12T09:02:00+00:00",
+   "summary": "Anwar hails China\u2019s \u2018fairer\u2019 trade as Malaysia opens a major Beijing-backed rail link AP News",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "024317d247b9af2d",
+   "title": "3 charged with allegedly diverting Nvidia chips to China for Megaspeed in elaborate scheme",
+   "source": "ABC News - Breaking News, Latest News and Videos (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQd3lQeXMtRDI4UldPd2dhVmUxZXhScmk2S0JLTFc2cHg3c1hQNm84Zmh2X1N6UlhwQ1VYVzhVOXZmaC1ZN1N0TThBVnh4VExSODNwd3FnOGhwM19rRjFibjJTeHNydktEbmVxRVVHenhJeUloa2U3YUw0RDljTWl0VmZPNzZkaHMzVTdSR2JLaFBzZ2ZYUi1QbkZRd29xUFVDS0ZSZGJn0gGrAUFVX3lxTE5pQV9Lel9XVHRuaUFUSG9oeHg2SlJxSlZVdzg1cGJWUmNYR0h6emg3UnMwQXBGRURhN2lldktYWUdQZ01rNjg3dWlWVkZGMzhybm8tbU5KMEExREhyNzUzTmM4VW9ua0lmeDliRkRfLW5iQnVHRTl6ZHE4U0MxSlI0V29idDhhbFZVdUlMeHZmNFY1cFFuSGtrejRjU1JfMWFGNUxIMGpITnAtTQ?oc=5",
+   "published": "2026-12-12T08:04:51+00:00",
+   "summary": "3 charged with allegedly diverting Nvidia chips to China for Megaspeed in elaborate scheme ABC News - Breaking News, Latest News and Videos",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "0efcdb644b3dcad4",
+   "title": "Security Council LIVE: Syria\u2019s fragile progress",
+   "source": "Global Issues.org (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5jZjk4NUllZjJHWU9ubEtCdVRfY0VLVjN2dVItempvY0tobml5UHFtVzhMTHQzX0l0MGYtQ2RPNkctRWZWcnk3Z25OTzR4dkNscjZERWdRenViVWxxdlJF0gFkQVVfeXFMTWJIVFY2dzQ4X283Mmh6NXFYMTB1NklTSHVPa044VUF2cUVfZjgyenJoLXd3Wkp1aHVTbGlpNmFqLWozMXpoQm5MNXJCVzZ0OEo4MnpHcDY4cmpRb0Q3Tl9qa3BQVg?oc=5",
+   "published": "2026-12-12T08:42:22+00:00",
+   "summary": "Security Council LIVE: Syria\u2019s fragile progress Global Issues.org",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "00a2758f7a406daf",
+   "title": "US Senate passes government funding bill, sends it to Trump for signature",
+   "source": "A News (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQb3ZuLV9tZ2VPSzJ2dmlSNV90WWxxWE1DOWd6c3lXMkw0ZGJKYi1nRE1VUThnYU9iWVVCdlI4aFkyUjlaanNMNmVfNHNTZ0tmR0Zhcm9MTk1VbzVYLUZLaUJDS0pRYWZZTk1UZHpFd2lQcld5R3JPaXQ0dlBmYUppOS12T0dWU1V5Y1BpYks3QWJRMWhVQzJSaFNfamVxYzE1RXRPb2paMDBQUG43MUt3cGFIc0ktRnFqRFE?oc=5",
+   "published": "2026-12-12T08:03:18+00:00",
+   "summary": "US Senate passes government funding bill, sends it to Trump for signature A News",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "742efe3b6ad82614",
+   "title": "Nvidia Shifts AI Chip Business Model, Moves To Lease Systems To Prevent Diversion To China",
+   "source": "Arise News (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQMDRudGIxeEpPNzJkWmdhNzMySnphSXdNQkp0eEVxdThJdlRhUGh6UEJ6UjFoSUFCUXdVQllaYklERGRhZkVwLUtwa3hrMXZsR0hsV29sN3BEcjJCUTZsZURab3hCeTV3S3lSQTZhQnViNGJFclhDMnRoVmtPYXE3dUZpcnpuaVpUTmxJLUpzRkFNNWRiWmJvd0JBR1R2TFpWeFBsUmVieERuS2RrRmlSSg?oc=5",
+   "published": "2026-12-12T09:08:50+00:00",
+   "summary": "Nvidia Shifts AI Chip Business Model, Moves To Lease Systems To Prevent Diversion To China Arise News",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "2d97befddb7ba203",
+   "title": "How to get Avengers: Doomsday tickets in Dhaka",
+   "source": "The Daily Star (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQVTVPLW1Ga19PUG9xNDNKT2t3dG10bjBUaHZ3cGwwNVp3NUk5SHdLTExaN1VPOGM0dFFYSkZITkM2V29pWExKU2RIblQ5Wkhkdm5ERE1DeVBfS1ppcXg4Y1V1SXBua01SQmdjVlVqVFFBSFhZdXQ4elF6ejNNWEZ6Y0pFanBvMU5oS2tZcVJER3UzcEhkcnhBTw?oc=5",
+   "published": "2026-12-12T09:13:30+00:00",
+   "summary": "How to get Avengers: Doomsday tickets in Dhaka The Daily Star",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "eda595e4f8e10011",
+   "title": "TSMC Shares Face AI Selloff Despite Strong Earnings Growth",
+   "source": "Demokratis.co.id (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBWM05PSHJxdlp6SDNpeHduQWJCaXpFdzl1QVFlZDhHTTAyUVpCbTZyVzBqdDU1TWhtVW5jaVNqOW1kNVZSekJyd3NULTRqdHRHN1BBR2FIRVlJUEM4bTRiSGFTUlRlSXcwSXpIVVB2RVhKVjVq?oc=5",
+   "published": "2026-12-12T08:57:16+00:00",
+   "summary": "TSMC Shares Face AI Selloff Despite Strong Earnings Growth Demokratis.co.id",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "8bb8328ed20877f8",
+   "title": "Opinion: Eversource pipeline buildout is harming our environment and future. 'Let the river live'",
+   "source": "CT Insider (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxObFNBWmNoTmJwRFVJSjFna1VhNklxZDFaWVR5dkppcl9idTM2Vlc3aUJMbGNxOXk4eWdCdnBDSnNreDF6WlNjREU0UWFWaEJiaEtBZkFaOFZNbUtmTzA2clU1VUUwS1J0VldKVi1zbW5sMktyci1EaWhBVmY1ZEx2akVZalU2eTVxTkwxajZkaGx5OWxETVFqMmZ3?oc=5",
+   "published": "2026-12-12T09:03:19+00:00",
+   "summary": "Opinion: Eversource pipeline buildout is harming our environment and future. 'Let the river live' CT Insider",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "e25e2e3f70de48c4",
+   "title": "Oil Prices Plunge More Than 5% As Supply Glut Fears And Geopolitical Developments Weigh On Markets",
+   "source": "Arise News (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNQkpSc25mbFNaSHZ1eWZhb1FzdlR5dXI4cVB1Zm5FWFltUEREaFJON19IRV80MGtrTnJrUHM2X29vZmZQYUJjN2I1aGsxemJoYTlIRU5QN1pnd0N2UVBQSEZMTnZ5amZfaHZXSzJpblNWVURBODdtQkwzcW1WUnVDRXpkaVhIem0zd3hrN0loSUoyUURaRzQ3N1ItOGNjcXZ4SW5ObUdhdmZxalR2bklFX3BrNzZ3dF9FeGtF?oc=5",
+   "published": "2026-12-12T09:13:50+00:00",
+   "summary": "Oil Prices Plunge More Than 5% As Supply Glut Fears And Geopolitical Developments Weigh On Markets Arise News",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "8003a4bddc5c191f",
+   "title": "FG announces 95 per cent completion of 614km AKK gas pipeline \u2013 FRCN HQ",
+   "source": "FRCN HQ (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPMVNXUnJ1b2dLWEk0NzBDTGFUazhZdmZpZFJxU1V5Wm5mb3FfUjJqdHltRlJzclpSTlJYZkY2ZU13Q2VXczRSRzZNa05NeWxZR2V6S0ltaF9MZTUxQ3dDUXNPcnhBd1hwVU1HUFFLRnE2Q1p3VF9xc01udmFJNV9aOC1FNEFDcl9HdTZNeFJTYk14OUJRWmZuUVUySUpoNWlOcHVJ?oc=5",
+   "published": "2026-12-12T09:06:22+00:00",
+   "summary": "FG announces 95 per cent completion of 614km AKK gas pipeline \u2013 FRCN HQ FRCN HQ",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "0a4832ae40ea234f",
+   "title": "MART Sets Oil Product Transportation Tariffs for 2027",
+   "source": "REFORM.news (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQaGhXekhkYkhuYWtLZVJZOEROcmpSSzF1bnFDd0FzbGZzQWVXQzVqeG4wRzc2ZzROc2IwT0VPTjd2TlZqUXVtQnUtMUtwcXkwYWNtakFEWk5yZnJUcjZIb3YyWVB0NkZ1aUMxRENpM2VZN2pZMUpwOEhXNFVJcnRZam5EY9IBiAFBVV95cUxOTE1OYjZtU21QS2J1eFRwbHI1ZVdKWlBZQUM5dVBidlVBOGF0WFVZb0VlZnJQZkRTZ0Q0bHdlNzRvVW1RRFhvZXpneXdYb2VhZEp4QXRad2ZEWDBCRi1ZTmtoeElCUXBadFZIUGI0NDJjZDV5NDlwOE0tTnhvN3d5cE8zOGh0Xzdf?oc=5",
+   "published": "2026-12-12T09:03:09+00:00",
+   "summary": "MART Sets Oil Product Transportation Tariffs for 2027 REFORM.news",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "abb08e8be3b2b17d",
+   "title": "#wtiandbrentbothfallover6%intraday Community Insights & Market Sentiment | Binance Square",
+   "source": "Binance (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNWXBJMkZ3OUl1aVkwenJfazFSSklOZG1vOTdVM3A1Q2hYQjk2UzdjNi1KanA0S0h1UFRWS3ZjTGNlb3ZRZEh2cVdVLS0teWVUekVrY2R1cFVKUFRldFhGcG1DNVNKdnpHQmtpQTVpV3pzNGFFVVMyeVltNU9hVksxbnVpdw?oc=5",
+   "published": "2026-12-12T08:37:30+00:00",
+   "summary": "#wtiandbrentbothfallover6%intraday Community Insights & Market Sentiment | Binance Square Binance",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "bd9e55b9fa79ea45",
+   "title": "Iranian army: Fire breaks out aboard an oil tanker after it strikes a mine in the restricted area east of the Strait of Hormuz",
+   "source": "MTV Lebanon (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1CUUQ0ZkQ1VXZxd1BIVjM1WUJIV3ZmUXV5bjlpWXI5UmM1bmtlUWdOb3djZ2lJTTR1blpZYkJZd2ZwZFcyNEtpdGYwRVNhbk0?oc=5",
+   "published": "2026-12-12T09:07:30+00:00",
+   "summary": "Iranian army: Fire breaks out aboard an oil tanker after it strikes a mine in the restricted area east of the Strait of Hormuz MTV Lebanon",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "759fe29cde2acc31",
+   "title": "Ukrainian Drones Reportedly Target Russian Plant Behind Iskander and Kinzhal Missile Production",
+   "source": "UNITED24 Media (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPTVpMT0hBNERDaHlWbFI4SmstVkRnbVU0b0YyTlp2dVBBakZteFo3a2pKb1NqRkRNTnNDLUM3WFl1c2pxUlo3U0hILXluNkFxUV9QMjdRckxNY19za0NweE1WTHFkbDJUdDZtWERUemRqV2o2cExYdHZaOXJXS0p2TFhUQk96bDdDczdzWUFfcGE5dHRVc0d3NUNpaEtPNWxxZDlzbHZad2pVQlF1Vno2Y1pxMlZoTUp3T0RybFc5ZGZvblJpaTExQVRUUXZSMERFSFBTZWF5dmlTdw?oc=5",
+   "published": "2026-12-12T09:15:07+00:00",
+   "summary": "Ukrainian Drones Reportedly Target Russian Plant Behind Iskander and Kinzhal Missile Production UNITED24 Media",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "e2cfce0ea1a4662e",
+   "title": "Russia, Ukraine back proposed Christmas and New Year ceasefire",
+   "source": "Bol News (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOOEp0SC1XQWdUdmNhX1JTQTBpNk0zTGdRRUV4N1BjZHRNV3F6MkIxb3RNY0YzS19XVk5RVERySF8wX2RSUlFoQ3FWN2p3czdjUWF2ZjVaRWtGZ2ltcTFfYk5OaUxibnVPZVBrQlBPUlR2WGNZMFhteU5ublhiTm1jdHl3QlN2OExDQXd3R2NkR0I?oc=5",
+   "published": "2026-12-12T09:03:20+00:00",
+   "summary": "Russia, Ukraine back proposed Christmas and New Year ceasefire Bol News",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "f9d8acd68a82b997",
+   "title": "Rocket Lab Secures Lockheed Mission as Shares Fall 51 Percent",
+   "source": "SuaraGarut.ID (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE0zWEJXUnZlenNkSHliaDNVMVdENUgweE83dGgtbnZlTmRqV24wcjZ3U3laZnR5Q0dTU1I0QXVCempLSU5kRlBPZU9vY191MXJnbGpxY2UwaVJUS193blhVeEJzQ2Y4S3g4V3lnZXl3YVhNU0xVLVE0?oc=5",
+   "published": "2026-12-12T09:11:07+00:00",
+   "summary": "Rocket Lab Secures Lockheed Mission as Shares Fall 51 Percent SuaraGarut.ID",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "d8d1b65c186511cb",
+   "title": "China and Britain hold diplomatic and military talks as ties thaw ahead of G20",
+   "source": "South China Morning Post (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNcXBmRHBrQlZuUTZJTmNpR2JSakxkOHpYY1lNeHpZLWNnbjN2OFhMU0FIN1VIaFEzbHozdGpZbG5jemR6bXdCczhFaVM2bzF6UFh4cW9MZTgxT0ZXQV9KR0tWaXpzSnl2ZkJheU1VREJyVVdUT3Zjdm1BTl9QZHhVUmRnN0RUbFhXeHJYdFZyV2hDRWZxQ0NfVUt2WlRMWTlmZ0hEVkhXa0FBYXZDU3F0T3ZvY3lMM3l6UjFQNGFwWk4wUldLN2kyZm1n0gHKAUFVX3lxTE5yMWYzMjJzTmNXOFl6M0dnbnBRazJMUXBHVF9qbXlZQTZ1UThjZVB6bjBZSmE0RDdPTVZ2UU93U0h3Nk9DQWs2ellOZG4wRTFaZXhsUUlRYUxkY3dQdWRhTHhsSUJWSGlmY29vQU5lUlR3YjNCQVF0QXhZdWZaaXRTNFNFYnJxZzhoal9fWDFQN0NULVRWM2pjdm0wMTlqM0c2dmIyWVltSXJlQXRDUDRkY1ZNazlBRFNJWU1xRmliWUVQUThSaTFtSmc?oc=5",
+   "published": "2026-12-12T09:02:01+00:00",
+   "summary": "China and Britain hold diplomatic and military talks as ties thaw ahead of G20 South China Morning Post",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "f2577697b4ec2baa",
+   "title": "The last woman standing in Trump\u2019s White House? Natalie, the \u2018human printer\u2019",
+   "source": "The i Paper (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNVl9fZV9RaHVFODZTVExQYXdzZWdPTmIycFN1a0wycE5qRk5XdHVyNUl2ZlNRbHI2ZmVxRDQ2VGlTckh4V1B6LTVhQzhfMWd5N1QtXzN3THU1NlBLSTdrRHJUZk5CZWpzY0pvMUZWaFRuMFJOWlRIU0MzeEZoTnJpaFBZZ1o3a0NyM2FLa1hHTGVqX2M2NUNKQW02NU0xMVRZWnlJYlU4SkxQZkE?oc=5",
+   "published": "2026-12-12T09:00:00+00:00",
+   "summary": "The last woman standing in Trump\u2019s White House? Natalie, the \u2018human printer\u2019 The i Paper",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "c1df0da0eb2bf900",
+   "title": "Gold Rebounds Above 3700 as Fed Rate Outlook Pressures Prices",
+   "source": "Peradaban.id (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBSdXlXOHA2cmhpZWYwTnF1RnJSSGtySlV3UGJsQlp6ZVBHbzNBQm5EY0MzZnVBRDRNWUozdFZrUkVGNGFpRGtodVNmaS1yelRzRHlBUUhMa0QyTEhqLVdCVm9rZFhmdw?oc=5",
+   "published": "2026-12-12T07:40:44+00:00",
+   "summary": "Gold Rebounds Above 3700 as Fed Rate Outlook Pressures Prices Peradaban.id",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "47e473a3c6df70f8",
+   "title": "\u2018Big Short\u2019 Investor Steve Eisman Warns Of A Massive Investment Regime Change \u2014 \u2018The Era of Cheap Money Is Over\u2019",
+   "source": "TradingView (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOWU1WU05jTjRuNVBGeG8zT1hCcHQ1WTFTc21Dbm1naVBsRjRCWmFKa3RNeGRPQ0dhNW55Z1I1R2p2Z1Rob3U0VHl5b2ozTmw5RHJwcmpZd0dTWlBFNzRxME5nV2Vqa0Rydi1yelUyczJKLXZ4VGEzcUtvd29tekoxb29nMk9pUnl2b0VkS21TTGhpZ0JtR3BrZEF0ZmNrTkFiN25uWldrYkZkYnZMblNobGtTUXBMT1hPN2FwUzJpNzIydWVILTl5bnF3bmZMYVRfOWNXY29CZzBZQU14TlR0UlFuQlhNLU9kd2VldVlnVGJMSWU0YlR6RkNVQQ?oc=5",
+   "published": "2026-12-12T08:51:13+00:00",
+   "summary": "\u2018Big Short\u2019 Investor Steve Eisman Warns Of A Massive Investment Regime Change \u2014 \u2018The Era of Cheap Money Is Over\u2019 TradingView",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "5eac330d36e1b349",
+   "title": "Nvidia and Tesla stocks lead Wall Street declines",
+   "source": "Ticker News (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNT0RxNFlTaFFNTUkxQ0dZZHA3R3BBT3B2V1o0Z3c4UmZXTmxpZGZGVzNweEpsOUhjcjhMeFpzVUNwR1VPRDRxb25CSngwcm96SEJPT2JraVZjQ0tHMzM2YnJTeGV6aGpUUXBmc2NaTTJNMU5adENRWTNnV05BRDhEeEFJQktKeEV2WlJJ?oc=5",
+   "published": "2026-12-12T08:30:34+00:00",
+   "summary": "Nvidia and Tesla stocks lead Wall Street declines Ticker News",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "08b7875bad12f12f",
+   "title": "Agriculture: Unlock cheap loans, technology or face food crisis, stakeholders warn FG",
+   "source": "Vanguard News (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNRmotQzQ1VDIxMzRUYkx1ZUgzeVkwOTlObHZ0SWJHN3R4OFJTZGJUbXJYWmV4Tmk4ZGkxOGh4cU9NU3VnaUhEbXZ5UzhoZnhNM1NxTTBmOHdBWThCcERSbmJmZkNHNGVhX1FiVkxOSlYya2hiWl93X1Y0RVpJakV1UVFVOEstbDg4cV9IVzhHcmNTSUs2WFA0bGVPbVg1VHBnUGRaRS15OE4yck00RVVKTnNjUUpzRzZPUTZv0gHAAUFVX3lxTE1BOHVsRTQ0eTBWcmV2Y1FBbW9sYzY3SXpLcXRWaGF1U0ZLMUozNVEtWURVc3BzYkI4TFQ5SkNVbW5CMElhVGc2X0JWRnBORmtmU2xLOWxndmR6OXhUOUhXSm1WMGNITDJPalZEN2cwNzJRa3R0QzBadUcxdU1wdTFHaThiTzB4QjJNaTFPcnZFYUVva3ZlTlU3a0hNdVdVaHN4LTV6UHNjZzktNTdxT3J4X1FzMzRzMEFhSk9DWTdoUg?oc=5",
+   "published": "2026-12-12T09:05:10+00:00",
+   "summary": "Agriculture: Unlock cheap loans, technology or face food crisis, stakeholders warn FG Vanguard News",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "63f0ee45a612fedf",
+   "title": "Deevere Group's Nigel Green Warns Stocks and Bonds Could Fall Together in 2027",
+   "source": "Wisevoter (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOUXEyblJ6ZzdPUUdFbTFYdnkxYXktenpJclV5VnRRcE1HeV9vdy1kS0ZIMVRuY192M0hwcDlNVUZmX2NOQklEMkd6RWU2cHBsbmZrUFdVang3ZFJoTy1fVWRwMlZDZjBhR1NYbHE2VkROdjVXRFJqZlhKTi1PekY5YnN4eUE?oc=5",
+   "published": "2026-12-12T09:00:00+00:00",
+   "summary": "Deevere Group's Nigel Green Warns Stocks and Bonds Could Fall Together in 2027 Wisevoter",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "d7eb65dd43db566e",
+   "title": "AEW Collision lineup: Tonight\u2019s Winter Is Coming edition",
+   "source": "Pro Wrestling Dot Net (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQQUsyYjdzbVVzRzJrUnFHN3dfQ3RFZGxEMFlBbF9GZm5zQnhxbG5wWXVjS0ZjTXRNVUNKNEhaVUJsLUw0T01zVFBjNzc0OGxmcTN0c1hJdWx4eWpwT2ZDVDJmQXZmbTU0bmFjcXJWcmN2S05hWENNRG9lb25PeXRWMElkcVd3MGVqTGNKZjJvTWhwU3NScGR6MHp1MEU?oc=5",
+   "published": "2026-12-12T09:02:47+00:00",
+   "summary": "AEW Collision lineup: Tonight\u2019s Winter Is Coming edition Pro Wrestling Dot Net",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "01110133aa0d7fdb",
+   "title": "Hyperscale Data, Inc. (GPUS) Stock Price, News, Quote & History",
+   "source": "Yahoo! Finance Canada (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5ER1ZyVjNPYlBCdFlkZkdSdmtkUVJYRnA4Z2RySWVlcWx3VUd0c3JTc3FpUHJ2eVg5SUNVTTNEeU9JQ053TXpxVVlZUWFIc0c1VGc?oc=5",
+   "published": "2026-12-12T08:45:08+00:00",
+   "summary": "Hyperscale Data, Inc. (GPUS) Stock Price, News, Quote & History Yahoo! Finance Canada",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "31e5c9a52724ead2",
+   "title": "Powerlaw Corp. (PWRL) Stock Price, News, Quote & History",
+   "source": "Yahoo! Finance Canada (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE85cGU5YWxJU3I3bGhwTldhdFIzX01xYnF6WFlNTlpFYUpHa0FKZ3FYTXZVcHZuYjZIMkoyRXZ3Z3ctcXFXeVZicVk5em9zZk5saXc?oc=5",
+   "published": "2026-12-12T08:31:05+00:00",
+   "summary": "Powerlaw Corp. (PWRL) Stock Price, News, Quote & History Yahoo! Finance Canada",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "4482a5af64f1ef3c",
+   "title": "Korea's Lotte, Hanwha, DL clear boards for Yeosu petrochemical merger",
+   "source": "Dealroom (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNdGZiSUMzYTZmdlZYUjExdmxmcHh4dXBjUzdydEFMUXpDekZhR01fNzcxdHlKdkgyVDl5dWxaTjc3WmhGREFjUjBxcEctT2VKUUlLbXBoQl9XZ2dJUFduczVnam9EV190V29wTXczZDlaS3hVcEhRT3JZY3M3ZGQyblhwUXhWWUI3NU80eGVjS1AyamloLWxOc1RkNHNVOUwyMU9z?oc=5",
+   "published": "2026-12-12T09:13:06+00:00",
+   "summary": "Korea's Lotte, Hanwha, DL clear boards for Yeosu petrochemical merger Dealroom",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "607ff91e69e21a36",
+   "title": "IAF revives hunt to acquire 3 'spy planes' that can snoop on and jam enemy comms",
+   "source": "The New Indian Express (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQMHBEMVB1X1lJZGFRaXR3QkJzQzFWVy1HaWlicXFwRTZ3cWtsZFhkbVZ3RGVoYmZJMlF1OEpwUG9oX2p3WlJiSEZfSHg4d3NaMWpEeXdraUdkVlliNHgwZ3djOE5VSnRfdWNLTkVFbzhVNHRuSVF6VFUySjk4QXR5SFBsOGh5cGp4UDFzUmpBaHR2MkNmQWlXVVpBZFZsbnlZVFdOYnFhMDdELWhlYTlhZ2xwR1dlRXRBNURPN1pJdUx5NWlTc0JBQtIB1gFBVV95cUxNbzRjU25oUl9hUWY4Q2ZTbXNvWElzc3BPaGRROEswX296WXVXTlFZTlBGcno3OGlpM3QtZUJmR3diRHRDVEZqbVVMeVdKQ0pfWjNQdWJseFVHc2NxX1JOaGtxTVY5Z0c4d1JmUDBKSGZrQ0w4d0hpd0RuakQxa2dCQlZ1UzhHSjdRRXhxNUduN2JEZnJ2YzBaZ3ZyTE1nNC1rdGV5M2o4OGJnNmF3TTBySF9qWUd1eHhLUHlWOGhjTHJ4NGFJSTBYTkRNeTRUNzRZM0lQRlRB?oc=5",
+   "published": "2026-12-12T09:00:14+00:00",
+   "summary": "IAF revives hunt to acquire 3 'spy planes' that can snoop on and jam enemy comms The New Indian Express",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "1cb86cb6fa6e4e31",
+   "title": "Is TKO Group Holdings taking over Formula 1? UFC and WWE Owner quashes report as \u2018categorically false'",
+   "source": "Livemint (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOZGw2bkhWdWZtR1luamM4RU9ZS290V2txMWh5WE9EV3h4eHMtLXFJTERuS2k5Y3M5U2JiUlAxUEQxcFA3U1dTaHhJMGJJaHluaGJUaTZ5dXViYncwU2FhWXBnaDVzVng1WXhudEpjcmNPZE9aOVpnY05GZENFdXNKUVVqWHJVQmZLaUNrbXc4YkYyZzA5Qm1NLXVMNngtUUlJT09ibmZ1YVJUTU9qT1k4ZkdpTVNyNWZaY3R4MFg0Zm5zaTN3eVU0ZUI3YlNLR1pnQjJJc3JJaURCSjNmc3Z5eWppVWg2U3BtVXRVY9IB8gFBVV95cUxNYkhKM2dLR3NobEZCay1CLVVwUjFiRml6YjFESEoyX0pUbjJrc0k1M0dVbVBPdzhjOXdxY0ZkUVc1MDB2NnpYaUdibkRpYVZNNG5OREVaMkE2bHY2R3N3eUxBd05Mak1GWDhLN24xM3ItUWNMRl9uZ2FFMDItZkpXWXNWUFFQNG5BMS1oT2s1Y2F3ZW1QeElrczZ4d0FRRmVzWmM4WkdObDBtRWFrTEtWRzZNRlFQVVBBOU5wUTRyT0FNeEJqT1U3VGF1eGFCcGxYRjRYMHA0ZnQ4YVVxSFVnM1hEc1E0eURLTUVWd2FlWEQ1UQ?oc=5",
+   "published": "2026-12-12T09:01:53+00:00",
+   "summary": "Is TKO Group Holdings taking over Formula 1? UFC and WWE Owner quashes report as \u2018categorically false' Livemint",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "1df6ab3a13ac225d",
+   "title": "Government eyes economic gains from NBC-Absa deal",
+   "source": "Daily News (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9zWHBGeHJWVUs0MHFCX2xubnJkY29ueHZiMlVsVFBWVDkzWUJnd18yN0VUQnRVOGdyNW5KY3RIUU45R3lrUXdnemZIaUFoZ05wMTRGOGhqeFVCX0JSMXVRSFlPenBDanVnZHlUekh1WUN0ZFJieVY3ZXFSQnhJTnM?oc=5",
+   "published": "2026-12-12T09:04:26+00:00",
+   "summary": "Government eyes economic gains from NBC-Absa deal Daily News",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "556380fc873ea145",
+   "title": "Long-vacant Hartford office building could become 285 apartments",
+   "source": "New Haven Register (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPU0NzSVZNN0FnZDhqTGlFNVhmbzBXWEZhTWxHclBtczE0Tm94QjVHZXBEMmI2Um5PaXRCd1g0SkxkM0l2Ty1TUVZrVGVCcnlVQVhjdEhlMnM2X0laR1NhUkpualpNc2RhYktzeFRFZXZnSFRiWU9fTVNtdzB6aVZkTUN6YU9tSmxHRl9wSTBUQ2JLbDlaczI5cnQ3SHBmMEU?oc=5",
+   "published": "2026-12-12T09:06:24+00:00",
+   "summary": "Long-vacant Hartford office building could become 285 apartments New Haven Register",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "19dd3481a32aa2c0",
+   "title": "easyJet said bidders wanted it \"on the cheap\". So why did it agree to an Apollo takeover?",
+   "source": "Yahoo Finance UK (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNejNyaHh4R1B3N1hIMzFoclQteDNTRnV3YlR0ZV9WRnRaSUdhbUJOOUJDR3ZKMGNJU2YxN0NmVnhyMW8ydmpDMURUdGxGS0d3blpyUkFEQjItc2hhSGRWWllWYm9fOWZ0SUZTOGg0eWV3R240SVFiS3N6VUxBVVk5UzR2YXJfV3FRbGc?oc=5",
+   "published": "2026-12-12T09:00:00+00:00",
+   "summary": "easyJet said bidders wanted it \"on the cheap\". So why did it agree to an Apollo takeover? Yahoo Finance UK",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "994da2494e410429",
+   "title": "Chandra confirms an ancient black hole pair\u2014but don\u2019t book the merger yet",
+   "source": "Digg (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE90Ymt5NzRnUFZTRFZ6eDlydWNMOUxiOE5ueHZpNHJMLUJ1YzZaV25JbVp3bF9TZy1veHB0NzhXSmRNMm9BXzZlTA?oc=5",
+   "published": "2026-12-12T09:03:37+00:00",
+   "summary": "Chandra confirms an ancient black hole pair\u2014but don\u2019t book the merger yet Digg",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "b05346e7c441e1d1",
+   "title": "RBI's draft NBFC ownership rules: What they mean for investors and trusts",
+   "source": "Business Standard (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxONEFwVXphZWhNWklzczEzRUoyUjBxdUt4a1F0MDhiZ0dveUFYY0l4SXR4VWF2WUJoR1l6V1MxTHhOaDF3d18tR0c3UXpkZHRuZTN5X3prZlBfZWtyTEhSZXN5Rk5sVTJKU18zMjlhekYyb2NOZU96UDdmQTQ4Y0dNakY0c2Mtb1lKQWxOcjhJRmFVejVYUjFrdDhTbE50cnp2eVIyc2RjQllScXd5X2tfemdNNzVsLUZJYk5RX0NDel9OYXQwWjBQUW8tZEtqR1QzeThuQm1kNNIB3AFBVV95cUxQVi1LRmZIdkNWTG9SNEtzOGtYRjgtcG9EOWRIdENsaFIwbjNJT0R3Q1puTkprRU1BcU11SmlPZ0FWamMtNkJoYm9aTnZueVlwWVpGbm5JUHBESHZsbGFjeWIxLWVXSTlrUUIwV1F0UVRtcDNFVTNpNXZmd1lMTTExYmc3cFBpUmxxM2YyRlY0YU5jZG44VnN2QlQtdHVPbzBCRmVSU2piODVydS1vNE9teFhpOG9CVm9GbHR5WFM1REJtTkVONWl3anlTc3NmV3BlanBKWlQtWHVzMDNk?oc=5",
+   "published": "2026-12-12T08:56:52+00:00",
+   "summary": "RBI's draft NBFC ownership rules: What they mean for investors and trusts Business Standard",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
+  },
+  {
+   "uid": "896234037c009d69",
+   "title": "Ovintiv to Acquire CSV Midstream for $1.2 Billion as SM Energy Sells South Texas Assets for $2.0 Billion",
+   "source": "Wisevoter (Google News)",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOZjFXOGprVnhvb0Q5eUF0UEYyQWRQUE56TGpNRlBWMUxRTGlILTB2c0VudG5hd1Zhd0xFam9mdDJZSGtkNmZmb1lHeTlzdmFLeG84MTc2WTloUHZDOFJiTXJ5MkhaMlJzRUUwT09icUNHaFFHQUREeTR2Z2JHSDRVRmNLYzJ5QjhDYzk4cW9vd2otanpB?oc=5",
+   "published": "2026-12-12T09:01:00+00:00",
+   "summary": "Ovintiv to Acquire CSV Midstream for $1.2 Billion as SM Energy Sells South Texas Assets for $2.0 Billion Wisevoter",
+   "seen": "2026-12-12T09:17:41.993250+00:00"
   }
  ],
- "last_llm": 1797066228.8470173,
+ "last_llm": 1797067069.2454114,
  "last_calls": [],
  "feeds": {
   "CoinDesk": {
-   "last": 1797066221.7557058,
-   "errors": 2,
-   "skip_until": 1797066821.7557058,
+   "last": 1797067062.6012936,
+   "errors": 3,
+   "skip_until": 1797067662.6012936,
    "last_error": "HTTPError: 429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
   },
   "Cointelegraph": {
-   "last": 1797066221.8255181,
+   "last": 1797067062.628868,
    "etag": null,
-   "modified": "Sat, 12 Dec 2026 09:02:15 GMT",
+   "modified": "Sat, 12 Dec 2026 09:17:15 GMT",
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "The Block": {
-   "last": 1797066221.8202906,
+   "last": 1797067062.6363459,
    "etag": "W/\"c1e8092a56a9d7b45a9e0820c4eb73e1\"",
    "modified": "Sat, 12 Dec 2026 05:40:00 GMT",
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "Decrypt": {
-   "last": 1797066221.81432,
+   "last": 1797067062.633148,
    "etag": null,
-   "modified": "Sat, 12 Dec 2026 09:00:47 GMT",
+   "modified": "Sat, 12 Dec 2026 09:15:48 GMT",
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "CryptoSlate": {
-   "last": 1797066221.8611708,
+   "last": 1797067062.6728108,
    "etag": null,
-   "modified": "Sat, 12 Dec 2026 09:01:16 GMT",
+   "modified": "Sat, 12 Dec 2026 09:15:24 GMT",
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "Bitcoin Magazine": {
-   "last": 1797066222.0253298,
+   "last": 1797067062.7438731,
    "etag": "\"01ac5dfded8ef55887f633d28be4f684\"",
    "modified": "Fri, 11 Dec 2026 21:19:38 GMT",
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "Bloomberg Markets": {
-   "last": 1797066221.9576235,
-   "etag": "W/\"3cb0-zVAMvjEXqsPW8lWP5/oJ+5iHGhM\"",
+   "last": 1797067062.7698824,
+   "etag": "W/\"3d22-wms1cT30vNMdsXK4VcXoVi13su8\"",
    "modified": null,
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "Bloomberg Politics": {
-   "last": 1797066221.950179,
-   "etag": "W/\"41c1-NWlZ14Np62gsMjdFaAdl5UVdm6g\"",
+   "last": 1797067062.7551064,
+   "etag": "W/\"41c1-v2yZKjOPeiSVvn05BC1+9izkmG4\"",
    "modified": null,
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "Bloomberg Technology": {
-   "last": 1797066221.989791,
-   "etag": "W/\"4046-uhlrSdh4vdozyB5wMaxRtFSckpo\"",
+   "last": 1797067062.7462494,
+   "etag": "W/\"4046-wsQvo1wuHzPDnNJvBaJHmZEvbq0\"",
    "modified": null,
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "Bloomberg Economics": {
-   "last": 1797066221.997432,
-   "etag": "W/\"38f8-uHQzyUJTwGmdqDjugur0JmU1mI4\"",
+   "last": 1797067062.7638388,
+   "etag": "W/\"38f8-ySVVp7JFJ7SMv0/H0I5X61PU1BQ\"",
    "modified": null,
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "CNBC Top News": {
-   "last": 1797066222.0678174,
+   "last": 1797067062.7895005,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "CNBC Business": {
-   "last": 1797066222.0087454,
+   "last": 1797067062.795656,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "CNBC Economy": {
-   "last": 1797066222.0176692,
+   "last": 1797067062.7766309,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "CNBC Finance": {
-   "last": 1797066222.1435597,
+   "last": 1797067062.8605967,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "CNBC Technology": {
-   "last": 1797066222.1382287,
+   "last": 1797067063.0754936,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "MarketWatch Top": {
-   "last": 1797066222.0616724,
-   "etag": "W/\"216d-fCuq9jBud5+b0dl2wQE3ZQ9xhAM\"",
+   "last": 1797067062.8101213,
+   "etag": "W/\"216d-EWM4xbE+kYXVo94AWawW+hLArGI\"",
    "modified": null,
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "MarketWatch Bulletins": {
-   "last": 1797066222.059325,
-   "etag": "W/\"1282-G+H0DCbp0aQP77XoOesEh6Z0nJc\"",
+   "last": 1797067062.8318863,
+   "etag": "W/\"1282-Vk6zkAfcpVy1PfmISw9GBDSrD+E\"",
    "modified": null,
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "WSJ Markets": {
-   "last": 1797066222.09701,
-   "etag": "W/\"9e18-DspH9KeKdqX9kzHzTdVl2HNw09E\"",
+   "last": 1797067062.815353,
+   "etag": "W/\"9e18-ftr+hBt2foiTW90dH1inxhLZglY\"",
    "modified": null,
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "WSJ World": {
-   "last": 1797066222.1505578,
-   "etag": "W/\"c86c-BTO6zyQKQoc4nQu186sH2d1zpkA\"",
+   "last": 1797067062.8323286,
+   "etag": "W/\"c86c-kNBRcrLOCFC3sca8xaSGzVt+hlM\"",
    "modified": null,
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "WSJ Business": {
-   "last": 1797066222.1220222,
-   "etag": "W/\"e8f6-UEe9EFn2HRtzpsttpEyqqWpzHUU\"",
+   "last": 1797067062.8753922,
+   "etag": "W/\"e8f6-yZj96RBPEizFvvB92EAeR/O0fZo\"",
    "modified": null,
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "WSJ Tech": {
-   "last": 1797066222.1023428,
-   "etag": "W/\"6e23-JmBnKP+C/8gcaXcUDYgTCbDhDcQ\"",
+   "last": 1797067062.875215,
+   "etag": "W/\"6e23-HL+CKfrxtOr3chhKRFC1PzeyWRs\"",
    "modified": null,
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "FT Home": {
-   "last": 1797066222.4965193,
-   "etag": "W/\"1dfc-/m+CP1sKtu8bmw9fPfCwYAVnzAg\"",
+   "last": 1797067063.1431077,
+   "etag": "W/\"1dfc-fXkIBHykKu6W1Glftwgg/tfV8gA\"",
    "modified": null,
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "Seeking Alpha Market Currents": {
-   "last": 1797066222.1943429,
+   "last": 1797067062.8862135,
    "etag": "W/\"b82fae4b15c16806de40140ed88ffa87\"",
    "modified": null,
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "Investing.com Stocks": {
-   "last": 1797066222.2399871,
-   "etag": "W/\"1338-6626bfaa7ebb4\"",
-   "modified": "Sat, 12 Dec 2026 08:56:06 GMT",
+   "last": 1797067063.0011442,
+   "etag": "W/\"132c-6626c3d6dec43\"",
+   "modified": "Sat, 12 Dec 2026 09:14:46 GMT",
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "Investing.com Commodities": {
-   "last": 1797066222.2378838,
-   "etag": "W/\"12ff-6626bfaa7cc73\"",
-   "modified": "Sat, 12 Dec 2026 08:56:06 GMT",
+   "last": 1797067062.984599,
+   "etag": "W/\"12ff-6626c3d6dcd03\"",
+   "modified": "Sat, 12 Dec 2026 09:14:46 GMT",
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "NYT Business": {
-   "last": 1797066222.2680213,
+   "last": 1797067062.9295905,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "NYT World": {
-   "last": 1797066222.291423,
+   "last": 1797067062.966625,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "BBC Business": {
-   "last": 1797066222.5495412,
+   "last": 1797067063.0202756,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "BBC World": {
-   "last": 1797066222.4732616,
+   "last": 1797067062.951042,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "Guardian Business": {
-   "last": 1797066221.7557058,
-   "errors": 2,
+   "last": 1797067062.6012936,
+   "errors": 3,
    "last_error": "HTTPError: 403 Client Error: Forbidden for url: https://www.theguardian.com/business/rss"
   },
   "Al Jazeera": {
-   "last": 1797066222.3845942,
+   "last": 1797067063.0334928,
    "etag": "W/\"5a2017af69d75971c76ba29844acb443\"",
    "modified": "Sat, 12 Dec 2026 08:57:11 GMT",
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "Politico": {
-   "last": 1797066222.3515973,
+   "last": 1797067063.0366564,
    "etag": null,
-   "modified": "Sat, 12 Dec 2026 09:03:00 GMT",
+   "modified": "Sat, 12 Dec 2026 09:17:01 GMT",
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "Federal Reserve": {
-   "last": 1797066222.3442407,
+   "last": 1797067063.0351882,
    "etag": "W/\"9ee4cab48889dd1:0\"",
    "modified": "Fri, 11 Dec 2026 16:00:13 GMT",
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "White House": {
-   "last": 1797066222.3435245,
+   "last": 1797067063.0852885,
    "etag": "W/\"852b86399462c86e0ba9a46dd512fddc\"",
    "modified": "Fri, 11 Dec 2026 22:22:42 GMT",
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "Trump Truth Social (mirror)": {
-   "last": 1797066222.4522903,
+   "last": 1797067063.107117,
    "etag": "W/\"36797-662618d31914b\"",
    "modified": "Fri, 11 Dec 2026 20:29:40 GMT",
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "Reuters via Google": {
-   "last": 1797066222.7939806,
+   "last": 1797067063.317318,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "AP via Google": {
-   "last": 1797066223.4904938,
+   "last": 1797067064.0247138,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "Google: tariffs/sanctions": {
-   "last": 1797066224.292924,
+   "last": 1797067064.7829063,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "Google: oil/OPEC": {
-   "last": 1797066225.101978,
+   "last": 1797067065.5899904,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "Google: conflict": {
-   "last": 1797066225.9274402,
+   "last": 1797067066.3829513,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "Google: central banks": {
-   "last": 1797066226.7110262,
+   "last": 1797067067.158328,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "Google: crypto": {
-   "last": 1797066227.5172987,
+   "last": 1797067067.9407372,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 2
+   "ok": 3
   },
   "Google: deals": {
-   "last": 1797066228.3146691,
+   "last": 1797067068.7188337,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 2
+   "ok": 3
   }
  }
 }

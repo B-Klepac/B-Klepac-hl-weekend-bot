@@ -4,3 +4,5 @@
 2026-12-12 08:25:45Z Claude call failed: APIConnectionError: Connection to api.anthropic.com failed: LocalProtocolError
 2026-12-12 09:03:48Z 84 queued headlines dropped (backlog)
 2026-12-12 09:03:49Z Claude call failed: BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChwZbGmDwmntfE9Ndhut6, path: /v1/messages, type: invali
+2026-12-12 09:17:49Z 49 queued headlines dropped (backlog)
+2026-12-12 09:17:49Z Claude call failed: BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChwafDsKi3bkLHeqqcwec, path: /v1/messages, type: invali
