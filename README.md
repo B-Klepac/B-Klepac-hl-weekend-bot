@@ -63,6 +63,9 @@ funding is applied from real funding history.
 every 15 minutes from Sunday 21:00 to Monday 04:00 UTC, when the stock trades open and close and the crypto window
 ends. Between runs, stops are checked on 1-minute bars and fill at the stop (or the bar's open if price gapped through),
 plus slippage. That is about 90 runs a weekend; in a private repo each run is billed as one minute of Actions time.
+A late or skipped run loses nothing: the next run replays every decision it missed (up to 80 hours back) at the time it
+was due, priced from 1-minute bars, and planned exits are priced at their planned time. Replaying the Dec 4-7 weekend
+with only every fourth hourly run gives the same trades as running on schedule.
 State, the trade log and a status page are committed to the **`paper-state`** branch: see
 `paper/STATUS.md` there. Run it by hand from the Actions tab ("paper-trader" > Run workflow).
 Simulated account $10k: crypto $1k per trade (max 6 open); us_weekend $5k split across the weekend's

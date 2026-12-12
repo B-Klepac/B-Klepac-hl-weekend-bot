@@ -19,6 +19,9 @@ from hlwb.windows import weekend_windows
 P = CONFIG["paper"]
 BAR = pd.Timedelta(hours=1)
 STOP_BAR, STOP_TD = "1m", pd.Timedelta(minutes=1)   # stops are checked on 1-minute bars between runs
+RUN_DELAY = pd.Timedelta(minutes=7)   # scheduled runs fire at :07, so a decision a run missed is priced 7 min after its time
+LIVE_TOL = pd.Timedelta(minutes=3)    # a run this close to a decision time uses the live mid
+CATCHUP_MAX = pd.Timedelta(hours=80)  # how far back a late run reconstructs missed decisions (1m history is ~83 h)
 MAX_PRICE_JUMP = 0.5      # a >50% move inside one trade is treated as a split/corporate action and voided
 MAX_WEEKEND_MOVE_BPS = 2500  # skip signals above 25%: almost always a corporate action or bad data
 
@@ -80,19 +83,21 @@ class Paper:
     def __init__(self):
         self.hl = HL(min_gap=1.0)
         self.s = load_state()
+        self._m1 = {}
 
     # ---- fills -------------------------------------------------------------------------------
-    def open(self, coin, side, px, sleeve, notional, fee_bps, slip, meta):
+    def open(self, coin, side, px, sleeve, notional, fee_bps, slip, meta, at=None):
         if coin in self.s["positions"]:
             return
-        wk = weekend_key(now_utc())
+        when = at if at is not None else now_utc()
+        wk = weekend_key(when)
         limit = sleeve_cfg(sleeve).get("weekend_loss_limit_usd", 0)
         if limit and self.s.setdefault("sleeve_weekend_pnl", {}).get(f"{sleeve}|{wk}", 0.0) <= -limit:
             log_line(f"skip {coin}: {sleeve} hit its ${limit} weekend loss limit"); return
         fill = px * (1 + side * slip / 1e4)
-        self.s["positions"][coin] = dict(sleeve=sleeve, side=side, entry=fill, notional=round(notional, 2), opened=str(now_utc()),
-                                         checked=str(now_utc().ceil(STOP_TD)), fee_bps=fee_bps, slip_bps=slip, weekend=wk, **meta)
-        log_line(f"{now_utc():%Y-%m-%d %H:%M}Z OPEN  {sleeve:12s} {coin:12s} {'LONG' if side > 0 else 'SHORT'} ${notional:,.0f} @ {fill:.6g}  {meta}")
+        self.s["positions"][coin] = dict(sleeve=sleeve, side=side, entry=fill, notional=round(notional, 2), opened=str(when),
+                                         checked=str(when.ceil(STOP_TD)), fee_bps=fee_bps, slip_bps=slip, weekend=wk, **meta)
+        log_line(f"{when:%Y-%m-%d %H:%M}Z OPEN  {sleeve:12s} {coin:12s} {'LONG' if side > 0 else 'SHORT'} ${notional:,.0f} @ {fill:.6g}  {meta}")
 
     def close(self, coin, px, reason, at=None):
         when = at if at is not None else now_utc()
@@ -112,6 +117,29 @@ class Paper:
                        entry=p["entry"], exit=fill, reason=reason, pnl_usd=round(pnl, 2), net_bps=round(pnl / p["notional"] * 1e4, 1)))
         log_line(f"{when:%Y-%m-%d %H:%M}Z CLOSE {p['sleeve']:12s} {coin:12s} @ {fill:.6g} {reason}  pnl ${pnl:+.2f}")
 
+    # ---- prices --------------------------------------------------------------------------------------
+    def m1(self, coin, start):
+        """1-minute bars for coin from `start` to now, fetched once per run (stop checks and late pricing share them)."""
+        c = self._m1.get(coin)
+        if c is None or c[0] > start:
+            c = self._m1[coin] = (start, self.hl.candles(coin, STOP_BAR, int((start - STOP_TD).timestamp() * 1000)))
+        return c[1]
+
+    def price_at(self, coin, ts, t, mids):
+        """Price at time ts: the live mid if ts is now, else the open of the 1-minute bar at ts (a run that was late
+        or skipped is priced as if it had run on time)."""
+        if t - ts <= LIVE_TOL and coin in mids:
+            return mids[coin]
+        try:
+            df = self.m1(coin, ts)
+            b = df[df.index >= ts.floor(STOP_TD)]
+            if len(b) and b.index[0] - ts <= pd.Timedelta(minutes=10):
+                return float(b["open"].iloc[0])
+        except Exception as e:
+            log_line(f"  {coin}: {STOP_BAR} candle fetch failed ({e!r})")
+        log_line(f"  {coin}: no {STOP_BAR} price at {ts:%Y-%m-%d %H:%M}Z, using the live mid")
+        return mids.get(coin)
+
     # ---- exits ---------------------------------------------------------------------------------------
     def stop_hit(self, coin, pos, t):
         """First 1-minute bar since the last check whose range crossed the stop, before the planned exit.
@@ -122,7 +150,7 @@ class Paper:
         if until <= since:
             return None
         try:
-            df = self.hl.candles(coin, STOP_BAR, int((since - STOP_TD).timestamp() * 1000))
+            df = self.m1(coin, since)
         except Exception as e:
             log_line(f"  {coin}: {STOP_BAR} candle fetch failed ({e!r}); checking the stop on the current price only")
             return None
@@ -133,63 +161,81 @@ class Paper:
         o = float(hit["open"].iloc[0])
         return (min(pos["stop"], o) if pos["side"] > 0 else max(pos["stop"], o)), hit.index[0]
 
-    def stop_or_time(self, coin, pos, t, px) -> bool:
-        """Close on a stop hit since the last check, or at the planned exit time. True if the position was closed."""
-        hit = self.stop_hit(coin, pos, t)
+    def settle(self, coin, pos, T, t, mids) -> bool:
+        """Exits up to time T (now, or an earlier moment a late run is catching up on): a stop hit on 1-minute bars
+        since the last check, else the planned exit once it has passed, priced at that time. True if closed."""
+        hit = self.stop_hit(coin, pos, T)
         if hit:
             self.close(coin, hit[0], "stop", at=hit[1])
-        elif pos["side"] * (px - pos["stop"]) <= 0:
-            self.close(coin, px, "stop")
-        elif t >= pd.Timestamp(pos["exit_by"]):
-            self.close(coin, px, "time")
-        else:
-            pos["checked"] = str(t)
-            return False
-        return True
+            return True
+        if t - T <= LIVE_TOL and coin in mids and pos["side"] * (mids[coin] - pos["stop"]) <= 0:
+            self.close(coin, mids[coin], "stop")
+            return True
+        xb = pd.Timestamp(pos["exit_by"])
+        if T >= xb:
+            px = self.price_at(coin, xb, t, mids)
+            if px is not None:
+                self.close(coin, px, "time", at=xb if t - xb > LIVE_TOL else None)
+                return True
+        pos["checked"] = str(max(T, pd.Timestamp(pos.get("checked") or pos["opened"])))
+        return False
+
+    def settle_sleeve(self, sleeve, T, t, mids):
+        for coin, pos in list(self.s["positions"].items()):
+            if pos["sleeve"] == sleeve:
+                self.settle(coin, pos, T, t, mids)
 
     # ---- crypto weekend shock fade -------------------------------------------------------------
     def crypto(self, t, mids):
+        """Every hourly bar that closed since the last run is decided in time order, at the moment a run on schedule
+        would have, so a late or skipped run loses no trades (positions close in between as they would have)."""
         cs = CONFIG["crypto_shock"]
         p = ShockParams(**cs["params"])
-        win = current_window(t)
-        for coin, pos in list(self.s["positions"].items()):
-            if pos["sleeve"] != "crypto_shock" or coin not in mids:
-                continue
-            if not self.stop_or_time(coin, pos, t, mids[coin]) and (win is None or t >= win[1] - pd.Timedelta(minutes=20)):
-                self.close(coin, mids[coin], "window_end")
-        if win is None:
-            return
-        for coin in cs["coins"]:
+        wins = [w for w in weekend_windows(t - CATCHUP_MAX - pd.Timedelta(days=3), t + pd.Timedelta(days=1), CONFIG["window_mode"])
+                if w[1] > t - CATCHUP_MAX and w[0] <= t]
+        events = []
+        if not wins:                                         # nothing to decide; just move the bookmark forward
+            for coin in cs["coins"]:
+                self.s["last_bar"][coin] = str(t.floor(BAR) - BAR)
+        for coin in cs["coins"] if wins else []:
+            last = self.s["last_bar"].get(coin)
+            first = max(pd.Timestamp(last) + BAR, (t - CATCHUP_MAX).floor(BAR)) if last else None
+            back = p.lookback + 30 + (int((t - first) / BAR) + 1 if first is not None else 0)
             try:
-                df = self.hl.candles(coin, "1h", int((t - pd.Timedelta(hours=p.lookback + 30)).timestamp() * 1000))
+                df = self.hl.candles(coin, "1h", int((t - back * BAR).timestamp() * 1000))
             except Exception as e:
                 log_line(f"{coin}: candle fetch failed: {e}"); continue
             df = df[df.index + BAR <= t]                     # closed bars only
             if len(df) < p.lookback // 2:
                 continue
-            last = str(df.index[-1])
-            if self.s["last_bar"].get(coin) == last:
-                continue
-            self.s["last_bar"][coin] = last
-            if df.index[-1] < win[0]:
-                continue                                     # bar opened before the weekend started
-            f = shock_features(df, p).iloc[-1]
-            side = shock_signal(f, p)
+            f = shock_features(df, p)
+            self.s["last_bar"][coin] = str(df.index[-1])
+            for b in (f.index[f.index >= first] if first is not None else f.index[-1:]):
+                d = t if t - (b + BAR) <= RUN_DELAY + LIVE_TOL else b + BAR + RUN_DELAY
+                win = current_window(d)
+                if win is None or b < win[0] or d + BAR > win[1]:
+                    continue                                 # outside the weekend, or the bar opened before it began
+                side = shock_signal(f.loc[b], p)
+                if side:
+                    events.append((d, coin, side, float(f.loc[b, "z"]), float(f.loc[b, "sigma"]), win))
+        for d, coin, side, z, sigma, win in sorted(events, key=lambda e: e[0]):
+            self.settle_sleeve("crypto_shock", d, t, mids)    # exits that came before this decision
             n_open = sum(1 for q in self.s["positions"].values() if q["sleeve"] == "crypto_shock")
-            if side and t + BAR <= win[1] and n_open < cs["max_open"]:
-                px = mids[coin]
-                exit_by = min(t + p.hold_bars * BAR, win[1] - pd.Timedelta(minutes=20))
-                self.open(coin, side, px, "crypto_shock", cs["notional_per_trade_usd"], cs["costs"]["taker_bps"], cs["costs"]["slip_bps"],
-                          dict(z=round(float(f["z"]), 2), stop=px * (1 - side * p.stop_sigma * float(f["sigma"])), exit_by=str(exit_by)))
+            if coin in self.s["positions"] or n_open >= cs["max_open"]:
+                continue
+            px = self.price_at(coin, d, t, mids)
+            if px is None:
+                continue
+            exit_by = min(d + p.hold_bars * BAR, win[1] - pd.Timedelta(minutes=20))
+            self.open(coin, side, px, "crypto_shock", cs["notional_per_trade_usd"], cs["costs"]["taker_bps"], cs["costs"]["slip_bps"],
+                      dict(z=round(z, 2), stop=px * (1 - side * p.stop_sigma * sigma), exit_by=str(exit_by)), at=d if d != t else None)
+        self.settle_sleeve("crypto_shock", t, t, mids)
 
     # ---- HIP-3 stock weekend-lag sleeves (us_follow, asia_fade) -------------------------------------
     def lag_sleeve(self, name, cfg, t, mids):
-        for coin, pos in list(self.s["positions"].items()):
-            if pos["sleeve"] != name or coin not in mids:
-                continue
-            self.stop_or_time(coin, pos, t, mids[coin])
-        # coins due for a decision now, grouped by entry time (each home market has its own clock).
-        # GitHub's scheduler can run late, so accept the first tick within 2h of the entry time.
+        self.settle_sleeve(name, t, t, mids)
+        # coins due for a decision, grouped by entry time (each home market has its own clock). GitHub's scheduler
+        # can run late or skip runs, so a late run decides at the price when the entry was due.
         due = defaultdict(list)
         for coin in cfg["coins"]:
             cl = classify(coin)
@@ -199,10 +245,12 @@ class Paper:
             fri = friday_close_utc(t, p).tz_convert(p.tz).date()
             f_utc, e_utc, x_utc = schedule(fri, p)
             key = f"{name}|{coin}|{fri}"
-            if e_utc <= t < e_utc + pd.Timedelta(hours=2) and key not in self.s["lag_done"]:
+            if e_utc <= t < e_utc + CATCHUP_MAX and key not in self.s["lag_done"]:
                 due[e_utc].append((coin, p, f_utc, x_utc, key))
         for e_utc, items in sorted(due.items()):
-            log_line(f"{t:%Y-%m-%d %H:%M}Z {name}: deciding {len(items)} markets (scheduled {e_utc:%Y-%m-%d %H:%M}Z)")
+            d = t if t - e_utc <= RUN_DELAY + LIVE_TOL else e_utc + RUN_DELAY
+            log_line(f"{t:%Y-%m-%d %H:%M}Z {name}: deciding {len(items)} markets (scheduled {e_utc:%Y-%m-%d %H:%M}Z"
+                     + (f", late: priced at {d:%Y-%m-%d %H:%M}Z)" if d != t else ")"))
             signals = []
             for coin, p, f_utc, x_utc, key in items:
                 self.s["lag_done"].append(key)
@@ -211,22 +259,25 @@ class Paper:
                 except Exception as e:
                     log_line(f"  {coin}: candle fetch failed: {e}"); continue
                 fc = df["close"][df.index + BAR <= f_utc]
-                if not len(fc) or coin not in mids:
-                    log_line(f"  {coin}: no Friday close or no live price, skipped"); continue
-                adv = float((df["volume"] * df["close"]).resample("1D").sum().tail(30).mean())
-                side, move = lag_signal(float(fc.iloc[-1]), mids[coin], p)
+                px = self.price_at(coin, d, t, mids)
+                if not len(fc) or px is None:
+                    log_line(f"  {coin}: no Friday close or no price, skipped"); continue
+                h = df[df.index + BAR <= d]                  # only what was known at decision time
+                adv = float((h["volume"] * h["close"]).resample("1D").sum().tail(30).mean())
+                side, move = lag_signal(float(fc.iloc[-1]), px, p)
                 if adv < cfg["min_adv_usd"] or abs(move) > MAX_WEEKEND_MOVE_BPS:
                     side = 0
                 log_line(f"  {coin:14s} weekend move {move:+6.0f} bps  ADV ${adv / 1e6:7.1f}M -> {['SHORT', 'flat', 'LONG'][side + 1]}")
                 if side:
-                    signals.append((coin, side, move, slip_bps(adv) * cfg.get("slip_mult", 1.0), p, x_utc))
+                    signals.append((coin, side, move, slip_bps(adv) * cfg.get("slip_mult", 1.0), p, x_utc, px))
             if not signals:
                 continue
             notional = min(cfg["max_per_trade_usd"], cfg["sleeve_gross_usd"] / len(signals))
-            for coin, side, move, slip, p, x_utc in signals:
-                px = mids[coin]
+            for coin, side, move, slip, p, x_utc, px in signals:
                 self.open(coin, side, px, name, notional, cfg["taker_bps"], slip,
-                          dict(weekend_move_bps=round(move), stop=px * (1 - side * p.stop_bps / 1e4), exit_by=str(x_utc)))
+                          dict(weekend_move_bps=round(move), stop=px * (1 - side * p.stop_bps / 1e4), exit_by=str(x_utc)),
+                          at=d if d != t else None)
+        self.settle_sleeve(name, t, t, mids)                 # a trade decided late may be past its stop or exit already
         self.s["lag_done"] = self.s["lag_done"][-3000:]
 
     def write_status(self, mids):
@@ -279,6 +330,7 @@ class Paper:
 
     def tick(self):
         t = now_utc()
+        self._m1 = {}
         mids = self.mids()
         jobs = [("crypto_shock", lambda: self.crypto(t, mids))] if CONFIG["crypto_shock"]["enabled"] else []
         jobs += [(n, (lambda n=n, c=c: self.lag_sleeve(n, c, t, mids))) for n, c in CONFIG["lag_sleeves"].items() if c["enabled"]]
