@@ -1,21 +1,21 @@
 # Headline bot status
 
-Updated 2026-12-13 06:50Z (Sun 01:50 NY) = Sun 13 Dec 17:50 Sydney. Paper trading only: no keys, no real orders.
+Updated 2026-12-13 07:00Z (Sun 02:00 NY) = Sun 13 Dec 18:00 Sydney. Paper trading only: no keys, no real orders.
 
 Window for weekend of Fri 2026-12-11: reading headlines and opening trades 2026-12-11 21:00Z (Fri 16:00 NY) to 2026-12-13 23:00Z (Sun 18:00 NY) (Sat 12 Dec 08:00 Sydney to Mon 14 Dec 10:00 Sydney). Crypto closed by 2026-12-13 23:00Z (Sun 18:00 NY); stock/index/commodity trades held to 2026-12-14 15:00Z (Mon 10:00 NY). Now: **entry**.
 
 Realized P&L: **$+0.00** on a $10,000 simulated account (since 2026-12-12T08:25 UTC).
 
-This weekend: 3487 new headlines queued, 0 waiting to be read, 84 readings, 85 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
+This weekend: 3511 new headlines queued, 0 waiting to be read, 86 readings, 85 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
 
-Gemini requests used today, of the free daily allowance (resets Sun 13 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 61/450, gemini-3.1-flash-lite 6/450, gemini-4-hydrogen 18/18, gemini-3.8-flash 0/18, gemini-3.6-flash 0/18.
+Gemini requests used today, of the free daily allowance (resets Sun 13 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 62/450, gemini-3.1-flash-lite 7/450, gemini-4-hydrogen 18/18, gemini-3.8-flash 1/18, gemini-3.6-flash 0/18.
 
 ## Open positions
 
 | market | side | notional | entry | now | unrealized | stop | exit by | headline |
 |---|---|---|---|---|---|---|---|---|
-| xyz:BRENTOIL | LONG | $300 | 83.0241 | 83.0795 | $+0.20 | 80.5334 | 2026-12-14T15:00Z | Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says |
-| xyz:CL | LONG | $440 | 76.561 | 76.572 | $+0.06 | 74.647 | 2026-12-14T15:00Z | "Violating" supertanker explodes after hitting mines in Hormuz Strait: Iran's IRGC |
+| xyz:BRENTOIL | LONG | $300 | 83.0241 | 83.053 | $+0.10 | 80.5334 | 2026-12-14T15:00Z | Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says |
+| xyz:CL | LONG | $440 | 76.561 | 76.57 | $+0.05 | 74.647 | 2026-12-14T15:00Z | "Violating" supertanker explodes after hitting mines in Hormuz Strait: Iran's IRGC |
 
 ## Latest calls
 
