@@ -421,3 +421,10 @@
 2026-12-13 17:37:52Z Gemini gemini-3.5-flash-lite: 503 UNAVAILABLE This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.; used the next model
 2026-12-13 17:37:52Z gemini-3.1-flash-lite read 3 headlines: 0 relevant, 0 calls, 0 opened
 2026-12-13 17:39:57Z gemini-3.5-flash-lite read 7 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-13 17:43:07Z no Gemini re-read available (every confirm model is used up for today); its calls are dropped
+2026-12-13 17:43:07Z gemini-3.5-flash-lite (not re-read) read 7 headlines: 3 relevant, 0 calls, 0 opened
+2026-12-13 17:45:13Z gemini-3.5-flash-lite read 5 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-13 17:47:16Z gemini-3.5-flash-lite read 1 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-13 17:48:21Z gemini-3.5-flash-lite read 8 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-13 17:50:27Z no Gemini re-read available (every confirm model is used up for today); its calls are dropped
+2026-12-13 17:50:27Z gemini-3.5-flash-lite (not re-read) read 7 headlines: 1 relevant, 0 calls, 0 opened
