@@ -2,12 +2,15 @@
 # Hyperliquid perps on its reading. Simulated only: public market data, no Hyperliquid keys, no orders.
 # State, trade log and STATUS.md live on the `headline-state` branch (folder headline/).
 #
-# Who reads the headlines: repository variable HEADLINE_INTERPRETER (default `session`).
+# Who reads the headlines: the repository variable HEADLINE_INTERPRETER if set, else the choice saved by a run with
+# mode=use-gemini or mode=use-session (file headline/reader.txt on the state branch), else `session`.
 #   session  an hourly scheduled Claude session on the Claude plan reads the queue and sends its answer back with
 #            mode=apply (headline_bot/session.py); these runs only collect headlines and manage positions.
+#   gemini   Google Gemini's free tier reads new headlines every minute or two (needs the GEMINI_API_KEY secret).
+#            Each scheduled run then keeps polling for 28 minutes, so one run follows another with no gap.
 #   api      each run sends new headlines to Claude through the API (needs the ANTHROPIC_API_KEY secret with credit).
 #
-# One pass every 20 minutes from Fri 20:00 UTC to the end of Sunday UTC, then hourly on Monday until the 10:00 New York
+# Scheduled every 20 minutes from Fri 20:00 UTC to the end of Sunday UTC, then hourly on Monday until the 10:00 New York
 # exit. The repository is public, so Actions minutes are free.
 name: headline-bot
 run-name: "headline-bot ${{ inputs.mode || 'scheduled' }} ${{ inputs.tag }}"
@@ -19,9 +22,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "once = one normal pass; apply = one pass plus a Claude session's answer (calls input); check = fetch every feed and dry-run with keyword rules; smoke = check plus one real Claude API call (about $0.05); bt-* = backtest steps (see headline_bot/backtest.py)"
+        description: "once = one normal pass; apply = one pass plus a Claude session's answer (calls input); check = fetch every feed and dry-run with keyword rules; smoke = check plus one real Claude API call (about $0.05); gemini-test = check plus a test of every Gemini model (free); use-gemini / use-session = switch who reads the headlines; bt-* = backtest steps (see headline_bot/backtest.py)"
         type: choice
-        options: [once, apply, check, smoke, bt-history, bt-pilot, bt-collect, bt-submit]
+        options: [once, apply, check, smoke, gemini-test, use-gemini, use-session, bt-history, bt-pilot, bt-collect, bt-submit]
         default: once
       calls:
         description: "apply: the Claude session's answer, as JSON (written by python -m headline_bot.session push)"
@@ -39,11 +42,13 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ inputs.mode == 'bt-history' && 20 || 10 }}
+    timeout-minutes: ${{ github.event_name == 'schedule' && 40 || (inputs.mode == 'bt-history' || inputs.mode == 'gemini-test') && 20 || 10 }}
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       MODE: ${{ inputs.mode || 'once' }}
-      HEADLINE_INTERPRETER: ${{ vars.HEADLINE_INTERPRETER || 'session' }}
+      EVENT: ${{ github.event_name }}
+      HEADLINE_INTERPRETER: ${{ vars.HEADLINE_INTERPRETER }}
       CALLS: ${{ inputs.calls }}
     steps:
       - uses: actions/checkout@v4
@@ -61,10 +66,19 @@ jobs:
       - name: Run
         run: |
           case "$MODE" in
-            once)  python -m headline_bot.run --once ;;
+            once)
+              if [ "$EVENT" = schedule ] && [ "$(python -m headline_bot.run --reader)" = gemini ]; then
+                # Gemini reads within minutes: keep polling until the next scheduled run takes over (it waits for this one)
+                python -m headline_bot.run --loop 28 --every 60 --save-cmd "bash headline_bot/ci/save_state.sh"
+              else
+                python -m headline_bot.run --once
+              fi ;;
             apply) python -m headline_bot.run --apply-env CALLS ;;                           # a Claude session's answer
             check) python -m headline_bot.run --check ;;
             smoke) python -m headline_bot.run --check --smoke ;;
+            gemini-test) python -m headline_bot.run --check --gemini ;;                      # about 7 free Gemini requests
+            use-gemini)  python -m headline_bot.run --set-reader gemini ;;                   # tests the key first
+            use-session) python -m headline_bot.run --set-reader session ;;
             bt-history) python -m headline_bot.backtest history --weekends 8 --budget-min 15 ;;  # GDELT files, no Claude cost
             bt-pilot)   python -m headline_bot.backtest submit --pilot ;;                    # Claude: latest weekend only
             bt-collect) python -m headline_bot.backtest collect ;;
@@ -73,5 +87,5 @@ jobs:
       - name: Save state
         if: always()
         env:
-          SAVE_ONLY: ${{ startsWith(env.MODE, 'bt-') && 'backtest' || (env.MODE != 'once' && env.MODE != 'apply') && 'checks' || '' }}
+          SAVE_ONLY: ${{ startsWith(env.MODE, 'bt-') && 'backtest' || startsWith(env.MODE, 'use-') && 'reader.txt' || (env.MODE != 'once' && env.MODE != 'apply') && 'checks' || '' }}
         run: bash headline_bot/ci/save_state.sh

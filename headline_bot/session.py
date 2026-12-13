@@ -136,8 +136,16 @@ def in_window(now: datetime) -> bool:
     return False
 
 
+def gemini_reads(state: dict) -> bool:
+    if state.get("reader") != "gemini":
+        return False
+    print("The bot now reads headlines with Google Gemini, so this Claude reading has nothing to do. "
+          "Nothing to read: stop here.")
+    return True
+
+
 def cmd_collect():
-    if not in_window(utcnow()):
+    if not in_window(utcnow()) or gemini_reads(fetch_state()):
         return
     rid = dispatch("once")
     if rid is None:
@@ -152,6 +160,8 @@ def cmd_pull():
     if not in_window(now):
         return
     st = fetch_state()
+    if gemini_reads(st):
+        return
     if st.get("weekend", {}).get("key") != weekend_for(now, CONFIG["window"]).key:
         print("The bot has not started this weekend's window yet: run collect first. If it still says this, stop here.")
         return

@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # CI only. Copy headline_bot/state into the `headline-state` branch (folder headline/) and push it.
 # Each kind of run owns its own files, so concurrent runs never overwrite each other:
-#   live runs (default)  everything except checks/ and backtest/
-#   SAVE_ONLY=checks     only checks/   (feed check, dry run, Claude smoke test)
-#   SAVE_ONLY=backtest   only backtest/
+#   live runs (default)    everything except checks/, backtest/ and reader.txt
+#   SAVE_ONLY=checks       only checks/   (feed check, dry run, Claude smoke test, Gemini test)
+#   SAVE_ONLY=backtest     only backtest/
+#   SAVE_ONLY=reader.txt   only reader.txt (who reads the headlines: written by mode=use-gemini / use-session)
 set -uo pipefail
 WT=.headline-state-branch
 SRC=headline_bot/state
@@ -11,12 +12,15 @@ SRC=headline_bot/state
 sub="${SAVE_ONLY:-}"
 copy() {
   if [ -n "$sub" ]; then
-    [ -d "$SRC/$sub" ] || return 0
-    mkdir -p "$WT/headline/$sub" && cp -r "$SRC/$sub/." "$WT/headline/$sub/"
+    if [ -d "$SRC/$sub" ]; then
+      mkdir -p "$WT/headline/$sub" && cp -r "$SRC/$sub/." "$WT/headline/$sub/"
+    elif [ -f "$SRC/$sub" ]; then
+      mkdir -p "$WT/headline" && cp "$SRC/$sub" "$WT/headline/$sub"
+    fi
   else
     mkdir -p "$WT/headline"
     for f in "$SRC"/*; do
-      case "$(basename "$f")" in checks|backtest) ;; *) cp -r "$f" "$WT/headline/" ;; esac
+      case "$(basename "$f")" in checks|backtest|reader.txt) ;; *) cp -r "$f" "$WT/headline/" ;; esac
     done
   fi
 }
