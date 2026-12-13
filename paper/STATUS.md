@@ -1,12 +1,12 @@
 # Paper trader status
 
-Updated 2026-12-13 19:16 UTC. Simulated only: no keys, no real orders. One $10,000 paper account shared by 3 active strategies, each with its own budget and weekend loss limit. Running since 2026-12-12 07:15 UTC.
+Updated 2026-12-13 21:03 UTC. Simulated only: no keys, no real orders. One $10,000 paper account shared by 3 active strategies, each with its own budget and weekend loss limit. Running since 2026-12-12 07:15 UTC.
 
 **Total realized P&L: $+0.00**, unrealized $+0.00
 
 Crypto weekend window: OPEN until 2026-12-13 23:00 UTC
 
-News check on crypto fades: on (headline bot's latest reading 2026-12-13 19:03 UTC). A shock is not faded when the headline bot called real news the same way (same coin or BTC, confidence >= 0.60). Skipped this weekend: 0.
+News check on crypto fades: on (headline bot's latest reading 2026-12-13 20:52 UTC). A shock is not faded when the headline bot called real news the same way (same coin or BTC, confidence >= 0.60). Skipped this weekend: 0.
 
 
 ## By strategy
