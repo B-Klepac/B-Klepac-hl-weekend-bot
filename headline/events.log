@@ -363,3 +363,14 @@
 2026-12-13 16:20:46Z gemini-3.5-flash-lite read 1 headlines: 0 relevant, 0 calls, 0 opened
 2026-12-13 16:22:54Z gemini-3.5-flash-lite read 9 headlines: 2 relevant, 4 calls, 0 opened
 2026-12-13 16:28:17Z gemini-3.6-flash (re-read after gemini-3.5-flash-lite) read 5 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-13 16:29:25Z gemini-3.5-flash-lite read 7 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-13 16:31:28Z feed Google: central banks: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28%22Federal+Reserve%22+OR+Powell+OR+
+2026-12-13 16:31:30Z gemini-3.5-flash-lite read 2 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-13 16:34:41Z Gemini gemini-3.6-flash: 503 UNAVAILABLE This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.; used the next model
+2026-12-13 16:34:41Z no Gemini re-read available (gemini-3.6-flash: 503 UNAVAILABLE This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.); its calls are dropped
+2026-12-13 16:34:41Z gemini-3.5-flash-lite (not re-read) read 5 headlines: 1 relevant, 0 calls, 0 opened
+2026-12-13 16:35:44Z gemini-3.5-flash-lite read 1 headlines: 1 relevant, 1 calls, 0 opened
+2026-12-13 16:36:47Z Gemini gemini-3.6-flash: free daily limit reached, using the next model until midnight Pacific
+2026-12-13 16:36:47Z no Gemini re-read available (gemini-3.6-flash: daily limit); its calls are dropped
+2026-12-13 16:36:47Z gemini-3.5-flash-lite (not re-read) read 6 headlines: 1 relevant, 0 calls, 0 opened
+2026-12-13 16:37:49Z gemini-3.5-flash-lite read 1 headlines: 0 relevant, 0 calls, 0 opened
