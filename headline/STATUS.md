@@ -1,26 +1,27 @@
 # Headline bot status
 
-Updated 2026-12-13 09:43Z (Sun 04:43 NY) = Sun 13 Dec 20:43 Sydney. Paper trading only: no keys, no real orders.
+Updated 2026-12-13 09:54Z (Sun 04:54 NY) = Sun 13 Dec 20:54 Sydney. Paper trading only: no keys, no real orders.
 
 Window for weekend of Fri 2026-12-11: reading headlines and opening trades 2026-12-11 21:00Z (Fri 16:00 NY) to 2026-12-13 23:00Z (Sun 18:00 NY) (Sat 12 Dec 08:00 Sydney to Mon 14 Dec 10:00 Sydney). Crypto closed by 2026-12-13 23:00Z (Sun 18:00 NY); stock/index/commodity trades held to 2026-12-14 15:00Z (Mon 10:00 NY). Now: **entry**.
 
 Realized P&L: **$+0.00** on a $10,000 simulated account (since 2026-12-12T08:25 UTC).
 
-This weekend: 3932 new headlines queued, 0 waiting to be read, 125 readings, 85 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
+This weekend: 3969 new headlines queued, 0 waiting to be read, 128 readings, 85 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
 
-Gemini requests used today, of the free daily allowance (resets Mon 14 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 19/450, gemini-3.1-flash-lite 7/450, gemini-4-hydrogen 10/18, gemini-3.8-flash 0/18, gemini-3.6-flash 0/18.
+Gemini requests used today, of the free daily allowance (resets Mon 14 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 21/450, gemini-3.1-flash-lite 8/450, gemini-4-hydrogen 11/18, gemini-3.8-flash 0/18, gemini-3.6-flash 0/18.
 
 ## Open positions
 
 | market | side | notional | entry | now | unrealized | stop | exit by | headline |
 |---|---|---|---|---|---|---|---|---|
-| xyz:BRENTOIL | LONG | $300 | 83.0241 | 83.103 | $+0.29 | 80.5334 | 2026-12-14T15:00Z | Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says |
-| xyz:CL | LONG | $440 | 76.561 | 76.529 | $-0.18 | 74.647 | 2026-12-14T15:00Z | "Violating" supertanker explodes after hitting mines in Hormuz Strait: Iran's IRGC |
+| xyz:BRENTOIL | LONG | $300 | 83.0241 | 83.1175 | $+0.34 | 80.5334 | 2026-12-14T15:00Z | Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says |
+| xyz:CL | LONG | $440 | 76.561 | 76.528 | $-0.19 | 74.647 | 2026-12-14T15:00Z | "Violating" supertanker explodes after hitting mines in Hormuz Strait: Iran's IRGC |
 
 ## Latest calls
 
 | time (UTC) | headline | market | dir | conf | exp move | result | read by |
 |---|---|---|---|---|---|---|---|
+| 12-13T09:53 | Trump, on eve of G20 summit, urges Zelenskyy to agree to peace deal | xyz:SP500 | long | 0.60 | 0.8% | skip: expected move below 1.0% | gemini-3.5-flash-lite |
 | 12-13T09:27 | 3x Bitcoin ETF BITH falls 16.5% on debut | BTC | short | 0.55 | 1.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-13T09:18 | 5 big analyst AI moves: Micron and Tesla downgraded, 2027 top picks unveiled | xyz:TSLA | short | 0.55 | 2.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-13T09:18 | 5 big analyst AI moves: Micron and Tesla downgraded, 2027 top picks unveiled | xyz:MU | short | 0.55 | 2.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
@@ -35,7 +36,6 @@ Gemini requests used today, of the free daily allowance (resets Mon 14 Dec 19:00
 | 12-13T06:02 | AstraZeneca Nears Nearly $10 Billion Deal to Acquire Rhythm Pharmaceuticals, Fin | xyz:SP500 | long | 0.50 | 0.2% | skip: confidence below 0.6 | gemini-3.1-flash-lite |
 | 12-13T04:48 | Iraq, Turkey sign deal to transport 750,000 bpd of oil through Ceyhan Port | xyz:CL | short | 0.58 | 1.5% | skip: confidence below 0.6 | gemini-4-hydrogen (re-read) |
 | 12-13T04:48 | Iraq, Turkey sign deal to transport 750,000 bpd of oil through Ceyhan Port | xyz:BRENTOIL | short | 0.58 | 1.5% | skip: confidence below 0.6 | gemini-4-hydrogen (re-read) |
-| 12-13T04:32 | Ukraine war briefing: Putin agrees to holiday ceasefire and prisoner swap in ‘co | xyz:SP500 | long | 0.60 | 0.8% | skip: expected move below 1.0% | gemini-3.5-flash-lite |
 
 Feeds: 41 of 43 have worked. Failing: CoinDesk (HTTPError: 429 Client Error: Too Many Requests for); Guardian Business (HTTPError: 403 Client Error: Forbidden for url: ht).
 
