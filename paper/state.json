@@ -1,15 +1,93 @@
 {
-  "positions": {},
-  "last_bar": {
-    "BTC": "2026-12-13 20:00:00+00:00",
-    "ETH": "2026-12-13 20:00:00+00:00",
-    "SOL": "2026-12-13 20:00:00+00:00",
-    "HYPE": "2026-12-13 20:00:00+00:00",
-    "XRP": "2026-12-13 20:00:00+00:00",
-    "DOGE": "2026-12-13 20:00:00+00:00"
+  "positions": {
+    "xyz:SKHX": {
+      "sleeve": "asia_fade",
+      "side": -1,
+      "entry": 918.214453,
+      "notional": 500,
+      "opened": "2026-12-13 22:07:00+00:00",
+      "checked": "2026-12-13 22:16:01.295879+00:00",
+      "fee_bps": 9.0,
+      "slip_bps": 3.0,
+      "weekend": "2026-12-11",
+      "weekend_move_bps": 395,
+      "stop": 955.2296,
+      "exit_by": "2026-12-14 01:30:00+00:00"
+    },
+    "xyz:SMSN": {
+      "sleeve": "asia_fade",
+      "side": -1,
+      "entry": 137.968597,
+      "notional": 500,
+      "opened": "2026-12-13 22:07:00+00:00",
+      "checked": "2026-12-13 22:16:01.295879+00:00",
+      "fee_bps": 9.0,
+      "slip_bps": 3.0,
+      "weekend": "2026-12-11",
+      "weekend_move_bps": 381,
+      "stop": 143.5304,
+      "exit_by": "2026-12-14 01:30:00+00:00"
+    },
+    "xyz:KIOXIA": {
+      "sleeve": "asia_fade",
+      "side": -1,
+      "entry": 56.841565,
+      "notional": 500,
+      "opened": "2026-12-13 22:07:00+00:00",
+      "checked": "2026-12-13 22:16:01.295879+00:00",
+      "fee_bps": 9.0,
+      "slip_bps": 5.0,
+      "weekend": "2026-12-11",
+      "weekend_move_bps": 354,
+      "stop": 59.1448,
+      "exit_by": "2026-12-14 01:30:00+00:00"
+    },
+    "xyz:HYUNDAI": {
+      "sleeve": "asia_fade",
+      "side": -1,
+      "entry": 208.51128,
+      "notional": 500,
+      "opened": "2026-12-13 22:07:00+00:00",
+      "checked": "2026-12-13 22:07:00+00:00",
+      "fee_bps": 9.0,
+      "slip_bps": 10.0,
+      "weekend": "2026-12-11",
+      "weekend_move_bps": 227,
+      "stop": 217.0688,
+      "exit_by": "2026-12-14 01:30:00+00:00"
+    },
+    "xyz:SOFTBANK": {
+      "sleeve": "asia_fade",
+      "side": -1,
+      "entry": 21.25241,
+      "notional": 500,
+      "opened": "2026-12-13 22:07:00+00:00",
+      "checked": "2026-12-13 22:07:00+00:00",
+      "fee_bps": 9.0,
+      "slip_bps": 20.0,
+      "weekend": "2026-12-11",
+      "weekend_move_bps": 383,
+      "stop": 22.146800000000002,
+      "exit_by": "2026-12-14 01:30:00+00:00"
+    }
   },
-  "lag_done": [],
+  "last_bar": {
+    "BTC": "2026-12-13 21:00:00+00:00",
+    "ETH": "2026-12-13 21:00:00+00:00",
+    "SOL": "2026-12-13 21:00:00+00:00",
+    "HYPE": "2026-12-13 21:00:00+00:00",
+    "XRP": "2026-12-13 21:00:00+00:00",
+    "DOGE": "2026-12-13 21:00:00+00:00"
+  },
+  "lag_done": [
+    "asia_fade|xyz:SKHX|2026-12-11",
+    "asia_fade|xyz:SMSN|2026-12-11",
+    "asia_fade|xyz:KIOXIA|2026-12-11",
+    "asia_fade|xyz:HYUNDAI|2026-12-11",
+    "asia_fade|xyz:SOFTBANK|2026-12-11"
+  ],
   "realized_usd": 0.0,
   "weekend_pnl": {},
-  "started": "2026-12-12 07:15:36.587167+00:00"
+  "started": "2026-12-12 07:15:36.587167+00:00",
+  "sleeve_weekend_pnl": {}
 }

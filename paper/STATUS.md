@@ -1,12 +1,12 @@
 # Paper trader status
 
-Updated 2026-12-13 21:03 UTC. Simulated only: no keys, no real orders. One $10,000 paper account shared by 3 active strategies, each with its own budget and weekend loss limit. Running since 2026-12-12 07:15 UTC.
+Updated 2026-12-13 22:16 UTC. Simulated only: no keys, no real orders. One $10,000 paper account shared by 3 active strategies, each with its own budget and weekend loss limit. Running since 2026-12-12 07:15 UTC.
 
-**Total realized P&L: $+0.00**, unrealized $+0.00
+**Total realized P&L: $+0.00**, unrealized $-1.39
 
 Crypto weekend window: OPEN until 2026-12-13 23:00 UTC
 
-News check on crypto fades: on (headline bot's latest reading 2026-12-13 20:52 UTC). A shock is not faded when the headline bot called real news the same way (same coin or BTC, confidence >= 0.60). Skipped this weekend: 0.
+News check on crypto fades: on (headline bot's latest reading 2026-12-13 22:08 UTC). A shock is not faded when the headline bot called real news the same way (same coin or BTC, confidence >= 0.60). Skipped this weekend: 0.
 
 
 ## By strategy
@@ -16,10 +16,16 @@ News check on crypto fades: on (headline bot's latest reading 2026-12-13 20:52 U
 | crypto_shock | 0 | 0% | +0 bps | $+0.00 | 0 | $+0.00 | $500 |
 | us_weekend | 0 | 0% | +0 bps | $+0.00 | 0 | $+0.00 | $500 |
 | us_follow (off) | 0 | 0% | +0 bps | $+0.00 | 0 | $+0.00 | $500 |
-| asia_fade | 0 | 0% | +0 bps | $+0.00 | 0 | $+0.00 | $300 |
+| asia_fade | 0 | 0% | +0 bps | $+0.00 | 5 | $-1.39 | $300 |
 
 ## Open positions
 
-None.
+| market | strategy | side | notional | entry | now | unrealized | exit by (UTC) |
+|---|---|---|---|---|---|---|---|
+| xyz:SKHX | asia_fade | SHORT | $500 | 918.214 | 917.925 | $+0.16 | 2026-12-14 01:30 |
+| xyz:SMSN | asia_fade | SHORT | $500 | 137.969 | 137.825 | $+0.52 | 2026-12-14 01:30 |
+| xyz:KIOXIA | asia_fade | SHORT | $500 | 56.8416 | 56.785 | $+0.50 | 2026-12-14 01:30 |
+| xyz:HYUNDAI | asia_fade | SHORT | $500 | 208.511 | 208.72 | $-0.50 | 2026-12-14 01:30 |
+| xyz:SOFTBANK | asia_fade | SHORT | $500 | 21.2524 | 21.34 | $-2.06 | 2026-12-14 01:30 |
 
 Closed trades: `trades.csv`. Decisions and fills: `events.log`.

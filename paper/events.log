@@ -1,0 +1,14 @@
+2026-12-13 22:16Z asia_fade: deciding 5 markets (scheduled 2026-12-13 22:00Z, late: priced at 2026-12-13 22:07Z)
+  xyz:SKHX       weekend move   +395 bps  ADV $  273.5M -> SHORT
+  xyz:SMSN       weekend move   +381 bps  ADV $   39.1M -> SHORT
+  xyz:KIOXIA     weekend move   +354 bps  ADV $   11.1M -> SHORT
+  xyz:HYUNDAI: 1m candle fetch failed (TypeError("'>=' not supported between instances of 'numpy.ndarray' and 'Timestamp'"))
+  xyz:HYUNDAI: no 1m price at 2026-12-13 22:07Z, using the live mid
+  xyz:HYUNDAI    weekend move   +227 bps  ADV $    1.0M -> SHORT
+  xyz:SOFTBANK   weekend move   +383 bps  ADV $    0.8M -> SHORT
+2026-12-13 22:07Z OPEN  asia_fade    xyz:SKHX     SHORT $500 @ 918.214  {'weekend_move_bps': 395, 'stop': 955.2296, 'exit_by': '2026-12-14 01:30:00+00:00'}
+2026-12-13 22:07Z OPEN  asia_fade    xyz:SMSN     SHORT $500 @ 137.969  {'weekend_move_bps': 381, 'stop': 143.5304, 'exit_by': '2026-12-14 01:30:00+00:00'}
+2026-12-13 22:07Z OPEN  asia_fade    xyz:KIOXIA   SHORT $500 @ 56.8416  {'weekend_move_bps': 354, 'stop': 59.1448, 'exit_by': '2026-12-14 01:30:00+00:00'}
+2026-12-13 22:07Z OPEN  asia_fade    xyz:HYUNDAI  SHORT $500 @ 208.511  {'weekend_move_bps': 227, 'stop': 217.0688, 'exit_by': '2026-12-14 01:30:00+00:00'}
+2026-12-13 22:07Z OPEN  asia_fade    xyz:SOFTBANK SHORT $500 @ 21.2524  {'weekend_move_bps': 383, 'stop': 22.146800000000002, 'exit_by': '2026-12-14 01:30:00+00:00'}
+2026-12-13 22:16Z asia_fade error: TypeError('Concatenation operation is not implemented for NumPy arrays, use np.concatenate() instead. Please do not rely on this error; it may not be given on all Python implementations.')
