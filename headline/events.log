@@ -486,3 +486,9 @@
 2026-12-13 19:24:11Z feed BBC World: ReadTimeout: HTTPSConnectionPool(host='feeds.bbci.co.uk', port=443): Read timed out. (read timeout=15)
 2026-12-13 19:24:11Z gemini-3.5-flash-lite read 1 headlines: 1 relevant, 0 calls, 0 opened
 2026-12-13 19:25:15Z gemini-3.5-flash-lite read 4 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-13 19:28:26Z gemini-3.5-flash-lite read 7 headlines: 2 relevant, 2 calls, 0 opened
+2026-12-13 19:30:31Z no Gemini re-read available (every confirm model is used up for today); its calls are dropped
+2026-12-13 19:30:31Z gemini-3.5-flash-lite (not re-read) read 5 headlines: 1 relevant, 0 calls, 0 opened
+2026-12-13 19:33:40Z no Gemini re-read available (every confirm model is used up for today); its calls are dropped
+2026-12-13 19:33:40Z gemini-3.5-flash-lite (not re-read) read 8 headlines: 2 relevant, 0 calls, 0 opened
+2026-12-13 19:35:46Z gemini-3.5-flash-lite read 2 headlines: 0 relevant, 0 calls, 0 opened
