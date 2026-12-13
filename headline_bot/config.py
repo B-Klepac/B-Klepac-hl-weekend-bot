@@ -23,6 +23,30 @@ CONFIG = {
     "session_pending_cap": 600,         # session mode: headlines kept for the hourly Claude reading (oldest drop first)
     "max_headline_age_min": 180,        # ignore items first seen more than 3h after their publish time (stale)
 
+    # ---- Gemini (free tier of the Gemini API; see gemini.py) ----------------------------------------
+    # Free daily requests per model, per Google project, reset at midnight Pacific. Google publishes no table; these are
+    # the limits reported for free projects in Oct-Nov 2026 (Flash-Lite 500/day at 15/min, Flash and Hydrogen 20/day at
+    # 5/min), minus a margin for test runs. A 429 from Google marks a model used up for the day whatever we counted.
+    "gemini": {
+        "screen_models": ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"],    # read every new batch
+        "confirm_models": ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.6-flash"],  # re-read batches that would trade
+        "daily_requests": {"gemini-3.5-flash-lite": 450, "gemini-3.1-flash-lite": 450,
+                           "gemini-4-hydrogen": 18, "gemini-3.8-flash": 18, "gemini-3.6-flash": 18},
+        "default_daily_requests": {"screen": 450, "confirm": 18},
+        "screen_thinking": "LOW",           # GUESS: MINIMAL | LOW | MEDIUM | HIGH
+        "confirm_thinking": "HIGH",
+        "screen_max_output_tokens": 16000,  # includes thinking
+        "confirm_max_output_tokens": 32000,
+        "min_gap_s": 60,                    # at most one screen call a minute (free limit is 15 a minute)
+        "max_gap_s": 900,                   # ... and at least one every 15 minutes while headlines wait
+        "confirm_margin": 0.0,              # re-read when a first-reading call reaches min_confidence minus this
+        "trade_unconfirmed": False,         # when no stronger model is left today: True = act on the first reading alone
+        "max_retry_wait_s": 30,             # wait this long at most for a per-minute limit, else try the next model
+        "pause_after_error_min": 30,        # after a key or access error, wait this long before trying again
+        "timeout_s": 150,
+        "api_version": "v1",
+    },
+
     # ---- weekend clock (New York time; weekday 4 = Friday) --------------------------------------------
     "window": {
         "open": (4, 16, 0),             # Fri 16:00: US cash close

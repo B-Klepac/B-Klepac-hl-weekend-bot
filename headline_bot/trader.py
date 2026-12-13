@@ -1,7 +1,7 @@
 """Paper trader: polls headlines over the weekend, asks Claude what they mean, and records simulated trades
 filled against live Hyperliquid order books. Public market data only: no private key, no signing, no orders."""
 from __future__ import annotations
-import csv, json, os, time
+import csv, json, os, re, time
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from .clock import NY, UTC, Weekend, fmt, utcnow, weekend_for
@@ -11,6 +11,7 @@ from .markets import build_universe, fee_bps, fill, price_at, unknown_hip3
 from .news import Poller, similar, tokens
 
 SYD = ZoneInfo("Australia/Sydney")
+PACIFIC = ZoneInfo("America/Los_Angeles")
 MAX_PRICE_JUMP = 0.5  # a >50% move during a trade is treated as a split or bad print and voided
 
 
@@ -28,6 +29,8 @@ class Trader:
         self.llm = interpreter
         self.log_print = log_print
         self.s = self._load()
+        if hasattr(self.llm, "bind"):  # Gemini keeps its daily request counts in the bot's state
+            self.llm.bind(self.s)
         self.poller = Poller(self.s, cfg["poll_s"], **({"sources": sources} if sources is not None else {}))
         self.changed = False  # a trade opened or closed since the last save
 
@@ -88,7 +91,9 @@ class Trader:
         phase = wk.phase(now)
         mids = self.mids() if (self.s["positions"] or phase in ("entry", "hold")) else {}
         self.manage(now, mids)
-        if phase == "entry" and self.llm is not None:  # without Claude there is nothing to do with headlines
+        if self.llm is not None:
+            self.s["reader"] = getattr(self.llm, "kind", "api")  # lets a scheduled Claude session see who reads now
+        if phase == "entry" and self.llm is not None:  # without a reader there is nothing to do with headlines
             self.start_weekend(now, wk)
             self.collect(now, wk)
             if self.s["pending"] and not self.external:  # in session mode a scheduled Claude session reads them later
@@ -148,35 +153,46 @@ class Trader:
                 w["budget_logged"] = True
             self.s["pending"] = []
             return
-        if time.time() - self.s["last_llm"] < self.cfg["llm_min_interval_s"]:
+        gap = self.llm.min_gap_s(now, wk) if hasattr(self.llm, "min_gap_s") else self.cfg["llm_min_interval_s"]
+        if time.time() - self.s["last_llm"] < gap:
             return
         n = self.cfg["llm_max_batch"]
         batch, self.s["pending"] = self.s["pending"][:n], self.s["pending"][n:]
         ctx = [r for r in self.s["recent"] if r.get("relevant")][-self.cfg["recent_context"]:]
         text = user_message(now, wk, self.s["positions"], ctx, batch)
-        self.s["last_llm"] = time.time()
+        who = getattr(self.llm, "name", "Claude")
         try:
             res = self.llm.assess(market_block(w["universe"]), text)
         except Exception as e:
             cause = f" ({type(e.__cause__).__name__})" if e.__cause__ else ""  # the cause's text could quote the key
-            self.log(f"Claude call failed: {type(e).__name__}: {str(e)[:200]}{cause}")
+            self.log(f"{who} call failed: {type(e).__name__}: {str(e)[:300]}{cause}")
             self.s["pending"] = batch + self.s["pending"]  # retry these on the next call
             return
+        finally:
+            self.s["last_llm"] = time.time()  # a slow call (Gemini's re-read can take a minute) starts the next wait now
         w["llm_usd"] += res["cost_usd"]
         w["llm_calls"] += 1
+        for note in res.get("notes", []):
+            self.log(note)
         views = {a.id: a for a in res["batch"].relevant} if res["batch"] else {}
-        actions = self._act(now, wk, mids, [(h, views.get(i)) for i, h in enumerate(batch, 1)])
+        actions = self._act(now, wk, mids, [(h, views.get(i)) for i, h in enumerate(batch, 1)], by=res["model"])
         if res["stop_reason"] != "end_turn":
-            self.log(f"Claude stopped with {res['stop_reason']}; {len(batch)} headlines not assessed")
-        self._append_jsonl("decisions.jsonl", {
-            "t": now.isoformat(), "model": res["model"], "stop_reason": res["stop_reason"], "cost_usd": round(res["cost_usd"], 5),
-            "usage": res["usage"], "headlines": [{k: h[k] for k in ("uid", "source", "title", "published", "seen")} for h in batch],
-            "assessments": [a.model_dump() for a in views.values()], "actions": actions})
+            self.log(f"{who} stopped with {res['stop_reason']}; {len(batch)} headlines not assessed")
+        rec = {"t": now.isoformat(), "model": res["model"], "stop_reason": res["stop_reason"], "cost_usd": round(res["cost_usd"], 5),
+               "usage": res["usage"], "headlines": [{k: h[k] for k in ("uid", "source", "title", "published", "seen")} for h in batch],
+               "assessments": [a.model_dump() for a in views.values()], "actions": actions}
+        if res.get("detail"):
+            rec["detail"] = res["detail"]
+        self._append_jsonl("decisions.jsonl", rec)
         n_calls = sum(len(a.calls) for a in views.values())
-        self.log(f"Claude read {len(batch)} headlines (${res['cost_usd']:.3f}, weekend ${w['llm_usd']:.2f}): {n_calls} calls, "
-                 f"{sum(1 for a in actions if a['action'] == 'open')} opened")
+        opened = sum(1 for a in actions if a["action"] == "open")
+        if getattr(self.llm, "free", False):
+            self.log(f"{res['model']} read {len(batch)} headlines: {len(views)} relevant, {n_calls} calls, {opened} opened")
+        else:
+            self.log(f"Claude read {len(batch)} headlines (${res['cost_usd']:.3f}, weekend ${w['llm_usd']:.2f}): {n_calls} calls, "
+                     f"{opened} opened")
 
-    def _act(self, now: datetime, wk: Weekend, mids: dict, pairs: list) -> list[dict]:
+    def _act(self, now: datetime, wk: Weekend, mids: dict, pairs: list, by: str = "") -> list[dict]:
         """Remember each read headline (context for later readings) and turn its calls into paper trades."""
         actions = []
         for h, a in pairs:
@@ -185,7 +201,7 @@ class Trader:
             for c in (a.calls if a else []):
                 act = self.consider(c, h, now, wk, mids)
                 actions.append(act)
-                self.s["last_calls"].append({"t": now.isoformat(), "title": h["title"][:120], "source": h["source"], **act})
+                self.s["last_calls"].append({"t": now.isoformat(), "title": h["title"][:120], "source": h["source"], "by": by[:60], **act})
         return actions
 
     def apply_external(self, payload: dict, now: datetime | None = None):
@@ -217,7 +233,7 @@ class Trader:
         uids = {h["uid"] for h in read}
         pairs = [(h, views[h["uid"]][1] if h["uid"] in views else None) for h in read]
         pairs += [v for u, v in views.items() if u not in uids]  # headline left the queue before the answer arrived
-        actions = self._act(now, wk, mids, pairs)
+        actions = self._act(now, wk, mids, pairs, by=str(payload.get("model") or "Claude session"))
         w = self.s["weekend"]
         w["llm_calls"] = w.get("llm_calls", 0) + 1
         self._append_jsonl("decisions.jsonl", {
@@ -359,7 +375,18 @@ class Trader:
              f"held to {fmt(wk.stock_exit)}. Now: **{wk.phase(now)}**.", "",
              f"Realized P&L: **${s['realized_usd']:+,.2f}** on a ${self.T['equity_usd']:,} simulated account (since {s['started'][:16]} UTC).", ""]
         if w.get("key"):
-            if self.external:
+            if getattr(self.llm, "kind", "") == "gemini":
+                g = self.cfg["gemini"]
+                L.append(f"This weekend: {w.get('headlines', 0)} new headlines queued, {len(s['pending'])} waiting to be read, "
+                         f"{w.get('llm_calls', 0)} readings, {len(w.get('universe', {}))} markets tradable. Headlines are read by "
+                         f"Google Gemini on its free tier: {g['screen_models'][0]} reads each new batch within minutes, and when "
+                         f"its reading would trade, {g['confirm_models'][0]} re-reads the batch and the bot acts on that.")
+                reset = (now.astimezone(PACIFIC) + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
+                L.append(f"\nGemini requests used today, of the free daily allowance (resets {syd(reset)}, midnight Pacific): "
+                         f"{self.llm.summary()}.")
+                if s.get("gemini", {}).get("last_error"):
+                    L.append(f"\n**Gemini problem: {s['gemini']['last_error']}**")
+            elif self.external:
                 L.append(f"This weekend: {w.get('headlines', 0)} new headlines queued, {len(s['pending'])} waiting to be read, "
                          f"{w.get('llm_calls', 0)} readings, {len(w.get('universe', {}))} markets tradable. Headlines are read by an "
                          "hourly scheduled Claude session on the Claude plan (session mode, no API cost).")
@@ -383,16 +410,18 @@ class Trader:
                 L.append(f"| {sym} | {'LONG' if p['side'] > 0 else 'SHORT'} | ${p['notional']:,.0f} | {p['entry']:.6g} | {m:.6g} | "
                          f"${ur:+,.2f} | {p['stop']:.6g} | {p['exit_by'][:16]}Z | {p['headline'][:90]} |")
         if s["last_calls"]:
-            L += ["", "## Claude's latest calls", "", "| time (UTC) | headline | market | dir | conf | exp move | result |", "|---|---|---|---|---|---|---|"]
+            L += ["", "## Latest calls", "", "| time (UTC) | headline | market | dir | conf | exp move | result | read by |",
+                  "|---|---|---|---|---|---|---|---|"]
             for c in reversed(s["last_calls"][-15:]):
                 L.append(f"| {c['t'][5:16]} | {c['title'][:80]} | {c['market']} | {c['direction']} | {c['confidence']:.2f} | "
-                         f"{c['expected_move_pct']:.1f}% | {c['action']}{': ' + c['why'] if c.get('why') else ''} |")
+                         f"{c['expected_move_pct']:.1f}% | {c['action']}{': ' + c['why'] if c.get('why') else ''} | "
+                         f"{re.sub(r' [(]re-read after .*', ' (re-read)', c.get('by', ''))[:40]} |")
         feeds = s.get("feeds", {})
         bad = [f"{k} ({v.get('last_error', '?')[:50]})" for k, v in feeds.items() if v.get("errors", 0) >= 3]
         L += ["", f"Feeds: {sum(1 for v in feeds.values() if v.get('ok'))} of {len(feeds)} have worked."
               + (f" Failing: {'; '.join(bad)}." if bad else "")]
         if w.get("unknown_hip3"):
             L.append(f"\nLiquid trade.xyz markets left out (not described in markets.py): {', '.join(w['unknown_hip3'])}.")
-        L.append("\nFiles: `trades.csv` (closed trades), `decisions.jsonl` (every Claude call with its headlines and the bot's actions), `events.log`.")
+        L.append("\nFiles: `trades.csv` (closed trades), `decisions.jsonl` (every reading with its headlines, the calls and the bot's actions), `events.log`.")
         with open(self.path("STATUS.md"), "w") as f:
             f.write("\n".join(L) + "\n")
