@@ -12,3 +12,4 @@
 2026-12-13 22:07Z OPEN  asia_fade    xyz:HYUNDAI  SHORT $500 @ 208.511  {'weekend_move_bps': 227, 'stop': 217.0688, 'exit_by': '2026-12-14 01:30:00+00:00'}
 2026-12-13 22:07Z OPEN  asia_fade    xyz:SOFTBANK SHORT $500 @ 21.2524  {'weekend_move_bps': 383, 'stop': 22.146800000000002, 'exit_by': '2026-12-14 01:30:00+00:00'}
 2026-12-13 22:16Z asia_fade error: TypeError('Concatenation operation is not implemented for NumPy arrays, use np.concatenate() instead. Please do not rely on this error; it may not be given on all Python implementations.')
+2026-12-13 22:30Z asia_fade error: TypeError('Concatenation operation is not implemented for NumPy arrays, use np.concatenate() instead. Please do not rely on this error; it may not be given on all Python implementations.')
