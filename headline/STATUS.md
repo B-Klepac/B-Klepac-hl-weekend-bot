@@ -1,26 +1,28 @@
 # Headline bot status
 
-Updated 2026-12-13 15:11Z (Sun 10:11 NY) = Mon 14 Dec 02:11 Sydney. Paper trading only: no keys, no real orders.
+Updated 2026-12-13 15:21Z (Sun 10:21 NY) = Mon 14 Dec 02:21 Sydney. Paper trading only: no keys, no real orders.
 
 Window for weekend of Fri 2026-12-11: reading headlines and opening trades 2026-12-11 21:00Z (Fri 16:00 NY) to 2026-12-13 23:00Z (Sun 18:00 NY) (Sat 12 Dec 08:00 Sydney to Mon 14 Dec 10:00 Sydney). Crypto closed by 2026-12-13 23:00Z (Sun 18:00 NY); stock/index/commodity trades held to 2026-12-14 15:00Z (Mon 10:00 NY). Now: **entry**.
 
 Realized P&L: **$+0.00** on a $10,000 simulated account (since 2026-12-12T08:25 UTC).
 
-This weekend: 4793 new headlines queued, 0 waiting to be read, 265 readings, 85 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
+This weekend: 4818 new headlines queued, 0 waiting to be read, 269 readings, 85 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
 
-Gemini requests used today, of the free daily allowance (resets Mon 14 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 153/450, gemini-3.1-flash-lite 13/450, gemini-4-hydrogen 18/18, gemini-3.8-flash 18/18, gemini-3.6-flash 3/18.
+Gemini requests used today, of the free daily allowance (resets Mon 14 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 157/450, gemini-3.1-flash-lite 13/450, gemini-4-hydrogen 18/18, gemini-3.8-flash 18/18, gemini-3.6-flash 5/18.
 
 ## Open positions
 
 | market | side | notional | entry | now | unrealized | stop | exit by | headline |
 |---|---|---|---|---|---|---|---|---|
-| xyz:BRENTOIL | LONG | $300 | 83.0241 | 83.0625 | $+0.14 | 80.5334 | 2026-12-14T15:00Z | Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says |
-| xyz:CL | LONG | $440 | 76.561 | 76.513 | $-0.28 | 74.647 | 2026-12-14T15:00Z | "Violating" supertanker explodes after hitting mines in Hormuz Strait: Iran's IRGC |
+| xyz:BRENTOIL | LONG | $300 | 83.0241 | 83.0725 | $+0.17 | 80.5334 | 2026-12-14T15:00Z | Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says |
+| xyz:CL | LONG | $440 | 76.561 | 76.53 | $-0.18 | 74.647 | 2026-12-14T15:00Z | "Violating" supertanker explodes after hitting mines in Hormuz Strait: Iran's IRGC |
 
 ## Latest calls
 
 | time (UTC) | headline | market | dir | conf | exp move | result | read by |
 |---|---|---|---|---|---|---|---|
+| 12-13T15:13 | Micron may be set to supplant Nvidia as top profit grower among S&P 500 | xyz:NVDA | short | 0.52 | 1.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
+| 12-13T15:13 | Micron may be set to supplant Nvidia as top profit grower among S&P 500 | xyz:MU | long | 0.55 | 2.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-13T15:07 | Senate May Call Rubio and Bessent to Testify on Nvidia Scandal as Lutnick Faces  | xyz:XYZ100 | short | 0.52 | 1.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-13T15:07 | Senate May Call Rubio and Bessent to Testify on Nvidia Scandal as Lutnick Faces  | xyz:NVDA | short | 0.55 | 2.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-13T15:04 | Microsoft Director Sean McKenna Accepts Voluntary Exit Offer and Retires After 2 | xyz:MSFT | short | 0.50 | 1.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
@@ -34,10 +36,8 @@ Gemini requests used today, of the free daily allowance (resets Mon 14 Dec 19:00
 | 12-13T13:35 | Nvidia CEO Jensen Huang takes $1salary amid corporate crisis | xyz:NVDA | short | 0.55 | 2.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-13T13:08 | Deleted Records Suggest Baidu Used Nvidia B300 GPUs | xyz:NVDA | long | 0.55 | 1.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-13T12:37 | BofA says buy this market given concerns about the AI capex cycle | xyz:XYZ100 | short | 0.50 | 1.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
-| 12-13T12:08 | Tesla shares fell 10% after Tesla and SpaceX ab... | xyz:TSLA | short | 0.50 | 3.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
-| 12-13T12:06 | Investor Confidence Weakens as AI Spending and Fed Policy Raise Risks | xyz:SP500 | short | 0.52 | 0.8% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 
-Feeds: 41 of 43 have worked. Failing: CoinDesk (HTTPError: 429 Client Error: Too Many Requests for); Guardian Business (HTTPError: 403 Client Error: Forbidden for url: ht).
+Feeds: 41 of 43 have worked. Failing: CoinDesk (HTTPError: 429 Client Error: Too Many Requests for); Decrypt (ReadTimeout: HTTPSConnectionPool(host='decrypt.co'); Guardian Business (HTTPError: 403 Client Error: Forbidden for url: ht).
 
 Liquid trade.xyz markets left out (not described in markets.py): xyz:SKHX ($109M/day), xyz:JPY ($2M/day), xyz:EUR ($3M/day), xyz:SMSN ($24M/day), xyz:SOFTBANK ($2M/day), xyz:KIOXIA ($5M/day), xyz:PURRDAT ($4M/day), xyz:DRAM ($39M/day), xyz:CBRS ($3M/day), xyz:MINIMAX ($7M/day), xyz:BB ($1M/day), xyz:ZHIPU ($1M/day), xyz:STRC ($3M/day), xyz:SKHY ($40M/day), xyz:CXMT ($4M/day), xyz:KORU ($21M/day), xyz:UNITREE ($2M/day), xyz:SOXL ($151M/day), xyz:SNXX ($6M/day), xyz:MUU ($4M/day), xyz:SOXS ($14M/day).
 
