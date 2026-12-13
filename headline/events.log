@@ -463,3 +463,10 @@
 2026-12-13 18:48:14Z gemini-3.5-flash-lite read 10 headlines: 0 relevant, 0 calls, 0 opened
 2026-12-13 18:51:22Z gemini-3.5-flash-lite read 6 headlines: 0 relevant, 0 calls, 0 opened
 2026-12-13 18:53:27Z gemini-3.5-flash-lite read 2 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-13 18:56:37Z no Gemini re-read available (every confirm model is used up for today); its calls are dropped
+2026-12-13 18:56:37Z gemini-3.5-flash-lite (not re-read) read 3 headlines: 2 relevant, 0 calls, 0 opened
+2026-12-13 18:58:43Z gemini-3.5-flash-lite read 3 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-13 19:01:51Z gemini-3.5-flash-lite read 6 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-13 19:03:55Z feed Google: deals: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28merger+OR+acquisition+OR+%22to+acqu
+2026-12-13 19:03:56Z no Gemini re-read available (every confirm model is used up for today); its calls are dropped
+2026-12-13 19:03:56Z gemini-3.5-flash-lite (not re-read) read 4 headlines: 4 relevant, 0 calls, 0 opened
