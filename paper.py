@@ -15,6 +15,7 @@ from collections import defaultdict
 from hlwb.stock_lag import lag_signal, schedule, friday_close_utc, params_for, NY
 from hlwb.universe import classify, slip_bps
 from hlwb.windows import weekend_windows
+from hlwb import news_check
 
 P = CONFIG["paper"]
 BAR = pd.Timedelta(hours=1)
@@ -84,6 +85,7 @@ class Paper:
         self.hl = HL(min_gap=1.0)
         self.s = load_state()
         self._m1 = {}
+        self.news = None          # the headline bot's readings, for the crypto fade's news check (loaded each run)
 
     # ---- fills -------------------------------------------------------------------------------
     def open(self, coin, side, px, sleeve, notional, fee_bps, slip, meta, at=None):
@@ -217,19 +219,65 @@ class Paper:
                     continue                                 # outside the weekend, or the bar opened before it began
                 side = shock_signal(f.loc[b], p)
                 if side:
-                    events.append((d, coin, side, float(f.loc[b, "z"]), float(f.loc[b, "sigma"]), win))
-        for d, coin, side, z, sigma, win in sorted(events, key=lambda e: e[0]):
+                    events.append((d, coin, side, float(f.loc[b, "z"]), float(f.loc[b, "sigma"]), win, b))
+        nc = cs.get("news_check", {})
+        for d, coin, side, z, sigma, win, b in sorted(events, key=lambda e: e[0]):
             self.settle_sleeve("crypto_shock", d, t, mids)    # exits that came before this decision
             n_open = sum(1 for q in self.s["positions"].values() if q["sleeve"] == "crypto_shock")
             if coin in self.s["positions"] or n_open >= cs["max_open"]:
                 continue
+            meta = {}
+            if nc.get("enabled"):
+                hit = news_check.news_behind(self.news, coin, -side, b, d, nc)   # the shock went against the fade
+                if hit:
+                    self.skip_on_news(d, coin, side, z, b, hit)
+                    continue
+                meta["news"] = self.news_note(d, nc)
             px = self.price_at(coin, d, t, mids)
             if px is None:
                 continue
             exit_by = min(d + p.hold_bars * BAR, win[1] - pd.Timedelta(minutes=20))
             self.open(coin, side, px, "crypto_shock", cs["notional_per_trade_usd"], cs["costs"]["taker_bps"], cs["costs"]["slip_bps"],
-                      dict(z=round(z, 2), stop=px * (1 - side * p.stop_sigma * sigma), exit_by=str(exit_by)), at=d if d != t else None)
+                      dict(z=round(z, 2), stop=px * (1 - side * p.stop_sigma * sigma), exit_by=str(exit_by), **meta), at=d if d != t else None)
         self.settle_sleeve("crypto_shock", t, t, mids)
+
+    # ---- news check for the crypto fade (hlwb/news_check.py) -----------------------------------------
+    def load_news(self, t):
+        nc = CONFIG["crypto_shock"].get("news_check", {})
+        if CONFIG["crypto_shock"]["enabled"] and nc.get("enabled"):
+            self.news = news_check.load(nc["readings_file"], t - CATCHUP_MAX - pd.Timedelta(hours=nc["lookback_h"] + 1))
+
+    def news_note(self, d, nc) -> str:
+        """How the news check went for a fade that goes ahead (shown in the log line of the trade)."""
+        if self.news is None:
+            return "unchecked: no headline-bot readings this run"
+        last = news_check.last_read(self.news, d)
+        if last is None or d - last > pd.Timedelta(minutes=nc["quiet_after_min"]):
+            return "unchecked: headline bot not reading" + (f" since {last:%a %H:%M}Z" if last is not None else "")
+        return "clear"
+
+    def news_status(self, now) -> str:
+        nc = CONFIG["crypto_shock"].get("news_check", {})
+        if not nc.get("enabled"):
+            return "News check on crypto fades: off.\n"
+        n = sum(1 for r in self.s.get("news_skips", []) if r["weekend"] == weekend_key(now))
+        if self.news is None:
+            src = "the headline bot's readings were not available this run, so fades go ahead unchecked"
+        else:
+            last = news_check.last_read(self.news, now)
+            src = f"headline bot's latest reading {last:%Y-%m-%d %H:%M} UTC" if last is not None else "no headline-bot readings in the last 3 days"
+        return (f"News check on crypto fades: on ({src}). A shock is not faded when the headline bot called real news the same "
+                f"way (same coin or BTC, confidence >= {nc['min_confidence']:.2f}). Skipped this weekend: {n}.\n")
+
+    def skip_on_news(self, d, coin, side, z, b, hit):
+        call = f"{hit['market']} {'long' if hit['side'] > 0 else 'short'} {hit['confidence']:.2f}"
+        rec = dict(t=str(d), weekend=weekend_key(d), coin=coin, fade="LONG" if side > 0 else "SHORT", z=round(z, 2), shock_bar=str(b),
+                   call=call, headline=hit["title"][:160], source=hit["source"], published=str(hit["published"]), read=str(hit["t"]),
+                   by=hit["model"])
+        self.s["news_skips"] = (self.s.get("news_skips", []) + [rec])[-50:]
+        log_line(f"{d:%Y-%m-%d %H:%M}Z SKIP  crypto_shock {coin:12s} {rec['fade']} fade (z {z:+.1f}): news behind the move, "
+                 f"headline bot called {call} ({hit['model']}) on \"{hit['title'][:120]}\" ({hit['source']}, "
+                 f"published {hit['published']:%H:%M}Z)")
 
     # ---- HIP-3 stock weekend-lag sleeves (us_follow, asia_fade) -------------------------------------
     def lag_sleeve(self, name, cfg, t, mids):
@@ -292,6 +340,7 @@ class Paper:
                  f"shared by {sum(sleeve_cfg(x).get('enabled', True) for x in SLEEVES)} active strategies, each with its own budget and weekend loss limit. Running since {self.s.get('started', '?')[:16]} UTC.\n",
                  f"**Total realized P&L: ${self.s['realized_usd']:+,.2f}**, unrealized ${sum(unreal.values()):+,.2f}\n",
                  f"Crypto weekend window: {'OPEN until ' + str(w[1])[:16] + ' UTC' if w else 'closed'}\n",
+                 self.news_status(now),
                  "\n## By strategy\n",
                  "| strategy | trades | win rate | avg per trade | realized P&L | open | unrealized | weekend loss limit |",
                  "|---|---|---|---|---|---|---|---|"]
@@ -318,6 +367,12 @@ class Paper:
                 m = mids.get(c, p["entry"])
                 u = p["notional"] * p["side"] * (m / p["entry"] - 1)
                 lines.append(f"| {c} | {p['sleeve']} | {'LONG' if p['side'] > 0 else 'SHORT'} | ${p['notional']:,.0f} | {p['entry']:.6g} | {m:.6g} | ${u:+,.2f} | {p['exit_by'][:16]} |")
+        skips = self.s.get("news_skips", [])
+        if skips:
+            lines += ["\n## Crypto fades skipped on news (latest 10)\n",
+                      "| shock bar (UTC) | coin | fade skipped | headline bot's call | headline | source |", "|---|---|---|---|---|---|"]
+            lines += [f"| {r['shock_bar'][:16]} | {r['coin']} | {r['fade']} (z {r['z']:+.1f}) | {r['call']} | {r['headline'][:100].replace('|', '/')} | "
+                      f"{r['source']} |" for r in reversed(skips[-10:])]
         lines.append("\nClosed trades: `trades.csv`. Decisions and fills: `events.log`.\n")
         with open(P["status_file"], "w") as f:
             f.write("\n".join(lines))
@@ -332,6 +387,7 @@ class Paper:
         t = now_utc()
         self._m1 = {}
         mids = self.mids()
+        self.load_news(t)
         jobs = [("crypto_shock", lambda: self.crypto(t, mids))] if CONFIG["crypto_shock"]["enabled"] else []
         jobs += [(n, (lambda n=n, c=c: self.lag_sleeve(n, c, t, mids))) for n, c in CONFIG["lag_sleeves"].items() if c["enabled"]]
         for name, fn in jobs:
@@ -344,6 +400,7 @@ class Paper:
 
     def status(self):
         mids = self.mids()
+        self.load_news(now_utc())
         self.write_status(mids)
         print(open(P["status_file"]).read())
 

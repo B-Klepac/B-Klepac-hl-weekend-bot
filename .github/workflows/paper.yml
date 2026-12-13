@@ -3,6 +3,7 @@
 # bars between runs. In a private repo each run (~30 s) is billed as a whole minute of the account's Actions allowance:
 # this schedule is about 90 runs a weekend.
 # Simulated only: public market data, no keys, no orders. State, trade log and STATUS.md are committed to `paper-state`.
+# The crypto fade's news check reads the headline bot's readings (headline/decisions.jsonl on `headline-state`), read-only.
 name: paper-trader
 on:
   schedule:
@@ -39,6 +40,15 @@ jobs:
           fi
           mkdir -p state/paper
           rm -rf paper && cp -r state/paper paper
+      - name: Load the headline bot's readings (news check for crypto fades)
+        run: |
+          mkdir -p news
+          if git fetch -q --depth=1 origin headline-state && git show FETCH_HEAD:headline/decisions.jsonl > news/decisions.jsonl; then
+            echo "headline bot readings: $(wc -l < news/decisions.jsonl) lines"
+          else
+            rm -f news/decisions.jsonl
+            echo "no headline bot readings: crypto fades go ahead without the news check"
+          fi
       - name: Tick
         run: python paper.py --once
       - name: Save paper state
