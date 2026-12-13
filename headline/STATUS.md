@@ -1,26 +1,28 @@
 # Headline bot status
 
-Updated 2026-12-13 09:11Z (Sun 04:11 NY) = Sun 13 Dec 20:11 Sydney. Paper trading only: no keys, no real orders.
+Updated 2026-12-13 09:21Z (Sun 04:21 NY) = Sun 13 Dec 20:21 Sydney. Paper trading only: no keys, no real orders.
 
 Window for weekend of Fri 2026-12-11: reading headlines and opening trades 2026-12-11 21:00Z (Fri 16:00 NY) to 2026-12-13 23:00Z (Sun 18:00 NY) (Sat 12 Dec 08:00 Sydney to Mon 14 Dec 10:00 Sydney). Crypto closed by 2026-12-13 23:00Z (Sun 18:00 NY); stock/index/commodity trades held to 2026-12-14 15:00Z (Mon 10:00 NY). Now: **entry**.
 
 Realized P&L: **$+0.00** on a $10,000 simulated account (since 2026-12-12T08:25 UTC).
 
-This weekend: 3855 new headlines queued, 0 waiting to be read, 117 readings, 85 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
+This weekend: 3878 new headlines queued, 0 waiting to be read, 121 readings, 85 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
 
-Gemini requests used today, of the free daily allowance (resets Mon 14 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 14/450, gemini-3.1-flash-lite 4/450, gemini-4-hydrogen 8/18, gemini-3.8-flash 0/18, gemini-3.6-flash 0/18.
+Gemini requests used today, of the free daily allowance (resets Mon 14 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 16/450, gemini-3.1-flash-lite 6/450, gemini-4-hydrogen 8/18, gemini-3.8-flash 0/18, gemini-3.6-flash 0/18.
 
 ## Open positions
 
 | market | side | notional | entry | now | unrealized | stop | exit by | headline |
 |---|---|---|---|---|---|---|---|---|
-| xyz:BRENTOIL | LONG | $300 | 83.0241 | 83.0475 | $+0.08 | 80.5334 | 2026-12-14T15:00Z | Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says |
-| xyz:CL | LONG | $440 | 76.561 | 76.545 | $-0.09 | 74.647 | 2026-12-14T15:00Z | "Violating" supertanker explodes after hitting mines in Hormuz Strait: Iran's IRGC |
+| xyz:BRENTOIL | LONG | $300 | 83.0241 | 83.0875 | $+0.23 | 80.5334 | 2026-12-14T15:00Z | Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says |
+| xyz:CL | LONG | $440 | 76.561 | 76.548 | $-0.07 | 74.647 | 2026-12-14T15:00Z | "Violating" supertanker explodes after hitting mines in Hormuz Strait: Iran's IRGC |
 
 ## Latest calls
 
 | time (UTC) | headline | market | dir | conf | exp move | result | read by |
 |---|---|---|---|---|---|---|---|
+| 12-13T09:18 | 5 big analyst AI moves: Micron and Tesla downgraded, 2027 top picks unveiled | xyz:TSLA | short | 0.55 | 2.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
+| 12-13T09:18 | 5 big analyst AI moves: Micron and Tesla downgraded, 2027 top picks unveiled | xyz:MU | short | 0.55 | 2.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-13T08:38 | Iran says three tankers hit naval mines in Strait of Hormuz | xyz:CL | long | 0.75 | 3.5% | skip: already holding this direction | gemini-4-hydrogen (re-read) |
 | 12-13T08:38 | Iran says three tankers hit naval mines in Strait of Hormuz | xyz:BRENTOIL | long | 0.75 | 3.5% | skip: already holding this direction | gemini-4-hydrogen (re-read) |
 | 12-13T07:33 | Blackwell GPU fingerprints found in six Chinese AI labs' models | xyz:NVDA | long | 0.52 | 1.2% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
@@ -34,8 +36,6 @@ Gemini requests used today, of the free daily allowance (resets Mon 14 Dec 19:00
 | 12-13T04:48 | Iraq, Turkey sign deal to transport 750,000 bpd of oil through Ceyhan Port | xyz:BRENTOIL | short | 0.58 | 1.5% | skip: confidence below 0.6 | gemini-4-hydrogen (re-read) |
 | 12-13T04:32 | Ukraine war briefing: Putin agrees to holiday ceasefire and prisoner swap in ‘co | xyz:SP500 | long | 0.60 | 0.8% | skip: expected move below 1.0% | gemini-3.5-flash-lite |
 | 12-13T03:50 | "Violating" supertanker explodes after hitting mines in Hormuz Strait: Iran's IR | xyz:CL | long | 0.65 | 2.5% | open | gemini-4-hydrogen (re-read) |
-| 12-13T03:50 | "Violating" supertanker explodes after hitting mines in Hormuz Strait: Iran's IR | xyz:BRENTOIL | long | 0.65 | 2.5% | skip: already holding this direction | gemini-4-hydrogen (re-read) |
-| 12-13T03:18 | Eric Trump’s Estimated Net Worth Falls 80% to About $270 Million | TRUMP | short | 0.50 | 3.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 
 Feeds: 41 of 43 have worked. Failing: CoinDesk (HTTPError: 429 Client Error: Too Many Requests for); Guardian Business (HTTPError: 403 Client Error: Forbidden for url: ht).
 
