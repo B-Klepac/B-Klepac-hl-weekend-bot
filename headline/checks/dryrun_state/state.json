@@ -1,303 +1,303 @@
 {
- "started": "2026-12-13T01:45:53.964195+00:00",
- "realized_usd": -0.5659001395646924,
+ "started": "2026-12-13T02:01:46.417901+00:00",
+ "realized_usd": -0.5341312301388191,
  "weekend": {
   "key": "dry-run",
   "universe": {
    "BTC": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 1265227301
+    "adv_usd": 1268151105
    },
    "ETH": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 269446464
+    "adv_usd": 269649009
    },
    "SOL": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 80029816
+    "adv_usd": 80623628
    },
    "AVAX": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 2267491
+    "adv_usd": 2338030
    },
    "BNB": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 4130548
+    "adv_usd": 4133669
    },
    "LTC": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 4452563
+    "adv_usd": 4423524
    },
    "DOGE": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 3014723
+    "adv_usd": 3034861
    },
    "kPEPE": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 3972176
+    "adv_usd": 3970554
    },
    "XRP": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 15129872
+    "adv_usd": 15242049
    },
    "AAVE": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 13549871
+    "adv_usd": 13569567
    },
    "WLD": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 3268845
+    "adv_usd": 3275906
    },
    "UNI": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 2225653
+    "adv_usd": 2287445
    },
    "ADA": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 4793318
+    "adv_usd": 4735433
    },
    "NEAR": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 12655273
+    "adv_usd": 12686460
    },
    "JUP": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 2774684
+    "adv_usd": 2777289
    },
    "DYM": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 2745825
+    "adv_usd": 2748495
    },
    "STRK": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 5668500
+    "adv_usd": 5647080
    },
    "TAO": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 2012674
+    "adv_usd": 2008828
    },
    "ENA": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 10678679
+    "adv_usd": 10651863
    },
    "ALGO": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 2198238
+    "adv_usd": 2203186
    },
    "HYPE": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 98639227
+    "adv_usd": 98592764
    },
    "TRUMP": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 5308377
+    "adv_usd": 5344406
    },
    "VVV": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 3783438
+    "adv_usd": 3750614
    },
    "PUMP": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 6961879
+    "adv_usd": 6954211
    },
    "XPL": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 2986380
+    "adv_usd": 2974397
    },
    "WLFI": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 2383611
+    "adv_usd": 2358716
    },
    "ZEC": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 88096751
+    "adv_usd": 88080771
    },
    "MON": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 8256975
+    "adv_usd": 8298186
    },
    "LIT": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 5384141
+    "adv_usd": 5384631
    },
    "XMR": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 18179454
+    "adv_usd": 18136870
    },
    "PONS": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 7541636
+    "adv_usd": 7234390
    },
    "xyz:XYZ100": {
     "cls": "index",
     "desc": "Nasdaq-100 index",
-    "adv_usd": 51016527
+    "adv_usd": 50355346
    },
    "xyz:TSLA": {
     "cls": "us_stock",
     "desc": "Tesla",
-    "adv_usd": 2626699
+    "adv_usd": 2623519
    },
    "xyz:NVDA": {
     "cls": "us_stock",
     "desc": "NVIDIA",
-    "adv_usd": 16592878
+    "adv_usd": 16551880
    },
    "xyz:GOLD": {
     "cls": "commodity",
     "desc": "gold",
-    "adv_usd": 12036992
+    "adv_usd": 11956258
    },
    "xyz:INTC": {
     "cls": "us_stock",
     "desc": "Intel",
-    "adv_usd": 1070925
+    "adv_usd": 1064612
    },
    "xyz:COIN": {
     "cls": "us_stock",
     "desc": "Coinbase",
-    "adv_usd": 1097161
+    "adv_usd": 1098312
    },
    "xyz:META": {
     "cls": "us_stock",
     "desc": "Meta Platforms",
-    "adv_usd": 1888365
+    "adv_usd": 1867534
    },
    "xyz:AAPL": {
     "cls": "us_stock",
     "desc": "Apple",
-    "adv_usd": 2162537
+    "adv_usd": 2118973
    },
    "xyz:ORCL": {
     "cls": "us_stock",
     "desc": "Oracle",
-    "adv_usd": 1537102
+    "adv_usd": 1529163
    },
    "xyz:GOOGL": {
     "cls": "us_stock",
     "desc": "Alphabet (Google)",
-    "adv_usd": 9823236
+    "adv_usd": 9927506
    },
    "xyz:AMD": {
     "cls": "us_stock",
     "desc": "Advanced Micro Devices",
-    "adv_usd": 1034748
+    "adv_usd": 1034532
    },
    "xyz:MU": {
     "cls": "us_stock",
     "desc": "Micron Technology",
-    "adv_usd": 7751365
+    "adv_usd": 7661352
    },
    "xyz:SNDK": {
     "cls": "us_stock",
     "desc": "SanDisk",
-    "adv_usd": 6774814
+    "adv_usd": 6754485
    },
    "xyz:MSTR": {
     "cls": "us_stock",
     "desc": "Strategy (MicroStrategy, holds bitcoin)",
-    "adv_usd": 1583218
+    "adv_usd": 1587413
    },
    "xyz:CRCL": {
     "cls": "us_stock",
     "desc": "Circle (USDC issuer)",
-    "adv_usd": 2955548
+    "adv_usd": 2929635
    },
    "xyz:SILVER": {
     "cls": "commodity",
     "desc": "silver",
-    "adv_usd": 4004399
+    "adv_usd": 3599788
    },
    "xyz:CL": {
     "cls": "commodity",
     "desc": "WTI crude oil",
-    "adv_usd": 5805875
+    "adv_usd": 5805052
    },
    "xyz:NATGAS": {
     "cls": "commodity",
     "desc": "US natural gas",
-    "adv_usd": 2000923
+    "adv_usd": 1992025
    },
    "xyz:CRWV": {
     "cls": "us_stock",
     "desc": "CoreWeave (AI cloud)",
-    "adv_usd": 1989087
+    "adv_usd": 1359054
    },
    "xyz:EWY": {
     "cls": "us_etf",
     "desc": "iShares MSCI South Korea ETF",
-    "adv_usd": 52439173
+    "adv_usd": 52585564
    },
    "xyz:BRENTOIL": {
     "cls": "commodity",
     "desc": "Brent crude oil",
-    "adv_usd": 5368407
+    "adv_usd": 5281681
    },
    "xyz:SP500": {
     "cls": "index",
     "desc": "S&P 500 index",
-    "adv_usd": 43423785
+    "adv_usd": 43388665
    },
    "xyz:EWZ": {
     "cls": "us_etf",
     "desc": "iShares MSCI Brazil ETF",
-    "adv_usd": 1205692
+    "adv_usd": 1206046
    },
    "xyz:EWT": {
     "cls": "us_etf",
     "desc": "iShares MSCI Taiwan ETF",
-    "adv_usd": 3489835
+    "adv_usd": 3349544
    },
    "xyz:SPCX": {
     "cls": "new_or_pre_ipo",
     "desc": "SpaceX",
-    "adv_usd": 10505660
+    "adv_usd": 10524660
    },
    "xyz:NBIS": {
     "cls": "us_stock",
     "desc": "Nebius Group (AI cloud)",
-    "adv_usd": 2538682
+    "adv_usd": 2517269
    },
    "xyz:NET": {
     "cls": "us_stock",
     "desc": "Cloudflare",
-    "adv_usd": 1327948
+    "adv_usd": 1300852
    },
    "xyz:ANT": {
     "cls": "new_or_pre_ipo",
     "desc": "Anthropic",
-    "adv_usd": 35382752
+    "adv_usd": 35171903
    }
   },
   "unknown_hip3": [
@@ -312,179 +312,179 @@
   "llm_usd": 0.0,
   "llm_calls": 1,
   "headlines": 0,
-  "started": "2026-12-13T01:45:45.991044+00:00"
+  "started": "2026-12-13T02:01:37.195298+00:00"
  },
  "weekend_pnl": {
-  "dry-run": -0.5659001395646924
+  "dry-run": -0.5341312301388191
  },
  "positions": {},
  "cooldown": {
-  "BTC": "2026-12-13T02:45:45.991044+00:00"
+  "BTC": "2026-12-13T03:01:37.195298+00:00"
  },
  "seen": {},
  "recent": [
   {
-   "seen": "2026-12-13T01:45:45.991044+00:00",
-   "source": "Coindoo (Google News)",
-   "title": "Why Retail Investors Keep Buying the Crypto Top",
-   "uid": "99498094aa04d588",
+   "seen": "2026-12-13T02:01:37.195298+00:00",
+   "source": "News4JAX (Google News)",
+   "title": "It's a 904 football takeover! Record three teams from area bring home football titles",
+   "uid": "5d6ed92f5d229caa",
    "relevant": false,
    "reason": ""
   },
   {
-   "seen": "2026-12-13T01:45:45.991044+00:00",
-   "source": "Ruston Daily Leader (Google News)",
-   "title": "STATE CHAMPIONS",
-   "uid": "925837b839590974",
+   "seen": "2026-12-13T02:01:37.195298+00:00",
+   "source": "News-Times (Google News)",
+   "title": "Daily life around the world, in photos",
+   "uid": "105f73a43ae20d61",
    "relevant": false,
    "reason": ""
   },
   {
-   "seen": "2026-12-13T01:45:45.991044+00:00",
-   "source": "Reuters (Google News)",
-   "title": "Family of Chinese immigrant killed on New York subway has arrived in US, Trump says",
-   "uid": "e1de782dd5f3446a",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-13T01:45:45.991044+00:00",
-   "source": "China Daily (Google News)",
-   "title": "Honoring historical truth a touchstone",
-   "uid": "d1bf8feeb21522a1",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-13T01:45:45.991044+00:00",
-   "source": "Vietnam.vn (Google News)",
-   "title": "Russia and Ukraine are aiming for a ceasefire agreement by the New Year:",
-   "uid": "b29d51e472639c25",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-13T01:45:45.991044+00:00",
+   "seen": "2026-12-13T02:01:37.195298+00:00",
    "source": "The Global Filipino Magazine (Google News)",
-   "title": "Gaza doctors deliver baby after pregnant mother is killed in Israeli airstrike",
-   "uid": "79920d73088b6b86",
+   "title": "Majority of Facebook comments favor Sara Duterte\u2019s conviction, OCTA study finds",
+   "uid": "23362ec096d4d64f",
    "relevant": false,
    "reason": ""
   },
   {
-   "seen": "2026-12-13T01:45:45.991044+00:00",
-   "source": "Wisevoter (Google News)",
-   "title": "LSU's Blake Baker Reportedly Set to Interview for Ohio State Defensive Coordinator Job",
-   "uid": "05451c9e68b545da",
+   "seen": "2026-12-13T02:01:37.195298+00:00",
+   "source": "AOL.co.uk (Google News)",
+   "title": "Donald Trump erupts at Zelensky in tense 50-minute phone call as he demands 'go to Moscow'",
+   "uid": "338402b72004bfa1",
    "relevant": false,
    "reason": ""
   },
   {
-   "seen": "2026-12-13T01:45:45.991044+00:00",
-   "source": "Trump Truth Social (mirror)",
-   "title": "Video post from December 13, 2026",
-   "uid": "195795a80126e62e",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-13T01:45:45.991044+00:00",
-   "source": "New York Post (Google News)",
-   "title": "TV bloodbath as longtime anchors across California leave amid Skydance merger: \u2018Heart and soul ripped out\u2019",
-   "uid": "62be091eee1ac84f",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-13T01:45:45.991044+00:00",
-   "source": "Business Today (Google News)",
-   "title": "Organon acquisition gives Sun Pharma global platform to partner with innovative drugmakers: Dilip Shanghvi",
-   "uid": "5bf0c16414b8ad68",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-13T01:45:45.991044+00:00",
+   "seen": "2026-12-13T02:01:37.195298+00:00",
    "source": "Reuters (Google News)",
-   "title": "Trump, on eve of G20 summit, urges Zelenskiy to agree to peace deal",
-   "uid": "28756a4b43a8b9de",
+   "title": "Xavier builds 20-point halftime lead, cruises past FIU",
+   "uid": "ed4f53ae0985023c",
    "relevant": false,
    "reason": ""
   },
   {
-   "seen": "2026-12-13T01:45:45.991044+00:00",
-   "source": "The Business Times (Google News)",
-   "title": "'Boss Huang': Alice Huang kept directing Megaspeed business via Shanghai firm after exit, Reuters finds",
-   "uid": "3ef86ea112f5ad2b",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-13T01:45:45.991044+00:00",
-   "source": "The Global Filipino Magazine (Google News)",
-   "title": "De Lima seeks full public access to 2027 budget bicam deliberations",
-   "uid": "357d410e13379e01",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-13T01:45:45.991044+00:00",
-   "source": "BusinessToday Malaysia (Google News)",
-   "title": "Bank Selling, AI Credit Fears Drag STI Down 231 Points",
-   "uid": "e0dc80780f1e40c3",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-13T01:45:45.991044+00:00",
-   "source": "Trump Truth Social (mirror)",
-   "title": "Quote post from December 13, 2026",
-   "uid": "fadaa4fbd7a9f7b0",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-13T01:45:45.991044+00:00",
+   "seen": "2026-12-13T02:01:37.195298+00:00",
    "source": "AP News (Google News)",
-   "title": "Lightning award-winning defenseman Victor Hedman plays forward for first time in career",
-   "uid": "48a01bbf337855ef",
+   "title": "NCAA College Basketball Rankings: AP Top 25 Basketball Poll",
+   "uid": "8b16ae3a1e6b1550",
    "relevant": false,
    "reason": ""
   },
   {
-   "seen": "2026-12-13T01:45:45.991044+00:00",
-   "source": "Free Malaysia Today (Google News)",
-   "title": "Trump, Xi to seek stability ahead of rockier 2027",
-   "uid": "7977f1adc3ea8baa",
+   "seen": "2026-12-13T02:01:37.195298+00:00",
+   "source": "Investing.com India (Google News)",
+   "title": "Form S-1 Yotta Acquisition Corp For: 12 December By Investing.com",
+   "uid": "3d9d0f75d4c14708",
    "relevant": false,
    "reason": ""
   },
   {
-   "seen": "2026-12-13T01:45:45.991044+00:00",
-   "source": "Vietnam.vn (Google News)",
-   "title": "With rising public debt, wealthy nations around the world face financial pressure in 2027.",
-   "uid": "7a51007ef1e0f7fc",
+   "seen": "2026-12-13T02:01:37.195298+00:00",
+   "source": "FloHockey (Google News)",
+   "title": "2026 Alberni Valley Bulldogs vs Powell River Kings",
+   "uid": "7ed19fc20bb7cef4",
    "relevant": false,
    "reason": ""
   },
   {
-   "seen": "2026-12-13T01:45:45.991044+00:00",
+   "seen": "2026-12-13T02:01:37.195298+00:00",
+   "source": "\u0634\u0628\u0643\u0629 \u062a\u0648\u0627\u0635\u0644 \u0627\u0644\u0625\u062e\u0628\u0627\u0631\u064a\u0629 (Google News)",
+   "title": "Brian Kelly Lands New HC Job That Will Help LSU Save Millions",
+   "uid": "b79f4dfbd4cd7b81",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-13T02:01:37.195298+00:00",
+   "source": "Cryptonews.net (Google News)",
+   "title": "Bit Digital Cleared $100 Million of Galaxy Debt. Its Treasury Fell 27% Along the Way.",
+   "uid": "fe88432106472392",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-13T02:01:37.195298+00:00",
+   "source": "Smartkarma (Google News)",
+   "title": "Primer: Hindustan Petroleum (HPCL IN) - Dec 2026",
+   "uid": "3fb4befd5da8c2bc",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-13T02:01:37.195298+00:00",
    "source": "AP News (Google News)",
-   "title": "Don McLean, who wrote the masterpiece eulogy \u2018American Pie,\u2019 dies at 81",
-   "uid": "98add6e28c99560b",
+   "title": "Jovan Milicevic\u2019s 20 points help Xavier defeat Florida International 92-73",
+   "uid": "40e6f37c7bf55a21",
    "relevant": false,
    "reason": ""
   },
   {
-   "seen": "2026-12-13T01:45:45.991044+00:00",
-   "source": "UKNIP (Google News)",
-   "title": "Trump Ukraine ceasefire claim: Two holiday pauses announced",
-   "uid": "26abbbc3d0d19e4b",
+   "seen": "2026-12-13T02:01:37.195298+00:00",
+   "source": "AFR (Google News)",
+   "title": "ASX poised for gains on oil slump, tempered by AI risks and jobs data",
+   "uid": "69682567329b50c4",
    "relevant": false,
    "reason": ""
   },
   {
-   "seen": "2026-12-13T01:45:45.991044+00:00",
+   "seen": "2026-12-13T02:01:37.195298+00:00",
+   "source": "Naval News (Google News)",
+   "title": "U.S. Navy Establishes 9th Fleet to Command Strategic Nuclear Deterrence Forces",
+   "uid": "d3f0d66463dd5fca",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-13T02:01:37.195298+00:00",
+   "source": "Smartkarma (Google News)",
+   "title": "Primer: Mattioli Woods (MTW LN) - Dec 2026",
+   "uid": "7b85579b65c35445",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-13T02:01:37.195298+00:00",
+   "source": "Cryptonews.net (Google News)",
+   "title": "Fed Governor Waller Declares Trustless DeFi World Long Gone",
+   "uid": "8809c04265b6a5b6",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-13T02:01:37.195298+00:00",
+   "source": "AP News (Google News)",
+   "title": "Punch, Freeman score 20 points, No. 3 Texas beats No. 16 Miami 85-80 in OT to stay undefeated",
+   "uid": "0a79243be21c1d01",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-13T02:01:37.195298+00:00",
+   "source": "DANAMIC (Google News)",
+   "title": "Can AI Help Make a Sci-Fi Drama and Still Keep People in Charge?",
+   "uid": "6ffe99ab06e2f6dd",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-13T02:01:37.195298+00:00",
+   "source": "WSJ Markets",
+   "title": "Wall Street Crusader Carl Icahn Is Fighting to Save His Crumbling Empire",
+   "uid": "606bf2586df9c7a0",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-13T02:01:37.195298+00:00",
+   "source": "The Dark Side Of The Boom (Google News)",
+   "title": "Rates Markets Always Provide the Guiding Light: Common Inflation Factor, Distinct Growth News",
+   "uid": "ca3448aedb0b0298",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-13T02:01:37.195298+00:00",
    "source": "SYNTHETIC TEST",
    "title": "Hackers drain $400 million in bitcoin and ether from a major exchange in weekend exploit",
    "uid": "synthetic-1",
@@ -493,10 +493,10 @@
   }
  ],
  "pending": [],
- "last_llm": 1797126356.456946,
+ "last_llm": 1797127308.544147,
  "last_calls": [
   {
-   "t": "2026-12-13T01:45:45.991044+00:00",
+   "t": "2026-12-13T02:01:37.195298+00:00",
    "title": "Hackers drain $400 million in bitcoin and ether from a major exchange in weekend exploit",
    "source": "SYNTHETIC TEST",
    "by": "fake",
@@ -506,14 +506,14 @@
    "expected_move_pct": 2.0,
    "horizon_h": 6.0,
    "action": "open",
-   "price_at_headline": 47805.0,
-   "mid": 47794.5,
-   "already_moved_pct": 0.02,
-   "slippage_bps": 0.7,
+   "price_at_headline": 47862.0,
+   "mid": 47832.5,
+   "already_moved_pct": 0.06,
+   "slippage_bps": 0.1,
    "notional": 580.0,
-   "entry": 47791.384302166,
+   "entry": 47832.0,
    "stop_pct": 2.0,
-   "exit_by": "2026-12-13T07:45:45.991044+00:00"
+   "exit_by": "2026-12-13T08:01:37.195298+00:00"
   }
  ],
  "feeds": {}

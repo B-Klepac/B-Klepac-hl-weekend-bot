@@ -1,2 +1,2 @@
 market,class,side,notional,opened,closed,entry,exit,reason,pnl_usd,net_bps,confidence,expected_move_pct,already_moved_pct,source,headline
-BTC,crypto,-1,580.0,2026-12-13T01:45:45.991044+00:00,2026-12-13T01:45:45.991044+00:00,47791.384302166,47795.0,dry_run_close,-0.57,-9.8,0.7,2.0,0.02,SYNTHETIC TEST,Hackers drain $400 million in bitcoin and ether from a major exchange in weekend exploit
+BTC,crypto,-1,580.0,2026-12-13T02:01:37.195298+00:00,2026-12-13T02:01:37.195298+00:00,47832.0,47833.0,dry_run_close,-0.53,-9.2,0.7,2.0,0.06,SYNTHETIC TEST,Hackers drain $400 million in bitcoin and ether from a major exchange in weekend exploit
