@@ -1,25 +1,26 @@
 # Headline bot status
 
-Updated 2026-12-13 03:02Z (Sat 22:02 NY) = Sun 13 Dec 14:02 Sydney. Paper trading only: no keys, no real orders.
+Updated 2026-12-13 03:09Z (Sat 22:09 NY) = Sun 13 Dec 14:09 Sydney. Paper trading only: no keys, no real orders.
 
 Window for weekend of Fri 2026-12-11: reading headlines and opening trades 2026-12-11 21:00Z (Fri 16:00 NY) to 2026-12-13 23:00Z (Sun 18:00 NY) (Sat 12 Dec 08:00 Sydney to Mon 14 Dec 10:00 Sydney). Crypto closed by 2026-12-13 23:00Z (Sun 18:00 NY); stock/index/commodity trades held to 2026-12-14 15:00Z (Mon 10:00 NY). Now: **entry**.
 
 Realized P&L: **$+0.00** on a $10,000 simulated account (since 2026-12-12T08:25 UTC).
 
-This weekend: 2977 new headlines queued, 0 waiting to be read, 24 readings, 85 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
+This weekend: 2994 new headlines queued, 0 waiting to be read, 27 readings, 85 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
 
-Gemini requests used today, of the free daily allowance (resets Sun 13 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 7/450, gemini-3.1-flash-lite 0/450, gemini-4-hydrogen 2/18, gemini-3.8-flash 0/18, gemini-3.6-flash 0/18.
+Gemini requests used today, of the free daily allowance (resets Sun 13 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 10/450, gemini-3.1-flash-lite 0/450, gemini-4-hydrogen 3/18, gemini-3.8-flash 0/18, gemini-3.6-flash 0/18.
 
 ## Open positions
 
 | market | side | notional | entry | now | unrealized | stop | exit by | headline |
 |---|---|---|---|---|---|---|---|---|
-| xyz:BRENTOIL | LONG | $300 | 83.0241 | 83.044 | $+0.07 | 80.5334 | 2026-12-14T15:00Z | Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says |
+| xyz:BRENTOIL | LONG | $300 | 83.0241 | 83.0455 | $+0.08 | 80.5334 | 2026-12-14T15:00Z | Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says |
 
 ## Latest calls
 
 | time (UTC) | headline | market | dir | conf | exp move | result | read by |
 |---|---|---|---|---|---|---|---|
+| 12-13T03:04 | Behind Xi’s Purge of Shanghai Boss: Clashes Over AI Policy | xyz:BABA | short | 0.55 | 2.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-13T02:57 | House Hearing Warns AI Is Eroding Encryption Timelines as China-Linked Breaches  | xyz:NVDA | short | 0.55 | 1.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-13T02:41 | US indicts Megaspeed-linked executive in US$2.5 billion Nvidia chip-smuggling ca | xyz:NVDA | short | 0.58 | 1.5% | skip: confidence below 0.6 | gemini-4-hydrogen (re-read) |
 | 12-12T09:23 | Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says | xyz:BRENTOIL | long | 0.60 | 3.0% | open |  |
