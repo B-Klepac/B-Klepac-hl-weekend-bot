@@ -1,26 +1,28 @@
 # Headline bot status
 
-Updated 2026-12-13 17:52Z (Sun 12:52 NY) = Mon 14 Dec 04:52 Sydney. Paper trading only: no keys, no real orders.
+Updated 2026-12-13 18:02Z (Sun 13:02 NY) = Mon 14 Dec 05:02 Sydney. Paper trading only: no keys, no real orders.
 
 Window for weekend of Fri 2026-12-11: reading headlines and opening trades 2026-12-11 21:00Z (Fri 16:00 NY) to 2026-12-13 23:00Z (Sun 18:00 NY) (Sat 12 Dec 08:00 Sydney to Mon 14 Dec 10:00 Sydney). Crypto closed by 2026-12-13 23:00Z (Sun 18:00 NY); stock/index/commodity trades held to 2026-12-14 15:00Z (Mon 10:00 NY). Now: **entry**.
 
 Realized P&L: **$+0.00** on a $10,000 simulated account (since 2026-12-12T08:25 UTC).
 
-This weekend: 5173 new headlines queued, 0 waiting to be read, 342 readings, 85 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
+This weekend: 5190 new headlines queued, 0 waiting to be read, 346 readings, 85 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
 
-Gemini requests used today, of the free daily allowance (resets Mon 14 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 227/450, gemini-3.1-flash-lite 16/450, gemini-4-hydrogen 18/18, gemini-3.8-flash 18/18, gemini-3.6-flash 7/18 (daily limit reached).
+Gemini requests used today, of the free daily allowance (resets Mon 14 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 231/450, gemini-3.1-flash-lite 16/450, gemini-4-hydrogen 18/18, gemini-3.8-flash 18/18, gemini-3.6-flash 7/18 (daily limit reached).
 
 ## Open positions
 
 | market | side | notional | entry | now | unrealized | stop | exit by | headline |
 |---|---|---|---|---|---|---|---|---|
-| xyz:BRENTOIL | LONG | $300 | 83.0241 | 83.0215 | $-0.01 | 80.5334 | 2026-12-14T15:00Z | Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says |
-| xyz:CL | LONG | $440 | 76.561 | 76.449 | $-0.64 | 74.647 | 2026-12-14T15:00Z | "Violating" supertanker explodes after hitting mines in Hormuz Strait: Iran's IRGC |
+| xyz:BRENTOIL | LONG | $300 | 83.0241 | 82.9705 | $-0.19 | 80.5334 | 2026-12-14T15:00Z | Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says |
+| xyz:CL | LONG | $440 | 76.561 | 76.378 | $-1.05 | 74.647 | 2026-12-14T15:00Z | "Violating" supertanker explodes after hitting mines in Hormuz Strait: Iran's IRGC |
 
 ## Latest calls
 
 | time (UTC) | headline | market | dir | conf | exp move | result | read by |
 |---|---|---|---|---|---|---|---|
+| 12-13T17:55 | Fed Officials Signal More Rate Hikes as Inflation Persists | xyz:SP500 | short | 0.55 | 0.6% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
+| 12-13T17:55 | Fed’s Kashkari reaffirms commitment to curbing inflation after rate hikes | xyz:SP500 | short | 0.55 | 0.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-13T17:29 | zkLend Attacker Says Phishing Site Took 2,930 Ether Through Tornado Cash | ETH | short | 0.55 | 1.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-13T17:06 | Code Clues Suggest Baidu Used Restricted Nvidia Chips to Train AI Model | xyz:NVDA | short | 0.55 | 2.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-13T16:35 | Defensive stock rally hinges on earnings outlook and AI sentiment: Goldman Sachs | xyz:SP500 | short | 0.50 | 0.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
@@ -34,8 +36,6 @@ Gemini requests used today, of the free daily allowance (resets Mon 14 Dec 19:00
 | 12-13T15:26 | Indications that Fed interest-rate policy is already choking off economic growth | xyz:SP500 | short | 0.50 | 1.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-13T15:13 | Micron may be set to supplant Nvidia as top profit grower among S&P 500 | xyz:NVDA | short | 0.52 | 1.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-13T15:13 | Micron may be set to supplant Nvidia as top profit grower among S&P 500 | xyz:MU | long | 0.55 | 2.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
-| 12-13T15:07 | Senate May Call Rubio and Bessent to Testify on Nvidia Scandal as Lutnick Faces  | xyz:XYZ100 | short | 0.52 | 1.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
-| 12-13T15:07 | Senate May Call Rubio and Bessent to Testify on Nvidia Scandal as Lutnick Faces  | xyz:NVDA | short | 0.55 | 2.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 
 Feeds: 41 of 43 have worked. Failing: CoinDesk (HTTPError: 429 Client Error: Too Many Requests for); Guardian Business (HTTPError: 403 Client Error: Forbidden for url: ht).
 
