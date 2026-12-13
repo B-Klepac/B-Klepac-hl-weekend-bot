@@ -342,3 +342,12 @@
 2026-12-13 15:50:18Z gemini-3.5-flash-lite (not re-read) read 1 headlines: 1 relevant, 0 calls, 0 opened
 2026-12-13 15:54:54Z no Gemini re-read available (gemini-3.6-flash: ReadTimeout); its calls are dropped
 2026-12-13 15:54:54Z gemini-3.5-flash-lite (not re-read) read 3 headlines: 1 relevant, 0 calls, 0 opened
+2026-12-13 15:56:02Z gemini-3.5-flash-lite read 11 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-13 15:58:08Z gemini-3.5-flash-lite read 7 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-13 16:00:11Z gemini-3.5-flash-lite read 4 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-13 16:01:13Z feed AP via Google: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Aapnews.com+when%3A2h&hl=en-US&g
+2026-12-13 16:01:17Z gemini-3.5-flash-lite read 6 headlines: 1 relevant, 1 calls, 0 opened
+2026-12-13 16:03:26Z Gemini gemini-3.6-flash: 503 UNAVAILABLE This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.; used the next model
+2026-12-13 16:03:26Z no Gemini re-read available (gemini-3.6-flash: 503 UNAVAILABLE This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.); its calls are dropped
+2026-12-13 16:03:26Z gemini-3.5-flash-lite (not re-read) read 20 headlines: 3 relevant, 0 calls, 0 opened
+2026-12-13 16:04:29Z gemini-3.5-flash-lite read 1 headlines: 0 relevant, 0 calls, 0 opened
