@@ -1,26 +1,28 @@
 # Headline bot status
 
-Updated 2026-12-13 07:32Z (Sun 02:32 NY) = Sun 13 Dec 18:32 Sydney. Paper trading only: no keys, no real orders.
+Updated 2026-12-13 07:43Z (Sun 02:43 NY) = Sun 13 Dec 18:43 Sydney. Paper trading only: no keys, no real orders.
 
 Window for weekend of Fri 2026-12-11: reading headlines and opening trades 2026-12-11 21:00Z (Fri 16:00 NY) to 2026-12-13 23:00Z (Sun 18:00 NY) (Sat 12 Dec 08:00 Sydney to Mon 14 Dec 10:00 Sydney). Crypto closed by 2026-12-13 23:00Z (Sun 18:00 NY); stock/index/commodity trades held to 2026-12-14 15:00Z (Mon 10:00 NY). Now: **entry**.
 
 Realized P&L: **$+0.00** on a $10,000 simulated account (since 2026-12-12T08:25 UTC).
 
-This weekend: 3598 new headlines queued, 0 waiting to be read, 94 readings, 85 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
+This weekend: 3628 new headlines queued, 0 waiting to be read, 96 readings, 85 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
 
-Gemini requests used today, of the free daily allowance (resets Sun 13 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 70/450, gemini-3.1-flash-lite 7/450, gemini-4-hydrogen 18/18, gemini-3.8-flash 3/18, gemini-3.6-flash 0/18.
+Gemini requests used today, of the free daily allowance (resets Sun 13 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 72/450, gemini-3.1-flash-lite 7/450, gemini-4-hydrogen 18/18, gemini-3.8-flash 4/18, gemini-3.6-flash 0/18.
 
 ## Open positions
 
 | market | side | notional | entry | now | unrealized | stop | exit by | headline |
 |---|---|---|---|---|---|---|---|---|
-| xyz:BRENTOIL | LONG | $300 | 83.0241 | 83.045 | $+0.08 | 80.5334 | 2026-12-14T15:00Z | Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says |
-| xyz:CL | LONG | $440 | 76.561 | 76.541 | $-0.11 | 74.647 | 2026-12-14T15:00Z | "Violating" supertanker explodes after hitting mines in Hormuz Strait: Iran's IRGC |
+| xyz:BRENTOIL | LONG | $300 | 83.0241 | 83.0305 | $+0.02 | 80.5334 | 2026-12-14T15:00Z | Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says |
+| xyz:CL | LONG | $440 | 76.561 | 76.522 | $-0.22 | 74.647 | 2026-12-14T15:00Z | "Violating" supertanker explodes after hitting mines in Hormuz Strait: Iran's IRGC |
 
 ## Latest calls
 
 | time (UTC) | headline | market | dir | conf | exp move | result | read by |
 |---|---|---|---|---|---|---|---|
+| 12-13T07:33 | Blackwell GPU fingerprints found in six Chinese AI labs' models | xyz:NVDA | long | 0.52 | 1.2% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
+| 12-13T07:33 | China Details Fiscal Priorities, Sets Out to Clear Overdue Bills | xyz:BABA | long | 0.55 | 1.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-13T06:33 | Live - Houthis claim Saudi pipeline attack, Iran extends strikes to UAE's Fujair | xyz:CL | long | 0.65 | 2.5% | skip: already holding this direction | gemini-4-hydrogen (re-read) |
 | 12-13T06:33 | Live - Houthis claim Saudi pipeline attack, Iran extends strikes to UAE's Fujair | xyz:BRENTOIL | long | 0.65 | 2.5% | skip: already holding this direction | gemini-4-hydrogen (re-read) |
 | 12-13T06:27 | AI boom drives record rise in computer prices | xyz:XYZ100 | long | 0.55 | 0.8% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
@@ -34,8 +36,6 @@ Gemini requests used today, of the free daily allowance (resets Sun 13 Dec 19:00
 | 12-13T03:18 | Eric Trump’s Estimated Net Worth Falls 80% to About $270 Million | TRUMP | short | 0.50 | 3.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-13T03:18 | Huawei's Ascend AI Chip Shipments Top 1 Million; Targets 10x Revenue Growth in F | xyz:NVDA | short | 0.55 | 1.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-13T03:13 | China Hits Historic $1.16 Trillion Trade Surplus as AI Boom Fuels Exports | xyz:XYZ100 | long | 0.55 | 0.7% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
-| 12-13T03:13 | Inflation: Barkin Warns; Goolsbee Supports Rate Hike | 12 Dec 2026 | xyz:SP500 | short | 0.55 | 0.8% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
-| 12-13T03:04 | Behind Xi’s Purge of Shanghai Boss: Clashes Over AI Policy | xyz:BABA | short | 0.55 | 2.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 
 Feeds: 41 of 43 have worked. Failing: CoinDesk (HTTPError: 429 Client Error: Too Many Requests for); Guardian Business (HTTPError: 403 Client Error: Forbidden for url: ht).
 
