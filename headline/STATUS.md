@@ -1,26 +1,28 @@
 # Headline bot status
 
-Updated 2026-12-13 12:02Z (Sun 07:02 NY) = Sun 13 Dec 23:02 Sydney. Paper trading only: no keys, no real orders.
+Updated 2026-12-13 12:13Z (Sun 07:13 NY) = Sun 13 Dec 23:13 Sydney. Paper trading only: no keys, no real orders.
 
 Window for weekend of Fri 2026-12-11: reading headlines and opening trades 2026-12-11 21:00Z (Fri 16:00 NY) to 2026-12-13 23:00Z (Sun 18:00 NY) (Sat 12 Dec 08:00 Sydney to Mon 14 Dec 10:00 Sydney). Crypto closed by 2026-12-13 23:00Z (Sun 18:00 NY); stock/index/commodity trades held to 2026-12-14 15:00Z (Mon 10:00 NY). Now: **entry**.
 
 Realized P&L: **$+0.00** on a $10,000 simulated account (since 2026-12-12T08:25 UTC).
 
-This weekend: 4272 new headlines queued, 0 waiting to be read, 169 readings, 85 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
+This weekend: 4302 new headlines queued, 0 waiting to be read, 175 readings, 85 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
 
-Gemini requests used today, of the free daily allowance (resets Mon 14 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 59/450, gemini-3.1-flash-lite 11/450, gemini-4-hydrogen 18/18, gemini-3.8-flash 3/18, gemini-3.6-flash 0/18.
+Gemini requests used today, of the free daily allowance (resets Mon 14 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 65/450, gemini-3.1-flash-lite 11/450, gemini-4-hydrogen 18/18, gemini-3.8-flash 4/18, gemini-3.6-flash 0/18.
 
 ## Open positions
 
 | market | side | notional | entry | now | unrealized | stop | exit by | headline |
 |---|---|---|---|---|---|---|---|---|
-| xyz:BRENTOIL | LONG | $300 | 83.0241 | 83.0235 | $-0.00 | 80.5334 | 2026-12-14T15:00Z | Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says |
-| xyz:CL | LONG | $440 | 76.561 | 76.52 | $-0.24 | 74.647 | 2026-12-14T15:00Z | "Violating" supertanker explodes after hitting mines in Hormuz Strait: Iran's IRGC |
+| xyz:BRENTOIL | LONG | $300 | 83.0241 | 83.038 | $+0.05 | 80.5334 | 2026-12-14T15:00Z | Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says |
+| xyz:CL | LONG | $440 | 76.561 | 76.54 | $-0.12 | 74.647 | 2026-12-14T15:00Z | "Violating" supertanker explodes after hitting mines in Hormuz Strait: Iran's IRGC |
 
 ## Latest calls
 
 | time (UTC) | headline | market | dir | conf | exp move | result | read by |
 |---|---|---|---|---|---|---|---|
+| 12-13T12:08 | Tesla shares fell 10% after Tesla and SpaceX ab... | xyz:TSLA | short | 0.50 | 3.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
+| 12-13T12:06 | Investor Confidence Weakens as AI Spending and Fed Policy Raise Risks | xyz:SP500 | short | 0.52 | 0.8% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-13T09:59 | Cardano Treasury Holds 1.44B ADA as Hoskinson Vows Disclosure | ADA | long | 0.55 | 2.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-13T09:53 | Trump, on eve of G20 summit, urges Zelenskyy to agree to peace deal | xyz:SP500 | long | 0.60 | 0.8% | skip: expected move below 1.0% | gemini-3.5-flash-lite |
 | 12-13T09:27 | 3x Bitcoin ETF BITH falls 16.5% on debut | BTC | short | 0.55 | 1.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
@@ -34,8 +36,6 @@ Gemini requests used today, of the free daily allowance (resets Mon 14 Dec 19:00
 | 12-13T06:33 | Live - Houthis claim Saudi pipeline attack, Iran extends strikes to UAE's Fujair | xyz:BRENTOIL | long | 0.65 | 2.5% | skip: already holding this direction | gemini-4-hydrogen (re-read) |
 | 12-13T06:27 | AI boom drives record rise in computer prices | xyz:XYZ100 | long | 0.55 | 0.8% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-13T06:18 | Ethereum Stablecoin Share Hits Record-Low 46% as Tron Gains About $16.2B | ETH | short | 0.55 | 2.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
-| 12-13T06:02 | AstraZeneca Nears Nearly $10 Billion Deal to Acquire Rhythm Pharmaceuticals, Fin | xyz:SP500 | long | 0.50 | 0.2% | skip: confidence below 0.6 | gemini-3.1-flash-lite |
-| 12-13T04:48 | Iraq, Turkey sign deal to transport 750,000 bpd of oil through Ceyhan Port | xyz:CL | short | 0.58 | 1.5% | skip: confidence below 0.6 | gemini-4-hydrogen (re-read) |
 
 Feeds: 41 of 43 have worked. Failing: CoinDesk (HTTPError: 429 Client Error: Too Many Requests for); Guardian Business (HTTPError: 403 Client Error: Forbidden for url: ht).
 
