@@ -1,634 +1,490 @@
 {
- "started": "2026-12-12T08:28:55.022093+00:00",
- "realized_usd": -0.5342157638786552,
+ "started": "2026-12-13T01:45:53.964195+00:00",
+ "realized_usd": -0.5659001395646924,
  "weekend": {
   "key": "dry-run",
   "universe": {
    "BTC": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 2385871187
+    "adv_usd": 1265227301
    },
    "ETH": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 595525549
+    "adv_usd": 269446464
    },
    "SOL": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 140744510
+    "adv_usd": 80029816
    },
    "AVAX": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 2343099
+    "adv_usd": 2267491
    },
    "BNB": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 2853485
+    "adv_usd": 4130548
    },
    "LTC": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 10804246
-   },
-   "ARB": {
-    "cls": "crypto",
-    "desc": "",
-    "adv_usd": 2403187
+    "adv_usd": 4452563
    },
    "DOGE": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 4268872
-   },
-   "SUI": {
-    "cls": "crypto",
-    "desc": "",
-    "adv_usd": 2214619
+    "adv_usd": 3014723
    },
    "kPEPE": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 7206905
-   },
-   "LINK": {
-    "cls": "crypto",
-    "desc": "",
-    "adv_usd": 2675506
+    "adv_usd": 3972176
    },
    "XRP": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 29233996
+    "adv_usd": 15129872
    },
    "AAVE": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 18914841
+    "adv_usd": 13549871
    },
    "WLD": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 3385231
+    "adv_usd": 3268845
    },
    "UNI": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 3877076
-   },
-   "ZRO": {
-    "cls": "crypto",
-    "desc": "",
-    "adv_usd": 2947424
+    "adv_usd": 2225653
    },
    "ADA": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 4333652
+    "adv_usd": 4793318
    },
    "NEAR": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 25738406
+    "adv_usd": 12655273
    },
-   "ONDO": {
+   "JUP": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 2098773
+    "adv_usd": 2774684
+   },
+   "DYM": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 2745825
    },
    "STRK": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 9867753
+    "adv_usd": 5668500
    },
    "TAO": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 3123554
+    "adv_usd": 2012674
    },
    "ENA": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 13382555
+    "adv_usd": 10678679
    },
    "ALGO": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 4841213
+    "adv_usd": 2198238
    },
    "HYPE": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 191287222
+    "adv_usd": 98639227
    },
    "TRUMP": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 4846041
+    "adv_usd": 5308377
    },
    "VVV": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 10745202
-   },
-   "BABY": {
-    "cls": "crypto",
-    "desc": "",
-    "adv_usd": 2244205
+    "adv_usd": 3783438
    },
    "PUMP": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 8354747
+    "adv_usd": 6961879
    },
    "XPL": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 4474428
+    "adv_usd": 2986380
    },
    "WLFI": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 3563339
+    "adv_usd": 2383611
    },
    "ZEC": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 161348735
+    "adv_usd": 88096751
    },
    "MON": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 4318402
+    "adv_usd": 8256975
    },
    "LIT": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 10101422
+    "adv_usd": 5384141
    },
    "XMR": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 25449506
+    "adv_usd": 18179454
    },
    "PONS": {
     "cls": "crypto",
     "desc": "",
-    "adv_usd": 5240441
+    "adv_usd": 7541636
    },
    "xyz:XYZ100": {
     "cls": "index",
     "desc": "Nasdaq-100 index",
-    "adv_usd": 517953906
+    "adv_usd": 51016527
    },
    "xyz:TSLA": {
     "cls": "us_stock",
     "desc": "Tesla",
-    "adv_usd": 22096992
+    "adv_usd": 2626699
    },
    "xyz:NVDA": {
     "cls": "us_stock",
     "desc": "NVIDIA",
-    "adv_usd": 205202537
+    "adv_usd": 16592878
    },
    "xyz:GOLD": {
     "cls": "commodity",
     "desc": "gold",
-    "adv_usd": 41492125
-   },
-   "xyz:HOOD": {
-    "cls": "us_stock",
-    "desc": "Robinhood",
-    "adv_usd": 5618000
+    "adv_usd": 12036992
    },
    "xyz:INTC": {
     "cls": "us_stock",
     "desc": "Intel",
-    "adv_usd": 12188030
-   },
-   "xyz:PLTR": {
-    "cls": "us_stock",
-    "desc": "Palantir",
-    "adv_usd": 2948002
+    "adv_usd": 1070925
    },
    "xyz:COIN": {
     "cls": "us_stock",
     "desc": "Coinbase",
-    "adv_usd": 4217382
+    "adv_usd": 1097161
    },
    "xyz:META": {
     "cls": "us_stock",
     "desc": "Meta Platforms",
-    "adv_usd": 46255919
+    "adv_usd": 1888365
    },
    "xyz:AAPL": {
     "cls": "us_stock",
     "desc": "Apple",
-    "adv_usd": 25072462
-   },
-   "xyz:MSFT": {
-    "cls": "us_stock",
-    "desc": "Microsoft",
-    "adv_usd": 7017219
+    "adv_usd": 2162537
    },
    "xyz:ORCL": {
     "cls": "us_stock",
     "desc": "Oracle",
-    "adv_usd": 10215831
+    "adv_usd": 1537102
    },
    "xyz:GOOGL": {
     "cls": "us_stock",
     "desc": "Alphabet (Google)",
-    "adv_usd": 83192519
-   },
-   "xyz:AMZN": {
-    "cls": "us_stock",
-    "desc": "Amazon",
-    "adv_usd": 13188514
+    "adv_usd": 9823236
    },
    "xyz:AMD": {
     "cls": "us_stock",
     "desc": "Advanced Micro Devices",
-    "adv_usd": 10763395
+    "adv_usd": 1034748
    },
    "xyz:MU": {
     "cls": "us_stock",
     "desc": "Micron Technology",
-    "adv_usd": 102595688
+    "adv_usd": 7751365
    },
    "xyz:SNDK": {
     "cls": "us_stock",
     "desc": "SanDisk",
-    "adv_usd": 97495415
+    "adv_usd": 6774814
    },
    "xyz:MSTR": {
     "cls": "us_stock",
     "desc": "Strategy (MicroStrategy, holds bitcoin)",
-    "adv_usd": 10229569
+    "adv_usd": 1583218
    },
    "xyz:CRCL": {
     "cls": "us_stock",
     "desc": "Circle (USDC issuer)",
-    "adv_usd": 9604749
-   },
-   "xyz:NFLX": {
-    "cls": "us_stock",
-    "desc": "Netflix",
-    "adv_usd": 1790652
-   },
-   "xyz:COST": {
-    "cls": "us_stock",
-    "desc": "Costco",
-    "adv_usd": 1929244
-   },
-   "xyz:TSM": {
-    "cls": "us_stock",
-    "desc": "Taiwan Semiconductor (US ADR)",
-    "adv_usd": 6134680
+    "adv_usd": 2955548
    },
    "xyz:SILVER": {
     "cls": "commodity",
     "desc": "silver",
-    "adv_usd": 57335857
-   },
-   "xyz:BABA": {
-    "cls": "us_stock",
-    "desc": "Alibaba (US ADR)",
-    "adv_usd": 2041403
+    "adv_usd": 4004399
    },
    "xyz:CL": {
     "cls": "commodity",
     "desc": "WTI crude oil",
-    "adv_usd": 55846321
-   },
-   "xyz:COPPER": {
-    "cls": "commodity",
-    "desc": "copper",
-    "adv_usd": 1359214
+    "adv_usd": 5805875
    },
    "xyz:NATGAS": {
     "cls": "commodity",
     "desc": "US natural gas",
-    "adv_usd": 29009491
-   },
-   "xyz:PLATINUM": {
-    "cls": "commodity",
-    "desc": "platinum",
-    "adv_usd": 1101465
+    "adv_usd": 2000923
    },
    "xyz:CRWV": {
     "cls": "us_stock",
     "desc": "CoreWeave (AI cloud)",
-    "adv_usd": 11028256
-   },
-   "xyz:GME": {
-    "cls": "us_stock",
-    "desc": "GameStop",
-    "adv_usd": 4446134
+    "adv_usd": 1989087
    },
    "xyz:EWY": {
     "cls": "us_etf",
     "desc": "iShares MSCI South Korea ETF",
-    "adv_usd": 102751162
-   },
-   "xyz:EWJ": {
-    "cls": "us_etf",
-    "desc": "iShares MSCI Japan ETF",
-    "adv_usd": 4040641
+    "adv_usd": 52439173
    },
    "xyz:BRENTOIL": {
     "cls": "commodity",
     "desc": "Brent crude oil",
-    "adv_usd": 61189786
+    "adv_usd": 5368407
    },
    "xyz:SP500": {
     "cls": "index",
     "desc": "S&P 500 index",
-    "adv_usd": 351269112
-   },
-   "xyz:LITE": {
-    "cls": "us_stock",
-    "desc": "Lumentum",
-    "adv_usd": 3212760
-   },
-   "xyz:MRVL": {
-    "cls": "us_stock",
-    "desc": "Marvell Technology",
-    "adv_usd": 5499879
-   },
-   "xyz:RKLB": {
-    "cls": "us_stock",
-    "desc": "Rocket Lab",
-    "adv_usd": 1002152
+    "adv_usd": 43423785
    },
    "xyz:EWZ": {
     "cls": "us_etf",
     "desc": "iShares MSCI Brazil ETF",
-    "adv_usd": 8062785
-   },
-   "xyz:ARM": {
-    "cls": "us_stock",
-    "desc": "Arm Holdings",
-    "adv_usd": 1247357
+    "adv_usd": 1205692
    },
    "xyz:EWT": {
     "cls": "us_etf",
     "desc": "iShares MSCI Taiwan ETF",
-    "adv_usd": 4809368
+    "adv_usd": 3489835
    },
    "xyz:SPCX": {
     "cls": "new_or_pre_ipo",
     "desc": "SpaceX",
-    "adv_usd": 99768190
-   },
-   "xyz:DELL": {
-    "cls": "us_stock",
-    "desc": "Dell Technologies",
-    "adv_usd": 4078443
-   },
-   "xyz:AVGO": {
-    "cls": "us_stock",
-    "desc": "Broadcom",
-    "adv_usd": 5193376
+    "adv_usd": 10505660
    },
    "xyz:NBIS": {
     "cls": "us_stock",
     "desc": "Nebius Group (AI cloud)",
-    "adv_usd": 27729256
-   },
-   "xyz:BE": {
-    "cls": "us_stock",
-    "desc": "Bloom Energy",
-    "adv_usd": 3131708
-   },
-   "xyz:IREN": {
-    "cls": "us_stock",
-    "desc": "IREN (bitcoin miner / AI cloud)",
-    "adv_usd": 11814948
+    "adv_usd": 2538682
    },
    "xyz:NET": {
     "cls": "us_stock",
     "desc": "Cloudflare",
-    "adv_usd": 7223656
-   },
-   "xyz:CRWD": {
-    "cls": "us_stock",
-    "desc": "CrowdStrike",
-    "adv_usd": 1526085
-   },
-   "xyz:MRNA": {
-    "cls": "us_stock",
-    "desc": "Moderna",
-    "adv_usd": 7777036
+    "adv_usd": 1327948
    },
    "xyz:ANT": {
     "cls": "new_or_pre_ipo",
     "desc": "Anthropic",
-    "adv_usd": 275463586
+    "adv_usd": 35382752
    }
   },
   "unknown_hip3": [
-   "xyz:SKHX ($109M/day)",
-   "xyz:JPY ($2M/day)",
-   "xyz:EUR ($3M/day)",
-   "xyz:SMSN ($24M/day)",
-   "xyz:SOFTBANK ($2M/day)",
-   "xyz:KIOXIA ($5M/day)",
-   "xyz:PURRDAT ($4M/day)",
-   "xyz:DRAM ($39M/day)",
-   "xyz:CBRS ($3M/day)",
-   "xyz:MINIMAX ($7M/day)",
-   "xyz:BB ($1M/day)",
-   "xyz:ZHIPU ($1M/day)",
-   "xyz:STRC ($3M/day)",
-   "xyz:SKHY ($40M/day)",
-   "xyz:CXMT ($4M/day)",
-   "xyz:KORU ($21M/day)",
-   "xyz:UNITREE ($2M/day)",
-   "xyz:SOXL ($151M/day)",
-   "xyz:SNXX ($6M/day)",
-   "xyz:MUU ($4M/day)",
-   "xyz:SOXS ($14M/day)"
+   "xyz:SKHX ($9M/day)",
+   "xyz:SMSN ($5M/day)",
+   "xyz:DRAM ($5M/day)",
+   "xyz:MINIMAX ($1M/day)",
+   "xyz:SKHY ($4M/day)",
+   "xyz:KORU ($9M/day)",
+   "xyz:SOXL ($12M/day)"
   ],
   "llm_usd": 0.0,
   "llm_calls": 1,
   "headlines": 0,
-  "started": "2026-12-12T08:28:44.003079+00:00"
+  "started": "2026-12-13T01:45:45.991044+00:00"
  },
  "weekend_pnl": {
-  "dry-run": -0.5342157638786552
+  "dry-run": -0.5659001395646924
  },
  "positions": {},
  "cooldown": {
-  "BTC": "2026-12-12T09:28:44.003079+00:00"
+  "BTC": "2026-12-13T02:45:45.991044+00:00"
  },
  "seen": {},
  "recent": [
   {
-   "seen": "2026-12-12T08:28:44.003079+00:00",
-   "source": "WE News English (Google News)",
-   "title": "US Proposes Export Restrictions On Quantum Computing Technology",
-   "uid": "1436119b3ac50eed",
+   "seen": "2026-12-13T01:45:45.991044+00:00",
+   "source": "Coindoo (Google News)",
+   "title": "Why Retail Investors Keep Buying the Crypto Top",
+   "uid": "99498094aa04d588",
    "relevant": false,
    "reason": ""
   },
   {
-   "seen": "2026-12-12T08:28:44.003079+00:00",
-   "source": "TheCable (Google News)",
-   "title": "What keeps African energy CEOs up at night?",
-   "uid": "c26545c532d27918",
+   "seen": "2026-12-13T01:45:45.991044+00:00",
+   "source": "Ruston Daily Leader (Google News)",
+   "title": "STATE CHAMPIONS",
+   "uid": "925837b839590974",
    "relevant": false,
    "reason": ""
   },
   {
-   "seen": "2026-12-12T08:28:44.003079+00:00",
-   "source": "Yahoo! Finance Canada (Google News)",
-   "title": "AMN,PGY,HLF,BSBK,FXNC,IMRX,CRMT,MRBK,ORN,FRST,TISI,CRMTQ,GRNT,VSTS,GEF-B,RVSB,SHEN,TMCI,DCGO,NBBK,BTSG,USCB | Stock Prices | Quote Comparison - Yahoo Finance",
-   "uid": "89cfb4530b0a4fd5",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-12T08:28:44.003079+00:00",
-   "source": "VOV World (Google News)",
-   "title": "Trump says Putin agrees to holiday ceasefire with Ukraine",
-   "uid": "9402817dacaa4d21",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-12T08:28:44.003079+00:00",
-   "source": "Crypto News (Google News)",
-   "title": "Bitcoin falls below $47K, SEC, Sui updates | Weekly recap",
-   "uid": "dc751c73a8fbd25b",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-12T08:28:44.003079+00:00",
-   "source": "Arise News (Google News)",
-   "title": "Putin Agrees To New Year, Orthodox Christmas Ceasefire In Ukraine War, Trump Says",
-   "uid": "fac2d1eb6214ce9b",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-12T08:28:44.003079+00:00",
-   "source": "Energy Update (Google News)",
-   "title": "Pakistan\u2019s Refinery Margins Fall 28pc to $11.8 per Barrel in November",
-   "uid": "90bd4e09b106fa65",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-12T08:28:44.003079+00:00",
+   "seen": "2026-12-13T01:45:45.991044+00:00",
    "source": "Reuters (Google News)",
-   "title": "Japan fans mourn death of Punch, the lonely monkey, with flowers",
-   "uid": "59c668e038921a67",
+   "title": "Family of Chinese immigrant killed on New York subway has arrived in US, Trump says",
+   "uid": "e1de782dd5f3446a",
    "relevant": false,
    "reason": ""
   },
   {
-   "seen": "2026-12-12T08:28:44.003079+00:00",
-   "source": "Laodong.vn (Google News)",
-   "title": "Gasoline and oil prices today 12.12: Fall to low level",
-   "uid": "2d057abd021ca5f3",
+   "seen": "2026-12-13T01:45:45.991044+00:00",
+   "source": "China Daily (Google News)",
+   "title": "Honoring historical truth a touchstone",
+   "uid": "d1bf8feeb21522a1",
    "relevant": false,
    "reason": ""
   },
   {
-   "seen": "2026-12-12T08:28:44.003079+00:00",
-   "source": "Kyiv Post (Google News)",
-   "title": "Drones and Missiles Strike Russian Planeta Electronics and Azot Chemical Plants Overnight",
-   "uid": "94283cd1cb714045",
+   "seen": "2026-12-13T01:45:45.991044+00:00",
+   "source": "Vietnam.vn (Google News)",
+   "title": "Russia and Ukraine are aiming for a ceasefire agreement by the New Year:",
+   "uid": "b29d51e472639c25",
    "relevant": false,
    "reason": ""
   },
   {
-   "seen": "2026-12-12T08:28:44.003079+00:00",
-   "source": "ETV Bharat (Google News)",
-   "title": "Why Crude Oil Prices Fell To lowest levels Since August? What It Means For India",
-   "uid": "ed3c955006cb78dc",
+   "seen": "2026-12-13T01:45:45.991044+00:00",
+   "source": "The Global Filipino Magazine (Google News)",
+   "title": "Gaza doctors deliver baby after pregnant mother is killed in Israeli airstrike",
+   "uid": "79920d73088b6b86",
    "relevant": false,
    "reason": ""
   },
   {
-   "seen": "2026-12-12T08:28:44.003079+00:00",
-   "source": "Upstox (Google News)",
-   "title": "Fixed deposit interest rates December 2026: 7 banks hike FD rates after RBI's repo rate increase; full list",
-   "uid": "071d38eb92595b70",
+   "seen": "2026-12-13T01:45:45.991044+00:00",
+   "source": "Wisevoter (Google News)",
+   "title": "LSU's Blake Baker Reportedly Set to Interview for Ohio State Defensive Coordinator Job",
+   "uid": "05451c9e68b545da",
    "relevant": false,
    "reason": ""
   },
   {
-   "seen": "2026-12-12T08:28:44.003079+00:00",
-   "source": "Legal 500 (Google News)",
-   "title": "The Post-Election Outlook: What The Midterm Results Mean For Business (Video)",
-   "uid": "8c1425c13ba70c6f",
+   "seen": "2026-12-13T01:45:45.991044+00:00",
+   "source": "Trump Truth Social (mirror)",
+   "title": "Video post from December 13, 2026",
+   "uid": "195795a80126e62e",
    "relevant": false,
    "reason": ""
   },
   {
-   "seen": "2026-12-12T08:28:44.003079+00:00",
-   "source": "Energy Update (Google News)",
-   "title": "Refineries Warn of Rs45bn Losses as Govt's Petrol Pricing Formula Threatens $5bn Modernisation Plan",
-   "uid": "e9a28e11b286edcc",
+   "seen": "2026-12-13T01:45:45.991044+00:00",
+   "source": "New York Post (Google News)",
+   "title": "TV bloodbath as longtime anchors across California leave amid Skydance merger: \u2018Heart and soul ripped out\u2019",
+   "uid": "62be091eee1ac84f",
    "relevant": false,
    "reason": ""
   },
   {
-   "seen": "2026-12-12T08:28:44.003079+00:00",
-   "source": "Legal 500 (Google News)",
-   "title": "How Sweet It Is To Be Loved By EU - But Is Reconciliation Viable For The UK ?",
-   "uid": "1c1e07d0f986b4e5",
+   "seen": "2026-12-13T01:45:45.991044+00:00",
+   "source": "Business Today (Google News)",
+   "title": "Organon acquisition gives Sun Pharma global platform to partner with innovative drugmakers: Dilip Shanghvi",
+   "uid": "5bf0c16414b8ad68",
    "relevant": false,
    "reason": ""
   },
   {
-   "seen": "2026-12-12T08:28:44.003079+00:00",
-   "source": "Aktualita.co (Google News)",
-   "title": "Why Is the Rupiah Weakening Near Its All-Time Low? Here Are the Causes",
-   "uid": "2f4615cfb14bdb65",
+   "seen": "2026-12-13T01:45:45.991044+00:00",
+   "source": "Reuters (Google News)",
+   "title": "Trump, on eve of G20 summit, urges Zelenskiy to agree to peace deal",
+   "uid": "28756a4b43a8b9de",
    "relevant": false,
    "reason": ""
   },
   {
-   "seen": "2026-12-12T08:28:44.003079+00:00",
-   "source": "ABC7 Los Angeles (Google News)",
-   "title": "Squatters, mounting trash spark safety concerns among frustrated Tarzana neighbors",
-   "uid": "7c4c336ec2e0ab1a",
+   "seen": "2026-12-13T01:45:45.991044+00:00",
+   "source": "The Business Times (Google News)",
+   "title": "'Boss Huang': Alice Huang kept directing Megaspeed business via Shanghai firm after exit, Reuters finds",
+   "uid": "3ef86ea112f5ad2b",
    "relevant": false,
    "reason": ""
   },
   {
-   "seen": "2026-12-12T08:28:44.003079+00:00",
-   "source": "IraqiNews (Google News)",
-   "title": "Iraq, Saudi Arabia, and UAE expand oil pipelines to bypass Strait of Hormuz",
-   "uid": "337def2667e5cd83",
+   "seen": "2026-12-13T01:45:45.991044+00:00",
+   "source": "The Global Filipino Magazine (Google News)",
+   "title": "De Lima seeks full public access to 2027 budget bicam deliberations",
+   "uid": "357d410e13379e01",
    "relevant": false,
    "reason": ""
   },
   {
-   "seen": "2026-12-12T08:28:44.003079+00:00",
-   "source": "Dealroom (Google News)",
-   "title": "MCH-backed Noucor raises \u20ac170M debt deal for Helm acquisition",
-   "uid": "0a2c3029e2005770",
+   "seen": "2026-12-13T01:45:45.991044+00:00",
+   "source": "BusinessToday Malaysia (Google News)",
+   "title": "Bank Selling, AI Credit Fears Drag STI Down 231 Points",
+   "uid": "e0dc80780f1e40c3",
    "relevant": false,
    "reason": ""
   },
   {
-   "seen": "2026-12-12T08:28:44.003079+00:00",
-   "source": "Ammon News (Google News)",
-   "title": "Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says",
-   "uid": "1c4b0d528f447690",
+   "seen": "2026-12-13T01:45:45.991044+00:00",
+   "source": "Trump Truth Social (mirror)",
+   "title": "Quote post from December 13, 2026",
+   "uid": "fadaa4fbd7a9f7b0",
    "relevant": false,
    "reason": ""
   },
   {
-   "seen": "2026-12-12T08:28:44.003079+00:00",
+   "seen": "2026-12-13T01:45:45.991044+00:00",
+   "source": "AP News (Google News)",
+   "title": "Lightning award-winning defenseman Victor Hedman plays forward for first time in career",
+   "uid": "48a01bbf337855ef",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-13T01:45:45.991044+00:00",
+   "source": "Free Malaysia Today (Google News)",
+   "title": "Trump, Xi to seek stability ahead of rockier 2027",
+   "uid": "7977f1adc3ea8baa",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-13T01:45:45.991044+00:00",
+   "source": "Vietnam.vn (Google News)",
+   "title": "With rising public debt, wealthy nations around the world face financial pressure in 2027.",
+   "uid": "7a51007ef1e0f7fc",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-13T01:45:45.991044+00:00",
+   "source": "AP News (Google News)",
+   "title": "Don McLean, who wrote the masterpiece eulogy \u2018American Pie,\u2019 dies at 81",
+   "uid": "98add6e28c99560b",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-13T01:45:45.991044+00:00",
+   "source": "UKNIP (Google News)",
+   "title": "Trump Ukraine ceasefire claim: Two holiday pauses announced",
+   "uid": "26abbbc3d0d19e4b",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-13T01:45:45.991044+00:00",
    "source": "SYNTHETIC TEST",
    "title": "Hackers drain $400 million in bitcoin and ether from a major exchange in weekend exploit",
    "uid": "synthetic-1",
@@ -637,26 +493,27 @@
   }
  ],
  "pending": [],
- "last_llm": 1797064137.7752519,
+ "last_llm": 1797126356.456946,
  "last_calls": [
   {
-   "t": "2026-12-12T08:28:44.003079+00:00",
+   "t": "2026-12-13T01:45:45.991044+00:00",
    "title": "Hackers drain $400 million in bitcoin and ether from a major exchange in weekend exploit",
    "source": "SYNTHETIC TEST",
+   "by": "fake",
    "market": "BTC",
    "direction": "short",
    "confidence": 0.7,
    "expected_move_pct": 2.0,
    "horizon_h": 6.0,
    "action": "open",
-   "price_at_headline": 47528.0,
-   "mid": 47501.5,
-   "already_moved_pct": 0.06,
-   "slippage_bps": 0.1,
+   "price_at_headline": 47805.0,
+   "mid": 47794.5,
+   "already_moved_pct": 0.02,
+   "slippage_bps": 0.7,
    "notional": 580.0,
-   "entry": 47501.0,
+   "entry": 47791.384302166,
    "stop_pct": 2.0,
-   "exit_by": "2026-12-12T14:28:44.003079+00:00"
+   "exit_by": "2026-12-13T07:45:45.991044+00:00"
   }
  ],
  "feeds": {}
