@@ -21,10 +21,12 @@ no order code. Going live is a separate step that needs the owner's explicit go-
    loses (-31 bps). Following the shock instead lost badly. Fragile: z = 2.5 is weak and z = 4 is negative.
    **News check** (`hlwb/news_check.py`): a shock is not faded when real news is behind it. The paper trader reads the
    headline bot's readings (`headline/decisions.jsonl` on its `headline-state` branch) and skips the fade if the
-   headline bot made a call in the shock's direction on the same coin, on BTC or on a broad US index perp
-   (xyz:SP500, xyz:XYZ100), at confidence >= 0.60 (its own trading bar), about a headline published from 2 hours
-   before the shock bar opened and read before the decision. Without readings the fade goes ahead, marked unchecked.
-   Backtest with a stand-in reading of past headlines: `research_news_check.py`, `results/news_check/report.md`.
+   headline bot made a call in the shock's direction on the same coin or on BTC, at confidence >= 0.60 (its own
+   trading bar), about a headline published from 2 hours before the shock bar opened and read before the decision.
+   Calls on index perps (macro news) don't count. Without readings the fade goes ahead, marked unchecked.
+   Backtest with a stand-in reading of past headlines (`research_news_check.py`, `results/news_check/report.md`):
+   no crypto call reached 0.60 around the 72 shocks since July, so the check would not have changed a trade; at 0.55
+   it would have skipped 9 trades that lost 1,950 bps in all, 6 of them on one news story. Too few cases to prove it.
 2. **us_weekend (main stock strategy)**: open during the weekend, close as the US market opens. trade.xyz US
    stock perps price off Hyperliquid's own book from Fri 20:00 to Sun 20:05 NY. At Sun 18:00 NY, any of the 55
    liquid US stock/ETF perps (>= $1M/day volume, a fixed rule) that has moved >= 2% since Fri 20:00 NY (its last

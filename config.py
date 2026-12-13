@@ -31,15 +31,16 @@ CONFIG = {
         "max_open": 6,
         "weekend_loss_limit_usd": 500,  # no new trades in this strategy for the rest of the weekend past this loss
         # NEWS CHECK: shocks usually snap back, but not when real news is behind them, so a shock is not faded when the
-        # headline bot (headline_bot/) read news pointing the same way: a call in the shock's direction on the same coin,
-        # on BTC or on a broad US index perp, at its own trading bar, on a headline published from 2 h before the shock bar
-        # opened and read before the decision. See hlwb/news_check.py; backtest in research_news_check.py.
+        # headline bot (headline_bot/) read news pointing the same way: a call in the shock's direction on the same coin
+        # or on BTC, at its own trading bar, on a headline published from 2 h before the shock bar opened and read before
+        # the decision. Calls on index perps (macro news) don't count: in the backtest the crypto drops behind war and
+        # tariff news were among the fade's best trades. See hlwb/news_check.py; backtest in research_news_check.py.
         "news_check": {
             "enabled": True,
             "readings_file": "news/decisions.jsonl",  # the workflow copies headline/decisions.jsonl from headline-state here
             "min_confidence": 0.60,                    # the confidence the headline bot needs to trade
             "lookback_h": 2.0,                         # headlines published from this long before the shock bar opened
-            "also_markets": ["BTC", "xyz:SP500", "xyz:XYZ100"],  # besides the coin itself: BTC news moves all crypto; index = macro
+            "also_markets": ["BTC"],                   # besides the coin itself: news that moves BTC moves all crypto
             "quiet_after_min": 60,                     # note it in the log when the headline bot read nothing for this long
         },
     },

@@ -267,7 +267,7 @@ class Paper:
             last = news_check.last_read(self.news, now)
             src = f"headline bot's latest reading {last:%Y-%m-%d %H:%M} UTC" if last is not None else "no headline-bot readings in the last 3 days"
         return (f"News check on crypto fades: on ({src}). A shock is not faded when the headline bot called real news the same "
-                f"way (same coin, BTC or US index, confidence >= {nc['min_confidence']:.2f}). Skipped this weekend: {n}.\n")
+                f"way (same coin or BTC, confidence >= {nc['min_confidence']:.2f}). Skipped this weekend: {n}.\n")
 
     def skip_on_news(self, d, coin, side, z, b, hit):
         call = f"{hit['market']} {'long' if hit['side'] > 0 else 'short'} {hit['confidence']:.2f}"

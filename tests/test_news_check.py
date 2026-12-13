@@ -83,8 +83,9 @@ def test_old_readings_are_skipped(tmp_path):
     ("BTC", "short", 0.65, "12:50", "13:05", "ETH", -1, True),          # BTC news moves all crypto
     ("ETH", "short", 0.65, "12:50", "13:05", "SOL", -1, False),         # ETH news alone doesn't explain a SOL drop
     ("HYPE", "long", 0.70, "12:30", "12:40", "HYPE", 1, True),          # news behind a spike up
-    ("xyz:SP500", "short", 0.65, "11:00", "11:20", "DOGE", -1, True),   # macro news
-    ("XYZ100", "short", 0.65, "11:00", "11:20", "XRP", -1, True),       # the symbol without its venue prefix
+    ("xyz:SP500", "short", 0.65, "11:00", "11:20", "DOGE", -1, False),  # macro news: weekend crypto drops on it still snap back
+    ("XYZ100", "short", 0.80, "11:00", "11:20", "BTC", -1, False),      # the same without the venue prefix
+    ("xyz:BTC", "short", 0.65, "11:00", "11:20", "XRP", -1, True),      # a symbol written with a venue prefix still matches
     ("xyz:NVDA", "short", 0.80, "11:00", "11:20", "BTC", -1, False),    # a single stock is not crypto news
 ])
 def test_news_behind(tmp_path, market, direction, conf, published, read, coin, shock, blocked):
@@ -95,8 +96,9 @@ def test_news_behind(tmp_path, market, direction, conf, published, read, coin, s
 
 def test_strongest_call_is_reported(tmp_path):
     rd = readings(tmp_path, [gemini_reading("2026-12-12T12:10:00+00:00", [call("BTC", "short", 0.62)], "2026-12-12T12:05:00+00:00"),
-                             session_reading("2026-12-12T12:40:00+00:00", [call("xyz:SP500", "short", 0.75)], "2026-12-12T12:30:00+00:00")])
-    assert news_check.news_behind(rd, "SOL", -1, BAR_OPEN, DECIDE, NC)["market"] == "xyz:SP500"
+                             session_reading("2026-12-12T12:40:00+00:00", [call("SOL", "short", 0.75), call("xyz:SP500", "short", 0.9)],
+                                             "2026-12-12T12:30:00+00:00")])
+    assert news_check.news_behind(rd, "SOL", -1, BAR_OPEN, DECIDE, NC)["market"] == "SOL"
     assert news_check.last_read(rd, DECIDE) == pd.Timestamp("2026-12-12 12:40", tz=UTC)
     assert news_check.last_read(rd, pd.Timestamp("2026-12-12 12:00", tz=UTC)) is None
 

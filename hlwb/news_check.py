@@ -6,7 +6,8 @@ reading in headline/decisions.jsonl: the headlines it read and its calls (market
 Before the paper trader fades a shock, it looks there for a call that
 
 - points the same way as the shock (a long call behind a spike up, a short call behind a drop),
-- is on the same coin, on BTC (news that moves the whole crypto market) or on a broad US index perp (macro news),
+- is on the same coin or on BTC (news that moves the whole crypto market); calls on index perps (macro news) don't
+  count, because in the backtest weekend crypto drops on war or tariff news mostly snapped back like any other,
 - has at least `min_confidence` (0.60, the bar the headline bot itself trades at),
 - is about a headline published no earlier than `lookback_h` hours before the shock bar opened, and
 - had been read by the headline bot by the time of the decision, so a late paper run decides as an on-time run would.
