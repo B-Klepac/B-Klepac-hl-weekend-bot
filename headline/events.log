@@ -93,3 +93,7 @@
 2026-12-13 05:46:59Z gemini-3.5-flash-lite read 10 headlines: 0 relevant, 0 calls, 0 opened
 2026-12-13 05:52:14Z gemini-3.5-flash-lite read 4 headlines: 0 relevant, 0 calls, 0 opened
 2026-12-13 05:57:26Z gemini-3.5-flash-lite read 15 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-13 06:02:35Z feed Google: tariffs/sanctions: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28tariff+OR+tariffs+OR+sanctions+OR+e
+2026-12-13 06:02:36Z feed Google: oil/OPEC: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28OPEC+OR+%22oil+prices%22+OR+refiner
+2026-12-13 06:02:45Z gemini-3.1-flash-lite read 15 headlines: 1 relevant, 1 calls, 0 opened
+2026-12-13 06:07:56Z gemini-3.5-flash-lite read 9 headlines: 0 relevant, 0 calls, 0 opened

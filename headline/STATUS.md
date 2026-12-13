@@ -1,26 +1,27 @@
 # Headline bot status
 
-Updated 2026-12-13 05:57Z (Sun 00:57 NY) = Sun 13 Dec 16:57 Sydney. Paper trading only: no keys, no real orders.
+Updated 2026-12-13 06:07Z (Sun 01:07 NY) = Sun 13 Dec 17:07 Sydney. Paper trading only: no keys, no real orders.
 
 Window for weekend of Fri 2026-12-11: reading headlines and opening trades 2026-12-11 21:00Z (Fri 16:00 NY) to 2026-12-13 23:00Z (Sun 18:00 NY) (Sat 12 Dec 08:00 Sydney to Mon 14 Dec 10:00 Sydney). Crypto closed by 2026-12-13 23:00Z (Sun 18:00 NY); stock/index/commodity trades held to 2026-12-14 15:00Z (Mon 10:00 NY). Now: **entry**.
 
 Realized P&L: **$+0.00** on a $10,000 simulated account (since 2026-12-12T08:25 UTC).
 
-This weekend: 3387 new headlines queued, 0 waiting to be read, 70 readings, 85 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
+This weekend: 3411 new headlines queued, 0 waiting to be read, 72 readings, 85 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
 
-Gemini requests used today, of the free daily allowance (resets Sun 13 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 50/450, gemini-3.1-flash-lite 3/450, gemini-4-hydrogen 15/18, gemini-3.8-flash 0/18, gemini-3.6-flash 0/18.
+Gemini requests used today, of the free daily allowance (resets Sun 13 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 51/450, gemini-3.1-flash-lite 4/450, gemini-4-hydrogen 15/18, gemini-3.8-flash 0/18, gemini-3.6-flash 0/18.
 
 ## Open positions
 
 | market | side | notional | entry | now | unrealized | stop | exit by | headline |
 |---|---|---|---|---|---|---|---|---|
-| xyz:BRENTOIL | LONG | $300 | 83.0241 | 83.043 | $+0.07 | 80.5334 | 2026-12-14T15:00Z | Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says |
-| xyz:CL | LONG | $440 | 76.561 | 76.579 | $+0.10 | 74.647 | 2026-12-14T15:00Z | "Violating" supertanker explodes after hitting mines in Hormuz Strait: Iran's IRGC |
+| xyz:BRENTOIL | LONG | $300 | 83.0241 | 83.0625 | $+0.14 | 80.5334 | 2026-12-14T15:00Z | Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says |
+| xyz:CL | LONG | $440 | 76.561 | 76.574 | $+0.07 | 74.647 | 2026-12-14T15:00Z | "Violating" supertanker explodes after hitting mines in Hormuz Strait: Iran's IRGC |
 
 ## Latest calls
 
 | time (UTC) | headline | market | dir | conf | exp move | result | read by |
 |---|---|---|---|---|---|---|---|
+| 12-13T06:02 | AstraZeneca Nears Nearly $10 Billion Deal to Acquire Rhythm Pharmaceuticals, Fin | xyz:SP500 | long | 0.50 | 0.2% | skip: confidence below 0.6 | gemini-3.1-flash-lite |
 | 12-13T04:48 | Iraq, Turkey sign deal to transport 750,000 bpd of oil through Ceyhan Port | xyz:CL | short | 0.58 | 1.5% | skip: confidence below 0.6 | gemini-4-hydrogen (re-read) |
 | 12-13T04:48 | Iraq, Turkey sign deal to transport 750,000 bpd of oil through Ceyhan Port | xyz:BRENTOIL | short | 0.58 | 1.5% | skip: confidence below 0.6 | gemini-4-hydrogen (re-read) |
 | 12-13T04:32 | Ukraine war briefing: Putin agrees to holiday ceasefire and prisoner swap in ‘co | xyz:SP500 | long | 0.60 | 0.8% | skip: expected move below 1.0% | gemini-3.5-flash-lite |
