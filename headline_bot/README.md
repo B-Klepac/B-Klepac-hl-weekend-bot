@@ -59,8 +59,10 @@ Variables) if it exists, else by the last manual run with mode `use-gemini` or `
 `headline/reader.txt` on the state branch), else `session`:
 
 - **`gemini`: Google Gemini on the free tier of the Gemini API, read within minutes, no cost.** Needs the repository
-  secret `GEMINI_API_KEY` (setup below). Each scheduled run keeps polling the feeds every minute for 28 minutes, and the
-  next scheduled run waits for it, so the bot watches the news without gaps. New headlines are read in two stages
+  secret `GEMINI_API_KEY` (setup below). GitHub starts scheduled runs only every 1 to 2 hours in practice (it was asked
+  for every 20 minutes; 14 runs came in the 17.5 hours to 02:41 UTC on 13 Dec 2026), so each run keeps polling the feeds
+  every minute for up to 5.5 hours, and the next scheduled run waits in the queue and takes over as soon as it ends:
+  the bot watches the news without gaps. A manual run with mode `loop` starts such a run at once. New headlines are read in two stages
   (`gemini.py`): `gemini-3.5-flash-lite` (about 500 free requests a day) reads every new batch, about every 1 to 3
   minutes; when its reading would open a trade, `gemini-4-hydrogen` (Google's strongest free model, about 20 a day)
   reads the same batch again and the bot acts on that second reading. Each stage falls back to other free models

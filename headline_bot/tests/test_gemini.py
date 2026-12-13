@@ -167,6 +167,16 @@ def test_per_minute_limit_waits_then_retries(fake):
     assert sleeps == [2.5] and res["model"] == "gemini-3.5-flash-lite" and not it.u["spent"]
 
 
+def test_passing_failure_uses_next_model_and_says_why_once(fake):
+    fake.default["gemini-3.5-flash-lite"] = (503, {"error": {"code": 503, "status": "UNAVAILABLE", "message": "The model is overloaded."}})
+    fake.default["gemini-3.1-flash-lite"] = ok({"relevant": []}, "gemini-3.1-flash-lite")
+    it = reader(fake)
+    first, second = it.assess(MARKETS, USER), it.assess(MARKETS, USER)
+    assert first["model"] == second["model"] == "gemini-3.1-flash-lite" and not it.u["spent"]  # tried again next time
+    assert first["notes"] == ["Gemini gemini-3.5-flash-lite: 503 UNAVAILABLE The model is overloaded.; used the next model"]
+    assert second["notes"] == []  # not repeated in the log within 30 minutes
+
+
 def test_unknown_model_tries_v1beta_then_is_skipped(fake):
     fake.default["gemini-3.1-flash-lite"] = ok({"relevant": []}, "gemini-3.1-flash-lite")
     it = reader(fake)

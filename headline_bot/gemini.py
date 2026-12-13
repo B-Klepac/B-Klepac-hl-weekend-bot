@@ -63,7 +63,11 @@ class GeminiError(Exception):
 
 
 class Unavailable(Exception):
-    """Every model of a stage is used up for the day, missing, or failing right now."""
+    """This model (or every model of a stage) is used up for the day, missing, or failing right now."""
+
+    def __init__(self, msg: str, noted: bool = False):
+        super().__init__(msg)
+        self.noted = noted  # the reason is already in the notes for the bot's log
 
 
 def _err(resp) -> tuple[str, str, list]:
@@ -137,6 +141,7 @@ class GeminiInterpreter:
         self.no_thinking: set[str] = set()   # models that refused the thinking setting
         self.no_schema: set[str] = set()     # models that refused the answer schema (plain JSON mode instead)
         self.version: dict[str, str] = {}    # models only found on v1beta
+        self.skip_logged: dict[str, float] = {}  # when a passing problem with a model was last put in the log
 
     # ---- daily allowances ---------------------------------------------------------------------------
     def bind(self, state: dict):
@@ -237,7 +242,7 @@ class GeminiInterpreter:
                 if _quota_kind(msg, details) == "day":
                     self.u["spent"][model] = "daily limit reached"
                     notes.append(f"Gemini {model}: free daily limit reached, using the next model until midnight Pacific")
-                    raise Unavailable(f"{model}: daily limit")
+                    raise Unavailable(f"{model}: daily limit", noted=True)
                 delay = _retry_delay(details) or 20.0
                 if retried_minute or delay > self.g["max_retry_wait_s"]:
                     raise Unavailable(f"{model}: per-minute limit")
@@ -250,7 +255,7 @@ class GeminiInterpreter:
             if r.status_code == 404:
                 self.u["spent"][model] = "model not found"
                 notes.append(f"Gemini {model}: model not found, skipped today ({msg[:120]})")
-                raise Unavailable(f"{model}: not found")
+                raise Unavailable(f"{model}: not found", noted=True)
             if r.status_code == 400 and "API_KEY_INVALID" in reasons:
                 raise GeminiError("Gemini says the GEMINI_API_KEY secret is not a valid key")
             if r.status_code in (400, 403) and reasons & KEY_PROBLEMS:
@@ -266,7 +271,7 @@ class GeminiInterpreter:
             if r.status_code == 403:  # can be one model only (e.g. needs verification): skip it for today
                 self.u["spent"][model] = f"refused: {msg[:80]}"
                 notes.append(f"Gemini {model}: refused ({msg[:160]}), skipped today")
-                raise Unavailable(f"{model}: refused")
+                raise Unavailable(f"{model}: refused", noted=True)
             raise Unavailable(f"{model}: {r.status_code} {status} {msg[:160]}")
         raise Unavailable(f"{model}: gave up after retries")
 
@@ -281,6 +286,9 @@ class GeminiInterpreter:
                 res = self.call(m, stage, markets_text, user_text, notes)
             except Unavailable as e:
                 problems.append(str(e))
+                if not e.noted and time.time() - self.skip_logged.get(m, 0) > 1800:  # at most every 30 min per model
+                    self.skip_logged[m] = time.time()
+                    notes.append(f"Gemini {str(e)[:200]}; used the next model")
                 continue
             if res["batch"] is not None:
                 return res

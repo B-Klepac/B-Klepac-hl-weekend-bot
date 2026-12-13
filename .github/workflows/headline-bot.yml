@@ -7,7 +7,9 @@
 #   session  an hourly scheduled Claude session on the Claude plan reads the queue and sends its answer back with
 #            mode=apply (headline_bot/session.py); these runs only collect headlines and manage positions.
 #   gemini   Google Gemini's free tier reads new headlines every minute or two (needs the GEMINI_API_KEY secret).
-#            Each scheduled run then keeps polling for 28 minutes, so one run follows another with no gap.
+#            GitHub starts scheduled runs only every 1 to 2 hours in practice (not every 20 minutes), so each run
+#            keeps polling for up to 5.5 hours; the next scheduled run waits in the queue and takes over at once.
+#            mode=loop starts such a run by hand.
 #   api      each run sends new headlines to Claude through the API (needs the ANTHROPIC_API_KEY secret with credit).
 #
 # Scheduled every 20 minutes from Fri 20:00 UTC to the end of Sunday UTC, then hourly on Monday until the 10:00 New York
@@ -22,9 +24,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "once = one normal pass; apply = one pass plus a Claude session's answer (calls input); check = fetch every feed and dry-run with keyword rules; smoke = check plus one real Claude API call (about $0.05); gemini-test = check plus a test of every Gemini model (free); use-gemini / use-session = switch who reads the headlines; bt-* = backtest steps (see headline_bot/backtest.py)"
+        description: "once = one normal pass; apply = one pass plus a Claude session's answer (calls input); check = fetch every feed and dry-run with keyword rules; smoke = check plus one real Claude API call (about $0.05); gemini-test = check plus a test of every Gemini model (free); use-gemini / use-session = switch who reads the headlines; loop = with Gemini, keep reading for up to 5.5 hours (otherwise one pass); bt-* = backtest steps (see headline_bot/backtest.py)"
         type: choice
-        options: [once, apply, check, smoke, gemini-test, use-gemini, use-session, bt-history, bt-pilot, bt-collect, bt-submit]
+        options: [once, loop, apply, check, smoke, gemini-test, use-gemini, use-session, bt-history, bt-pilot, bt-collect, bt-submit]
         default: once
       calls:
         description: "apply: the Claude session's answer, as JSON (written by python -m headline_bot.session push)"
@@ -37,12 +39,12 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: headline-bot-${{ (github.event_name == 'schedule' || inputs.mode == 'once' || inputs.mode == 'apply') && 'live' || github.run_id }}
+  group: headline-bot-${{ (github.event_name == 'schedule' || inputs.mode == 'once' || inputs.mode == 'loop' || inputs.mode == 'apply') && 'live' || github.run_id }}
   cancel-in-progress: false
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ github.event_name == 'schedule' && 40 || (inputs.mode == 'bt-history' || inputs.mode == 'gemini-test') && 20 || 10 }}
+    timeout-minutes: ${{ (github.event_name == 'schedule' || inputs.mode == 'loop') && 350 || (inputs.mode == 'bt-history' || inputs.mode == 'gemini-test') && 20 || 10 }}
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -59,17 +61,17 @@ jobs:
           cache-dependency-path: headline_bot/requirements.txt
       - run: pip install -q -r headline_bot/requirements.txt
       - name: Offline tests
-        if: env.MODE != 'once' && env.MODE != 'apply'
+        if: env.MODE != 'once' && env.MODE != 'loop' && env.MODE != 'apply'
         run: pip install -q pytest && python -m pytest headline_bot/tests -q -p no:cacheprovider
       - name: Load state
         run: bash headline_bot/ci/load_state.sh
       - name: Run
         run: |
           case "$MODE" in
-            once)
-              if [ "$EVENT" = schedule ] && [ "$(python -m headline_bot.run --reader)" = gemini ]; then
-                # Gemini reads within minutes: keep polling until the next scheduled run takes over (it waits for this one)
-                python -m headline_bot.run --loop 28 --every 60 --save-cmd "bash headline_bot/ci/save_state.sh"
+            once|loop)
+              if { [ "$EVENT" = schedule ] || [ "$MODE" = loop ]; } && [ "$(python -m headline_bot.run --reader)" = gemini ]; then
+                # Gemini reads within minutes: keep polling (stops early outside the window); the next run waits for this one
+                python -m headline_bot.run --loop 330 --every 60 --save-cmd "bash headline_bot/ci/save_state.sh"
               else
                 python -m headline_bot.run --once
               fi ;;
@@ -87,5 +89,5 @@ jobs:
       - name: Save state
         if: always()
         env:
-          SAVE_ONLY: ${{ startsWith(env.MODE, 'bt-') && 'backtest' || startsWith(env.MODE, 'use-') && 'reader.txt' || (env.MODE != 'once' && env.MODE != 'apply') && 'checks' || '' }}
+          SAVE_ONLY: ${{ startsWith(env.MODE, 'bt-') && 'backtest' || startsWith(env.MODE, 'use-') && 'reader.txt' || (env.MODE != 'once' && env.MODE != 'loop' && env.MODE != 'apply') && 'checks' || '' }}
         run: bash headline_bot/ci/save_state.sh
