@@ -57,3 +57,6 @@
 2026-12-13 03:45:12Z gemini-3.5-flash-lite read 17 headlines: 0 relevant, 0 calls, 0 opened
 2026-12-13 03:50:33Z OPEN  xyz:CL LONG $440 @ 76.561 (slip 0.2 bps, conf 0.65, exp 2.5%, moved +0.04% since headline, stop 2.5%, exit 2026-12-14 15:00Z (Mon 10:00 NY)) on: "Violating" supertanker explodes after hitting mines in Hormuz Strait: Iran's IRGC
 2026-12-13 03:50:33Z gemini-4-hydrogen (re-read after gemini-3.5-flash-lite) read 8 headlines: 1 relevant, 2 calls, 1 opened
+2026-12-13 03:55:53Z gemini-4-hydrogen (re-read after gemini-3.5-flash-lite) read 11 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-13 04:01:01Z feed Google: tariffs/sanctions: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28tariff+OR+tariffs+OR+sanctions+OR+e
+2026-12-13 04:01:06Z gemini-3.5-flash-lite read 14 headlines: 0 relevant, 0 calls, 0 opened
