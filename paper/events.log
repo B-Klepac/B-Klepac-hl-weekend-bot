@@ -13,3 +13,69 @@
 2026-12-13 22:07Z OPEN  asia_fade    xyz:SOFTBANK SHORT $500 @ 21.2524  {'weekend_move_bps': 383, 'stop': 22.146800000000002, 'exit_by': '2026-12-14 01:30:00+00:00'}
 2026-12-13 22:16Z asia_fade error: TypeError('Concatenation operation is not implemented for NumPy arrays, use np.concatenate() instead. Please do not rely on this error; it may not be given on all Python implementations.')
 2026-12-13 22:30Z asia_fade error: TypeError('Concatenation operation is not implemented for NumPy arrays, use np.concatenate() instead. Please do not rely on this error; it may not be given on all Python implementations.')
+2026-12-13 23:30Z us_weekend: deciding 55 markets (scheduled 2026-12-13 23:00Z, late: priced at 2026-12-13 23:07Z)
+  xyz:NVDA       weekend move    -27 bps  ADV $  360.0M -> flat
+  xyz:SOXL       weekend move    +85 bps  ADV $  202.3M -> flat
+  xyz:SNDK       weekend move    +59 bps  ADV $  107.2M -> flat
+  xyz:MU         weekend move    +33 bps  ADV $  101.8M -> flat
+  xyz:DRAM       weekend move     +7 bps  ADV $   67.5M -> flat
+  xyz:GOOGL      weekend move    +10 bps  ADV $   63.8M -> flat
+  xyz:AMD        weekend move    +49 bps  ADV $   28.2M -> flat
+  xyz:NBIS       weekend move   +116 bps  ADV $   31.2M -> flat
+  xyz:TSLA       weekend move     +7 bps  ADV $   31.5M -> flat
+  xyz:KORU       weekend move    +56 bps  ADV $   28.6M -> flat
+  xyz:AAPL       weekend move    +13 bps  ADV $   27.0M -> flat
+  xyz:EWY        weekend move   -142 bps  ADV $   28.8M -> flat
+  xyz:CRCL       weekend move   +173 bps  ADV $   23.9M -> flat
+  xyz:INTC       weekend move    +32 bps  ADV $   22.1M -> flat
+  xyz:META       weekend move     +5 bps  ADV $   22.8M -> flat
+  xyz:MSTR       weekend move   +137 bps  ADV $   20.9M -> flat
+  xyz:AMZN       weekend move    +20 bps  ADV $   21.0M -> flat
+  xyz:MSFT       weekend move    +10 bps  ADV $   13.9M -> flat
+  xyz:SOXS       weekend move    -79 bps  ADV $   13.6M -> flat
+  xyz:CRWV       weekend move    +38 bps  ADV $   11.3M -> flat
+  xyz:SNXX       weekend move   +150 bps  ADV $   10.4M -> flat
+  xyz:MRVL       weekend move    +14 bps  ADV $    9.9M -> flat
+  xyz:COIN       weekend move   +160 bps  ADV $    7.6M -> flat
+  xyz:NET        weekend move    +28 bps  ADV $    7.5M -> flat
+  xyz:IREN       weekend move   +146 bps  ADV $    7.2M -> flat
+  xyz:BE         weekend move    +60 bps  ADV $    6.6M -> flat
+  xyz:ORCL       weekend move    +67 bps  ADV $    6.5M -> flat
+  xyz:MRNA       weekend move    +51 bps  ADV $    5.8M -> flat
+  xyz:TSM        weekend move    +19 bps  ADV $    5.9M -> flat
+  xyz:HOOD       weekend move   +106 bps  ADV $    5.7M -> flat
+  xyz:AVGO       weekend move    +72 bps  ADV $    4.5M -> flat
+  xyz:RKLB       weekend move    +28 bps  ADV $    4.3M -> flat
+  xyz:DELL       weekend move   +174 bps  ADV $    4.3M -> flat
+  xyz:ARM        weekend move    +51 bps  ADV $    4.0M -> flat
+  xyz:STRC       weekend move    -22 bps  ADV $    4.1M -> flat
+  xyz:PURRDAT    weekend move   +477 bps  ADV $    4.0M -> SHORT
+  xyz:LITE       weekend move    +16 bps  ADV $    3.4M -> flat
+  xyz:PLTR       weekend move    +23 bps  ADV $    3.2M -> flat
+  xyz:COST       weekend move    -14 bps  ADV $    3.3M -> flat
+  xyz:BABA       weekend move    +63 bps  ADV $    2.8M -> flat
+  xyz:USAR       weekend move    +51 bps  ADV $    2.5M -> flat
+  xyz:BB         weekend move    +66 bps  ADV $    2.1M -> flat
+  xyz:GME        weekend move    +22 bps  ADV $    2.1M -> flat
+  xyz:TTWO       weekend move    +52 bps  ADV $    1.9M -> flat
+  xyz:AAOI       weekend move    -21 bps  ADV $    1.7M -> flat
+  xyz:EWZ        weekend move    -66 bps  ADV $    1.7M -> flat
+  xyz:WDC        weekend move    +42 bps  ADV $    1.5M -> flat
+  xyz:SHAZ       weekend move    +25 bps  ADV $    1.5M -> flat
+  xyz:CRWD       weekend move    +44 bps  ADV $    1.5M -> flat
+  xyz:MUU        weekend move    +91 bps  ADV $    1.5M -> flat
+  xyz:LLY: no 1m price at 2026-12-13 23:07Z, using the live mid
+  xyz:LLY        weekend move    +42 bps  ADV $    1.3M -> flat
+  xyz:NFLX       weekend move    +31 bps  ADV $    1.2M -> flat
+  xyz:IBM        weekend move    -17 bps  ADV $    1.2M -> flat
+  xyz:QCOM       weekend move    +37 bps  ADV $    1.1M -> flat
+  xyz:SMH        weekend move   +105 bps  ADV $    1.1M -> flat
+2026-12-13 23:07Z OPEN  us_weekend   xyz:PURRDAT  SHORT $1,000 @ 7.42422  {'weekend_move_bps': 477, 'stop': 7.736664, 'exit_by': '2026-12-14 15:00:00+00:00'}
+2026-12-13 23:30Z asia_fade: deciding 4 markets (scheduled 2026-12-13 23:30Z)
+  xyz:ZHIPU      weekend move   +242 bps  ADV $    6.7M -> SHORT
+  xyz:MINIMAX    weekend move   +776 bps  ADV $    5.0M -> SHORT
+  xyz:GIGADEV    weekend move   +288 bps  ADV $    1.1M -> SHORT
+  xyz:CAMBRICON  weekend move    +64 bps  ADV $    0.0M -> flat
+2026-12-13 23:33Z OPEN  asia_fade    xyz:ZHIPU    SHORT $500 @ 54.5177  {'weekend_move_bps': 242, 'stop': 56.726800000000004, 'exit_by': '2026-12-14 03:00:00+00:00'}
+2026-12-13 23:33Z OPEN  asia_fade    xyz:MINIMAX  SHORT $500 @ 31.3623  {'weekend_move_bps': 776, 'stop': 32.63312, 'exit_by': '2026-12-14 03:00:00+00:00'}
+2026-12-13 23:33Z OPEN  asia_fade    xyz:GIGADEV  SHORT $500 @ 33.3876  {'weekend_move_bps': 288, 'stop': 34.75784, 'exit_by': '2026-12-14 03:00:00+00:00'}
