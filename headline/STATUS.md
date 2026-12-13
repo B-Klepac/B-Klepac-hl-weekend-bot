@@ -1,27 +1,30 @@
 # Headline bot status
 
-Updated 2026-12-13 01:29Z (Sat 20:29 NY) = Sun 13 Dec 12:29 Sydney. Paper trading only: no keys, no real orders.
+Updated 2026-12-13 02:51Z (Sat 21:51 NY) = Sun 13 Dec 13:51 Sydney. Paper trading only: no keys, no real orders.
 
 Window for weekend of Fri 2026-12-11: reading headlines and opening trades 2026-12-11 21:00Z (Fri 16:00 NY) to 2026-12-13 23:00Z (Sun 18:00 NY) (Sat 12 Dec 08:00 Sydney to Mon 14 Dec 10:00 Sydney). Crypto closed by 2026-12-13 23:00Z (Sun 18:00 NY); stock/index/commodity trades held to 2026-12-14 15:00Z (Mon 10:00 NY). Now: **entry**.
 
 Realized P&L: **$+0.00** on a $10,000 simulated account (since 2026-12-12T08:25 UTC).
 
-This weekend: 2808 new headlines queued, 1 waiting to be read, 17 readings, 85 markets tradable. Headlines are read by an hourly scheduled Claude session on the Claude plan (session mode, no API cost).
+This weekend: 2944 new headlines queued, 0 waiting to be read, 21 readings, 85 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
+
+Gemini requests used today, of the free daily allowance (resets Sun 13 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 4/450, gemini-3.1-flash-lite 0/450, gemini-4-hydrogen 1/18, gemini-3.8-flash 0/18, gemini-3.6-flash 0/18.
 
 ## Open positions
 
 | market | side | notional | entry | now | unrealized | stop | exit by | headline |
 |---|---|---|---|---|---|---|---|---|
-| xyz:BRENTOIL | LONG | $300 | 83.0241 | 83.0545 | $+0.11 | 80.5334 | 2026-12-14T15:00Z | Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says |
+| xyz:BRENTOIL | LONG | $300 | 83.0241 | 83.017 | $-0.03 | 80.5334 | 2026-12-14T15:00Z | Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says |
 
-## Claude's latest calls
+## Latest calls
 
-| time (UTC) | headline | market | dir | conf | exp move | result |
-|---|---|---|---|---|---|---|
-| 12-12T09:23 | Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says | xyz:BRENTOIL | long | 0.60 | 3.0% | open |
+| time (UTC) | headline | market | dir | conf | exp move | result | read by |
+|---|---|---|---|---|---|---|---|
+| 12-13T02:41 | US indicts Megaspeed-linked executive in US$2.5 billion Nvidia chip-smuggling ca | xyz:NVDA | short | 0.58 | 1.5% | skip: confidence below 0.6 | gemini-4-hydrogen (re-read) |
+| 12-12T09:23 | Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says | xyz:BRENTOIL | long | 0.60 | 3.0% | open |  |
 
 Feeds: 41 of 43 have worked. Failing: CoinDesk (HTTPError: 429 Client Error: Too Many Requests for); Guardian Business (HTTPError: 403 Client Error: Forbidden for url: ht).
 
 Liquid trade.xyz markets left out (not described in markets.py): xyz:SKHX ($109M/day), xyz:JPY ($2M/day), xyz:EUR ($3M/day), xyz:SMSN ($24M/day), xyz:SOFTBANK ($2M/day), xyz:KIOXIA ($5M/day), xyz:PURRDAT ($4M/day), xyz:DRAM ($39M/day), xyz:CBRS ($3M/day), xyz:MINIMAX ($7M/day), xyz:BB ($1M/day), xyz:ZHIPU ($1M/day), xyz:STRC ($3M/day), xyz:SKHY ($40M/day), xyz:CXMT ($4M/day), xyz:KORU ($21M/day), xyz:UNITREE ($2M/day), xyz:SOXL ($151M/day), xyz:SNXX ($6M/day), xyz:MUU ($4M/day), xyz:SOXS ($14M/day).
 
-Files: `trades.csv` (closed trades), `decisions.jsonl` (every Claude call with its headlines and the bot's actions), `events.log`.
+Files: `trades.csv` (closed trades), `decisions.jsonl` (every reading with its headlines, the calls and the bot's actions), `events.log`.

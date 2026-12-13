@@ -31,3 +31,9 @@
 2026-12-12 23:29:10Z Claude session read 106 queued headlines through 23:21Z: 14 relevant, 0 calls, 0 opened
 2026-12-13 00:30:29Z Claude session read 149 queued headlines through 00:26Z: 18 relevant, 0 calls, 0 opened
 2026-12-13 01:29:45Z Claude session read 150 queued headlines through 01:25Z: 21 relevant, 0 calls, 0 opened
+2026-12-13 02:41:21Z feed Reuters via Google: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Areuters.com+when%3A2h&hl=en-US&
+2026-12-13 02:41:22Z feed AP via Google: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Aapnews.com+when%3A2h&hl=en-US&g
+2026-12-13 02:41:45Z gemini-4-hydrogen (re-read after gemini-3.5-flash-lite) read 80 headlines: 3 relevant, 1 calls, 0 opened
+2026-12-13 02:42:46Z gemini-3.5-flash-lite read 13 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-13 02:46:55Z gemini-3.5-flash-lite read 12 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-13 02:52:07Z gemini-3.5-flash-lite read 32 headlines: 0 relevant, 0 calls, 0 opened
