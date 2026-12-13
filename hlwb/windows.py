@@ -23,7 +23,9 @@ def _ny(ts_day: pd.Timestamp, hh: int, mm: int) -> pd.Timestamp:
 def weekend_windows(start: pd.Timestamp, end: pd.Timestamp, mode: str = "tradfi_closed") -> list[tuple[pd.Timestamp, pd.Timestamp]]:
     """List of (open_utc, close_utc) weekend windows overlapping [start, end]."""
     out = []
-    days = pd.date_range(start.tz_convert(NY).normalize() - pd.Timedelta(days=7), end.tz_convert(NY).normalize() + pd.Timedelta(days=7), freq="D")
+    # plain calendar dates: stepping a local midnight back 7 x 24 h across the November clock change lands on an
+    # ambiguous 01:00, which pandas refuses (it would crash runs near the first weekend of November)
+    days = pd.date_range(start.tz_convert(NY).date() - pd.Timedelta(days=7), end.tz_convert(NY).date() + pd.Timedelta(days=7), freq="D")
     for d in days:
         if d.weekday() != 4:  # Friday (New York date)
             continue
