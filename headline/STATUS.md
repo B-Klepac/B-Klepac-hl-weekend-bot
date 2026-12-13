@@ -1,26 +1,27 @@
 # Headline bot status
 
-Updated 2026-12-13 21:25Z (Sun 16:25 NY) = Mon 14 Dec 08:25 Sydney. Paper trading only: no keys, no real orders.
+Updated 2026-12-13 21:36Z (Sun 16:36 NY) = Mon 14 Dec 08:36 Sydney. Paper trading only: no keys, no real orders.
 
 Window for weekend of Fri 2026-12-11: reading headlines and opening trades 2026-12-11 21:00Z (Fri 16:00 NY) to 2026-12-13 23:00Z (Sun 18:00 NY) (Sat 12 Dec 08:00 Sydney to Mon 14 Dec 10:00 Sydney). Crypto closed by 2026-12-13 23:00Z (Sun 18:00 NY); stock/index/commodity trades held to 2026-12-14 15:00Z (Mon 10:00 NY). Now: **entry**.
 
 Realized P&L: **$+0.00** on a $10,000 simulated account (since 2026-12-12T08:25 UTC).
 
-This weekend: 5717 new headlines queued, 0 waiting to be read, 443 readings, 85 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
+This weekend: 5744 new headlines queued, 0 waiting to be read, 448 readings, 85 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
 
-Gemini requests used today, of the free daily allowance (resets Mon 14 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 323/450, gemini-3.1-flash-lite 21/450, gemini-4-hydrogen 18/18, gemini-3.8-flash 18/18, gemini-3.6-flash 7/18 (daily limit reached).
+Gemini requests used today, of the free daily allowance (resets Mon 14 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 328/450, gemini-3.1-flash-lite 21/450, gemini-4-hydrogen 18/18, gemini-3.8-flash 18/18, gemini-3.6-flash 7/18 (daily limit reached).
 
 ## Open positions
 
 | market | side | notional | entry | now | unrealized | stop | exit by | headline |
 |---|---|---|---|---|---|---|---|---|
-| xyz:BRENTOIL | LONG | $300 | 83.0241 | 83.116 | $+0.33 | 80.5334 | 2026-12-14T15:00Z | Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says |
-| xyz:CL | LONG | $440 | 76.561 | 76.473 | $-0.51 | 74.647 | 2026-12-14T15:00Z | "Violating" supertanker explodes after hitting mines in Hormuz Strait: Iran's IRGC |
+| xyz:BRENTOIL | LONG | $300 | 83.0241 | 83.098 | $+0.27 | 80.5334 | 2026-12-14T15:00Z | Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says |
+| xyz:CL | LONG | $440 | 76.561 | 76.484 | $-0.44 | 74.647 | 2026-12-14T15:00Z | "Violating" supertanker explodes after hitting mines in Hormuz Strait: Iran's IRGC |
 
 ## Latest calls
 
 | time (UTC) | headline | market | dir | conf | exp move | result | read by |
 |---|---|---|---|---|---|---|---|
+| 12-13T21:34 | President Donald Trump says the Federal Reserve is ‘doing everything possible to | xyz:SP500 | short | 0.51 | 0.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-13T20:54 | Putin Announces Deployment of New ICBM Sarmat, Calls It World's Most Powerful | xyz:SP500 | short | 0.55 | 1.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-13T20:32 | Iran says it downed US drone south of Qeshm Island | xyz:CL | long | 0.55 | 2.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-13T20:32 | Iran says it downed US drone south of Qeshm Island | xyz:BRENTOIL | long | 0.55 | 2.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
@@ -35,7 +36,6 @@ Gemini requests used today, of the free daily allowance (resets Mon 14 Dec 19:00
 | 12-13T17:55 | Fed Officials Signal More Rate Hikes as Inflation Persists | xyz:SP500 | short | 0.55 | 0.6% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-13T17:55 | Fed’s Kashkari reaffirms commitment to curbing inflation after rate hikes | xyz:SP500 | short | 0.55 | 0.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-13T17:29 | zkLend Attacker Says Phishing Site Took 2,930 Ether Through Tornado Cash | ETH | short | 0.55 | 1.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
-| 12-13T17:06 | Code Clues Suggest Baidu Used Restricted Nvidia Chips to Train AI Model | xyz:NVDA | short | 0.55 | 2.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 
 Feeds: 41 of 43 have worked. Failing: CoinDesk (HTTPError: 429 Client Error: Too Many Requests for); Guardian Business (HTTPError: 403 Client Error: Forbidden for url: ht).
 
