@@ -391,3 +391,12 @@
 2026-12-13 16:55:44Z gemini-3.5-flash-lite read 11 headlines: 0 relevant, 0 calls, 0 opened
 2026-12-13 16:56:47Z gemini-3.5-flash-lite read 1 headlines: 1 relevant, 0 calls, 0 opened
 2026-12-13 16:57:50Z gemini-3.5-flash-lite read 4 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-13 17:01:01Z gemini-3.5-flash-lite read 8 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-13 17:03:07Z no Gemini re-read available (every confirm model is used up for today); its calls are dropped
+2026-12-13 17:03:07Z gemini-3.5-flash-lite (not re-read) read 9 headlines: 3 relevant, 0 calls, 0 opened
+2026-12-13 17:05:10Z gemini-3.5-flash-lite read 1 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-13 17:06:15Z feed Google: conflict: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28ceasefire+OR+invasion+OR+missile+OR
+2026-12-13 17:06:16Z gemini-3.5-flash-lite read 6 headlines: 1 relevant, 1 calls, 0 opened
+2026-12-13 17:08:22Z no Gemini re-read available (every confirm model is used up for today); its calls are dropped
+2026-12-13 17:08:22Z gemini-3.5-flash-lite (not re-read) read 6 headlines: 1 relevant, 0 calls, 0 opened
+2026-12-13 17:09:25Z gemini-3.5-flash-lite read 1 headlines: 0 relevant, 0 calls, 0 opened
