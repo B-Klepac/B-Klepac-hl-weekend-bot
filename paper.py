@@ -133,13 +133,16 @@ class Paper:
         if t - ts <= LIVE_TOL and coin in mids:
             return mids[coin]
         try:
-            df = self.m1(coin, ts)
+            df = self.m1(coin, ts - pd.Timedelta(hours=1))
             b = df[df.index >= ts.floor(STOP_TD)]
             if len(b) and b.index[0] - ts <= pd.Timedelta(minutes=10):
                 return float(b["open"].iloc[0])
+            a = df[df.index < ts.floor(STOP_TD)]
+            if len(a):                                       # thin market, no trade just after: the last trade before
+                return float(a["close"].iloc[-1])
         except Exception as e:
             log_line(f"  {coin}: {STOP_BAR} candle fetch failed ({e!r})")
-        log_line(f"  {coin}: no {STOP_BAR} price at {ts:%Y-%m-%d %H:%M}Z, using the live mid")
+        log_line(f"  {coin}: no {STOP_BAR} trade within an hour of {ts:%Y-%m-%d %H:%M}Z, using the live mid")
         return mids.get(coin)
 
     # ---- exits ---------------------------------------------------------------------------------------
@@ -185,7 +188,10 @@ class Paper:
     def settle_sleeve(self, sleeve, T, t, mids):
         for coin, pos in list(self.s["positions"].items()):
             if pos["sleeve"] == sleeve:
-                self.settle(coin, pos, T, t, mids)
+                try:
+                    self.settle(coin, pos, T, t, mids)
+                except Exception as e:                       # one market's bad data must not block the others' exits
+                    log_line(f"{t:%Y-%m-%d %H:%M}Z {sleeve} {coin}: exit check failed: {e!r}")
 
     # ---- crypto weekend shock fade -------------------------------------------------------------
     def crypto(self, t, mids):

@@ -42,8 +42,9 @@ class HL:
             if nxt <= cur or len(d) < 2:
                 break
             cur = nxt
-        if not rows:
-            return pd.DataFrame(columns=["open", "high", "low", "close", "volume", "trades"])
+        if not rows:   # no trades in the range (thin markets): same shape as a normal result, so time filters still work
+            return pd.DataFrame({c: pd.Series(dtype=float) for c in ["open", "high", "low", "close", "volume", "trades"]},
+                                index=pd.DatetimeIndex([], tz="UTC", name="time"))
         df = pd.DataFrame(rows).drop_duplicates("t")
         df["time"] = pd.to_datetime(df["t"], unit="ms", utc=True)
         df = df.set_index("time").sort_index()
