@@ -19,6 +19,12 @@ no order code. Going live is a separate step that needs the owner's explicit go-
    forced flat before the window ends. Weekend volume is ~60% of weekday on BTC/ETH/HYPE.
    Backtest: 88 trades, +68 bps avg net, 66% winners, 16 of 20 weekends positive. Same rule on weekdays
    loses (-31 bps). Following the shock instead lost badly. Fragile: z = 2.5 is weak and z = 4 is negative.
+   **News check** (`hlwb/news_check.py`): a shock is not faded when real news is behind it. The paper trader reads the
+   headline bot's readings (`headline/decisions.jsonl` on its `headline-state` branch) and skips the fade if the
+   headline bot made a call in the shock's direction on the same coin, on BTC or on a broad US index perp
+   (xyz:SP500, xyz:XYZ100), at confidence >= 0.60 (its own trading bar), about a headline published from 2 hours
+   before the shock bar opened and read before the decision. Without readings the fade goes ahead, marked unchecked.
+   Backtest with a stand-in reading of past headlines: `research_news_check.py`, `results/news_check/report.md`.
 2. **us_weekend (main stock strategy)**: open during the weekend, close as the US market opens. trade.xyz US
    stock perps price off Hyperliquid's own book from Fri 20:00 to Sun 20:05 NY. At Sun 18:00 NY, any of the 55
    liquid US stock/ETF perps (>= $1M/day volume, a fixed rule) that has moved >= 2% since Fri 20:00 NY (its last
@@ -67,7 +73,8 @@ A late or skipped run loses nothing: the next run replays every decision it miss
 was due, priced from 1-minute bars, and planned exits are priced at their planned time. Replaying the Dec 4-7 weekend
 with only every fourth hourly run gives the same trades as running on schedule.
 State, the trade log and a status page are committed to the **`paper-state`** branch: see
-`paper/STATUS.md` there. Run it by hand from the Actions tab ("paper-trader" > Run workflow).
+`paper/STATUS.md` there (it lists crypto fades skipped by the news check). Before each run the workflow copies the headline
+bot's readings from `headline-state` (read-only) for the news check. Run it by hand from the Actions tab ("paper-trader" > Run workflow).
 Simulated account $10k: crypto $1k per trade (max 6 open); us_weekend $5k split across the weekend's
 signals (max $1k each); asia_fade $3k split (max $500 each); each strategy stops opening trades for the weekend after its own loss limit ($500 crypto, $500 US weekend, $300 Asia). STATUS.md shows P&L per strategy and per weekend.
 
@@ -80,6 +87,8 @@ python backtest.py            # every sleeve in config.py -> results/summary.jso
 python fetch_all_hip3.py      # every live HIP-3 market (slow: ~20 min)
 python research_all_stocks.py # full stock study -> results/all_stocks_*.csv, all_stocks_report.md
 python research_crypto.py     # crypto parameter grid + weekday control
+python research_news_check.py headlines|sheets|evaluate   # news check backtest (stand-in reading of GDELT headlines)
+python -m pytest tests -q     # offline tests of the news check
 python paper.py               # paper trader loop (or --once, --status)
 ```
 Settings are in `config.py`. Locally, paper state goes to `paper/`.
