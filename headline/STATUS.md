@@ -1,26 +1,28 @@
 # Headline bot status
 
-Updated 2026-12-13 08:35Z (Sun 03:35 NY) = Sun 13 Dec 19:35 Sydney. Paper trading only: no keys, no real orders.
+Updated 2026-12-13 08:38Z (Sun 03:38 NY) = Sun 13 Dec 19:38 Sydney. Paper trading only: no keys, no real orders.
 
 Window for weekend of Fri 2026-12-11: reading headlines and opening trades 2026-12-11 21:00Z (Fri 16:00 NY) to 2026-12-13 23:00Z (Sun 18:00 NY) (Sat 12 Dec 08:00 Sydney to Mon 14 Dec 10:00 Sydney). Crypto closed by 2026-12-13 23:00Z (Sun 18:00 NY); stock/index/commodity trades held to 2026-12-14 15:00Z (Mon 10:00 NY). Now: **entry**.
 
 Realized P&L: **$+0.00** on a $10,000 simulated account (since 2026-12-12T08:25 UTC).
 
-This weekend: 3760 new headlines queued, 0 waiting to be read, 110 readings, 85 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
+This weekend: 3769 new headlines queued, 0 waiting to be read, 111 readings, 85 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
 
-Gemini requests used today, of the free daily allowance (resets Mon 14 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 9/450, gemini-3.1-flash-lite 2/450, gemini-4-hydrogen 3/18, gemini-3.8-flash 0/18, gemini-3.6-flash 0/18.
+Gemini requests used today, of the free daily allowance (resets Mon 14 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 10/450, gemini-3.1-flash-lite 2/450, gemini-4-hydrogen 4/18, gemini-3.8-flash 0/18, gemini-3.6-flash 0/18.
 
 ## Open positions
 
 | market | side | notional | entry | now | unrealized | stop | exit by | headline |
 |---|---|---|---|---|---|---|---|---|
-| xyz:BRENTOIL | LONG | $300 | 83.0241 | 83.0665 | $+0.15 | 80.5334 | 2026-12-14T15:00Z | Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says |
-| xyz:CL | LONG | $440 | 76.561 | 76.566 | $+0.03 | 74.647 | 2026-12-14T15:00Z | "Violating" supertanker explodes after hitting mines in Hormuz Strait: Iran's IRGC |
+| xyz:BRENTOIL | LONG | $300 | 83.0241 | 83.061 | $+0.13 | 80.5334 | 2026-12-14T15:00Z | Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says |
+| xyz:CL | LONG | $440 | 76.561 | 76.564 | $+0.02 | 74.647 | 2026-12-14T15:00Z | "Violating" supertanker explodes after hitting mines in Hormuz Strait: Iran's IRGC |
 
 ## Latest calls
 
 | time (UTC) | headline | market | dir | conf | exp move | result | read by |
 |---|---|---|---|---|---|---|---|
+| 12-13T08:38 | Iran says three tankers hit naval mines in Strait of Hormuz | xyz:CL | long | 0.75 | 3.5% | skip: already holding this direction | gemini-4-hydrogen (re-read) |
+| 12-13T08:38 | Iran says three tankers hit naval mines in Strait of Hormuz | xyz:BRENTOIL | long | 0.75 | 3.5% | skip: already holding this direction | gemini-4-hydrogen (re-read) |
 | 12-13T07:33 | Blackwell GPU fingerprints found in six Chinese AI labs' models | xyz:NVDA | long | 0.52 | 1.2% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-13T07:33 | China Details Fiscal Priorities, Sets Out to Clear Overdue Bills | xyz:BABA | long | 0.55 | 1.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-13T06:33 | Live - Houthis claim Saudi pipeline attack, Iran extends strikes to UAE's Fujair | xyz:CL | long | 0.65 | 2.5% | skip: already holding this direction | gemini-4-hydrogen (re-read) |
@@ -34,8 +36,6 @@ Gemini requests used today, of the free daily allowance (resets Mon 14 Dec 19:00
 | 12-13T03:50 | "Violating" supertanker explodes after hitting mines in Hormuz Strait: Iran's IR | xyz:CL | long | 0.65 | 2.5% | open | gemini-4-hydrogen (re-read) |
 | 12-13T03:50 | "Violating" supertanker explodes after hitting mines in Hormuz Strait: Iran's IR | xyz:BRENTOIL | long | 0.65 | 2.5% | skip: already holding this direction | gemini-4-hydrogen (re-read) |
 | 12-13T03:18 | Eric Trump’s Estimated Net Worth Falls 80% to About $270 Million | TRUMP | short | 0.50 | 3.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
-| 12-13T03:18 | Huawei's Ascend AI Chip Shipments Top 1 Million; Targets 10x Revenue Growth in F | xyz:NVDA | short | 0.55 | 1.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
-| 12-13T03:13 | China Hits Historic $1.16 Trillion Trade Surplus as AI Boom Fuels Exports | xyz:XYZ100 | long | 0.55 | 0.7% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 
 Feeds: 41 of 43 have worked. Failing: CoinDesk (HTTPError: 429 Client Error: Too Many Requests for); Guardian Business (HTTPError: 403 Client Error: Forbidden for url: ht).
 
