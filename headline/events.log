@@ -521,3 +521,11 @@
 2026-12-13 20:17:42Z gemini-3.5-flash-lite (not re-read) read 1 headlines: 1 relevant, 0 calls, 0 opened
 2026-12-13 20:18:46Z gemini-3.5-flash-lite read 4 headlines: 0 relevant, 0 calls, 0 opened
 2026-12-13 20:19:48Z gemini-3.5-flash-lite read 1 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-13 20:21:54Z feed AP via Google: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Aapnews.com+when%3A2h&hl=en-US&g
+2026-12-13 20:21:58Z gemini-3.5-flash-lite read 11 headlines: 3 relevant, 1 calls, 0 opened
+2026-12-13 20:24:00Z feed Federal Reserve: HTTPError: 404 Client Error: Not Found for url: https://www.federalreserve.gov/feeds/press_all.xml
+2026-12-13 20:24:04Z gemini-3.5-flash-lite read 7 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-13 20:27:11Z no Gemini re-read available (every confirm model is used up for today); its calls are dropped
+2026-12-13 20:27:11Z gemini-3.5-flash-lite (not re-read) read 10 headlines: 2 relevant, 0 calls, 0 opened
+2026-12-13 20:29:25Z gemini-3.5-flash-lite read 6 headlines: 2 relevant, 1 calls, 0 opened
+2026-12-13 20:30:32Z gemini-3.5-flash-lite read 1 headlines: 0 relevant, 0 calls, 0 opened
