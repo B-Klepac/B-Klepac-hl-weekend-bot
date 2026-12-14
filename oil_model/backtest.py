@@ -291,7 +291,8 @@ MODELS = ["gemma-4-31b-it", "gemma-4-26b-a4b-it"]
 
 
 def ask(stage: str, budget_min: float, workers: int, save_cmd: str | None, thinking: str | None, log=print, now=None,
-        tpm: list[int] | None = None, models: list[str] | None = None, spread: bool = False):
+        tpm: list[int] | None = None, models: list[str] | None = None, spread: bool = False, alternate: bool = False,
+        timeout_s: int = 300):
     from .gemma import Gemma, Pacer, run_all
     left_min = weekday_minutes_left(now or datetime.now(UTC))
     if left_min < budget_min:
@@ -319,7 +320,8 @@ def ask(stage: str, budget_min: float, workers: int, save_cmd: str | None, think
     models = models or MODELS
     tpm = tpm or [14000]
     per_model = {m: tpm[min(i, len(tpm) - 1)] for i, m in enumerate(models)}
-    g = Gemma(models, {m: Pacer(rpm=20, tpm=t) for m, t in per_model.items()}, thinking=thinking)
+    g = Gemma(models, {m: Pacer(rpm=20, tpm=t) for m, t in per_model.items()}, thinking=thinking, timeout_s=timeout_s,
+              alternate=alternate, busy_retry_s=(10, 20, 40, 60) if alternate else (15, 45, 90))
     log(f"models {per_model} (input tokens a minute), thinking {thinking}, {workers} workers, {'spread' if spread else 'first model preferred'}")
     t0 = time.time()
     progress = p("answers", f"{stage}.progress.txt")    # saved with the answers, so a run can be watched while it works
@@ -750,7 +752,9 @@ def main(argv=None):
     a.add_argument("--thinking", default="HIGH")
     a.add_argument("--tpm", default="14000", help="input tokens a minute, one value or one per model (comma-separated)")
     a.add_argument("--models", default="", help="comma-separated, first is preferred")
-    a.add_argument("--spread", default="first", help="'spread': requests take turns on which model goes first")
+    a.add_argument("--spread", default="first", help="'spread': requests take turns on which model goes first; "
+                   "'alternate': spread, and a busy model hands the request straight to the next one")
+    a.add_argument("--timeout", type=int, default=300, help="seconds to wait for one answer")
     sc = sub.add_parser("score")
     sc.add_argument("--shuffles", type=int, default=PLACEBO_RUNS)
     x = ap.parse_args(argv)
@@ -761,7 +765,7 @@ def main(argv=None):
     elif x.cmd == "ask":
         ask(x.stage, x.budget_min, x.workers, x.save_cmd, None if x.thinking in ("", "none") else x.thinking,
             tpm=[int(v) for v in x.tpm.split(",") if v], models=[m for m in x.models.split(",") if m] or None,
-            spread=x.spread == "spread")
+            spread=x.spread in ("spread", "alternate"), alternate=x.spread == "alternate", timeout_s=x.timeout)
     else:
         score(k=x.shuffles)
 

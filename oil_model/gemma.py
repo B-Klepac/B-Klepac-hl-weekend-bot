@@ -87,7 +87,10 @@ class Gemma:
 
     def __init__(self, models: list[str], pacer: "Pacer | dict[str, Pacer]", thinking: str | None = "HIGH", max_output_tokens: int = 16000,
                  timeout_s: int = 300, busy_retry_s=(15, 45, 90), key: str | None = None, base_url: str | None = None,
-                 sleep=time.sleep):
+                 sleep=time.sleep, alternate: bool = False):
+        # alternate: when a model is busy, limited or hangs, try the next model at once and pause only after all were tried
+        # (Gemma's free tier answers "high demand" to about half the requests; each model has its own allowance)
+        self.alternate = alternate
         # one pacer per model: Google's per-minute limits are per model
         self.models, self.thinking = models, thinking
         self.pacers = pacer if isinstance(pacer, dict) else {m: pacer for m in models}
@@ -127,8 +130,9 @@ class Gemma:
             b["safetySettings"] = SAFETY_OFF
         return b
 
-    def call(self, model: str, system: str, user: str, schema: dict | None, key: str, notes: list) -> dict | None:
-        """One answer from one model: {model, data, finish, usage, seconds}; None if this model can't answer now."""
+    def call(self, model: str, system: str, user: str, schema: dict | None, key: str, notes: list, once: bool = False) -> dict | None:
+        """One answer from one model: {model, data, finish, usage, seconds}; None if this model can't answer now. once: give up
+        on the first busy answer, per-minute limit, timeout or unusable answer instead of waiting and retrying here."""
         busy, sent_without = 0, set()
         pacer = self.pacers[model]
         raw = est_tokens(system, user)
@@ -142,7 +146,7 @@ class Gemma:
             except requests.RequestException as e:
                 self.count(model, "other")
                 notes.append(f"{model}: {type(e).__name__}")
-                if busy >= len(self.busy_retry_s):
+                if once or busy >= len(self.busy_retry_s):
                     return None
                 self.sleep(self.busy_retry_s[busy])
                 busy += 1
@@ -165,7 +169,7 @@ class Gemma:
                 obj = parse_json(text, key) if finish in ("STOP", "MAX_TOKENS") else None
                 if obj is None:
                     notes.append(f"{model}: finish {finish}, no usable JSON ({len(text)} chars)")
-                    if busy >= len(self.busy_retry_s):
+                    if once or busy >= len(self.busy_retry_s):
                         return None
                     busy += 1
                     continue
@@ -181,7 +185,10 @@ class Gemma:
                 delay = _retry_delay(details) or 30.0
                 self.count(model, "limit")
                 pacer.hold(min(delay, 90))
-                notes.append(f"{model}: per-minute limit, waiting {delay:.0f}s")
+                quota = ",".join(f"{v.get('quotaId', '?')}={v.get('quotaValue', '?')}" for d in details for v in d.get("violations") or [])
+                notes.append(f"{model}: per-minute limit ({quota or msg[:80]}), waiting {delay:.0f}s")
+                if once:
+                    return None
                 continue
             if r.status_code == 400 and "API_KEY_INVALID" in reasons:
                 raise GeminiError("the GEMINI_API_KEY secret is not a valid key")
@@ -194,6 +201,9 @@ class Gemma:
                     continue
                 self.count(model, "busy")
                 pacer.release(ev)
+                if once:
+                    notes.append(f"{model}: busy ({r.status_code})")
+                    return None
                 if busy >= len(self.busy_retry_s):
                     notes.append(f"{model}: busy ({r.status_code}), giving up on this model for this request")
                     return None
@@ -230,6 +240,19 @@ class Gemma:
         if not self.key:
             raise GeminiError("no GEMINI_API_KEY secret")
         notes = []
+        if self.alternate:
+            for pause in [0] + self.busy_retry_s:
+                if pause:
+                    self.sleep(pause)
+                for m in order or self.models:
+                    if m in self.spent:
+                        continue
+                    res = self.call(m, system, user, schema, key, notes, once=True)
+                    if res:
+                        return res | {"notes": notes}
+                if all(m in self.spent for m in order or self.models):
+                    break
+            return {"error": "; ".join(notes)[-500:] or "no model left today"}
         for m in order or self.models:
             if m in self.spent:
                 continue

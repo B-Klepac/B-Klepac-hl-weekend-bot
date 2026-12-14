@@ -264,3 +264,17 @@ def test_garbled_sheets_are_asked_again():
     assert not prompts.sheet_ok(garbled)
     assert not prompts.sheet_ok(dict(good, premium="extreme"))
     assert not prompts.sheet_ok(dict(good, looser_than_assumed=["", " , "]))
+
+
+def test_alternate_hands_busy_requests_to_the_other_model():
+    busy = Resp(503, {"error": {"status": "UNAVAILABLE", "message": "high demand"}})
+    c = FakeClock()
+    g = gemma.Gemma(["gemma-4-31b-it", "gemma-4-26b-a4b-it"], gemma.Pacer(30, 10**9, clock=c, sleep=c.sleep), key="k",
+                    sleep=c.sleep, alternate=True, busy_retry_s=(10, 20))
+    g.http = FakeHTTP([busy, busy, busy, ok('{"items": []}')])
+    res = g.ask("sys", "user", None, "items")
+    assert res["data"] == {"items": []}
+    assert ["31b" in u for u in g.http.urls] == [True, False, True, False]   # 31b, 26b, pause, 31b, 26b
+    assert c.t == 10                                                          # one pause after both were busy
+    g.http = FakeHTTP([busy] * 6)
+    assert "error" in g.ask("sys", "user", None, "items")                     # 3 rounds of both models, then give up
