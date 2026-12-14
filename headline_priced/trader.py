@@ -12,7 +12,7 @@ from headline_bot.clock import Weekend, fmt, utcnow, weekend_for
 from headline_bot.hl import HL
 from headline_bot.markets import fee_bps, fill
 from headline_bot.trader import SYD, Trader, clamp
-from .checker import decide
+from .checker import decide, in_call_terms
 from .context import Series, oriented, price_context, related
 from .prompt import user_text
 from .readings import calls_of, read_new
@@ -25,7 +25,7 @@ class PricedTrader(Trader):
         super().__init__(cfg, interpreter=None, hl=hl, sources=[], log_print=log_print)
         self.checker = checker
         self.pc, self.src = cfg["price_check"], cfg["source"]
-        for k, v in {"src_t": None, "src_offset": 0, "checks": [], "checked": {}}.items():
+        for k, v in {"src_t": None, "src_offset": 0, "checks": [], "checked": {}, "retry": []}.items():
             self.s.setdefault(k, v)
         if checker is not None and hasattr(checker, "bind"):
             checker.bind(self.s)
@@ -51,14 +51,22 @@ class PricedTrader(Trader):
     def follow(self, now: datetime, wk: Weekend, mids: dict, act: bool = True):
         """New readings of the original bot -> price checks for the calls that could trade -> paper trades."""
         recs, self.s["src_offset"] = read_new(self.src["decisions"], self.s["src_offset"], self.s["src_t"])
-        if not recs:
-            return
-        self.s["src_t"] = recs[-1]["t"]
+        if recs:
+            self.s["src_t"] = recs[-1]["t"]
         if not act:
+            self.s["retry"] = []
             return
         w = self.s["weekend"]
         max_age = timedelta(minutes=self.src["max_reading_age_min"])
         cands, stale, seen = [], 0, set()
+        for c in self.due_retries(now, max_age):  # calls whose price check failed earlier (model busy), oldest first
+            why = self.prefilter(c, now, wk, mids)
+            key = (c["market"], c["direction"])
+            if why is None and key not in seen:
+                seen.add(key)
+                cands.append(c)
+            elif why:
+                self.record(now, c, None, "skip", why)
         for rec in recs:
             t = datetime.fromisoformat(rec["t"])
             if t < wk.open:
@@ -89,6 +97,24 @@ class PricedTrader(Trader):
             self.log(f"{stale} calls in readings older than {self.src['max_reading_age_min']} min were not acted on (stale)")
         if cands:
             self.check_and_trade(now, wk, mids, cands)
+
+    def due_retries(self, now: datetime, max_age: timedelta) -> list[dict]:
+        """Calls to price-check again: their last check failed at least retry_failed_every_min ago and their reading is
+        still fresh. Calls whose reading went stale are dropped."""
+        keep, due, gone = [], [], 0
+        every = timedelta(minutes=self.pc["retry_failed_every_min"])
+        for c in self.s["retry"]:
+            if now - datetime.fromisoformat(c["reading_t"]) > max_age:
+                gone += 1
+            elif now - datetime.fromisoformat(c["failed_t"]) >= every:
+                due.append(c)
+            else:
+                keep.append(c)
+        if gone:
+            self.log(f"gave up on {gone} call(s) whose price check kept failing until their reading was "
+                     f"{self.src['max_reading_age_min']} min old")
+        self.s["retry"] = keep
+        return due
 
     def prefilter(self, c: dict, now: datetime, wk: Weekend, mids: dict) -> str | None:
         """None = worth a price check; '' = below the bar (ignored); else why not. Checked before asking, to save requests."""
@@ -198,7 +224,9 @@ class PricedTrader(Trader):
         except Exception as e:
             self.log(f"price check failed: {type(e).__name__}: {str(e)[:300]}")
             for it in chunk:
-                self.record(now, it, None, "skip", "price check unavailable")
+                self.record(now, it, None, "skip", "price check unavailable; trying again in a few minutes")
+                self.s["retry"].append({k: v for k, v in it.items() if k not in ("id", "cls", "desc", "ctx", "related", "earlier")}
+                                       | {"failed_t": now.isoformat()})
             return
         for note in res.get("notes", []):
             self.log(note)
@@ -209,6 +237,7 @@ class PricedTrader(Trader):
             if chk is None:
                 self.record(now, it, None, "skip", "price check gave no answer for this call", res)
                 continue
+            chk = in_call_terms(chk, it["direction"])
             self.s["checked"][f"{it['market']}|{it['direction']}"] = {"t": now.isoformat(), "verdict": chk["verdict"]}
             action, why = decide(chk, self.pc, min_move)
             if action != "skip":
@@ -275,7 +304,8 @@ class PricedTrader(Trader):
                "moved_since_headline_pct": None if o.get("since_headline") is None else round(o["since_headline"], 2),
                "action": action, "why": why, "original": c.get("orig_action", "") + (f": {c['orig_why']}" if c.get("orig_why") else "")}
         if chk:
-            row |= {"verdict": chk["verdict"], "remaining_move_pct": chk["remaining_move_pct"], "check_confidence": chk["confidence"],
+            row |= {"verdict": chk["verdict"], "price_direction": chk["price_direction"], "move_pct": chk["move_pct"],
+                    "remaining_move_pct": chk["remaining_move_pct"], "check_confidence": chk["confidence"],
                     "check_reason": chk["reason"], "checked_by": (res or {}).get("model", "")}
         self.s["checks"].append(row)
         del self.s["checks"][:-80]

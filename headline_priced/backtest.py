@@ -18,7 +18,7 @@ from headline_bot.backtest import LATENCY, Sim, first_bar_from, mean, slip_bps
 from headline_bot.clock import Weekend, utcnow, weekend_for
 from headline_bot.hl import HL
 from headline_bot.markets import fee_bps
-from .checker import PriceChecker, decide
+from .checker import PROMPT_VERSION, PriceChecker, decide, in_call_terms
 from .config import CONFIG
 from .context import Series, oriented, price_context, related
 from .prompt import user_text
@@ -157,6 +157,11 @@ def build(readings: list[str], universes: list[str], log=print, hl=None):
 
 
 # ---- ask the model (GitHub Actions, where the key is) ------------------------------------------------------
+def rhash(text: str) -> str:
+    """Identifies a request: its text and the answer format, so answers in an older format are asked again."""
+    return hashlib.sha1(f"v{PROMPT_VERSION}\n{text}".encode()).hexdigest()[:12]
+
+
 def ask(budget_min: float, log=print, checker=None, pause_s: float = 2.0, save_cmd: str | None = None, save_every: int = 15):
     os.makedirs(DIR, exist_ok=True)
     if os.path.exists(INPUTS):  # a committed set of requests (a run on GitHub) replaces the saved one
@@ -175,7 +180,7 @@ def ask(budget_min: float, log=print, checker=None, pause_s: float = 2.0, save_c
     ck.bind(state)
     stop_at = time.time() + budget_min * 60
     for r in reqs:
-        r["hash"] = hashlib.sha1(r["text"].encode()).hexdigest()[:12]
+        r["hash"] = rhash(r["text"])
     todo = [r for r in reqs if (r["key"], r["hash"]) not in done]
     log(f"{len(reqs)} requests, {len(done)} answered before, {len(todo)} to ask")
     n_ok = 0
@@ -210,7 +215,7 @@ def answers() -> dict[tuple[str, str, str], dict]:
     reqs = {}
     for x in open(path("requests.jsonl")):
         r = json.loads(x)
-        reqs[r["key"]] = r | {"hash": hashlib.sha1(r["text"].encode()).hexdigest()[:12]}
+        reqs[r["key"]] = r | {"hash": rhash(r["text"])}
     out = {}
     for x in open(path("answers.jsonl")):
         a = json.loads(x)
@@ -220,7 +225,8 @@ def answers() -> dict[tuple[str, str, str], dict]:
         for it in r["items"]:
             chk = a["checks"].get(str(it["id"]))
             if chk:
-                out[(r["reading"], it["market"], it["direction"])] = chk | {"model": a["model"], "item": it, "t": r["t"], "weekend": r["weekend"]}
+                out[(r["reading"], it["market"], it["direction"])] = in_call_terms(chk, it["direction"]) | {
+                    "model": a["model"], "item": it, "t": r["t"], "weekend": r["weekend"]}
     return out
 
 
@@ -373,7 +379,8 @@ def simulate(readings: list[str], universes: list[str], log=print, hl=None, fade
         rows.append({"weekend": chk["weekend"], "t": t, "market": sym, "direction": d, "headline": it["title"],
                      "confidence": it["confidence"], "expected_move_pct": it["expected_move_pct"],
                      "moved_since_headline_pct": oriented(it["ctx"], 1 if d == "long" else -1)["since_headline"],
-                     "verdict": chk["verdict"], "remaining_move_pct": chk["remaining_move_pct"], "check_confidence": chk["confidence"],
+                     "verdict": chk["verdict"], "price_direction": chk["price_direction"], "move_pct": chk["move_pct"],
+                     "remaining_move_pct": chk["remaining_move_pct"], "check_confidence": chk["confidence"],
                      "check_reason": chk["reason"], "checked_by": chk["model"],
                      **{x: b.get(x) for x in ("fwd_1h_bps", "fwd_4h_bps", "fwd_12h_bps", "fwd_exit_bps")},
                      "original": (b.get("action") or "") + (f": {b['why']}" if b.get("why") else ""),

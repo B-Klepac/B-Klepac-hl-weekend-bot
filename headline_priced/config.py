@@ -36,6 +36,8 @@ CONFIG["price_check"] = {
     "max_output_tokens": 16000,
     "timeout_s": 240,
     "max_retry_wait_s": 60,
+    "busy_retry_s": [15, 45],        # waits before asking a busy model again (503 "high demand"), then the next model
+    "retry_failed_every_min": 3,     # calls whose check failed are tried again this often while their reading is fresh
     "api_version": "v1beta",
     # Price context (from Hyperliquid candles)
     "daily_points": 15,              # daily prices shown, one per 24 hours ending now

@@ -32,8 +32,12 @@ was already priced, and one more tanker hit did not change that.
    - a related market (the other oil benchmark, the Nasdaq-100 for stocks, BTC for other coins) and BTC / S&P 500 this weekend;
    - the bot's earlier calls on the same market this weekend and how the price moved after each.
 
-   It answers with a verdict (`not_priced`, `partly_priced`, `priced_in`, `overshot`), the move it expects from the current
-   price to the exit time, a confidence and one sentence of reasoning.
+   It answers with a verdict (`not_priced`, `partly_priced`, `priced_in`, `overshot`), where it expects the price to go from
+   now to the exit time (up, down or flat) and by how much, a confidence and a sentence or two of reasoning. Code turns the
+   direction and size into the move left for the call. (Asked for a move signed "in the call's direction", Gemma mixed up the
+   sign on short calls, so it is asked for the price's direction instead.) When Gemma is busy (the free tier often answers
+   503 "high demand"), the bot waits and asks again, then tries the other Gemma model, and calls whose check failed are
+   tried again every 3 minutes while their reading is less than 30 minutes old.
 4. **Decide** (code). Trade only `not_priced` or `partly_priced` calls with at least 1% left and confidence >= 0.60, sized on
    the check's confidence ($300 at 0.60 up to $1,000 at 0.85) with the stop at the remaining move (1.5% to 8%). The remaining
    move must still cover 3x the round-trip cost. `overshot` is not traded by default; with `fade_overshoot` on, the bot would

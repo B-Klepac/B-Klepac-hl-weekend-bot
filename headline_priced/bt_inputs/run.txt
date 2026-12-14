@@ -1,2 +1,2 @@
 Touch this file to rerun the temporary backtest workflow (removed before merge).
-run 2: live --check with current prices, then finish any unanswered backtest requests.
+run 3: answer format v2 (price direction + size), busy retries.

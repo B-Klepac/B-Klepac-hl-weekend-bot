@@ -8,7 +8,7 @@ import pytest
 from headline_bot.clock import weekend_for
 from headline_bot.config import CONFIG as ORIGINAL
 from headline_bot.tests.test_gemini import FakeGemini, ok, quota_429
-from headline_priced.checker import FakeChecker, PriceChecker, decide, parse_checks
+from headline_priced.checker import FakeChecker, PriceChecker, decide, in_call_terms, parse_checks
 from headline_priced.config import CONFIG
 from headline_priced.context import Series, oriented, price_context
 from headline_priced.prompt import user_text
@@ -163,12 +163,29 @@ def test_price_context_numbers():
 
 # ---- the check's answer --------------------------------------------------------------------------------------
 def test_parse_checks_tolerates_wrapping_and_bad_entries():
-    text = ('Thinking... {"draft": 1}\n```json\n{"checks": [{"id": 1, "verdict": "Priced In", "remaining_move_pct": 0.3, '
-            '"confidence": 0.4, "reason": "r"}, {"id": 2, "verdict": "maybe", "remaining_move_pct": 1, "confidence": 0.5, "reason": ""}, '
-            '{"id": "3", "verdict": "not_priced", "remaining_move_pct": "2.5", "confidence": 0.7, "reason": "fresh"}]}\n```')
+    text = ('Thinking... {"draft": 1}\n```json\n{"checks": [{"id": 1, "reason": "r", "verdict": "Priced In", "price_direction": "flat", '
+            '"move_pct": 0.3, "confidence": 0.4}, {"id": 2, "verdict": "maybe", "price_direction": "up", "move_pct": 1, "confidence": 0.5}, '
+            '{"id": 4, "verdict": "not_priced", "price_direction": "sideways", "move_pct": 1, "confidence": 0.5}, '
+            '{"id": "3", "verdict": "not_priced", "price_direction": "Down", "move_pct": "-2.5", "confidence": 0.7, "reason": "fresh"}]}\n```')
     got, bad = parse_checks(text)
-    assert set(got) == {1, 3} and bad == 1 and got[1]["verdict"] == "priced_in" and got[3]["remaining_move_pct"] == 2.5
+    assert set(got) == {1, 3} and bad == 2 and got[1]["verdict"] == "priced_in" and got[1]["move_pct"] == 0.0
+    assert got[3]["price_direction"] == "down" and got[3]["move_pct"] == 2.5
     assert parse_checks("no json here") == (None, 0)
+
+
+def test_answers_are_turned_into_the_calls_direction():
+    # the model says where the price goes; the code turns that into the move left for the call (Gemma mixed up signs
+    # when asked for a move "in the call's direction")
+    down = {"verdict": "not_priced", "price_direction": "down", "move_pct": 2.0, "confidence": 0.7, "reason": ""}
+    assert in_call_terms(down, "short")["remaining_move_pct"] == 2.0
+    assert in_call_terms(down, "long")["remaining_move_pct"] == -2.0
+    assert in_call_terms(down | {"price_direction": "flat", "move_pct": 0.0}, "long")["remaining_move_pct"] == 0.0
+    pc = CONFIG["price_check"]
+    assert decide(in_call_terms(down, "short"), pc, 1.0) == ("follow", "not_priced")
+    assert decide(in_call_terms(down, "long"), pc, 1.0) == ("skip", "not_priced, but expects 2.0% against the call")
+    over = {"verdict": "overshot", "price_direction": "up", "move_pct": 2.0, "confidence": 0.65, "reason": ""}
+    assert decide(in_call_terms(over, "short"), pc | {"fade_overshoot": True}, 1.0) == ("fade", "overshot")
+    assert decide(in_call_terms(over, "long"), pc | {"fade_overshoot": True}, 1.0)[0] == "skip"
 
 
 def test_decide():
@@ -182,7 +199,7 @@ def test_decide():
     assert decide(over, pc | {"fade_overshoot": True}, 1.0) == ("fade", "overshot")
 
 
-ANSWER = {"checks": [{"id": 1, "verdict": "partly_priced", "remaining_move_pct": 1.5, "confidence": 0.62, "reason": "r"}]}
+ANSWER = {"checks": [{"id": 1, "reason": "r", "verdict": "partly_priced", "price_direction": "up", "move_pct": 1.5, "confidence": 0.62}]}
 
 
 def checker(fake, **pc):
@@ -218,16 +235,40 @@ def test_checker_moves_instructions_into_the_message_when_refused():
                                          ok(ANSWER, "gemma-4-31b-it")]
         ck = checker(fake)
         ck.bind({})
-        assert ck.check("Call 1: xyz:CL LONG")["checks"][1]["remaining_move_pct"] == 1.5
+        assert ck.check("Call 1: xyz:CL LONG")["checks"][1]["move_pct"] == 1.5
         b = fake.requests[1]["body"]
         assert "systemInstruction" not in b and b["contents"][0]["parts"][0]["text"].startswith("You are the second analyst")
     finally:
         fake.srv.shutdown()
 
 
+BUSY = (503, {"error": {"code": 503, "status": "UNAVAILABLE",
+                        "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary."}})
+
+
+def test_checker_waits_for_a_busy_model_then_tries_the_next():
+    fake = FakeGemini()
+    try:
+        fake.script["gemma-4-31b-it"] = [BUSY, ok(ANSWER, "gemma-4-31b-it"), BUSY, BUSY, BUSY]
+        fake.script["gemma-4-26b-a4b-it"] = [ok(ANSWER, "gemma-4-26b-a4b-it")]
+        waits = []
+        cfg = copy.deepcopy(CONFIG)
+        ck = PriceChecker(cfg, key="test-key", base_url=fake.url, sleep=waits.append)
+        ck.bind({})
+        res = ck.check("Call 1: xyz:BRENTOIL LONG")                  # busy once: same model again after a wait
+        assert res["model"] == "gemma-4-31b-it" and waits == [15]
+        assert all("responseJsonSchema" in r["body"]["generationConfig"] for r in fake.requests)  # busy is not a schema problem
+        res = ck.check("Call 1: xyz:BRENTOIL LONG")                  # busy three times: next model
+        assert res["model"] == "gemma-4-26b-a4b-it" and waits == [15, 15, 45]
+        assert fake.models() == ["gemma-4-31b-it"] * 5 + ["gemma-4-26b-a4b-it"]
+    finally:
+        fake.srv.shutdown()
+
+
 # ---- the bot -------------------------------------------------------------------------------------------------
 def test_priced_in_call_is_skipped_and_fresh_one_traded(tmp_path):
-    fc = FakeChecker({"xyz:BRENTOIL": {"verdict": "priced_in", "remaining_move_pct": 0.2, "confidence": 0.4, "reason": "war in the price"}})
+    fc = FakeChecker({"xyz:BRENTOIL": {"verdict": "priced_in", "price_direction": "up", "move_pct": 0.2, "confidence": 0.4,
+                                       "reason": "war in the price"}})
     bot, hl, cfg = make(tmp_path, {"xyz:BRENTOIL": oil_path, "xyz:CL": oil_path, "BTC": flat(90_000.0), "xyz:SP500": flat(6000.0),
                                    "xyz:XYZ100": flat(25_000.0), "xyz:NVDA": flat(180.0)}, fc)
     append(cfg, reading(T0 - timedelta(hours=2), "old news", [call()]))  # before this bot's first look: stale, ignored
@@ -269,7 +310,7 @@ def test_below_bar_calls_are_ignored_and_no_key_means_no_trades(tmp_path):
 
 
 def test_overshoot_is_faded_only_when_switched_on(tmp_path):
-    over = {"xyz:NVDA": {"verdict": "overshot", "remaining_move_pct": -2.5, "confidence": 0.66, "reason": "thin book ran too far"}}
+    over = {"xyz:NVDA": {"verdict": "overshot", "price_direction": "up", "move_pct": 2.5, "confidence": 0.66, "reason": "thin book ran too far"}}
     for fade, expect in ((False, None), (True, 1)):
         bot, hl, cfg = make(tmp_path / str(fade), {"xyz:NVDA": flat(180.0), "xyz:XYZ100": flat(25_000.0), "BTC": flat(90_000.0),
                                                    "xyz:SP500": flat(6000.0)}, FakeChecker(over))
@@ -307,3 +348,42 @@ def test_two_calls_on_one_market_in_one_batch_open_one_position(tmp_path):
     assert bot.s["positions"]["xyz:NVDA"]["side"] == 1
     assert [c["action"] for c in bot.s["checks"]] == ["follow", "skip"]
     assert bot.s["checks"][-1]["why"] == "a position in this market was opened on another call just before"
+
+
+
+class FlakyChecker(FakeChecker):
+    """Fails while .down is True, like a free model that is busy for a while."""
+    down = True
+
+    def check(self, user_text):
+        if self.down:
+            self.texts.append(user_text)
+            raise RuntimeError("gemma-4-31b-it: busy (503); gemma-4-26b-a4b-it: busy (503)")
+        return super().check(user_text)
+
+
+def test_failed_checks_are_tried_again_while_the_reading_is_fresh(tmp_path):
+    fc = FlakyChecker()
+    bot, hl, cfg = make(tmp_path, {"xyz:NVDA": flat(180.0), "xyz:XYZ100": flat(25_000.0), "BTC": flat(90_000.0),
+                                   "xyz:SP500": flat(6000.0), "ETH": flat(3000.0)}, fc)
+    append(cfg, reading(T0, "Nvidia hit by export ban", [call("xyz:NVDA", "short", 3.0, 0.7)]))
+    bot.tick(T0)
+    assert not bot.s["positions"] and len(bot.s["retry"]) == 1 and "trying again" in bot.s["checks"][-1]["why"]
+    for minutes, asked in ((1, 1), (3, 2)):                            # not again after 1 minute; again after 3, still busy
+        hl.now = T0 + timedelta(minutes=minutes)
+        bot.tick(hl.now)
+        assert len(fc.texts) == asked
+    fc.down = False
+    hl.now = T0 + timedelta(minutes=6)
+    bot.tick(hl.now)
+    assert bot.s["positions"]["xyz:NVDA"]["side"] == -1 and not bot.s["retry"]
+    # a call whose check keeps failing is dropped once its reading is older than 30 minutes
+    fc.down = True
+    t1 = T0 + timedelta(minutes=10)
+    append(cfg, reading(t1, "Ether ETF approved", [call("ETH", "long", 3.0, 0.7, 12)]))
+    hl.now = t1
+    bot.tick(t1)
+    assert len(bot.s["retry"]) == 1
+    hl.now = t1 + timedelta(minutes=31)
+    bot.tick(hl.now)
+    assert not bot.s["retry"] and "gave up on 1 call" in open(bot.path("events.log")).read()
