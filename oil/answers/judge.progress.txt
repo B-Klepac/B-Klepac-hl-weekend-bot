@@ -1,0 +1,2 @@
+2026-12-14 14:18:34 start: 1270 to ask; models {'gemma-4-31b-it': 15000, 'gemma-4-26b-a4b-it': 15000}, 16 workers
+2026-12-14 14:20:47 10 answered, 0 failed, 1260 left. gemma-4-31b-it: sent 20, ok 4, busy 10, limit 3, other 0; gemma-4-26b-a4b-it: sent 21, ok 6, busy 14, limit 0, other 0; tokens counted/estimated 1.11
