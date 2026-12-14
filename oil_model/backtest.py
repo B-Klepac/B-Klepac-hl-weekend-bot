@@ -1,0 +1,383 @@
+"""Does judging oil headlines against what the price already assumes predict where oil goes? Tested on weekday and weekend
+headlines alike (the bot would trade weekends only; weekdays add data).
+
+Stages (files under oil_model/state/bt/ here; on GitHub the answers live on the oil-model-state branch, folder oil/):
+
+  python -m oil_model.backtest candles                 # Hyperliquid hourly candles -> state/bt/candles.json
+  python -m oil_model.backtest build screen            # headlines -> bt_inputs/screen.jsonl.gz
+  python -m oil_model.backtest ask screen              # GitHub only (GEMINI_API_KEY): -> state/bt/answers/screen.jsonl
+  python -m oil_model.backtest build sheet             # needs screen answers -> bt_inputs/sheet.jsonl.gz
+  python -m oil_model.backtest ask sheet
+  python -m oil_model.backtest build judge             # needs sheet answers -> bt_inputs/judge.jsonl.gz
+  python -m oil_model.backtest ask judge
+  python -m oil_model.backtest score                   # -> state/bt/report.md, labels.csv
+
+Point in time: each day's sheet is written at 00:00 UTC from headlines seen before then and prices of bars closed before
+then; a headline counts as seen when its 15-minute GDELT window ended and is acted on READ_DELAY later, at the open of
+the next hourly bar.
+"""
+from __future__ import annotations
+import argparse, csv, glob, gzip, hashlib, json, os, random, statistics, subprocess, sys, time
+from collections import Counter, defaultdict
+from datetime import date, datetime, timedelta, timezone
+from .market import Series, context, fetch_candles, load_candles
+from .prompts import (JUDGE, JUDGE_SCHEMA, SCREEN, SCREEN_SCHEMA, SHEET, SHEET_SCHEMA, judge_user, screen_user, sheet_text,
+                      sheet_user)
+
+UTC = timezone.utc
+HERE = os.path.dirname(__file__)
+STATE = os.path.join(HERE, "state")
+BT = os.path.join(STATE, "bt")
+INPUTS = os.path.join(HERE, "bt_inputs")
+STAGES = {"screen": (SCREEN, SCREEN_SCHEMA, "items"), "sheet": (SHEET, SHEET_SCHEMA, "situation"), "judge": (JUDGE, JUDGE_SCHEMA, "items")}
+PROMPT_VERSION = 1
+SCREEN_BATCH = 100        # headlines per screen request (about 3k input tokens)
+SHEET_DAYS = 3            # days of headlines behind each sheet
+SHEET_MAX = 240           # headlines per sheet request at most (Gemma's free tier caps a request at about 16k tokens)
+JUDGE_BATCH = 40
+JUDGE_CONTEXT = 25
+READ_DELAY = timedelta(minutes=5)
+
+
+def p(*parts):
+    return os.path.join(BT, *parts)
+
+
+def rhash(stage: str, text: str) -> str:
+    return hashlib.sha1(f"v{PROMPT_VERSION}\n{stage}\n{text}".encode()).hexdigest()[:16]
+
+
+# ---- inputs ---------------------------------------------------------------------------------------------------------
+def load_headlines() -> list[dict]:
+    rows = []
+    for fn in sorted(glob.glob(os.path.join(STATE, "headlines", "*.csv"))):
+        rows += list(csv.DictReader(open(fn)))
+    rows.sort(key=lambda r: r["seen"])
+    return rows
+
+
+def write_inputs(stage: str, reqs: list[dict], log=print):
+    os.makedirs(INPUTS, exist_ok=True)
+    fn = os.path.join(INPUTS, f"{stage}.jsonl.gz")
+    with gzip.open(fn, "wt") as f:
+        for r in reqs:
+            f.write(json.dumps(r, separators=(",", ":")) + "\n")
+    toks = sum(len(r["user"]) for r in reqs) / 3.6 + len(reqs) * len(STAGES[stage][0]) / 3.6
+    log(f"{stage}: {len(reqs)} requests, about {toks / 1e6:.2f}M input tokens -> {fn} ({os.path.getsize(fn) / 1e6:.1f} MB)")
+
+
+def read_inputs(stage: str) -> list[dict]:
+    fn = os.path.join(INPUTS, f"{stage}.jsonl.gz")
+    with gzip.open(fn, "rt") as f:
+        return [json.loads(x) for x in f if x.strip()]
+
+
+def answers(stage: str) -> dict[str, dict]:
+    fn = p("answers", f"{stage}.jsonl")
+    out = {}
+    if os.path.exists(fn):
+        for line in open(fn):
+            if line.strip():
+                a = json.loads(line)
+                out[a["id"]] = a
+    return out
+
+
+def build_screen(log=print):
+    rows = load_headlines()
+    reqs = []
+    for k in range(0, len(rows), SCREEN_BATCH):
+        chunk = rows[k:k + SCREEN_BATCH]
+        user = screen_user(chunk)
+        reqs.append({"id": rhash("screen", user), "uids": [r["uid"] for r in chunk], "user": user})
+    write_inputs("screen", reqs, log)
+
+
+def screened(rows: list[dict]) -> dict[str, dict]:
+    """uid -> {rel, kind, dir} from the screen answers."""
+    out = {}
+    ans = answers("screen")
+    for rq in read_inputs("screen"):
+        a = ans.get(rq["id"])
+        if not a:
+            continue
+        for it in a["data"].get("items", []):
+            try:
+                i = int(it["i"]) - 1
+                if 0 <= i < len(rq["uids"]):
+                    out[rq["uids"][i]] = {"rel": int(it.get("rel", 0)), "kind": str(it.get("kind", "other")), "dir": str(it.get("dir", "none"))}
+            except (TypeError, ValueError, KeyError):
+                continue
+    return out
+
+
+def relevant(rows, scr) -> list[dict]:
+    out = []
+    for r in rows:
+        s = scr.get(r["uid"])
+        if s and s["rel"] == 1:
+            out.append(r | s)
+    return out
+
+
+def days_between(a: date, b: date):
+    d = a
+    while d < b:
+        yield d
+        d += timedelta(days=1)
+
+
+def build_sheet(log=print):
+    rows = load_headlines()
+    rel = relevant(rows, screened(rows))
+    s = Series(load_candles(p("candles.json"))["xyz:BRENTOIL"])
+    first = datetime.fromisoformat(rows[0]["seen"]).date() + timedelta(days=SHEET_DAYS)
+    last = datetime.fromisoformat(rows[-1]["seen"]).date() + timedelta(days=1)
+    seen = [datetime.fromisoformat(r["seen"]) for r in rel]
+    reqs = []
+    for d in days_between(first, last):
+        t = datetime(d.year, d.month, d.day, tzinfo=UTC)
+        window = [r for r, ts in zip(rel, seen) if t - timedelta(days=SHEET_DAYS) <= ts < t]
+        if len(window) > SHEET_MAX:   # keep every event and market report first, then the latest claims
+            keep = [r for r in window if r["kind"] in ("event", "market")]
+            if len(keep) > SHEET_MAX:
+                keep = keep[-SHEET_MAX:]
+            rest = [r for r in window if r not in keep]
+            keep += rest[-(SHEET_MAX - len(keep)):] if len(keep) < SHEET_MAX else []
+            window = sorted(keep, key=lambda r: r["seen"])
+        user = sheet_user(f"{t:%a %Y-%m-%d %H:%M} UTC", context(s, t), window)
+        reqs.append({"id": rhash("sheet", user), "day": d.isoformat(), "user": user})
+    write_inputs("sheet", reqs, log)
+
+
+def sheets() -> dict[str, dict]:
+    ans = answers("sheet")
+    return {rq["day"]: ans[rq["id"]]["data"] for rq in read_inputs("sheet") if rq["id"] in ans}
+
+
+def build_judge(log=print):
+    rows = load_headlines()
+    rel = relevant(rows, screened(rows))
+    sh = sheets()
+    s = Series(load_candles(p("candles.json"))["xyz:BRENTOIL"])
+    by_day = defaultdict(list)
+    for r in rel:
+        by_day[r["seen"][:10]].append(r)
+    reqs, missing = [], 0
+    for day in sorted(by_day):
+        if day not in sh:
+            missing += 1
+            continue
+        t = datetime.fromisoformat(day).replace(tzinfo=UTC)
+        todo = [r for r in by_day[day] if r["kind"] in ("event", "claim")]
+        allday = by_day[day]
+        for k in range(0, len(todo), JUDGE_BATCH):
+            chunk = todo[k:k + JUDGE_BATCH]
+            ctx = [r for r in allday if r["seen"] < chunk[0]["seen"]][-JUDGE_CONTEXT:]
+            user = judge_user(f"{t:%a %Y-%m-%d} 00:00 UTC", sheet_text(sh[day]), context(s, t), ctx, chunk)
+            reqs.append({"id": rhash("judge", user), "day": day, "uids": [r["uid"] for r in chunk], "user": user})
+    log(f"{missing} days without a sheet skipped")
+    write_inputs("judge", reqs, log)
+
+
+# ---- ask (GitHub) ---------------------------------------------------------------------------------------------------
+def weekday_minutes_left(now: datetime) -> float:
+    """Minutes until Friday 19:00 UTC, or 0 from then until Monday 00:30 UTC: while the weekend entry window is open (Fri 16:00
+    to Sun 18:00 New York) the price-aware headline bot uses Gemma's per-minute allowance for its live checks, so the
+    backtest stays out of its way."""
+    wd, hm = now.weekday(), now.hour * 60 + now.minute
+    if (wd == 4 and hm >= 19 * 60) or wd in (5, 6) or (wd == 0 and hm < 30):
+        return 0.0
+    fri = (now + timedelta(days=(4 - wd) % 7)).replace(hour=19, minute=0, second=0, microsecond=0)
+    return (fri - now).total_seconds() / 60
+
+
+MODELS = ["gemma-4-31b-it", "gemma-4-26b-a4b-it"]
+
+
+def ask(stage: str, budget_min: float, workers: int, save_cmd: str | None, thinking: str | None, log=print, now=None,
+        tpm: int = 14000, models: list[str] | None = None):
+    from .gemma import Gemma, Pacer, run_all
+    left_min = weekday_minutes_left(now or datetime.now(UTC))
+    if left_min < budget_min:
+        log(f"weekend guard: {left_min:.0f} minutes before Friday 19:00 UTC, budget cut from {budget_min:.0f}")
+        budget_min = left_min
+    if budget_min <= 1:
+        log("weekend: not asking (the price-aware bot needs Gemma's per-minute allowance until Monday 00:30 UTC)")
+        return
+    system, schema, key = STAGES[stage]
+    reqs = [rq | {"system": system, "schema": schema, "key": key} for rq in read_inputs(stage)]
+    os.makedirs(p("answers"), exist_ok=True)
+    fn = p("answers", f"{stage}.jsonl")
+    done = set(answers(stage))
+    log(f"{stage}: {len(reqs)} requests, {len(done & {r['id'] for r in reqs})} already answered")
+    out = open(fn, "a")
+
+    def write(rec):
+        out.write(json.dumps(rec, separators=(",", ":")) + "\n")
+        out.flush()
+
+    def save():
+        if save_cmd:
+            subprocess.run(save_cmd, shell=True, check=False)
+
+    g = Gemma(models or MODELS, Pacer(rpm=20, tpm=tpm), thinking=thinking)
+    log(f"models {', '.join(g.models)}, thinking {thinking}, {workers} workers, pacing {tpm} input tokens a minute")
+    t0 = time.time()
+    c = run_all(g, reqs, done, write, budget_min * 60, workers=workers, log=log, on_progress=save)
+    out.close()
+    save()
+    left = len(reqs) - len(answers(stage).keys() & {r["id"] for r in reqs})
+    log(f"{stage}: {c['ok']} answered, {c['failed']} failed, {c['skipped_time']} not reached in {time.time() - t0:.0f}s; {left} left")
+
+
+# ---- score ----------------------------------------------------------------------------------------------------------
+def in_weekend(t: datetime) -> bool:
+    """Inside the headline bot's window: Fri 16:00 to Sun 18:00 New York."""
+    from headline_bot.clock import NY
+    ny = t.astimezone(NY)
+    wd, hm = ny.weekday(), ny.hour * 60 + ny.minute
+    return (wd == 4 and hm >= 16 * 60) or wd == 5 or (wd == 6 and hm < 18 * 60)
+
+
+def monday_exit(t: datetime) -> datetime:
+    """Monday 10:00 New York after a weekend moment."""
+    from headline_bot.clock import NY
+    ny = t.astimezone(NY)
+    d = ny.date() + timedelta(days=(7 - ny.weekday()) % 7 or 7)
+    return datetime(d.year, d.month, d.day, 10, 0, tzinfo=NY).astimezone(UTC)
+
+
+def labels(log=print) -> list[dict]:
+    rows = load_headlines()
+    scr = screened(rows)
+    by_uid = {r["uid"]: r for r in rows}
+    ans = answers("judge")
+    out = []
+    for rq in read_inputs("judge"):
+        a = ans.get(rq["id"])
+        if not a:
+            continue
+        for it in a["data"].get("items", []):
+            try:
+                i = int(it["i"]) - 1
+                u = rq["uids"][i]
+            except (TypeError, ValueError, KeyError, IndexError):
+                continue
+            r = by_uid[u]
+            out.append(r | scr.get(u, {}) | {"new": it.get("new"), "src": it.get("src"), "vs": it.get("vs"), "size": it.get("size")})
+    return out
+
+
+def returns(s: Series, rows: list[dict]) -> list[dict]:
+    out = []
+    for r in rows:
+        t = datetime.fromisoformat(r["seen"]) + READ_DELAY
+        e = s.entry_at(t)
+        if not e:
+            continue
+        et, px = e
+        f = {}
+        for name, h in (("4h", timedelta(hours=4)), ("24h", timedelta(hours=24))):
+            q = s.last_before(et + h)
+            if q and et + h <= datetime.fromtimestamp(s.end[-1] / 1000, UTC):
+                f[name] = (q / px - 1) * 1e4
+        wk = in_weekend(t)
+        if wk:
+            m = monday_exit(t)
+            if m <= datetime.fromtimestamp(s.end[-1] / 1000, UTC):
+                f["mon"] = (s.last_before(m) / px - 1) * 1e4
+        out.append(r | {"entry": et.isoformat(), "px": px, "weekend": wk} | {f"r_{k}": v for k, v in f.items()})
+    return out
+
+
+SIDE = {"up": 1, "down": -1, "tighter": 1, "looser": -1}
+
+
+def stat(vals: list[float]) -> str:
+    if not vals:
+        return "-"
+    m = statistics.mean(vals)
+    hit = sum(v > 0 for v in vals) / len(vals)
+    return f"{m:+.0f} bps, {hit:.0%} right (n={len(vals)})"
+
+
+def day_t(rows: list[dict], key: str) -> str:
+    """Average signed move per day, then mean and t across days (headlines on one day share the same moves)."""
+    by = defaultdict(list)
+    for r in rows:
+        if key in r:
+            by[r["seen"][:10] if not r["weekend"] else "wk" + monday_exit(datetime.fromisoformat(r["seen"])).date().isoformat()].append(r["sig"] * r[key])
+    d = [statistics.mean(v) for v in by.values()]
+    if len(d) < 3:
+        return f"{len(d)} days"
+    m, sd = statistics.mean(d), statistics.stdev(d)
+    return f"{m:+.0f} bps per day, t {m / (sd / len(d) ** 0.5):.1f} ({len(d)} days)"
+
+
+def score(log=print):
+    s = Series(load_candles(p("candles.json"))["xyz:BRENTOIL"])
+    rows = returns(s, labels())
+    os.makedirs(BT, exist_ok=True)
+    cols = ["seen", "domain", "title", "kind", "dir", "new", "src", "vs", "size", "weekend", "entry", "px", "r_4h", "r_24h", "r_mon"]
+    with open(p("labels.csv"), "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+    rules = {
+        "naive: screen direction (event or claim)": lambda r: SIDE.get(r.get("dir")),
+        "priced-in judge: tighter/looser, any": lambda r: SIDE.get(r.get("vs")),
+        "judge: new/update, significant+": lambda r: SIDE.get(r["vs"]) if r.get("new") in ("new", "update") and r.get("size") in ("significant", "major") else None,
+        "judge: + escalation must be confirmed": lambda r: (SIDE.get(r["vs"]) if r.get("new") in ("new", "update") and r.get("size") in ("significant", "major")
+                                                            and (r["vs"] == "looser" or r.get("src") == "confirmed") else None),
+        "judge: major only": lambda r: SIDE.get(r["vs"]) if r.get("size") == "major" else None,
+        "always short": lambda r: -1,
+    }
+    lines = [f"# Oil priced-in judgment, backtest ({datetime.now(UTC):%Y-%m-%d %H:%M} UTC)", "",
+             f"{len(rows)} judged headlines with prices, {sum(r['weekend'] for r in rows)} in the weekend window.", ""]
+    for part, sel in (("all", lambda r: True), ("weekdays", lambda r: not r["weekend"]), ("weekend window", lambda r: r["weekend"])):
+        lines += [f"## {part}", "", "| rule | +4h | +24h | to Monday 10:00 NY | +24h by day |", "|---|---|---|---|---|"]
+        for name, fn in rules.items():
+            sub = []
+            for r in rows:
+                if not sel(r):
+                    continue
+                sg = fn(r)
+                if sg:
+                    sub.append(r | {"sig": sg})
+            cells = [stat([x["sig"] * x[k] for x in sub if k in x]) for k in ("r_4h", "r_24h", "r_mon")]
+            lines.append(f"| {name} | {cells[0]} | {cells[1]} | {cells[2]} | {day_t(sub, 'r_24h')} |")
+        lines.append("")
+    open(p("report.md"), "w").write("\n".join(lines))
+    log("\n".join(lines))
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("candles")
+    b = sub.add_parser("build")
+    b.add_argument("stage", choices=list(STAGES))
+    a = sub.add_parser("ask")
+    a.add_argument("stage", choices=list(STAGES))
+    a.add_argument("--budget-min", type=float, default=300)
+    a.add_argument("--workers", type=int, default=4)
+    a.add_argument("--save-cmd")
+    a.add_argument("--thinking", default="HIGH")
+    a.add_argument("--tpm", type=int, default=14000)
+    a.add_argument("--models", default="", help="comma-separated, first is preferred")
+    sub.add_parser("score")
+    x = ap.parse_args(argv)
+    if x.cmd == "candles":
+        fetch_candles(p("candles.json"))
+    elif x.cmd == "build":
+        {"screen": build_screen, "sheet": build_sheet, "judge": build_judge}[x.stage]()
+    elif x.cmd == "ask":
+        ask(x.stage, x.budget_min, x.workers, x.save_cmd, None if x.thinking in ("", "none") else x.thinking, tpm=x.tpm,
+            models=[m for m in x.models.split(",") if m] or None)
+    else:
+        score()
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,42 @@
+# TEMPORARY (removed before merging): runs the oil model backtest's Gemma stages on GitHub, where the GEMINI_API_KEY secret
+# is, when oil_model/bt_inputs/run.txt is pushed to the development branch. Uses Gemma 4's free allowance only (separate
+# from the headline bot's Gemini models). Answers go to the oil-model-state branch, folder oil/answers/. Stops before
+# Friday 19:00 UTC: Gemma's per-minute allowance is shared with the price-aware headline bot, which checks calls on weekends.
+name: oil-model-backtest
+on:
+  push:
+    branches: [claude/project-thread-ng7tut]
+    paths: [oil_model/bt_inputs/run.txt]
+permissions:
+  contents: write
+concurrency:
+  group: oil-model-backtest
+  cancel-in-progress: false
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: headline_bot/requirements.txt
+      - run: pip install -q -r headline_bot/requirements.txt pytest
+      - name: Offline tests
+        run: python -m pytest oil_model/tests -q -p no:cacheprovider
+      - name: Load answers so far
+        run: bash oil_model/ci/load_state.sh
+      - name: Ask Gemma
+        run: |
+          # run.txt: stage, minutes, parallel requests, thinking level, input tokens a minute, models (first preferred)
+          read -r STAGE BUDGET WORKERS THINKING TPM MODELS < oil_model/bt_inputs/run.txt
+          python -m oil_model.backtest ask "$STAGE" --budget-min "$BUDGET" --workers "$WORKERS" --thinking "$THINKING" \
+            --tpm "$TPM" --models "$MODELS" --save-cmd "bash oil_model/ci/save_state.sh"
+      - name: Save answers
+        if: always()
+        run: bash oil_model/ci/save_state.sh
