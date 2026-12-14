@@ -278,3 +278,13 @@ def test_alternate_hands_busy_requests_to_the_other_model():
     assert c.t == 10                                                          # one pause after both were busy
     g.http = FakeHTTP([busy] * 6)
     assert "error" in g.ask("sys", "user", None, "items")                     # 3 rounds of both models, then give up
+
+
+def test_busy_requests_count_against_the_allowance():
+    busy = Resp(503, {"error": {"status": "UNAVAILABLE", "message": "high demand"}})
+    c = FakeClock()
+    pc = gemma.Pacer(30, 10**9, clock=c, sleep=c.sleep)
+    g = gemma.Gemma(["gemma-4-31b-it"], pc, key="k", sleep=c.sleep)
+    g.http = FakeHTTP([busy, ok('{"items": []}')])
+    g.ask("s", "u", None, "items")
+    assert len(pc.events) == 2

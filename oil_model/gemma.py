@@ -200,7 +200,8 @@ class Gemma:
                     notes.append(f"{model}: 500 with the answer schema, retrying without it")
                     continue
                 self.count(model, "busy")
-                pacer.release(ev)
+                # no pacer.release(ev): Google counts a busy request's input tokens against the per-minute allowance too
+                # (refunding them led to "GenerateContentInputTokensPerModelPerMinute" 429s on 2026-12-14)
                 if once:
                     notes.append(f"{model}: busy ({r.status_code})")
                     return None
