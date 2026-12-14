@@ -302,52 +302,118 @@ def stat(vals: list[float]) -> str:
     return f"{m:+.0f} bps, {hit:.0%} right (n={len(vals)})"
 
 
+def cluster(r: dict) -> str:
+    """Headlines that share an outcome: the same UTC day on weekdays, the same weekend (Monday exit) in the weekend window."""
+    return "wk" + monday_exit(datetime.fromisoformat(r["seen"])).date().isoformat() if r["weekend"] else r["seen"][:10]
+
+
 def day_t(rows: list[dict], key: str) -> str:
-    """Average signed move per day, then mean and t across days (headlines on one day share the same moves)."""
+    """Average signed move per day (or weekend), then mean and t across them."""
     by = defaultdict(list)
     for r in rows:
         if key in r:
-            by[r["seen"][:10] if not r["weekend"] else "wk" + monday_exit(datetime.fromisoformat(r["seen"])).date().isoformat()].append(r["sig"] * r[key])
+            by[cluster(r)].append(r["sig"] * r[key])
     d = [statistics.mean(v) for v in by.values()]
     if len(d) < 3:
-        return f"{len(d)} days"
+        return f"{len(d)} days" if d else "-"
     m, sd = statistics.mean(d), statistics.stdev(d)
-    return f"{m:+.0f} bps per day, t {m / (sd / len(d) ** 0.5):.1f} ({len(d)} days)"
+    return f"{m:+.0f} bps, t {m / (sd / len(d) ** 0.5):.1f} ({len(d)})" if sd else f"{m:+.0f} bps ({len(d)})"
+
+
+def momentum(s: Series, r: dict) -> int | None:
+    """Direction of Brent's last 24 hours before the headline was acted on."""
+    t = datetime.fromisoformat(r["seen"]) + READ_DELAY
+    a, b = s.last_before(t), s.last_before(t - timedelta(hours=24))
+    return None if not a or not b or a == b else (1 if a > b else -1)
+
+
+def judged(r):
+    return r.get("new") in ("new", "update") and r.get("size") in ("significant", "major")
+
+
+def asym(r):
+    """Asymmetry by the sheet's premium: with a high premium, escalation must be a confirmed major change while relief trades at
+    the normal bar; with a low premium the other way round; moderate: the normal bar for both."""
+    sg = SIDE.get(r.get("vs"))
+    if not sg or not judged(r):
+        return None
+    prem = r.get("premium")
+    strict = (sg == 1 and prem == "high") or (sg == -1 and prem == "low")
+    if strict and not (r.get("size") == "major" and r.get("src") == "confirmed"):
+        return None
+    return sg
+
+
+def rule_set(s: Series):
+    return {
+        "naive: screen direction": lambda r: SIDE.get(r.get("dir")),
+        "judge: tighter/looser, any": lambda r: SIDE.get(r.get("vs")),
+        "judge: new or update, significant or major": lambda r: SIDE.get(r["vs"]) if judged(r) else None,
+        "judge + premium asymmetry": asym,
+        "judge: major only": lambda r: SIDE.get(r["vs"]) if r.get("size") == "major" else None,
+        "baseline: always short": lambda r: -1,
+        "baseline: last 24h momentum": lambda r: momentum(s, r),
+    }
+
+
+def table(rows, rules, keys, tkey) -> list[str]:
+    head = {"r_4h": "+4h", "r_24h": "+24h", "r_mon": "to Mon 10:00 NY"}
+    out = ["| rule | " + " | ".join(head[k] for k in keys) + f" | per {'weekend' if tkey == 'r_mon' else 'day'} ({head[tkey]}) |",
+           "|---" * (len(keys) + 2) + "|"]
+    for name, fn in rules.items():
+        sub = [r | {"sig": sg} for r in rows if (sg := fn(r))]
+        out.append(f"| {name} | " + " | ".join(stat([x["sig"] * x[k] for x in sub if k in x]) for k in keys) + f" | {day_t(sub, tkey)} |")
+    return out
+
+
+def crosstab(rows, key) -> list[str]:
+    """Naive direction against the judge's verdict: the move in the naive direction."""
+    out = ["| naive \\ judge | tighter | as assumed | looser |", "|---|---|---|---|"]
+    for nd in ("up", "down"):
+        cells = []
+        for v in ("tighter", "as_assumed", "looser"):
+            vals = [SIDE[nd] * r[key] for r in rows if r.get("dir") == nd and r.get("vs") == v and key in r]
+            cells.append(stat(vals))
+        out.append(f"| {nd} | " + " | ".join(cells) + " |")
+    return out
 
 
 def score(log=print):
     s = Series(load_candles(p("candles.json"))["xyz:BRENTOIL"])
-    rows = returns(s, labels())
+    prem = {d: sh.get("premium") for d, sh in sheets().items()}
+    rows = [r | {"premium": prem.get(r["seen"][:10])} for r in returns(s, labels())]
     os.makedirs(BT, exist_ok=True)
-    cols = ["seen", "domain", "title", "kind", "dir", "new", "src", "vs", "size", "weekend", "entry", "px", "r_4h", "r_24h", "r_mon"]
+    cols = ["seen", "domain", "title", "kind", "dir", "new", "src", "vs", "size", "premium", "weekend", "entry", "px", "r_4h", "r_24h", "r_mon"]
     with open(p("labels.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
-    rules = {
-        "naive: screen direction (event or claim)": lambda r: SIDE.get(r.get("dir")),
-        "priced-in judge: tighter/looser, any": lambda r: SIDE.get(r.get("vs")),
-        "judge: new/update, significant+": lambda r: SIDE.get(r["vs"]) if r.get("new") in ("new", "update") and r.get("size") in ("significant", "major") else None,
-        "judge: + escalation must be confirmed": lambda r: (SIDE.get(r["vs"]) if r.get("new") in ("new", "update") and r.get("size") in ("significant", "major")
-                                                            and (r["vs"] == "looser" or r.get("src") == "confirmed") else None),
-        "judge: major only": lambda r: SIDE.get(r["vs"]) if r.get("size") == "major" else None,
-        "always short": lambda r: -1,
-    }
+    rules = rule_set(s)
+    wk = [r for r in rows if r["weekend"]]
     lines = [f"# Oil priced-in judgment, backtest ({datetime.now(UTC):%Y-%m-%d %H:%M} UTC)", "",
-             f"{len(rows)} judged headlines with prices, {sum(r['weekend'] for r in rows)} in the weekend window.", ""]
-    for part, sel in (("all", lambda r: True), ("weekdays", lambda r: not r["weekend"]), ("weekend window", lambda r: r["weekend"])):
-        lines += [f"## {part}", "", "| rule | +4h | +24h | to Monday 10:00 NY | +24h by day |", "|---|---|---|---|---|"]
-        for name, fn in rules.items():
-            sub = []
-            for r in rows:
-                if not sel(r):
-                    continue
-                sg = fn(r)
-                if sg:
-                    sub.append(r | {"sig": sg})
-            cells = [stat([x["sig"] * x[k] for x in sub if k in x]) for k in ("r_4h", "r_24h", "r_mon")]
-            lines.append(f"| {name} | {cells[0]} | {cells[1]} | {cells[2]} | {day_t(sub, 'r_24h')} |")
-        lines.append("")
+             f"{len(rows)} judged headlines (events and claims the screen found relevant) with prices, {len(wk)} in the weekend window "
+             f"(Fri 16:00 to Sun 18:00 New York). Moves are Brent (xyz:BRENTOIL) in the rule's direction, from the next hourly open "
+             f"after the headline, before costs (about 20-30 bps a round trip). 'per day' averages the headlines of each day "
+             f"(each weekend) first, since they share one outcome, and t is across days.", ""]
+    for part, sub, keys, tkey in (("All headlines", rows, ["r_4h", "r_24h"], "r_24h"),
+                                  ("Weekdays", [r for r in rows if not r["weekend"]], ["r_4h", "r_24h"], "r_24h"),
+                                  ("Weekend window", wk, ["r_4h", "r_24h", "r_mon"], "r_mon")):
+        lines += [f"## {part}", ""] + table(sub, rules, keys, tkey) + [""]
+    lines += ["## Naive direction against the judge (+24h, move in the naive direction)", ""] + crosstab(rows, "r_24h") + [""]
+    lines += ["## Same, weekend window (to Monday 10:00 NY)", ""] + crosstab(wk, "r_mon") + [""]
+    months = sorted({r["seen"][:7] for r in rows})
+    lines += ["## By month (+24h, per day)", "", "| month | Brent | naive | judge: new or update, significant+ | judge + premium asymmetry | always short |",
+              "|---|---|---|---|---|---|"]
+    for m in months:
+        sub = [r for r in rows if r["seen"].startswith(m)]
+        a, b = s.last_before(datetime.fromisoformat(m + "-01T00:00:00+00:00")), s.last_before(min(
+            datetime.fromisoformat(m + "-01T00:00:00+00:00") + timedelta(days=31), datetime.fromtimestamp(s.end[-1] / 1000, UTC)))
+        cells = []
+        for name in ("naive: screen direction", "judge: new or update, significant or major", "judge + premium asymmetry", "baseline: always short"):
+            fn = rules[name]
+            cells.append(day_t([r | {"sig": sg} for r in sub if (sg := fn(r))], "r_24h"))
+        lines.append(f"| {m} | {a:.0f} to {b:.0f} | " + " | ".join(cells) + " |")
+    lines.append("")
     open(p("report.md"), "w").write("\n".join(lines))
     log("\n".join(lines))
 
