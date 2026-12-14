@@ -241,3 +241,16 @@ def test_acting_time_is_after_the_groups_last_headline():
     r = {"seen": "2026-11-02T00:15:00+00:00", "asof": "2026-11-02T02:45:00+00:00"}
     assert backtest.acted(r) == datetime(2026, 11, 2, 2, 50, tzinfo=UTC)
     assert backtest.acted({"seen": "2026-11-02T00:15:00+00:00"}) == datetime(2026, 11, 2, 0, 20, tzinfo=UTC)
+
+
+def test_pacer_learns_real_token_counts():
+    big = Resp(200, {"candidates": [{"content": {"parts": [{"text": '{"items": []}'}]}, "finishReason": "STOP"}],
+                     "usageMetadata": {"promptTokenCount": 1000}, "modelVersion": "gemma-4-31b-it"})
+    c = FakeClock()
+    pc = gemma.Pacer(30, 10**9, clock=c, sleep=c.sleep)
+    g = gemma.Gemma(["gemma-4-31b-it"], pc, key="k", sleep=c.sleep)
+    g.http = FakeHTTP([big, big])
+    g.ask("s" * 200, "u" * 1800, None, "items")         # estimated 550 tokens, counted 1000
+    assert pc.events[-1][1] == 1000 and g.ratio > 1.1
+    g.ask("s" * 200, "u" * 1800, None, "items")
+    assert pc.events[-1][1] == 1000 and "counted/estimated" in g.stats_line()

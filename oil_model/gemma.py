@@ -54,6 +54,11 @@ class Pacer:
                     wait = 60 - (now - self.events[0][0]) + 0.05 if self.events else 1.0
             self.sleep(max(0.2, min(wait, 30)))
 
+    def adjust(self, ev, tokens: int):
+        """Replace a request's estimated size with what the server counted."""
+        with self.lock:
+            ev[1] = tokens
+
     def release(self, ev):
         """A request the server turned away unprocessed (busy, network error) does not count against the budget."""
         with self.lock:
@@ -90,12 +95,13 @@ class Gemma:
         self.key = key if key is not None else gemini_key()
         self.base = (base_url or os.environ.get("GEMINI_BASE_URL") or BASE_URL).rstrip("/")
         self.http = requests.Session()
-        self.http.mount("https://", requests.adapters.HTTPAdapter(pool_connections=8, pool_maxsize=8))
+        self.http.mount("https://", requests.adapters.HTTPAdapter(pool_connections=8, pool_maxsize=16))
         self.sleep = sleep
         self.off: dict[str, set] = {"schema": set(), "thinking": set(), "system": set(), "safety": set()}
         self.spent: set[str] = set()   # models out of daily allowance (or missing)
         self.lock = threading.Lock()
         self.stats: dict[str, dict[str, int]] = {m: {"sent": 0, "ok": 0, "busy": 0, "limit": 0, "other": 0} for m in models}
+        self.ratio = 1.0   # tokens Google counted / our estimate, learned from answers (prompts with numbers run about 1.3)
 
     def count(self, model: str, what: str):
         with self.lock:
@@ -103,7 +109,8 @@ class Gemma:
             self.stats[model][what] += 1
 
     def stats_line(self) -> str:
-        return "; ".join(f"{m}: " + ", ".join(f"{k} {v}" for k, v in st.items()) for m, st in self.stats.items())
+        return "; ".join(f"{m}: " + ", ".join(f"{k} {v}" for k, v in st.items()) for m, st in self.stats.items()) + \
+            f"; tokens counted/estimated {self.ratio:.2f}"
 
     def body(self, model: str, system: str, user: str, schema: dict | None) -> dict:
         gen = {"maxOutputTokens": self.max_out, "responseMimeType": "application/json"}
@@ -124,8 +131,9 @@ class Gemma:
         """One answer from one model: {model, data, finish, usage, seconds}; None if this model can't answer now."""
         busy, sent_without = 0, set()
         pacer = self.pacers[model]
+        raw = est_tokens(system, user)
         for _ in range(12):
-            ev = pacer.take(est_tokens(system, user))
+            ev = pacer.take(int(raw * self.ratio))
             self.count(model, "sent")
             t0 = time.time()
             try:
@@ -150,6 +158,10 @@ class Gemma:
                 text, finish = _text(data)
                 um = data.get("usageMetadata") or {}
                 usage = {"in": um.get("promptTokenCount"), "out": um.get("candidatesTokenCount"), "think": um.get("thoughtsTokenCount")}
+                if usage["in"]:
+                    pacer.adjust(ev, int(usage["in"]))
+                    with self.lock:
+                        self.ratio = 0.8 * self.ratio + 0.2 * usage["in"] / raw
                 obj = parse_json(text, key) if finish in ("STOP", "MAX_TOKENS") else None
                 if obj is None:
                     notes.append(f"{model}: finish {finish}, no usable JSON ({len(text)} chars)")

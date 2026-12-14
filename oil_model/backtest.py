@@ -395,6 +395,9 @@ def returns(s: Series, rows: list[dict]) -> list[dict]:
 
 
 SIDE = {"up": 1, "down": -1, "tighter": 1, "looser": -1}
+HEAD = {"r_4h": "+4h", "r_24h": "+24h", "r_mon": "to Mon 10:00 NY"}
+JUDGE_FIELDS = ("new", "src", "vs", "size")
+PLACEBO_RUNS = 200
 
 
 def stat(vals: list[float]) -> str:
@@ -410,33 +413,37 @@ def cluster(r: dict) -> str:
     return "wk" + monday_exit(acted(r)).date().isoformat() if r["weekend"] else acted(r).date().isoformat()
 
 
-def day_t(rows: list[dict], key: str) -> str:
-    """Average signed move per day (or weekend), then mean and t across them."""
+def per_day(rows: list[dict], sig: list, key: str) -> list[float]:
+    """Mean signed move of each day's (weekend's) signals."""
     by = defaultdict(list)
-    for r in rows:
-        if key in r:
-            by[cluster(r)].append(r["sig"] * r[key])
-    d = [statistics.mean(v) for v in by.values()]
+    for r, sg in zip(rows, sig):
+        if sg and key in r:
+            by[r["cl"]].append(sg * r[key])
+    return [statistics.mean(v) for v in by.values()]
+
+
+def tstat(d: list[float]) -> str:
     if len(d) < 3:
         return f"{len(d)} days" if d else "-"
     m, sd = statistics.mean(d), statistics.stdev(d)
     return f"{m:+.0f} bps, t {m / (sd / len(d) ** 0.5):.1f} ({len(d)})" if sd else f"{m:+.0f} bps ({len(d)})"
 
 
-def momentum(s: Series, r: dict) -> int | None:
-    """Direction of Brent's last 24 hours before the headline was acted on."""
-    t = acted(r)
-    a, b = s.last_before(t), s.last_before(t - timedelta(hours=24))
-    return None if not a or not b or a == b else (1 if a > b else -1)
-
-
-def moved_already(s: Series, r: dict) -> bool:
-    """Brent already moved at least a typical day's move in the judge's direction between the sheet (00:00 UTC) and the
-    moment of acting: the news may be in the price already."""
-    sg = SIDE.get(r.get("vs"))
-    t0 = datetime.fromisoformat(r["sheet_day"]).replace(tzinfo=UTC)
-    a, b, tm = s.last_before(acted(r)), s.last_before(t0), typical_move(s, t0)
-    return bool(sg and a and b and tm and sg * (a / b - 1) >= tm)
+def prepare(s: Series, rows: list[dict]) -> list[dict]:
+    """Facts per headline that the rules use and that do not depend on Gemma's labels."""
+    typ = {}
+    for r in rows:
+        t = acted(r)
+        a, b = s.last_before(t), s.last_before(t - timedelta(hours=24))
+        r["mom"] = None if not a or not b or a == b else (1 if a > b else -1)
+        d = r["sheet_day"]
+        if d not in typ:
+            t0 = datetime.fromisoformat(d).replace(tzinfo=UTC)
+            typ[d] = (s.last_before(t0), typical_move(s, t0))
+        b0, tm = typ[d]
+        r["moved"] = (a / b0 - 1) / tm if a and b0 and tm else None   # move since the sheet, in typical days
+        r["cl"] = cluster(r)
+    return rows
 
 
 def judged(r):
@@ -456,26 +463,107 @@ def asym(r):
     return sg
 
 
-def rule_set(s: Series):
+def not_moved(r):
+    """The judged call, unless Brent already moved at least a typical day's move that way since the sheet (00:00 UTC)."""
+    sg = SIDE.get(r.get("vs"))
+    if not sg or not judged(r):
+        return None
+    return None if r.get("moved") is not None and sg * r["moved"] >= 1 else sg
+
+
+def rule_set():
     return {
         "naive: screen direction": lambda r: SIDE.get(r.get("dir")),
         "judge: tighter/looser, any": lambda r: SIDE.get(r.get("vs")),
-        "judge: new or update, significant or major": lambda r: SIDE.get(r["vs"]) if judged(r) else None,
+        "judge: new or update, significant or major": lambda r: SIDE.get(r.get("vs")) if judged(r) else None,
         "judge + premium asymmetry": asym,
-        "judge, unless Brent already moved a typical day that way": lambda r: SIDE.get(r["vs"]) if judged(r) and not moved_already(s, r) else None,
-        "judge: major only": lambda r: SIDE.get(r["vs"]) if r.get("size") == "major" else None,
+        "judge, unless Brent already moved a typical day that way": not_moved,
+        "judge: major only": lambda r: SIDE.get(r.get("vs")) if r.get("size") == "major" else None,
         "baseline: always short": lambda r: -1,
-        "baseline: last 24h momentum": lambda r: momentum(s, r),
+        "baseline: last 24h momentum": lambda r: r.get("mom"),
     }
 
 
+def fields_of(name: str) -> tuple:
+    return ("dir",) if name.startswith("naive") else JUDGE_FIELDS if name.startswith("judge") else ()
+
+
+def shuffles(rows: list[dict], k: int, seed: int = 7):
+    """k ways to move every headline's labels to another headline of the same day (weekend): the day's labels, in time order,
+    are rotated by a random offset. Unlike a plain shuffle this keeps runs of similar labels together (news comes in bursts),
+    so the test is not fooled by bursts that happen to line up with a move."""
+    rng = random.Random(seed)
+    by = defaultdict(list)
+    for i, r in enumerate(rows):
+        by[r["cl"]].append(i)
+    for idx in by.values():
+        idx.sort(key=lambda i: (rows[i]["asof"], rows[i]["seen"]))
+    for _ in range(k):
+        perm = list(range(len(rows)))
+        for idx in by.values():
+            n = len(idx)
+            if n < 2:
+                continue
+            off = rng.randrange(1, n)
+            for j, a in enumerate(idx):
+                perm[a] = idx[(j + off) % n]
+        yield perm
+
+
+def placebo(rows: list[dict], fn, fields: tuple, metric, k: int = PLACEBO_RUNS) -> list:
+    """metric(signals) for the same rule on shuffled labels: what the rule earns from each day's mix of labels and from its
+    filters alone, without Gemma matching labels to the right headlines."""
+    lab = [{f: r.get(f) for f in fields} for r in rows]
+    return [metric([fn(r | lab[perm[i]]) for i, r in enumerate(rows)]) for perm in shuffles(rows, k)]
+
+
+def placebo_table(rows: list[dict], rules: dict, keys: list[str], k: int = PLACEBO_RUNS) -> list[str]:
+    out = ["| rule | " + " | ".join(HEAD[x] for x in keys) + " |", "|---" * (len(keys) + 1) + "|"]
+    for name, fn in rules.items():
+        fl = fields_of(name)
+        if not fl:
+            continue
+        metric = lambda sig: {x: statistics.mean(d) if (d := per_day(rows, sig, x)) else 0.0 for x in keys}
+        act = metric([fn(r) for r in rows])
+        sims = placebo(rows, fn, fl, metric, k)
+        cells = []
+        for x in keys:
+            v = sorted(m[x] for m in sims)
+            pval = sum(m >= act[x] for m in v) / len(v)
+            cells.append(f"{act[x]:+.0f} bps vs {statistics.mean(v):+.0f} (95th pct {v[int(0.95 * (len(v) - 1))]:+.0f}), p {pval:.2f}")
+        out.append(f"| {name} | " + " | ".join(cells) + " |")
+    return out
+
+
 def table(rows, rules, keys, tkey) -> list[str]:
-    head = {"r_4h": "+4h", "r_24h": "+24h", "r_mon": "to Mon 10:00 NY"}
-    out = ["| rule | " + " | ".join(head[k] for k in keys) + f" | per {'weekend' if tkey == 'r_mon' else 'day'} ({head[tkey]}) |",
+    out = ["| rule | " + " | ".join(HEAD[k] for k in keys) + f" | per {'weekend' if tkey == 'r_mon' else 'day'} ({HEAD[tkey]}) |",
            "|---" * (len(keys) + 2) + "|"]
     for name, fn in rules.items():
-        sub = [r | {"sig": sg} for r in rows if (sg := fn(r))]
-        out.append(f"| {name} | " + " | ".join(stat([x["sig"] * x[k] for x in sub if k in x]) for k in keys) + f" | {day_t(sub, tkey)} |")
+        sig = [fn(r) for r in rows]
+        out.append(f"| {name} | " + " | ".join(stat([sg * r[k] for r, sg in zip(rows, sig) if sg and k in r]) for k in keys)
+                   + f" | {tstat(per_day(rows, sig, tkey))} |")
+    return out
+
+
+def spread(rows, sig, key) -> str:
+    """Drift-neutral: on each day (weekend), Brent's move after the rule's up signals minus its move after its down signals;
+    mean and t across the days that have both. Oil's trend over the period cancels out."""
+    by = defaultdict(lambda: ([], []))
+    for r, sg in zip(rows, sig):
+        if sg and key in r:
+            by[r["cl"]][0 if sg > 0 else 1].append(r[key])
+    return tstat([statistics.mean(u) - statistics.mean(dn) for u, dn in by.values() if u and dn])
+
+
+def spread_table(rows, rules, keys) -> list[str]:
+    out = ["| rule | short share | " + " | ".join(HEAD[k] for k in keys) + " |", "|---" * (len(keys) + 2) + "|"]
+    for name, fn in rules.items():
+        if name.startswith("baseline: always"):
+            continue
+        sig = [fn(r) for r in rows]
+        n = [x for x in sig if x]
+        share = f"{sum(x < 0 for x in n) / len(n):.0%}" if n else "-"
+        out.append(f"| {name} | {share} | " + " | ".join(spread(rows, sig, k) for k in keys) + " |")
     return out
 
 
@@ -491,40 +579,146 @@ def crosstab(rows, key) -> list[str]:
     return out
 
 
-def score(log=print):
+def weekends(s: Series, rows: list[dict]) -> list[dict]:
+    """Per weekend in the sample: the decision moment (Sunday 17:00 New York, an hour before the futures reopen), Brent's move
+    from then to Monday 10:00 New York, its move over the weekend before (from Friday 17:00), and the headlines by then."""
+    from headline_bot.clock import NY
+    end = datetime.fromtimestamp(s.end[-1] / 1000, UTC)
+    by = defaultdict(list)
+    for i, r in enumerate(rows):
+        if r["weekend"]:
+            by[r["cl"]].append(i)
+    out = []
+    for cl in sorted(by):
+        mon = date.fromisoformat(cl[2:])
+        sun, fri = mon - timedelta(days=1), mon - timedelta(days=3)
+        exit_t = datetime(mon.year, mon.month, mon.day, 10, 0, tzinfo=NY).astimezone(UTC)
+        dec = datetime(sun.year, sun.month, sun.day, 17, 0, tzinfo=NY).astimezone(UTC)
+        fri_close = datetime(fri.year, fri.month, fri.day, 17, 0, tzinfo=NY).astimezone(UTC)
+        e = s.entry_at(dec)
+        if exit_t > end or not e:
+            continue
+        out.append({"mon": mon, "reopen": (s.last_before(exit_t) / e[1] - 1) * 1e4,
+                    "wkmove": (s.last_before(dec) / s.last_before(fri_close) - 1) * 1e4,
+                    "by_dec": [i for i in by[cl] if acted(rows[i]) <= dec], "all": by[cl]})
+    return out
+
+
+def first_bets(rows, sig, wks) -> list[float]:
+    """One bet per weekend: the first signal of the weekend, held from its moment to Monday 10:00 NY."""
+    out = []
+    for w in wks:
+        first = min((i for i in w["all"] if sig[i]), key=lambda i: acted(rows[i]), default=None)
+        if first is not None and "r_mon" in rows[first]:
+            out.append(sig[first] * rows[first]["r_mon"])
+    return out
+
+
+def net_dirs(sig, wks) -> list[tuple[int, float]]:
+    out = []
+    for w in wks:
+        net = sum(sig[i] or 0 for i in w["by_dec"])
+        if net:
+            out.append((1 if net > 0 else -1, w["reopen"]))
+    return out
+
+
+def bets_line(name: str, v: list[float], sims: list[float] | None = None) -> str:
+    if len(v) < 2:
+        return f"| {name} | {len(v)} | - | - | - | - |"
+    m, sd = statistics.mean(v), statistics.stdev(v)
+    t = f"{m / (sd / len(v) ** 0.5):.1f}" if sd else "-"
+    pl = "-"
+    if sims:
+        q = sorted(sims)
+        pl = f"{statistics.mean(q):+.0f} (95th pct {q[int(0.95 * (len(q) - 1))]:+.0f}), p {sum(x >= m for x in q) / len(q):.2f}"
+    return f"| {name} | {len(v)} | {m:+.0f} bps | {sum(x > 0 for x in v)}/{len(v)} | {t} | {pl} |"
+
+
+def weekend_section(s: Series, wk: list[dict], rules: dict, k: int = PLACEBO_RUNS) -> list[str]:
+    """Net bets are tested by dealing the same longs and shorts to random weekends (does the direction match the weekend?);
+    first-headline bets by rotating labels within each weekend, as above."""
+    wks = weekends(s, wk)
+    rng = random.Random(11)
+    out = ["| rule | weekends | per weekend | right | t | random placement |", "|---|---|---|---|---|---|"]
+    for name, fn in rules.items():
+        fl = fields_of(name)
+        if not fl:
+            continue
+        sig = [fn(r) for r in wk]
+        nd = net_dirs(sig, wks)
+        sims = []
+        for _ in range(k):
+            dirs = [d for d, _ in nd]
+            rng.shuffle(dirs)
+            sims.append(statistics.mean(d * m for d, (_, m) in zip(dirs, nd)) if nd else 0.0)
+        out.append(bets_line(f"{name} (net at Sun 17:00 NY)", [d * m for d, m in nd], sims if len({d for d, _ in nd}) > 1 else None))
+        fsims = []
+        for perm in shuffles(wk, k):
+            sg = [fn(r | {x: wk[perm[i]].get(x) for x in fl}) for i, r in enumerate(wk)]
+            v = first_bets(wk, sg, wks)
+            fsims.append(statistics.mean(v) if v else 0.0)
+        out.append(bets_line(f"{name} (first headline)", first_bets(wk, sig, wks), fsims))
+    out.append(bets_line("baseline: always short (Sun 17:00 NY)", [-w["reopen"] for w in wks]))
+    out.append(bets_line("baseline: fade the weekend move (Sun 17:00 NY)", [(-1 if w["wkmove"] > 0 else 1) * w["reopen"] for w in wks if w["wkmove"]]))
+    names = list(rules)[:6]
+    out += ["", "Per weekend: Brent's weekend move (Fri 17:00 to Sun 17:00 NY), its move from Sun 17:00 to Mon 10:00 NY, and each "
+            "rule's net count of signals by Sun 17:00 NY (+ = up).", "",
+            "| Monday | weekend bps | reopen bps | naive | judge any | judge sig+ | judge + premium | judge not moved | judge major |",
+            "|---" * 9 + "|"]
+    for w in wks:
+        cells = [f"{sum(rules[n](wk[i]) or 0 for i in w['by_dec']):+d}" for n in names]
+        out.append(f"| {w['mon']:%b %d} | {w['wkmove']:+.0f} | {w['reopen']:+.0f} | " + " | ".join(cells) + " |")
+    return out
+
+
+def score(log=print, k: int = PLACEBO_RUNS):
     s = Series(load_candles(p("candles.json"))["xyz:BRENTOIL"])
     prem = {d: sh.get("premium") for d, sh in sheets().items()}
-    rows = [r | {"premium": prem.get(r["sheet_day"])} for r in returns(s, labels())]
+    rows = prepare(s, [r | {"premium": prem.get(r["sheet_day"])} for r in returns(s, labels())])
     os.makedirs(BT, exist_ok=True)
-    cols = ["seen", "asof", "domain", "title", "kind", "dir", "new", "src", "vs", "size", "premium", "weekend", "entry", "px", "r_4h", "r_24h", "r_mon"]
+    cols = ["seen", "asof", "domain", "title", "kind", "dir", "new", "src", "vs", "size", "premium", "weekend", "entry", "px",
+            "moved", "r_4h", "r_24h", "r_mon"]
     with open(p("labels.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
-    rules = rule_set(s)
+    rules = rule_set()
+    wd = [r for r in rows if not r["weekend"]]
     wk = [r for r in rows if r["weekend"]]
     lines = [f"# Oil priced-in judgment, backtest ({datetime.now(UTC):%Y-%m-%d %H:%M} UTC)", "",
              f"{len(rows)} judged headlines (events and claims the screen found relevant) with prices, {len(wk)} in the weekend window "
              f"(Fri 16:00 to Sun 18:00 New York). Moves are Brent (xyz:BRENTOIL) in the rule's direction, from the first hourly open "
-             f"after the last headline of the headline's judge group (groups span up to {JUDGE_SPAN} hours), before costs (about 20-30 bps a round trip). 'per day' averages the headlines of each day "
-             f"(each weekend) first, since they share one outcome, and t is across days.", ""]
-    for part, sub, keys, tkey in (("All headlines", rows, ["r_4h", "r_24h"], "r_24h"),
-                                  ("Weekdays", [r for r in rows if not r["weekend"]], ["r_4h", "r_24h"], "r_24h"),
+             f"after the last headline of the headline's judge group (groups span up to {JUDGE_SPAN} hours), before costs (about "
+             f"20-30 bps a round trip). Headlines of one day (one weekend) share one outcome, so results are averaged per day "
+             f"(weekend) first and t is across days.", "",
+             "## Do the labels know more than chance?", "",
+             f"Each rule against the same rule with its labels moved to other headlines of the same day (weekend): the day's labels, "
+             f"in time order, rotated by a random offset, {k} times. That keeps the day's mix of up and down calls, its bursts and the "
+             "rule's filters, so the rotated version earns whatever oil's trend and the filters give. p is the share of rotations "
+             "that did at least as well (about 0.5 for labels that carry no information; many rules are tested, so expect an "
+             "occasional p under 0.05 by luck). Average move per day (weekend).", "",
+             "Weekdays:", ""] + placebo_table(wd, rules, ["r_4h", "r_24h"], k) + [
+             "", "Weekend window:", ""] + placebo_table(wk, rules, ["r_4h", "r_mon"], k) + [""]
+    for part, sub, keys, tkey in (("All headlines", rows, ["r_4h", "r_24h"], "r_24h"), ("Weekdays", wd, ["r_4h", "r_24h"], "r_24h"),
                                   ("Weekend window", wk, ["r_4h", "r_24h", "r_mon"], "r_mon")):
         lines += [f"## {part}", ""] + table(sub, rules, keys, tkey) + [""]
+    lines += ["## Drift-neutral check: move after up signals minus move after down signals, same day (weekend)", "",
+              "Oil rose from July to mid-October and fell after, so a rule that leans short looks good late in the sample. This "
+              "compares the rule's up and down calls on the same day, so the trend cancels; 'short share' is how often the rule "
+              "says down.", "", "Weekdays:", ""] + spread_table(wd, rules, ["r_4h", "r_24h"])
+    lines += ["", "Weekend window:", ""] + spread_table(wk, rules, ["r_4h", "r_mon"]) + [""]
+    lines += ["## One bet per weekend (to Monday 10:00 NY, before costs)", ""] + weekend_section(s, wk, rules, k) + [""]
     lines += ["## Naive direction against the judge (+24h, move in the naive direction)", ""] + crosstab(rows, "r_24h") + [""]
     lines += ["## Same, weekend window (to Monday 10:00 NY)", ""] + crosstab(wk, "r_mon") + [""]
-    months = sorted({r["seen"][:7] for r in rows})
     lines += ["## By month (+24h, per day)", "", "| month | Brent | naive | judge: new or update, significant+ | judge + premium asymmetry | always short |",
               "|---|---|---|---|---|---|"]
-    for m in months:
+    for m in sorted({r["seen"][:7] for r in rows}):
         sub = [r for r in rows if r["seen"].startswith(m)]
-        a, b = s.last_before(datetime.fromisoformat(m + "-01T00:00:00+00:00")), s.last_before(min(
-            datetime.fromisoformat(m + "-01T00:00:00+00:00") + timedelta(days=31), datetime.fromtimestamp(s.end[-1] / 1000, UTC)))
-        cells = []
-        for name in ("naive: screen direction", "judge: new or update, significant or major", "judge + premium asymmetry", "baseline: always short"):
-            fn = rules[name]
-            cells.append(day_t([r | {"sig": sg} for r in sub if (sg := fn(r))], "r_24h"))
+        t0 = datetime.fromisoformat(m + "-01T00:00:00+00:00")
+        a, b = s.last_before(t0), s.last_before(min(t0 + timedelta(days=31), datetime.fromtimestamp(s.end[-1] / 1000, UTC)))
+        cells = [tstat(per_day(sub, [rules[n](r) for r in sub], "r_24h")) for n in
+                 ("naive: screen direction", "judge: new or update, significant or major", "judge + premium asymmetry", "baseline: always short")]
         lines.append(f"| {m} | {a:.0f} to {b:.0f} | " + " | ".join(cells) + " |")
     lines.append("")
     open(p("report.md"), "w").write("\n".join(lines))
@@ -546,7 +740,8 @@ def main(argv=None):
     a.add_argument("--tpm", default="14000", help="input tokens a minute, one value or one per model (comma-separated)")
     a.add_argument("--models", default="", help="comma-separated, first is preferred")
     a.add_argument("--spread", default="first", help="'spread': requests take turns on which model goes first")
-    sub.add_parser("score")
+    sc = sub.add_parser("score")
+    sc.add_argument("--shuffles", type=int, default=PLACEBO_RUNS)
     x = ap.parse_args(argv)
     if x.cmd == "candles":
         fetch_candles(p("candles.json"))
@@ -557,7 +752,7 @@ def main(argv=None):
             tpm=[int(v) for v in x.tpm.split(",") if v], models=[m for m in x.models.split(",") if m] or None,
             spread=x.spread == "spread")
     else:
-        score()
+        score(k=x.shuffles)
 
 
 if __name__ == "__main__":
