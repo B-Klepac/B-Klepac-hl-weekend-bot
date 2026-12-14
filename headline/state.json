@@ -1,6 +1,6 @@
 {
  "started": "2026-12-12T08:25:34.379932+00:00",
- "realized_usd": 0.0,
+ "realized_usd": 5.906574067667958,
  "weekend": {
   "key": "2026-12-11",
   "universe": {
@@ -458,50 +458,14 @@
   "headlines": 5955,
   "started": "2026-12-12T08:25:34.379957+00:00"
  },
- "weekend_pnl": {},
- "positions": {
-  "xyz:BRENTOIL": {
-   "cls": "commodity",
-   "side": 1,
-   "notional": 300,
-   "entry": 83.02407755247016,
-   "entry_mid": 83.0205,
-   "slip_bps": 0.4,
-   "fee_bps": 9.0,
-   "stop": 80.53335522589606,
-   "tp": null,
-   "exit_by": "2026-12-14T15:00:00+00:00",
-   "opened": "2026-12-12T09:23:35.336891+00:00",
-   "weekend": "2026-12-11",
-   "headline": "Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says",
-   "source": "Ammon News (Google News)",
-   "published": "2026-12-12T08:28:01+00:00",
-   "confidence": 0.6,
-   "expected_move_pct": 3.0,
-   "already_moved_pct": 0.01
-  },
-  "xyz:CL": {
-   "cls": "commodity",
-   "side": 1,
-   "notional": 440.0,
-   "entry": 76.561,
-   "entry_mid": 76.55950000000001,
-   "slip_bps": 0.2,
-   "fee_bps": 9.0,
-   "stop": 74.64697500000001,
-   "tp": null,
-   "exit_by": "2026-12-14T15:00:00+00:00",
-   "opened": "2026-12-13T03:50:17.296257+00:00",
-   "weekend": "2026-12-11",
-   "headline": "\"Violating\" supertanker explodes after hitting mines in Hormuz Strait: Iran's IRGC",
-   "source": "\u5df4\u58eb\u7684\u5831 (Google News)",
-   "published": "2026-12-13T03:14:00+00:00",
-   "confidence": 0.65,
-   "expected_move_pct": 2.5,
-   "already_moved_pct": 0.04
-  }
+ "weekend_pnl": {
+  "2026-12-11": 5.906574067667958
  },
- "cooldown": {},
+ "positions": {},
+ "cooldown": {
+  "xyz:BRENTOIL": "2026-12-14T16:00:15.821828+00:00",
+  "xyz:CL": "2026-12-14T16:00:15.821828+00:00"
+ },
  "seen": {
   "17261eb4274fe954": "2026-12-12T08:25:34.379957+00:00",
   "99462c0b12ea7a74": "2026-12-12T08:25:34.379957+00:00",
