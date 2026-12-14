@@ -288,3 +288,10 @@ def test_busy_requests_count_against_the_allowance():
     g.http = FakeHTTP([busy, ok('{"items": []}')])
     g.ask("s", "u", None, "items")
     assert len(pc.events) == 2
+
+
+def test_unavailable_model_is_skipped():
+    gone = Resp(404, {"error": {"status": "NOT_FOUND", "message": "models/gemma-3-27b-it is not found"}})
+    g = client([gone, ok('{"items": []}')])
+    res = g.ask("sys", "user", None, "items")
+    assert "gemma-4-31b-it" in g.spent and res["data"] == {"items": []}

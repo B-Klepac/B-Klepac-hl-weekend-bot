@@ -303,6 +303,8 @@ def ask(stage: str, budget_min: float, workers: int, save_cmd: str | None, think
         return
     system, schema, key = STAGES[stage]
     reqs = [rq | {"system": system, "schema": schema, "key": key} for rq in read_inputs(stage)]
+    if stage == "judge":   # random order: whatever is answered when a run stops is a fair sample of the whole period
+        random.Random(7).shuffle(reqs)
     os.makedirs(p("answers"), exist_ok=True)
     fn = p("answers", f"{stage}.jsonl")
     done = set(answers(stage))

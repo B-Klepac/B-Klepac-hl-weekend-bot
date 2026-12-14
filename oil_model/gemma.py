@@ -225,10 +225,10 @@ class Gemma:
                 sent_without.add(dropped)
                 notes.append(f"{model}: 400 with the {dropped} setting, retrying without it")
                 continue
-            if r.status_code == 404:
+            if r.status_code == 404 or (r.status_code == 400 and ("not found" in low or "not supported" in low)):
                 with self.lock:
                     self.spent.add(model)
-                notes.append(f"{model}: not found")
+                notes.append(f"{model}: not available ({r.status_code} {msg[:80]})")
                 return None
             if r.status_code in (401, 403):
                 raise GeminiError(f"refused: {r.status_code} {status} {msg[:200]}")
