@@ -16,3 +16,5 @@
 2026-12-14 14:00:06 60 answered, 1 failed, 7 left. gemma-4-26b-a4b-it: sent 120, ok 15, busy 73, limit 0, other 32; gemma-4-31b-it: sent 121, ok 45, busy 73, limit 0, other 3; gemma-3-27b-it: sent 4, ok 0, busy 0, limit 0, other 0; tokens counted/estimated 1.28
 2026-12-14 14:10:22 6136e8c71fcf3811: failed: gemma-4-26b-a4b-it: busy (503); gemma-4-31b-it: busy (503); gemma-4-26b-a4b-it: ReadTimeout; gemma-4-31b-it: busy (503); gemma-4-26b-a4b-it: ReadTimeout; gemma-4-31b-it: busy (503); gemma-4-26b-a4b-it
 2026-12-14 14:10:22 gemma-4-26b-a4b-it: sent 124, ok 17, busy 75, limit 0, other 32; gemma-4-31b-it: sent 130, ok 49, busy 77, limit 0, other 4; gemma-3-27b-it: sent 4, ok 0, busy 0, limit 0, other 0; tokens counted/estimated 1.28
+2026-12-14 14:12:01 start: 6 to ask; models {'gemma-4-31b-it': 15000, 'gemma-4-26b-a4b-it': 15000}, 6 workers
+2026-12-14 14:18:33 gemma-4-31b-it: sent 8, ok 4, busy 4, limit 0, other 0; gemma-4-26b-a4b-it: sent 7, ok 2, busy 4, limit 0, other 1; tokens counted/estimated 1.20
