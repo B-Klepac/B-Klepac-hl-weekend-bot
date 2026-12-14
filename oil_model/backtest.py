@@ -93,6 +93,42 @@ def build_screen(log=print):
     write_inputs("screen", reqs, log)
 
 
+def unlabelled(stage: str) -> list[str]:
+    """Items of answered requests that came back without a label: Gemma sometimes stops early or skips numbers in a long
+    list. (Unanswered requests are simply asked again.)"""
+    ans = answers(stage)
+    got, todo = set(), []
+    for rq in read_inputs(stage):
+        a = ans.get(rq["id"])
+        if not a:
+            continue
+        idx = set()
+        for it in a["data"].get("items", []):
+            try:
+                idx.add(int(it["i"]))
+            except (TypeError, ValueError, KeyError):
+                continue
+        for i, u in enumerate(rq["uids"], 1):
+            (got.add(u) if i in idx else todo.append(u))
+    return list(dict.fromkeys(u for u in todo if u not in got))
+
+
+def fill_screen(log=print):
+    """Ask again, in new requests appended to the screen inputs, for headlines that came back without a label."""
+    reqs = read_inputs("screen")
+    by_uid = {r["uid"]: r for r in load_headlines()}
+    rows = sorted((by_uid[u] for u in unlabelled("screen")), key=lambda r: r["seen"])
+    known = {rq["id"] for rq in reqs}
+    new = []
+    for k in range(0, len(rows), SCREEN_BATCH):
+        chunk = rows[k:k + SCREEN_BATCH]
+        user = screen_user(chunk)
+        if rhash("screen", user) not in known:
+            new.append({"id": rhash("screen", user), "uids": [r["uid"] for r in chunk], "user": user})
+    log(f"screen: {len(rows)} headlines came back without a label; {len(new)} new requests appended")
+    write_inputs("screen", reqs + new, log)
+
+
 def screened(rows: list[dict]) -> dict[str, dict]:
     """uid -> {rel, kind, dir} from the screen answers."""
     out = {}
@@ -427,7 +463,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("candles")
     b = sub.add_parser("build")
-    b.add_argument("stage", choices=list(STAGES))
+    b.add_argument("stage", choices=list(STAGES) + ["screen-fill"])
     a = sub.add_parser("ask")
     a.add_argument("stage", choices=list(STAGES))
     a.add_argument("--budget-min", type=float, default=300)
@@ -442,7 +478,7 @@ def main(argv=None):
     if x.cmd == "candles":
         fetch_candles(p("candles.json"))
     elif x.cmd == "build":
-        {"screen": build_screen, "sheet": build_sheet, "judge": build_judge}[x.stage]()
+        {"screen": build_screen, "sheet": build_sheet, "judge": build_judge, "screen-fill": fill_screen}[x.stage]()
     elif x.cmd == "ask":
         ask(x.stage, x.budget_min, x.workers, x.save_cmd, None if x.thinking in ("", "none") else x.thinking,
             tpm=[int(v) for v in x.tpm.split(",") if v], models=[m for m in x.models.split(",") if m] or None,

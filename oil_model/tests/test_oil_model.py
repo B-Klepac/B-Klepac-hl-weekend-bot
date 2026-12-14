@@ -204,3 +204,23 @@ def test_spread_alternates_first_model():
     firsts = [u.split("/models/")[1].split(":")[0] for u in g.http.urls]
     assert sorted(firsts) == ["a", "a", "b", "b"]
     assert g.stats["a"]["ok"] == 2 and g.stats["b"]["ok"] == 2
+
+
+def test_unlabelled_items_are_asked_again(tmp_path, monkeypatch):
+    monkeypatch.setattr(backtest, "BT", str(tmp_path / "bt"))
+    monkeypatch.setattr(backtest, "INPUTS", str(tmp_path / "in"))
+    monkeypatch.setattr(backtest, "STATE", str(tmp_path))
+    (tmp_path / "headlines").mkdir()
+    rows = [{"uid": f"u{k}", "seen": f"2026-11-0{1 + k // 3}T0{k % 3}:00:00+00:00", "domain": "x", "title": f"Oil news {k}"} for k in range(6)]
+    with open(tmp_path / "headlines" / "2026-11-01.csv", "w") as f:
+        f.write("uid,seen,domain,title\n" + "".join(f"{r['uid']},{r['seen']},{r['domain']},{r['title']}\n" for r in rows))
+    reqs = [{"id": "a", "uids": ["u0", "u1", "u2"], "user": "x"}, {"id": "b", "uids": ["u3", "u4", "u5"], "user": "y"}]
+    backtest.write_inputs("screen", reqs, log=lambda *a: None)
+    (tmp_path / "bt" / "answers").mkdir(parents=True)
+    with open(tmp_path / "bt" / "answers" / "screen.jsonl", "w") as f:   # u1 skipped, u0 twice; request b unanswered
+        f.write(json.dumps({"id": "a", "data": {"items": [{"i": 1, "rel": 1}, {"i": 1, "rel": 1}, {"i": 3, "rel": 0}, {"i": 7, "rel": 1}]}}) + "\n")
+    assert backtest.unlabelled("screen") == ["u1"]
+    backtest.fill_screen(log=lambda *a: None)
+    backtest.fill_screen(log=lambda *a: None)          # idempotent
+    after = backtest.read_inputs("screen")
+    assert len(after) == 3 and after[-1]["uids"] == ["u1"] and "1. Oil news 1" in after[-1]["user"]
