@@ -79,3 +79,4 @@
 2026-12-13 23:33Z OPEN  asia_fade    xyz:ZHIPU    SHORT $500 @ 54.5177  {'weekend_move_bps': 242, 'stop': 56.726800000000004, 'exit_by': '2026-12-14 03:00:00+00:00'}
 2026-12-13 23:33Z OPEN  asia_fade    xyz:MINIMAX  SHORT $500 @ 31.3623  {'weekend_move_bps': 776, 'stop': 32.63312, 'exit_by': '2026-12-14 03:00:00+00:00'}
 2026-12-13 23:33Z OPEN  asia_fade    xyz:GIGADEV  SHORT $500 @ 33.3876  {'weekend_move_bps': 288, 'stop': 34.75784, 'exit_by': '2026-12-14 03:00:00+00:00'}
+2026-12-13 23:59Z CLOSE asia_fade    xyz:SOFTBANK @ 22.1911 stop  pnl $-22.98
