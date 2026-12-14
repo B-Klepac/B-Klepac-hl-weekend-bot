@@ -83,38 +83,51 @@ python -m headline_priced.backtest ask                                          
 python -m headline_priced.backtest simulate --readings ... --universe ...               # -> report.md, trades_*.csv, calls_checked.csv
 ```
 
-### Results (8 past weekends, 16 Oct to 4 Dec 2026)
+### Results (8 past weekends plus 12-14 December)
 
-The headline bot's own readings only exist from 12 December, so both bots replay the same stand-in reading of those weekends'
-headlines (the one the headline bot was tested on): same calls, candles, sizes, stops and exits. 112 price checks, almost all
-by `gemma-4-31b-it`, each seeing only candles up to the call's time (Gemma 4 came out in April 2026, before these events).
+The headline bot's own readings only exist from 12 December, so for the 8 weekends from 16 October to 4 December both bots
+replay the same stand-in reading of the headlines (the one the headline bot was tested on); for 12-14 December they replay
+the headline bot's own live readings. Same calls, candles, sizes, stops and exits for both. 112 price checks on 132 calls,
+almost all by `gemma-4-31b-it`, each seeing only candles up to the call's time (Gemma 4 came out in April 2026, before
+these events).
 
 | default settings (calls from 0.60) | trades | P&L | per trade | weekends up | without its best and worst trade |
 |---|---|---|---|---|---|
-| headline bot | 17 | +$10 | +14 bps | 3 of 8 | +$6 |
-| price-aware | 17 | +$83 | +150 bps | 3 of 8 | +$34 |
+| headline bot, 8 past weekends | 17 | +$10 | +14 bps | 3 of 8 | +$6 |
+| price-aware, 8 past weekends | 17 | +$83 | +150 bps | 3 of 8 | +$34 |
+| headline bot, 12-14 Dec | 2 | +$6 | +84 bps | 1 of 1 | |
+| price-aware, 12-14 Dec | 2 | +$7 | +84 bps | 1 of 1 | |
+| headline bot, all 9 | 19 | +$16 | +21 bps | 4 of 9 | +$12 |
+| price-aware, all 9 | 19 | +$90 | +143 bps | 4 of 9 | +$41 |
 
-- The price-aware bot did better on 5 of the 8 weekends, but most of the gap is one trade: a WLFI short after the USD1
-  stablecoin run (+$70), which the headline bot skipped because WLFI had bounced after the headline. Of the other 5 calls
-  where the two bots disagreed, the check was right once and wrong twice, and two were the same Nvidia short taken on
+- On the past weekends the price-aware bot did better on 5 of 8, but most of the gap is one trade: a WLFI short after the
+  USD1 stablecoin run (+$70), which the headline bot skipped because WLFI had bounced after the headline. Of the other 5
+  calls where the two bots disagreed, the check was right once and wrong twice, and two were the same Nvidia short taken on
   different headlines.
-- The check's verdicts do carry information. Over all 90 checked calls whose outcome is known (from confidence 0.55), calls it
-  judged priced in went the call's way 23% of the time (13 market-weekend groups, -347 bps per group to the exit); calls it
-  judged not or partly priced went the call's way 64% of the time (33 groups, +247 bps per group).
-- Oil dominates (72% of these calls), and there the split is only relative: the 48 oil calls Gemma called "not priced"
-  still lost (-73 bps per call, 42% right), just less than the 15 it called priced in (-179 bps, 13% right). It does not
-  fix the oil escalation longs.
-  Outside oil the split was sharp but small: not or partly priced +462 bps per call (20 calls, 80% right), priced in
-  -630 bps (5 calls, 2 right).
-- 18 of the 20 "priced in" verdicts were on calls below the 0.60 bar, which neither bot trades by default, so at the default
-  the check changed only 6 of 33 candidate calls.
-- Checking calls from 0.55: 29 trades, +$71, 4 of 8 weekends up. Not the default: live, calls between 0.55 and 0.60 are
+- On 12-14 December both bots took the same two trades, Brent and WTI longs on tanker attacks near Hormuz, closed at
+  Monday's 10:00 New York exit, only sized differently (the headline bot's actual paper trades made +$5.90; the replay
+  +$6.22).
+- **Whether the verdicts carry information is unclear.** On the 8 past weekends they looked useful: calls judged priced in
+  went the call's way 20% of the time (20 calls, 13 market-weekend groups, -347 bps per group to the exit), calls judged
+  not or partly priced 53% (70 calls, 33 groups, +247 bps per group). On 12-14 December they pointed the wrong way: oil
+  rose on escalation headlines after weeks of falling, so all 13 oil-long calls won while Gemma had called 6 of them
+  priced in, and all 5 oil-short calls lost while it called them not priced; calls judged priced in went the call's way
+  80% of the time (20 calls, 8 groups). Over all 9 weekends: priced in 50% (21 groups, -200 bps per group), not or partly
+  priced 54% (45 groups, +185 bps per group).
+- Oil dominates (63% of the calls). On the past weekends Gemma's "not priced" oil calls still lost (-73 bps per call, 42%
+  right), just less than its "priced in" ones (-179 bps, 13% right): it did not fix the oil escalation longs then, and it
+  doubted them in the one weekend they worked.
+- 36 of the 40 "priced in" verdicts were on calls below the 0.60 bar, which neither bot trades by default, so at the default
+  the check changes few trades (6 of 42 candidate calls, all on the past weekends).
+- Checking calls from 0.55: 34 trades, +$82, 5 of 9 weekends up. Not the default: live, calls between 0.55 and 0.60 are
   Flash-Lite screening calls that Gemini 4 Hydrogen never re-read, unlike the stand-in reading.
 - Gemma never answered "overshot", so `fade_overshoot` made no difference; it stays off.
 
-Read it as evidence that the check knows something, not as proof that it makes money: eight weekends, one story, and a P&L
-gap that rests on one trade. Running both bots on paper side by side will tell more. Full report, trade lists and every
-checked call with its verdict and outcome: `priced/backtest/` on the state branch (`report.md`, `calls_checked.csv`).
+Read it as a hint at most: nine weekends, one dominant story, a P&L gap that rests on one trade, and verdicts that helped
+on the past weekends and misled on the live one. Running both bots on paper side by side is the way to find out. Full
+report, trade lists and every checked call with its verdict, reason and outcome: `results/` (`report.md`,
+`report_bar0.55.md`, `calls_checked.csv`, `trades_*.csv`); the prompts and Gemma's answers are in `priced/backtest/` on the
+state branch.
 
 ## Caveats
 
