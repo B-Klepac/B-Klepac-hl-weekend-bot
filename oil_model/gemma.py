@@ -101,7 +101,7 @@ class Gemma:
 
     def call(self, model: str, system: str, user: str, schema: dict | None, key: str, notes: list) -> dict | None:
         """One answer from one model: {model, data, finish, usage, seconds}; None if this model can't answer now."""
-        busy = 0
+        busy, sent_without = 0, set()
         for _ in range(12):
             self.pacer.take(est_tokens(system, user))
             t0 = time.time()
@@ -163,11 +163,14 @@ class Gemma:
             dropped = None
             if r.status_code == 400:
                 for feat, words in (("thinking", ("thinking",)), ("system", ("instruction",)), ("schema", ("schema",)), ("safety", ("safety", "harm"))):
-                    if any(w in low for w in words) and model not in self.off[feat]:
+                    if any(w in low for w in words) and feat not in sent_without:
                         dropped = feat
                         break
             if dropped:
-                self.off[dropped].add(model)
+                # another worker may have dropped it already while this request was in flight: retry either way
+                with self.lock:
+                    self.off[dropped].add(model)
+                sent_without.add(dropped)
                 notes.append(f"{model}: 400 with the {dropped} setting, retrying without it")
                 continue
             if r.status_code == 404:

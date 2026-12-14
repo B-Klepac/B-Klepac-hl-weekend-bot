@@ -168,3 +168,21 @@ def test_weekend_guard():
     assert backtest.weekday_minutes_left(datetime(2026, 12, 14, 0, 10, tzinfo=UTC)) == 0    # Monday 00:10 UTC
     assert backtest.weekday_minutes_left(datetime(2026, 12, 18, 18, 0, tzinfo=UTC)) == 60   # Friday 18:00 UTC
     assert backtest.weekday_minutes_left(datetime(2026, 12, 14, 19, 0, tzinfo=UTC)) == 4 * 24 * 60
+
+
+def test_feature_dropped_by_another_worker_still_retries():
+    bad = Resp(400, {"error": {"status": "INVALID_ARGUMENT", "message": "Thinking level is not supported for this model."}})
+    g = client([bad, ok('{"items": []}')], models=("m",))
+    g.thinking = "LOW"
+    g.off["thinking"].add("m")   # another worker dropped it while this request was in flight
+    res = g.ask("sys", "user", None, "items")
+    assert res.get("data") == {"items": []}
+
+
+def test_thinking_dropped_after_400():
+    bad = Resp(400, {"error": {"status": "INVALID_ARGUMENT", "message": "Thinking level is not supported for this model."}})
+    g = client([bad, ok('{"items": []}')], models=("m",))
+    g.thinking = "LOW"
+    g.ask("sys", "user", None, "items")
+    assert "thinkingConfig" in g.http.bodies[0]["generationConfig"]
+    assert "thinkingConfig" not in g.http.bodies[1]["generationConfig"]
