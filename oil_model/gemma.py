@@ -15,7 +15,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import requests
 from headline_bot.gemini import BASE_URL, KEY_PROBLEMS, SAFETY_OFF, GeminiError, _err, _quota_kind, _retry_delay, _text, gemini_key
 
-CHARS_PER_TOKEN = 3.6   # rough, on the safe side for English headlines
+CHARS_PER_TOKEN = 4.0   # measured about 4.3 on the screen prompts; a little on the safe side
 
 
 def est_tokens(*texts: str) -> int:
