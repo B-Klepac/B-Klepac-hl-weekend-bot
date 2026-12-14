@@ -71,9 +71,13 @@ funding is applied from real funding history.
 every 15 minutes from Sunday 21:00 to Monday 04:00 UTC, when the stock trades open and close and the crypto window
 ends. Between runs, stops are checked on 1-minute bars and fill at the stop (or the bar's open if price gapped through),
 plus slippage. That is about 90 runs a weekend; in a private repo each run is billed as one minute of Actions time.
-A late or skipped run loses nothing: the next run replays every decision it missed (up to 80 hours back) at the time it
-was due, priced from 1-minute bars, and planned exits are priced at their planned time. Replaying the Dec 4-7 weekend
-with only every fourth hourly run gives the same trades as running on schedule.
+Every decision is priced at the strategy's own time (the last 1-minute close at or before it), the way the backtest
+prices with hourly closes, so when GitHub actually runs does not change the trades. GitHub fires these schedules only
+every 1-2 hours and drops many slots; a late run replays every decision it missed (up to 80 hours back). Replaying the
+Dec 4-7 weekend with only every fourth run gives the same trades as running on schedule, and one run on Monday
+rebuilt the Dec 11-14 weekend trade for trade as the backtest has it. Timing matters for the US entry: CME futures
+reopen at Sunday 18:00 New York and stock perps can jump in the first minute (SNXX did on Dec 13), so the entry is
+priced at the last trade before 18:00, as in the backtest.
 State, the trade log and a status page are committed to the **`paper-state`** branch: see
 `paper/STATUS.md` there (it lists crypto fades skipped by the news check). Before each run the workflow copies the headline
 bot's readings from `headline-state` (read-only) for the news check. Run it by hand from the Actions tab ("paper-trader" > Run workflow).

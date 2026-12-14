@@ -20,7 +20,7 @@ from hlwb import news_check
 P = CONFIG["paper"]
 BAR = pd.Timedelta(hours=1)
 STOP_BAR, STOP_TD = "1m", pd.Timedelta(minutes=1)   # stops are checked on 1-minute bars between runs
-RUN_DELAY = pd.Timedelta(minutes=7)   # scheduled runs fire at :07, so a decision a run missed is priced 7 min after its time
+RUN_DELAY = pd.Timedelta(0)           # decisions are priced at the strategy's own times, like the backtest (runs come later)
 LIVE_TOL = pd.Timedelta(minutes=3)    # a run this close to a decision time uses the live mid
 CATCHUP_MAX = pd.Timedelta(hours=80)  # how far back a late run reconstructs missed decisions (1m history is ~83 h)
 MAX_PRICE_JUMP = 0.5      # a >50% move inside one trade is treated as a split/corporate action and voided
@@ -128,18 +128,19 @@ class Paper:
         return c[1]
 
     def price_at(self, coin, ts, t, mids):
-        """Price at time ts: the live mid if ts is now, else the open of the 1-minute bar at ts (a run that was late
-        or skipped is priced as if it had run on time)."""
+        """Price at time ts: the live mid if ts is now, else the last 1-minute close at or before ts, as the backtest
+        prices with hourly closes (so a late or skipped run is priced as if it had run on time). Entries just before
+        Sunday 18:00 New York matter: CME futures reopen then and stock perps can jump in the first minute."""
         if t - ts <= LIVE_TOL and coin in mids:
             return mids[coin]
         try:
             df = self.m1(coin, ts - pd.Timedelta(hours=1))
+            a = df[df.index + STOP_TD <= ts]
+            if len(a):                                       # last bar finished by ts (within the hour before it)
+                return float(a["close"].iloc[-1])
             b = df[df.index >= ts.floor(STOP_TD)]
             if len(b) and b.index[0] - ts <= pd.Timedelta(minutes=10):
-                return float(b["open"].iloc[0])
-            a = df[df.index < ts.floor(STOP_TD)]
-            if len(a):                                       # thin market, no trade just after: the last trade before
-                return float(a["close"].iloc[-1])
+                return float(b["open"].iloc[0])              # thin market, nothing in the hour before: next trade
         except Exception as e:
             log_line(f"  {coin}: {STOP_BAR} candle fetch failed ({e!r})")
         log_line(f"  {coin}: no {STOP_BAR} trade within an hour of {ts:%Y-%m-%d %H:%M}Z, using the live mid")

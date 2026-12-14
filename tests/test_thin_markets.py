@@ -7,6 +7,7 @@ run at 22:16, so it decided at the 22:07 price and opened five shorts. xyz:HYUND
 between instances of 'numpy.ndarray' and 'Timestamp'"), then its stop check raised "Concatenation operation is not
 implemented for NumPy arrays". The 22:16 and 22:30 runs logged "asia_fade error", and SOFTBANK, listed after HYUNDAI,
 went unchecked in both. These tests fail on the code before 8b2de6e with those same messages.
+Since then a late run prices a decision at its due time, like the backtest: 22:00 here, not 22:07.
 """
 from __future__ import annotations
 import pandas as pd
@@ -19,7 +20,7 @@ from hlwb.hl_data import HL
 UTC = "UTC"
 KR_JP = ["xyz:SKHX", "xyz:SMSN", "xyz:KIOXIA", "xyz:HYUNDAI", "xyz:SOFTBANK"]   # Asia fade names due Sun 22:00 UTC
 FRI_CLOSE = pd.Timestamp("2026-12-11 06:30", tz=UTC)    # Seoul/Tokyo Friday close (15:30 local)
-ENTRY = pd.Timestamp("2026-12-13 22:07", tz=UTC)        # due 22:00, priced as if the run had fired on time at :07
+ENTRY = pd.Timestamp("2026-12-13 22:00", tz=UTC)        # due 22:00 and priced then, like the backtest
 EXIT = pd.Timestamp("2026-12-14 01:30", tz=UTC)         # Monday 10:30 Seoul/Tokyo
 FRIDAY_PX, WEEKEND_PX = 100.0, 103.0                    # +300 bps over the weekend: the fade goes short
 STOP = WEEKEND_PX * 1.04                                # 400 bps above the entry
@@ -102,7 +103,7 @@ def test_late_run_opens_all_five_shorts_and_checks_their_stops(run):
     for pos in bot.s["positions"].values():
         assert (pos["side"], pos["opened"], pos["checked"]) == (-1, str(ENTRY), "2026-12-13 22:16:00+00:00")
         assert pos["stop"] == pytest.approx(STOP)
-    # HYUNDAI is priced at its last trade before 22:07, not at the live mid nine minutes later
+    # HYUNDAI is priced at its last trade before 22:00, not at the live mid sixteen minutes later
     assert entry_px(bot.s["positions"]["xyz:HYUNDAI"]) == pytest.approx(WEEKEND_PX)
 
 
