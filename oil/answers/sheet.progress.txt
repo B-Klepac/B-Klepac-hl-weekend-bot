@@ -6,3 +6,5 @@
 2026-12-14 11:38:36 start: 87 to ask; models {'gemma-4-26b-a4b-it': 14000, 'gemma-4-31b-it': 14000}, 12 workers
 2026-12-14 11:56:29 10 answered, 0 failed, 77 left. gemma-4-26b-a4b-it: sent 36, ok 4, busy 20, limit 7, other 4; gemma-4-31b-it: sent 39, ok 6, busy 24, limit 8, other 0; tokens counted/estimated 1.26
 2026-12-14 11:59:17 start: 76 to ask; models {'gemma-4-26b-a4b-it': 15000, 'gemma-4-31b-it': 15000}, 12 workers
+2026-12-14 12:15:00 start: 68 to ask; models {'gemma-4-26b-a4b-it': 15000, 'gemma-4-31b-it': 15000, 'gemma-3-27b-it': 15000}, 14 workers
+2026-12-14 12:28:11 10 answered, 0 failed, 58 left. gemma-4-26b-a4b-it: sent 28, ok 2, busy 22, limit 0, other 3; gemma-4-31b-it: sent 28, ok 8, busy 20, limit 0, other 0; gemma-3-27b-it: sent 4, ok 0, busy 0, limit 0, other 0; tokens counted/estimated 1.24
