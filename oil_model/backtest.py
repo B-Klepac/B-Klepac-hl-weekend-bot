@@ -533,7 +533,8 @@ def placebo(rows: list[dict], fn, fields: tuple, metric, k: int = PLACEBO_RUNS) 
     return [metric([fn(r | lab[perm[i]]) for i, r in enumerate(rows)]) for perm in shuffles(rows, k)]
 
 
-def placebo_table(rows: list[dict], rules: dict, keys: list[str], k: int = PLACEBO_RUNS) -> list[str]:
+def placebo_table(rows: list[dict], rules: dict, keys: list[str], k: int = PLACEBO_RUNS, keep: list | None = None,
+                  window: str = "") -> list[str]:
     out = ["| rule | " + " | ".join(HEAD[x] for x in keys) + " |", "|---" * (len(keys) + 1) + "|"]
     for name, fn in rules.items():
         fl = fields_of(name)
@@ -547,6 +548,12 @@ def placebo_table(rows: list[dict], rules: dict, keys: list[str], k: int = PLACE
             v = sorted(m[x] for m in sims)
             pval = sum(m >= act[x] for m in v) / len(v)
             cells.append(f"{act[x]:+.0f} bps vs {statistics.mean(v):+.0f} (95th pct {v[int(0.95 * (len(v) - 1))]:+.0f}), p {pval:.2f}")
+            if keep is not None:
+                keep.append({"window": window, "rule": name, "horizon": HEAD[x], "actual": round(act[x], 1),
+                             "rotated_mean": round(statistics.mean(v), 1), "rotated_p2_5": round(v[int(0.025 * (len(v) - 1))], 1),
+                             "rotated_p5": round(v[int(0.05 * (len(v) - 1))], 1),
+                             "rotated_p95": round(v[int(0.95 * (len(v) - 1))], 1),
+                             "rotated_p97_5": round(v[int(0.975 * (len(v) - 1))], 1), "p": round(pval, 3)})
         out.append(f"| {name} | " + " | ".join(cells) + " |")
     return out
 
@@ -702,6 +709,7 @@ def score(log=print, k: int = PLACEBO_RUNS):
     rules = rule_set()
     wd = [r for r in rows if not r["weekend"]]
     wk = [r for r in rows if r["weekend"]]
+    keep = []
     lines = [f"# Oil priced-in judgment, backtest ({datetime.now(UTC):%Y-%m-%d %H:%M} UTC)", "",
              f"{len(rows)} judged headlines (events and claims the screen found relevant) with prices, {len(wk)} in the weekend window "
              f"(Fri 16:00 to Sun 18:00 New York). Moves are Brent (xyz:BRENTOIL) in the rule's direction, from the first hourly open "
@@ -714,8 +722,8 @@ def score(log=print, k: int = PLACEBO_RUNS):
              "rule's filters, so the rotated version earns whatever oil's trend and the filters give. p is the share of rotations "
              "that did at least as well (about 0.5 for labels that carry no information; many rules are tested, so expect an "
              "occasional p under 0.05 by luck). Average move per day (weekend).", "",
-             "Weekdays:", ""] + placebo_table(wd, rules, ["r_4h", "r_24h"], k) + [
-             "", "Weekend window:", ""] + placebo_table(wk, rules, ["r_4h", "r_mon"], k) + [""]
+             "Weekdays:", ""] + placebo_table(wd, rules, ["r_4h", "r_24h"], k, keep, "weekdays") + [
+             "", "Weekend window:", ""] + placebo_table(wk, rules, ["r_4h", "r_mon"], k, keep, "weekend") + [""]
     for part, sub, keys, tkey in (("All headlines", rows, ["r_4h", "r_24h"], "r_24h"), ("Weekdays", wd, ["r_4h", "r_24h"], "r_24h"),
                                   ("Weekend window", wk, ["r_4h", "r_24h", "r_mon"], "r_mon")):
         lines += [f"## {part}", ""] + table(sub, rules, keys, tkey) + [""]
@@ -745,6 +753,10 @@ def score(log=print, k: int = PLACEBO_RUNS):
                  ("naive: screen direction", "judge: new or update, significant or major", "judge + premium asymmetry", "baseline: always short")]
         lines.append(f"| {m} | {a:.0f} to {b:.0f} | " + " | ".join(cells) + " |")
     lines.append("")
+    with open(p("placebo.csv"), "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(keep[0]) if keep else ["rule"])
+        w.writeheader()
+        w.writerows(keep)
     open(p("report.md"), "w").write("\n".join(lines))
     log("\n".join(lines))
 
