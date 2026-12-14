@@ -81,3 +81,4 @@
 2026-12-14 16:52:36 5bef4cf79f8d9e7d: failed: gemma-4-26b-a4b-it: busy (503); gemma-4-31b-it: busy (503); gemma-4-26b-a4b-it: busy (503); gemma-4-31b-it: busy (503); gemma-4-26b-a4b-it: busy (503); gemma-4-31b-it: busy (503); gemma-4-26b-a4b-it: 
 2026-12-14 16:54:27 630 answered, 18 failed, 622 left. gemma-4-31b-it: sent 1028, ok 318, busy 695, limit 3, other 12; gemma-4-26b-a4b-it: sent 1027, ok 312, busy 693, limit 0, other 22; tokens counted/estimated 1.09
 2026-12-14 16:56:14 640 answered, 18 failed, 612 left. gemma-4-31b-it: sent 1041, ok 322, busy 703, limit 3, other 12; gemma-4-26b-a4b-it: sent 1040, ok 318, busy 700, limit 0, other 22; tokens counted/estimated 1.09
+2026-12-14 16:58:14 650 answered, 18 failed, 602 left. gemma-4-31b-it: sent 1053, ok 328, busy 710, limit 3, other 12; gemma-4-26b-a4b-it: sent 1052, ok 322, busy 706, limit 0, other 23; tokens counted/estimated 1.12
