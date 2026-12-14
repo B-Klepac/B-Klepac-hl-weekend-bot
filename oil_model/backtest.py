@@ -365,7 +365,7 @@ def labels(log=print) -> list[dict]:
     scr = screened(rows)
     by_uid = {r["uid"]: r for r in rows}
     ans = answers("judge")
-    out = []
+    out = {}
     for rq in read_inputs("judge"):
         a = ans.get(rq["id"])
         if not a:
@@ -373,13 +373,14 @@ def labels(log=print) -> list[dict]:
         for it in a["data"].get("items", []):
             try:
                 i = int(it["i"]) - 1
-                u = rq["uids"][i]
-            except (TypeError, ValueError, KeyError, IndexError):
+            except (TypeError, ValueError, KeyError):
                 continue
-            r = by_uid[u]
-            out.append(r | scr.get(u, {}) | {"asof": rq["asof"], "sheet_day": rq["day"], "new": it.get("new"), "src": it.get("src"),
-                                              "vs": it.get("vs"), "size": it.get("size")})
-    return out
+            if not 0 <= i < len(rq["uids"]) or rq["uids"][i] in out:   # out of range, or a repeated item: first answer counts
+                continue
+            u = rq["uids"][i]
+            out[u] = by_uid[u] | scr.get(u, {}) | {"asof": rq["asof"], "sheet_day": rq["day"], "model": a.get("model", ""),
+                                                   "new": it.get("new"), "src": it.get("src"), "vs": it.get("vs"), "size": it.get("size")}
+    return sorted(out.values(), key=lambda r: (r["asof"], r["seen"]))
 
 
 def acted(r: dict) -> datetime:
@@ -724,6 +725,14 @@ def score(log=print, k: int = PLACEBO_RUNS):
               "says down.", "", "Weekdays:", ""] + spread_table(wd, rules, ["r_4h", "r_24h"])
     lines += ["", "Weekend window:", ""] + spread_table(wk, rules, ["r_4h", "r_mon"]) + [""]
     lines += ["## One bet per weekend (to Monday 10:00 NY, before costs)", ""] + weekend_section(s, wk, rules, k) + [""]
+    prim = rules["judge: new or update, significant or major"]
+    lines += ["## Primary rule by Gemma model (requests took turns on the models)", "", "| model | headlines | weekdays +4h | weekdays +24h | weekend to Mon |",
+              "|---|---|---|---|---|"]
+    for m in sorted({r.get("model", "") for r in rows}):
+        a, b = [r for r in wd if r.get("model") == m], [r for r in wk if r.get("model") == m]
+        lines.append(f"| {m or '?'} | {len(a) + len(b)} | {tstat(per_day(a, [prim(r) for r in a], 'r_4h'))} | "
+                     f"{tstat(per_day(a, [prim(r) for r in a], 'r_24h'))} | {tstat(per_day(b, [prim(r) for r in b], 'r_mon'))} |")
+    lines.append("")
     lines += ["## Naive direction against the judge (+24h, move in the naive direction)", ""] + crosstab(rows, "r_24h") + [""]
     lines += ["## Same, weekend window (to Monday 10:00 NY)", ""] + crosstab(wk, "r_mon") + [""]
     lines += ["## By month (+24h, per day)", "", "| month | Brent | naive | judge: new or update, significant+ | judge + premium asymmetry | always short |",
