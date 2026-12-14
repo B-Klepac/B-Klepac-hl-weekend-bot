@@ -1,6 +1,6 @@
 # Headline bot status
 
-Updated 2026-12-14 11:11Z (Mon 06:11 NY) = Mon 14 Dec 22:11 Sydney. Paper trading only: no keys, no real orders.
+Updated 2026-12-14 11:22Z (Mon 06:22 NY) = Mon 14 Dec 22:22 Sydney. Paper trading only: no keys, no real orders.
 
 Window for weekend of Fri 2026-12-11: reading headlines and opening trades 2026-12-11 21:00Z (Fri 16:00 NY) to 2026-12-13 23:00Z (Sun 18:00 NY) (Sat 12 Dec 08:00 Sydney to Mon 14 Dec 10:00 Sydney). Crypto closed by 2026-12-13 23:00Z (Sun 18:00 NY); stock/index/commodity trades held to 2026-12-14 15:00Z (Mon 10:00 NY). Now: **hold**.
 
@@ -14,8 +14,8 @@ Gemini requests used today, of the free daily allowance (resets Tue 15 Dec 19:00
 
 | market | side | notional | entry | now | unrealized | stop | exit by | headline |
 |---|---|---|---|---|---|---|---|---|
-| xyz:BRENTOIL | LONG | $300 | 83.0241 | 84.2275 | $+4.35 | 80.5334 | 2026-12-14T15:00Z | Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says |
-| xyz:CL | LONG | $440 | 76.561 | 77.531 | $+5.57 | 74.647 | 2026-12-14T15:00Z | "Violating" supertanker explodes after hitting mines in Hormuz Strait: Iran's IRGC |
+| xyz:BRENTOIL | LONG | $300 | 83.0241 | 84.2105 | $+4.29 | 80.5334 | 2026-12-14T15:00Z | Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says |
+| xyz:CL | LONG | $440 | 76.561 | 77.523 | $+5.53 | 74.647 | 2026-12-14T15:00Z | "Violating" supertanker explodes after hitting mines in Hormuz Strait: Iran's IRGC |
 
 ## Latest calls
 
