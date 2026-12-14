@@ -216,7 +216,7 @@ def answers() -> dict[tuple[str, str, str], dict]:
         for it in r["items"]:
             chk = a["checks"].get(str(it["id"]))
             if chk:
-                out[(r["reading"], it["market"], it["direction"])] = chk | {"model": a["model"], "item": it}
+                out[(r["reading"], it["market"], it["direction"])] = chk | {"model": a["model"], "item": it, "t": r["t"], "weekend": r["weekend"]}
     return out
 
 
@@ -342,29 +342,44 @@ def replay(sim_cls, readings, u, hl, done_before: datetime, bars=None, **kw):
     return sim, per
 
 
-def simulate(readings: list[str], universes: list[str], log=print, hl=None, fade=False):
+def simulate(readings: list[str], universes: list[str], log=print, hl=None, fade=False, candidate_bar: float | None = None):
     u = load_universe(universes)
     recs = load_readings(readings)
     hl = hl or HL()
     checks = answers()
     now = utcnow()
-    base, per_b = replay(Sim, recs, u, hl, now)
-    mine, per_m = replay(PricedSim, recs, u, hl, now, bars=base.bars, checks=checks, fade=fade)
-    # attach forward returns (computed by the original's replay for every call) to the checks
-    fwd = {}
-    for c in base.calls:
-        fwd[(c["t"], c["market"], c["direction"], c["headline"])] = c
+    pc = CONFIG["price_check"]
+    keep = pc["candidate_min_confidence"]
+    if candidate_bar is not None:
+        pc["candidate_min_confidence"] = candidate_bar
+    try:
+        base, per_b = replay(Sim, recs, u, hl, now)
+        mine, per_m = replay(PricedSim, recs, u, hl, now, bars=base.bars, checks=checks, fade=fade)
+    finally:
+        pc["candidate_min_confidence"] = keep
+    k = lambda t, m, d, title: (t, m, d, title)
+    fwd = {k(c["t"], c["market"], c["direction"], c["headline"]): c for c in base.calls}
+    did = {k(c["t"], c["market"], c["direction"], c["headline"]): c for c in mine.calls}
     rows = []
-    for c in mine.calls:
-        if "verdict" not in c:
-            continue
-        b = fwd.get((c["t"], c["market"], c["direction"], c["headline"]), {})
-        rows.append(c | {k: b.get(k) for k in ("fwd_1h_bps", "fwd_4h_bps", "fwd_12h_bps", "fwd_exit_bps", "already_moved_pct")}
-                    | {"original_action": b.get("action"), "original_why": b.get("why")})
-    write(path("trades_original.csv"), base.trades)
-    write(path("trades_priced.csv"), mine.trades)
-    write(path("calls_checked.csv"), rows)
-    report(per_b, per_m, base, mine, rows, fade, log)
+    for (rk, sym, d), chk in checks.items():
+        it = chk["item"]
+        t = datetime.fromisoformat(chk["t"]).isoformat()
+        key = k(t, sym, d, it["title"])
+        b, m = fwd.get(key, {}), did.get(key, {})
+        rows.append({"weekend": chk["weekend"], "t": t, "market": sym, "direction": d, "headline": it["title"],
+                     "confidence": it["confidence"], "expected_move_pct": it["expected_move_pct"],
+                     "moved_since_headline_pct": oriented(it["ctx"], 1 if d == "long" else -1)["since_headline"],
+                     "verdict": chk["verdict"], "remaining_move_pct": chk["remaining_move_pct"], "check_confidence": chk["confidence"],
+                     "check_reason": chk["reason"], "checked_by": chk["model"],
+                     **{x: b.get(x) for x in ("fwd_1h_bps", "fwd_4h_bps", "fwd_12h_bps", "fwd_exit_bps")},
+                     "original": (b.get("action") or "") + (f": {b['why']}" if b.get("why") else ""),
+                     "priced_aware": (m.get("action") or "") + (f": {m['why']}" if m.get("why") else "")})
+    rows.sort(key=lambda r: r["t"])
+    sfx = ("_fade" if fade else "") + (f"_bar{candidate_bar:.2f}" if candidate_bar is not None else "")
+    write(path(f"trades_original{sfx}.csv"), base.trades)
+    write(path(f"trades_priced{sfx}.csv"), mine.trades)
+    write(path(f"calls_checked{sfx}.csv"), rows)
+    report(per_b, per_m, base, mine, rows, fade, candidate_bar, sfx, log)
 
 
 def write(fn, rows):
@@ -377,10 +392,12 @@ def write(fn, rows):
         w.writerows(rows)
 
 
-def report(per_b, per_m, base, mine, rows, fade, log=print):
+def report(per_b, per_m, base, mine, rows, fade, candidate_bar, sfx, log=print):
     stat = lambda xs: f"{mean(xs):+.0f} ({sum(1 for x in xs if x > 0) / len(xs):.0%})" if xs else "-"
     L = [f"# Price check backtest ({utcnow():%Y-%m-%d %H:%M} UTC)", "",
-         f"Same calls, two rule sets, replayed on Hyperliquid candles ({'with' if fade else 'without'} fading overshoots).", "",
+         f"Same calls, two rule sets, replayed on Hyperliquid candles. Price-aware bot: calls from confidence "
+         f"{CONFIG['price_check']['candidate_min_confidence'] if candidate_bar is None else candidate_bar:.2f}, "
+         f"{'fading' if fade else 'not fading'} overshoots. Only weekends whose Monday exit has passed.", "",
          "| weekend (Fri) | headline bot trades | P&L | price-aware trades | P&L |", "|---|---|---|---|---|"]
     for k in sorted(set(per_b) | set(per_m)):
         b, m = per_b.get(k, {"trades": 0, "pnl": 0}), per_m.get(k, {"trades": 0, "pnl": 0})
@@ -416,7 +433,7 @@ def report(per_b, per_m, base, mine, rows, fade, log=print):
           f"{t['headline'][:80].replace('|', '/')} |" for t in base.trades]
     why = Counter(c["why"] or c["action"] for c in mine.calls if c.get("why") != "below the bar")
     L += ["", "What happened to the price-aware bot's candidate calls: " + ", ".join(f"{k}: {v}" for k, v in why.most_common(15)), ""]
-    open(path("report.md"), "w").write("\n".join(L) + "\n")
+    open(path(f"report{sfx}.md"), "w").write("\n".join(L) + "\n")
     log("\n".join(L))
 
 
@@ -427,6 +444,7 @@ if __name__ == "__main__":
     ap.add_argument("--universe", nargs="*", default=[])
     ap.add_argument("--budget-min", type=float, default=60.0)
     ap.add_argument("--fade", action="store_true")
+    ap.add_argument("--candidate-bar", type=float, help="simulate: price-check calls from this first-reading confidence")
     a = ap.parse_args()
     os.makedirs(DIR, exist_ok=True)
     if a.step == "build":
@@ -434,5 +452,5 @@ if __name__ == "__main__":
     elif a.step == "ask":
         ask(a.budget_min)
     else:
-        simulate(a.readings, a.universe, fade=a.fade)
+        simulate(a.readings, a.universe, fade=a.fade, candidate_bar=a.candidate_bar)
     sys.exit(0)
