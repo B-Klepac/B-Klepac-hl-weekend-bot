@@ -1,0 +1,2 @@
+market,class,side,notional,opened,closed,entry,exit,reason,pnl_usd,net_bps,confidence,expected_move_pct,already_moved_pct,source,headline,kind,verdict,first_reading_confidence,first_reading_move_pct
+BTC,crypto,-1,720.0,2026-12-14T06:31:57.250337+00:00,2026-12-14T06:31:57.250337+00:00,47508.0,47509.0,dry_run_close,-0.66,-9.2,0.75,2.0,0.02,test,TEST HEADLINE: hackers drain $400 million in bitcoin from a major exchange,follow,not_priced,0.65,2.5

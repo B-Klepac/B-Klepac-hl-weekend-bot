@@ -1,2 +1,4 @@
-2026-12-14 06:26:09Z weekend dry-run: 69 markets; window 2026-12-13 06:26Z (Sun 01:26 NY) -> 2026-12-14 16:26Z (Mon 11:26 NY)
-2026-12-14 06:26:40Z gemma-4-31b-it checked 4 call(s) in 25.4 s: xyz:NET long -> priced_in; ADA short -> overshot; BTC short -> priced_in; BTC short -> not_priced; 0 opened
+2026-12-14 06:31:58Z weekend dry-run: 68 markets; window 2026-12-13 06:31Z (Sun 01:31 NY) -> 2026-12-14 16:31Z (Mon 11:31 NY)
+2026-12-14 06:33:16Z OPEN  BTC SHORT $720 @ 47508 (follow, not_priced: +2.0% left, conf 0.75; first reading 2.5% at 0.65; moved +0.02% since headline; stop 2.0%, exit 2026-12-14 12:31Z (Mon 07:31 NY)) on: TEST HEADLINE: hackers drain $400 million in bitcoin from a major exchange
+2026-12-14 06:33:16Z gemma-4-31b-it checked 4 call(s) in 55.8 s: xyz:NET long -> priced_in; ADA short -> priced_in; BTC short -> priced_in; BTC short -> not_priced; 1 opened
+2026-12-14 06:33:16Z CLOSE BTC @ 47509 dry_run_close: P&L $-0.66
