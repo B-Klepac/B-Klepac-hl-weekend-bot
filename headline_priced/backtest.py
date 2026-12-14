@@ -1,0 +1,438 @@
+"""Backtest the price check against the original headline bot on the same calls.
+
+    python -m headline_priced.backtest build --readings DIR_OR_FILE... --universe FILE...   # price context per call -> requests.jsonl
+    python -m headline_priced.backtest ask                                                  # needs GEMINI_API_KEY -> answers.jsonl
+    python -m headline_priced.backtest simulate --readings ... --universe ...               # both bots' rules -> report.md
+
+Readings are the original's: backtest files (headline_bot/backtest.py's llm/<friday>.jsonl, including the stand-in reading of
+eight weekends) or a live decisions.jsonl. Every call at confidence >= 0.55 with an expected move >= 1% is price-checked at
+its reading time plus 2 minutes (the backtest's entry delay), with candles cut off there so nothing later is seen; the model's
+knowledge ends before these weekends. `simulate` then replays the original's rules (headline_bot.backtest.Sim) and this bot's
+rules on the same Hyperliquid candles. Files live in headline_priced/state/backtest/.
+"""
+from __future__ import annotations
+import argparse, csv, glob, hashlib, json, os, shutil, sys, time
+from collections import Counter, defaultdict
+from datetime import datetime, timedelta, timezone
+from headline_bot.backtest import LATENCY, Sim, first_bar_from, mean, slip_bps
+from headline_bot.clock import Weekend, utcnow, weekend_for
+from headline_bot.hl import HL
+from headline_bot.markets import fee_bps
+from .checker import PriceChecker, decide
+from .config import CONFIG
+from .context import Series, oriented, price_context, related
+from .prompt import user_text
+from .readings import calls_of
+
+UTC = timezone.utc
+DIR = os.path.join(CONFIG["state_dir"], "backtest")
+INPUTS = "headline_priced/bt_inputs/requests.jsonl"  # a committed copy, for a run on GitHub
+GDELT_LAG = timedelta(minutes=15)
+BT_MIN_CONF, BT_MIN_MOVE = 0.55, 1.0
+WIDTH = {"5m": 300_000, "15m": 900_000, "1h": 3_600_000}
+
+
+def path(*p):
+    return os.path.join(DIR, *p)
+
+
+# ---- inputs -----------------------------------------------------------------------------------------------
+def load_readings(paths: list[str]) -> list[dict]:
+    """Readings from backtest files (llm/<friday>.jsonl: 'relevant', no actions) or live decisions.jsonl, oldest first.
+    Each gets 'src' and a stable 'key'."""
+    files = []
+    for p in paths:
+        files += sorted(glob.glob(os.path.join(p, "*.jsonl"))) if os.path.isdir(p) else [p]
+    out = []
+    for fn in files:
+        for i, line in enumerate(open(fn)):
+            r = json.loads(line)
+            if "relevant" in r and "assessments" not in r:
+                r = r | {"assessments": r["relevant"], "actions": [], "model": r.get("via", "stand-in reader"), "src": "backtest"}
+            else:
+                r = r | {"src": "live"}
+            r["key"] = r.get("custom_id") or f"live_{r['t'][:19]}_{i}"
+            out.append(r)
+    return sorted(out, key=lambda r: r["t"])
+
+
+def load_universe(paths: list[str]) -> dict:
+    u = {}
+    for p in paths:
+        d = json.load(open(p))
+        u |= d.get("weekend", {}).get("universe", d) if "weekend" in d else d  # a universe file or a bot's state.json
+    return u
+
+
+def norm(sym: str, u: dict) -> str:
+    return f"xyz:{sym}" if sym not in u and f"xyz:{sym}" in u else sym
+
+
+def t_ref_of(rec: dict, h: dict) -> datetime:
+    if rec["src"] == "backtest":  # GDELT: published up to 15 minutes before the window it was seen in
+        return datetime.fromisoformat(h["seen"]) - GDELT_LAG
+    return min(datetime.fromisoformat(h["published"]), datetime.fromisoformat(h["seen"]))
+
+
+class Candles:
+    """Finest candles still kept by the API, cached on disk: 5m (~17 days back), 15m (~52 days), 1h (~208 days)."""
+
+    def __init__(self, hl: HL | None, cache: str):
+        self.hl, self.cache, self.mem = hl, cache, {}
+        os.makedirs(cache, exist_ok=True)
+
+    def get(self, sym: str, iv: str) -> list[dict]:
+        if (sym, iv) not in self.mem:
+            fn = os.path.join(self.cache, f"{sym.replace(':', '_')}_{iv}.json")
+            if os.path.exists(fn):
+                bars = json.load(open(fn))
+            elif self.hl is None:
+                bars = []
+            else:
+                try:
+                    bars = self.hl.candles(sym, iv, int((utcnow() - timedelta(days=120)).timestamp() * 1000))
+                except Exception:
+                    bars = []
+                json.dump(bars, open(fn, "w"))
+            self.mem[(sym, iv)] = bars
+        return self.mem[(sym, iv)]
+
+    def series(self, sym: str, until: datetime) -> Series:
+        return Series([(self.get(sym, iv), WIDTH[iv]) for iv in ("5m", "15m", "1h")], until.timestamp() * 1000)
+
+
+def build(readings: list[str], universes: list[str], log=print, hl=None):
+    os.makedirs(DIR, exist_ok=True)
+    u = load_universe(universes)
+    recs = load_readings(readings)
+    cd = Candles(hl if hl is not None else HL(), path("candles"))
+    pc = CONFIG["price_check"]
+    out, earlier = [], defaultdict(list)  # earlier calls per (weekend, market)
+    for rec in recs:
+        t = datetime.fromisoformat(rec["t"])
+        wk = weekend_for(t, CONFIG["window"])
+        t_dec = t + LATENCY
+        items, keys = [], set()
+        for c in calls_of(rec):
+            sym = c["market"] = norm(c["market"], u)
+            if c["confidence"] < BT_MIN_CONF or c["expected_move_pct"] < BT_MIN_MOVE or sym not in u:
+                continue
+            s = cd.series(sym, t_dec)
+            px = s.px_at(t_dec.timestamp() * 1000)
+            ek = (wk.key, sym)
+            if (sym, c["direction"]) not in keys:
+                ctx = price_context(s, t_ref_of(rec, c["headline"]), t_dec, wk.open, None, pc["daily_points"])
+                if ctx:
+                    rel = []
+                    for r in related(sym, u[sym]["cls"], u):
+                        x = price_context(cd.series(r, t_dec), t_ref_of(rec, c["headline"]), t_dec, wk.open, None, pc["daily_points"])
+                        if x:
+                            rel.append((r, x))
+                    prev = [e for e in earlier[ek] if datetime.fromisoformat(e["t"]) < t_dec - timedelta(minutes=1)]
+                    items.append(c | {"id": len(items) + 1, "cls": u[sym]["cls"], "desc": u[sym]["desc"], "ctx": ctx,
+                                      "related": rel, "earlier": prev[-pc["earlier_calls_shown"]:]})
+                    keys.add((sym, c["direction"]))
+            if px:
+                earlier[ek].append({"t": t_dec.isoformat(), "direction": c["direction"], "title": c["headline"]["title"][:140], "price": px})
+        if not items:
+            continue
+        backdrop = {}
+        for b in ("BTC", "xyz:SP500"):
+            x = price_context(cd.series(b, t_dec), t_dec, t_dec, wk.open, None, 2)
+            if x:
+                backdrop[b] = x
+        n = pc["max_calls_per_request"]
+        for i in range(0, len(items), n):
+            chunk = [it | {"id": j + 1} for j, it in enumerate(items[i:i + n])]
+            out.append({"key": f"{rec['key']}#{i // n}", "reading": rec["key"], "weekend": wk.key, "t": rec["t"], "t_dec": t_dec.isoformat(),
+                        "src": rec["src"], "text": user_text(t_dec, wk, chunk, backdrop),
+                        "items": [{k: it[k] for k in ("id", "market", "direction", "confidence", "expected_move_pct", "horizon_hours",
+                                                       "cls", "reason", "model")} | {"title": it["headline"]["title"],
+                                  "ctx": {k: v for k, v in it["ctx"].items() if k != "daily"}} for it in chunk]})
+    with open(path("requests.jsonl"), "w") as f:
+        for r in out:
+            f.write(json.dumps(r) + "\n")
+    per = Counter(r["weekend"] for r in out)
+    log(f"{len(out)} price-check requests, {sum(len(r['items']) for r in out)} calls: " + ", ".join(f"{k} {v}" for k, v in sorted(per.items())))
+
+
+# ---- ask the model (GitHub Actions, where the key is) ------------------------------------------------------
+def ask(budget_min: float, log=print, checker=None, pause_s: float = 2.0):
+    os.makedirs(DIR, exist_ok=True)
+    if os.path.exists(INPUTS):  # a committed set of requests (a run on GitHub) replaces the saved one
+        shutil.copy(INPUTS, path("requests.jsonl"))
+    reqs = [json.loads(x) for x in open(path("requests.jsonl"))]
+    done = {}
+    if os.path.exists(path("answers.jsonl")):
+        for x in open(path("answers.jsonl")):
+            a = json.loads(x)
+            if a.get("checks") is not None:
+                done[(a["key"], a.get("hash"))] = a
+    ck = checker or PriceChecker(CONFIG)
+    state = {}
+    if os.path.exists(path("allowance.json")):
+        state = json.load(open(path("allowance.json")))
+    ck.bind(state)
+    stop_at = time.time() + budget_min * 60
+    for r in reqs:
+        r["hash"] = hashlib.sha1(r["text"].encode()).hexdigest()[:12]
+    todo = [r for r in reqs if (r["key"], r["hash"]) not in done]
+    log(f"{len(reqs)} requests, {len(done)} answered before, {len(todo)} to ask")
+    n_ok = 0
+    for r in todo:
+        if time.time() > stop_at:
+            log("time budget used; run again to continue")
+            break
+        try:
+            res = ck.check(r["text"])
+            rec = {"key": r["key"], "hash": r["hash"], "model": res["model"], "seconds": res["seconds"], "usage": res["usage"], "notes": res.get("notes", []),
+                   "checks": {str(k): v for k, v in res["checks"].items()}, "text": res.get("text", "")[:3000]}
+            n_ok += 1
+        except Exception as e:
+            rec = {"key": r["key"], "hash": r["hash"], "error": f"{type(e).__name__}: {str(e)[:300]}", "checks": None}
+            log(f"{r['key']}: {rec['error']}")
+            if "GeminiError" in rec["error"]:
+                break
+        with open(path("answers.jsonl"), "a") as f:
+            f.write(json.dumps(rec) + "\n")
+        json.dump(state, open(path("allowance.json"), "w"))
+        time.sleep(pause_s)  # stay well inside the per-minute allowance
+    log(f"answered {n_ok} now; allowance today: {ck.summary()}")
+
+
+# ---- replay both bots --------------------------------------------------------------------------------------
+def answers() -> dict[tuple[str, str, str], dict]:
+    """(reading key, market, direction) -> check, from answers.jsonl and requests.jsonl (the latest answer to each request)."""
+    reqs = {}
+    for x in open(path("requests.jsonl")):
+        r = json.loads(x)
+        reqs[r["key"]] = r | {"hash": hashlib.sha1(r["text"].encode()).hexdigest()[:12]}
+    out = {}
+    for x in open(path("answers.jsonl")):
+        a = json.loads(x)
+        if not a.get("checks") or a["key"] not in reqs or a.get("hash") != reqs[a["key"]]["hash"]:
+            continue
+        r = reqs[a["key"]]
+        for it in r["items"]:
+            chk = a["checks"].get(str(it["id"]))
+            if chk:
+                out[(r["reading"], it["market"], it["direction"])] = chk | {"model": a["model"], "item": it}
+    return out
+
+
+def to_sim(rec: dict, u: dict) -> dict:
+    """A reading in the shape headline_bot.backtest.Sim replays: id-based assessments, headline seen = its reference time + lag."""
+    heads = []
+    for h in rec["headlines"]:
+        if rec["src"] == "live":  # Sim takes the price at seen - 15 min (GDELT); live headlines carry their real time
+            h = h | {"seen": (t_ref_of(rec, h) + GDELT_LAG).isoformat()}
+        heads.append(h)
+    rel = []
+    for i, h in enumerate(rec["headlines"], 1):
+        a = next((a for a in rec["assessments"] if a.get("id") == i or (a.get("uid") and a.get("uid") == h.get("uid"))), None)
+        if a:
+            rel.append({"id": i, "reason": a.get("reason", ""), "calls": a.get("calls") or []})
+    return {"t": rec["t"], "key": rec["key"], "headlines": heads, "relevant": rel}
+
+
+class PricedSim(Sim):
+    """The original's backtest replay with this bot's rule: a call is traded only on the price check's verdict, with its
+    remaining move and confidence; no other priced-in rule."""
+
+    def __init__(self, cfg, universe, hl, checks, fade=False):
+        super().__init__(cfg, universe, hl)
+        self.checks, self.fade = checks, fade
+        self.key = None
+
+    def run_weekend(self, fri, recs):
+        """Sim.run_weekend, remembering which reading each call came from (the checks are keyed by reading)."""
+        wk = weekend_for(datetime.fromisoformat(recs[0]["t"]), CONFIG["window"]) if recs else None
+        self.pos, self.cool, self.pnl = {}, {}, 0.0
+        for rec in sorted(recs, key=lambda r: r["t"]):
+            t = datetime.fromisoformat(rec["t"])
+            self.advance(t.timestamp() * 1000)
+            self.key = rec.get("key", "")
+            for a in rec["relevant"]:
+                if not 1 <= a["id"] <= len(rec["headlines"]):
+                    continue
+                h = rec["headlines"][a["id"] - 1]
+                for c in a["calls"]:
+                    self.calls.append(self.consider(wk, t, h, c, a["reason"]))
+        self.advance(float("inf"))
+
+    def consider(self, wk, t, h, c, reason):
+        T, pc = self.T, CONFIG["price_check"]
+        sym = norm(c["market"].strip(), self.u)
+        side0 = 1 if c["direction"] == "long" else -1
+        conf, exp = max(0.0, min(1.0, c["confidence"])), max(0.0, min(50.0, c["expected_move_pct"]))
+        row = {"weekend": wk.key, "t": t.isoformat(), "headline": h["title"], "market": sym, "class": self.u.get(sym, {}).get("cls", ""),
+               "direction": c["direction"], "confidence": conf, "expected_move_pct": exp, "action": "skip", "why": ""}
+        if sym not in self.u:
+            return row | {"why": "not in the market list"}
+        if conf < pc["candidate_min_confidence"] or exp < pc["candidate_min_move_pct"]:
+            return row | {"why": "below the bar"}
+        cls = self.u[sym]["cls"]
+        bars, ms = self.bars.get(sym, wk)
+        i_in = first_bar_from(bars, t + LATENCY)
+        if i_in is None:
+            return row | {"why": "no candles"}
+        px_in = bars[i_in]["o"]
+        entry_t = datetime.fromtimestamp(bars[i_in]["t"] / 1000, UTC)
+        chk = self.checks.get((self.key, sym, c["direction"]))
+        if chk:
+            row |= {"verdict": chk["verdict"], "remaining_move_pct": chk["remaining_move_pct"], "check_confidence": chk["confidence"],
+                    "check_reason": chk["reason"]}
+        if sym in self.pos:
+            if self.pos[sym]["side"] == side0:
+                return row | {"why": "already holding"}
+            if conf < T["min_confidence"]:
+                return row | {"why": "opposite call below the bar"}
+            self.walk(sym, bars[i_in]["t"])
+            if sym not in self.pos:
+                return row | {"why": "position already stopped"}
+            self.close(sym, i_in, px_in, "reversed_by_headline")
+            return row | {"action": "close", "why": "opposite call"}
+        if chk is None:
+            return row | {"why": "no price check"}
+        action, why = decide(chk, pc | {"fade_overshoot": self.fade}, T["min_expected_move_pct"])
+        if action == "skip":
+            return row | {"why": why}
+        side = side0 if action == "follow" else -side0
+        exp2, conf2 = abs(chk["remaining_move_pct"]), chk["confidence"]
+        exit_by = wk.stock_exit if cls != "crypto" else min(entry_t + timedelta(hours=max(1.0, min(48.0, c["horizon_hours"]))), wk.crypto_exit)
+        if cls == "crypto" and (wk.crypto_exit - entry_t).total_seconds() / 3600 < T["crypto_min_hours_left"]:
+            return row | {"why": "too close to crypto exit"}
+        if self.cool.get(sym) and entry_t < self.cool[sym]:
+            return row | {"why": "cooldown"}
+        if self.pnl <= -T["weekend_loss_limit_usd"]:
+            return row | {"why": "weekend loss limit"}
+        if len(self.pos) >= T["max_positions"]:
+            return row | {"why": "max positions"}
+        size = T["min_notional_usd"] + (T["max_notional_usd"] - T["min_notional_usd"]) * max(0.0, min(1.0, (conf2 - T["min_confidence"]) / 0.25))
+        size = min(size, T["max_gross_usd"] - sum(p["notional"] for p in self.pos.values()))
+        if size < T["min_notional_usd"]:
+            return row | {"why": "max gross"}
+        slip, fee = slip_bps(self.u[sym]["adv_usd"]), fee_bps(sym, T)
+        if exp2 < T["min_edge_cost_mult"] * 2 * (fee + slip) / 100:
+            return row | {"why": "too small for costs"}
+        entry = px_in * (1 + side * slip / 1e4)
+        stop_pct = max(T["stop_min_pct"], min(T["stop_max_pct"], exp2 * T["stop_mult"]))
+        self.pos[sym] = {"wk": wk, "cls": cls, "side": side, "notional": size, "entry": entry, "slip": slip, "fee": fee,
+                         "stop": entry * (1 - side * stop_pct / 100), "exit_by": exit_by, "i": i_in, "bars": bars, "ms": ms,
+                         "opened": entry_t, "headline": h["title"], "conf": conf2, "exp": exp2, "already": 0.0}
+        return row | {"action": "open" if action == "follow" else "open_fade", "notional": round(size, 2)}
+
+
+def replay(sim_cls, readings, u, hl, done_before: datetime, bars=None, **kw):
+    """Replay every weekend whose Monday exit has passed; returns (sim, {friday: trades, pnl, winners})."""
+    sim = sim_cls(CONFIG, u, hl, **kw)
+    if bars is not None:
+        sim.bars = bars  # share fetched candles between the two replays
+    by_wk = defaultdict(list)
+    for r in readings:
+        wk = weekend_for(datetime.fromisoformat(r["t"]), CONFIG["window"])
+        if wk.stock_exit <= done_before:
+            by_wk[wk.key].append(to_sim(r, u))
+    per = {}
+    for fri, recs in sorted(by_wk.items()):
+        n0 = len(sim.trades)
+        sim.run_weekend(fri, recs)
+        wt = sim.trades[n0:]
+        per[fri] = {"trades": len(wt), "pnl": sum(t["pnl_usd"] for t in wt), "winners": sum(1 for t in wt if t["pnl_usd"] > 0)}
+    return sim, per
+
+
+def simulate(readings: list[str], universes: list[str], log=print, hl=None, fade=False):
+    u = load_universe(universes)
+    recs = load_readings(readings)
+    hl = hl or HL()
+    checks = answers()
+    now = utcnow()
+    base, per_b = replay(Sim, recs, u, hl, now)
+    mine, per_m = replay(PricedSim, recs, u, hl, now, bars=base.bars, checks=checks, fade=fade)
+    # attach forward returns (computed by the original's replay for every call) to the checks
+    fwd = {}
+    for c in base.calls:
+        fwd[(c["t"], c["market"], c["direction"], c["headline"])] = c
+    rows = []
+    for c in mine.calls:
+        if "verdict" not in c:
+            continue
+        b = fwd.get((c["t"], c["market"], c["direction"], c["headline"]), {})
+        rows.append(c | {k: b.get(k) for k in ("fwd_1h_bps", "fwd_4h_bps", "fwd_12h_bps", "fwd_exit_bps", "already_moved_pct")}
+                    | {"original_action": b.get("action"), "original_why": b.get("why")})
+    write(path("trades_original.csv"), base.trades)
+    write(path("trades_priced.csv"), mine.trades)
+    write(path("calls_checked.csv"), rows)
+    report(per_b, per_m, base, mine, rows, fade, log)
+
+
+def write(fn, rows):
+    if not rows:
+        return
+    keys = list(dict.fromkeys(k for r in rows for k in r))
+    with open(fn, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=keys)
+        w.writeheader()
+        w.writerows(rows)
+
+
+def report(per_b, per_m, base, mine, rows, fade, log=print):
+    stat = lambda xs: f"{mean(xs):+.0f} ({sum(1 for x in xs if x > 0) / len(xs):.0%})" if xs else "-"
+    L = [f"# Price check backtest ({utcnow():%Y-%m-%d %H:%M} UTC)", "",
+         f"Same calls, two rule sets, replayed on Hyperliquid candles ({'with' if fade else 'without'} fading overshoots).", "",
+         "| weekend (Fri) | headline bot trades | P&L | price-aware trades | P&L |", "|---|---|---|---|---|"]
+    for k in sorted(set(per_b) | set(per_m)):
+        b, m = per_b.get(k, {"trades": 0, "pnl": 0}), per_m.get(k, {"trades": 0, "pnl": 0})
+        L.append(f"| {k} | {b['trades']} | ${b['pnl']:+,.2f} | {m['trades']} | ${m['pnl']:+,.2f} |")
+    for name, s, per in (("Headline bot", base, per_b), ("Price-aware", mine, per_m)):
+        tr = s.trades
+        L.append(f"\n**{name}: {len(tr)} trades, ${sum(t['pnl_usd'] for t in tr):+,.2f}, average {mean([t['net_bps'] for t in tr]):+.0f} bps net, "
+                 f"{sum(1 for t in tr if t['pnl_usd'] > 0)} winners; {sum(1 for v in per.values() if v['pnl'] > 0)} of {len(per)} weekends up.**")
+    L += ["", "## Does the verdict sort the calls?", "",
+          "Every price-checked call: the market's move in the first reading's direction from the entry bar, in bps: mean (share right).", "",
+          "| verdict | calls | +1h | +4h | to exit |", "|---|---|---|---|---|"]
+    by = defaultdict(list)
+    for r in rows:
+        by[r["verdict"]].append(r)
+    for v in ("not_priced", "partly_priced", "priced_in", "overshot"):
+        rs = by.get(v, [])
+        L.append(f"| {v} | {len(rs)} | {stat([r['fwd_1h_bps'] for r in rs if r.get('fwd_1h_bps') is not None])} | "
+                 f"{stat([r['fwd_4h_bps'] for r in rs if r.get('fwd_4h_bps') is not None])} | "
+                 f"{stat([r['fwd_exit_bps'] for r in rs if r.get('fwd_exit_bps') is not None])} |")
+    for lo, hi in ((0.60, 1.01), (0.0, 0.60)):
+        rs = [r for r in rows if lo <= r["confidence"] < hi]
+        L.append(f"\nFirst reading confidence {lo:.2f}-{min(hi, 1):.2f}: " + ", ".join(
+            f"{v} {len([r for r in rs if r['verdict'] == v])} -> {stat([r['fwd_exit_bps'] for r in rs if r['verdict'] == v and r.get('fwd_exit_bps') is not None])}"
+            for v in ("not_priced", "partly_priced", "priced_in", "overshot")))
+    tradable = [r for r in rows if r["verdict"] in CONFIG["price_check"]["follow_verdicts"]]
+    L += ["", "Trade-worthy by the check (not or partly priced, any confidence): " + stat([r["fwd_exit_bps"] for r in tradable if r.get("fwd_exit_bps") is not None])
+          + "; the rest: " + stat([r["fwd_exit_bps"] for r in rows if r not in tradable and r.get("fwd_exit_bps") is not None]) + ".", ""]
+    L += ["## Price-aware trades", "", "| weekend | market | side | P&L | net bps | exit | headline |", "|---|---|---|---|---|---|---|"]
+    L += [f"| {t['weekend']} | {t['market']} | {'L' if t['side'] > 0 else 'S'} | ${t['pnl_usd']:+.2f} | {t['net_bps']:+.0f} | {t['reason']} | "
+          f"{t['headline'][:80].replace('|', '/')} |" for t in mine.trades]
+    L += ["", "## Headline bot trades", "", "| weekend | market | side | P&L | net bps | exit | headline |", "|---|---|---|---|---|---|---|"]
+    L += [f"| {t['weekend']} | {t['market']} | {'L' if t['side'] > 0 else 'S'} | ${t['pnl_usd']:+.2f} | {t['net_bps']:+.0f} | {t['reason']} | "
+          f"{t['headline'][:80].replace('|', '/')} |" for t in base.trades]
+    why = Counter(c["why"] or c["action"] for c in mine.calls if c.get("why") != "below the bar")
+    L += ["", "What happened to the price-aware bot's candidate calls: " + ", ".join(f"{k}: {v}" for k, v in why.most_common(15)), ""]
+    open(path("report.md"), "w").write("\n".join(L) + "\n")
+    log("\n".join(L))
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("step", choices=["build", "ask", "simulate"])
+    ap.add_argument("--readings", nargs="*", default=[])
+    ap.add_argument("--universe", nargs="*", default=[])
+    ap.add_argument("--budget-min", type=float, default=60.0)
+    ap.add_argument("--fade", action="store_true")
+    a = ap.parse_args()
+    os.makedirs(DIR, exist_ok=True)
+    if a.step == "build":
+        build(a.readings, a.universe)
+    elif a.step == "ask":
+        ask(a.budget_min)
+    else:
+        simulate(a.readings, a.universe, fade=a.fade)
+    sys.exit(0)

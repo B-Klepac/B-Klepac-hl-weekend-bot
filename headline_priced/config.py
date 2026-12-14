@@ -1,0 +1,43 @@
+"""Settings for the price-aware headline bot. Everything not set here is the original headline bot's (headline_bot/config.py):
+same weekend window, market list rules, sizes, stops, exits and loss limit, so the two bots differ only in the price check.
+Values marked GUESS are starting points, not tested results."""
+import copy
+from headline_bot.config import CONFIG as ORIGINAL
+
+CONFIG = copy.deepcopy(ORIGINAL)
+CONFIG["state_dir"] = "headline_priced/state"
+
+CONFIG["source"] = {
+    # The original bot's readings (its workflow keeps them on the headline-state branch; ci/pull_readings.sh copies them here)
+    "decisions": "headline_priced/state/source/decisions.jsonl",
+    "state": "headline_priced/state/source/state.json",
+    "max_reading_age_min": 30,       # readings older than this when this bot first sees them are not acted on (stale prices)
+    "pull_every_s": 60,              # how often a loop run refreshes the copy of the original's readings
+}
+
+CONFIG["price_check"] = {
+    # Calls from the original's readings that get a price check. The original trades from 0.60 on.
+    "candidate_min_confidence": 0.60,   # GUESS, see README (backtest)
+    "context_min_confidence": 0.55,     # calls from here on are shown to later checks as earlier calls on the market
+    "candidate_min_move_pct": 1.0,
+    "max_calls_per_request": 8,
+    "recheck_after_min": 10,         # the same market and direction is checked again at most this often
+    # After the check (code, not the model): trade only these verdicts, with the model's remaining move and confidence
+    "follow_verdicts": ["not_priced", "partly_priced"],
+    "min_confidence": 0.60,          # GUESS: same bar as the original
+    "fade_overshoot": False,         # GUESS: True = trade against moves the check calls an overshoot (off: see README)
+    # Who checks: Gemma 4 on the Gemini API's free tier. Its daily allowance (about 14,400 requests a day per Google
+    # project in late 2026) is separate from the Gemini models the original bot reads with, so checks never use up
+    # the original's quota. Gemini models can be added here, but they share the original bot's daily allowance.
+    "models": ["gemma-4-31b-it", "gemma-4-26b-a4b-it"],
+    "daily_requests": {"gemma-4-31b-it": 5000, "gemma-4-26b-a4b-it": 5000},
+    "default_daily_requests": 15,
+    "thinking": "HIGH",
+    "max_output_tokens": 16000,
+    "timeout_s": 240,
+    "max_retry_wait_s": 60,
+    "api_version": "v1beta",
+    # Price context (from Hyperliquid candles)
+    "daily_points": 15,              # daily prices shown, one per 24 hours ending now
+    "earlier_calls_shown": 5,
+}

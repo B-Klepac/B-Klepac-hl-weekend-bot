@@ -1,0 +1,40 @@
+# TEMPORARY (removed before merging): runs the price-aware bot's backtest step on GitHub, where the GEMINI_API_KEY secret is,
+# when backtest inputs are pushed to the development branch. Uses Gemma 4's free allowance only (separate from the
+# headline bot's Gemini models). Results go to the headline-priced-state branch, folder priced/backtest/.
+name: headline-priced-backtest
+on:
+  push:
+    branches: [claude/project-thread-51mih8]
+    paths: [headline_priced/bt_inputs/**]
+permissions:
+  contents: write
+concurrency:
+  group: headline-priced-backtest
+  cancel-in-progress: false
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: headline_bot/requirements.txt
+      - run: pip install -q -r headline_bot/requirements.txt pytest
+      - name: Offline tests
+        run: python -m pytest headline_priced/tests headline_bot/tests -q -p no:cacheprovider
+      - name: Load state
+        run: bash headline_priced/ci/load_state.sh
+      - name: Models this key can use
+        run: python -m headline_priced.run --models | head -80
+      - name: Ask the price check
+        run: python -m headline_priced.backtest ask --budget-min 165
+      - name: Save state
+        if: always()
+        env:
+          SAVE_ONLY: backtest
+        run: bash headline_priced/ci/save_state.sh

@@ -1,0 +1,297 @@
+"""Offline tests of the price-aware headline bot: no network, no key. Run with `python -m pytest headline_priced/tests -q`."""
+from __future__ import annotations
+import copy, json
+from datetime import datetime, timedelta, timezone
+
+import pytest
+
+from headline_bot.clock import weekend_for
+from headline_bot.config import CONFIG as ORIGINAL
+from headline_bot.tests.test_gemini import FakeGemini, ok, quota_429
+from headline_priced.checker import FakeChecker, PriceChecker, decide, parse_checks
+from headline_priced.config import CONFIG
+from headline_priced.context import Series, oriented, price_context
+from headline_priced.prompt import user_text
+from headline_priced.readings import calls_of, read_new
+from headline_priced.trader import PricedTrader
+
+UTC = timezone.utc
+T0 = datetime(2026, 12, 12, 15, 0, tzinfo=UTC)  # Saturday 10:00 New York
+WK = weekend_for(T0, CONFIG["window"])
+H, M5 = 3_600_000, 300_000
+
+
+def ms(t):
+    return int(t.timestamp() * 1000)
+
+
+class PathHL:
+    """Hyperliquid stand-in: each market follows price(t) (a function of epoch ms); candles, mids and deep books from it."""
+
+    def __init__(self, paths: dict, now: datetime):
+        self.paths, self.now = paths, now
+
+    def px(self, coin, t_ms):
+        return self.paths[coin](t_ms)
+
+    def mids(self, dex=""):
+        return {k: self.px(k, ms(self.now)) for k in self.paths if (k.startswith(dex + ":") if dex else ":" not in k)}
+
+    def asset_ctxs(self, dex=""):
+        return [{"name": k, "adv_usd": 50e6, "mid": v} for k, v in self.mids(dex).items()]
+
+    def book(self, coin):
+        m = self.px(coin, ms(self.now))
+        return [(m * (1 - 1e-4 * (i + 1)), 1e6 / m) for i in range(5)], [(m * (1 + 1e-4 * (i + 1)), 1e6 / m) for i in range(5)]
+
+    def candles(self, coin, interval, start_ms, end_ms=None):
+        w = {"5m": M5, "1h": H}[interval]
+        end_ms = min(end_ms or ms(self.now), ms(self.now))
+        out, t = [], start_ms // w * w
+        while t <= end_ms:
+            o, c = self.px(coin, t), self.px(coin, min(t + w, ms(self.now)))
+            out.append({"t": t, "o": o, "h": max(o, c), "l": min(o, c), "c": c, "v": 1.0})
+            t += w
+        return out
+
+
+def flat(p):
+    return lambda t: p
+
+
+def oil_path(t):
+    """Brent fell 20% over the 20 days to the weekend, then sat still: the war is in the price and the market looks past it."""
+    days = (ms(T0) - t) / 86_400_000
+    return 90.0 if days < 2 else 90.0 * (1 + 0.01 * min(days - 2, 20))
+
+
+def reading(t, title, calls, model="gemini-4-hydrogen (re-read after gemini-3.5-flash-lite)", actions=None):
+    h = {"uid": title[:16], "source": "Test", "title": title, "published": (t - timedelta(minutes=3)).isoformat(), "seen": t.isoformat()}
+    return {"t": t.isoformat(), "model": model, "headlines": [h], "assessments": [{"id": 1, "reason": "test reason", "calls": calls}],
+            "actions": actions if actions is not None else [{"market": c["market"], "action": "skip", "why": "test"} for c in calls]}
+
+
+def call(market="xyz:BRENTOIL", direction="long", move=3.0, conf=0.65, hours=48):
+    return {"market": market, "direction": direction, "expected_move_pct": move, "confidence": conf, "horizon_hours": hours}
+
+
+def make(tmp_path, paths, checker, now=T0):
+    cfg = copy.deepcopy(CONFIG)
+    cfg["state_dir"] = str(tmp_path / "state")
+    cfg["source"] = cfg["source"] | {"decisions": str(tmp_path / "src.jsonl"), "state": str(tmp_path / "src_state.json")}
+    hl = PathHL(paths, now)
+    return PricedTrader(cfg, checker, hl=hl, log_print=False), hl, cfg
+
+
+def append(cfg, rec):
+    with open(cfg["source"]["decisions"], "a") as f:
+        f.write(json.dumps(rec) + "\n")
+
+
+# ---- the original is untouched -------------------------------------------------------------------------------
+def test_original_config_untouched():
+    assert ORIGINAL["state_dir"] == "headline_bot/state" and "price_check" not in ORIGINAL
+    assert CONFIG["trading"] == ORIGINAL["trading"] and CONFIG["window"] == ORIGINAL["window"]
+
+
+# ---- readings ------------------------------------------------------------------------------------------------
+def test_calls_follow_headline_order_and_actions():
+    heads = [{"uid": f"u{i}", "title": f"h{i}", "source": "s", "published": T0.isoformat(), "seen": T0.isoformat()} for i in range(1, 4)]
+    rec = {"t": T0.isoformat(), "model": "m", "headlines": heads,
+           "assessments": [{"id": 3, "reason": "r3", "calls": [call("BTC", "short")]}, {"id": 1, "reason": "r1", "calls": [call(), call("xyz:CL")]}],
+           "actions": [{"market": "xyz:BRENTOIL", "action": "open"}, {"market": "xyz:CL", "action": "skip", "why": "already holding"},
+                       {"market": "BTC", "action": "skip", "why": "confidence"}]}
+    cs = calls_of(rec)
+    assert [(c["market"], c["headline"]["title"], c["orig_action"]) for c in cs] == [
+        ("xyz:BRENTOIL", "h1", "open"), ("xyz:CL", "h1", "skip"), ("BTC", "h3", "skip")]
+    assert cs[1]["orig_why"] == "already holding"
+    session = {"t": T0.isoformat(), "model": "Claude session", "headlines": heads[:2],
+               "assessments": [{"uid": "u2", "reason": "r", "calls": [call("ETH", "short")]}], "actions": [{"market": "ETH", "action": "skip"}]}
+    assert [(c["market"], c["headline"]["uid"]) for c in calls_of(session)] == [("ETH", "u2")]
+
+
+def test_read_new_takes_complete_lines_after_the_bookmark(tmp_path):
+    p = tmp_path / "d.jsonl"
+    r1, r2 = reading(T0, "a", [call()]), reading(T0 + timedelta(minutes=5), "b", [call()])
+    p.write_text(json.dumps(r1) + "\n" + json.dumps(r2)[:40])
+    recs, off = read_new(str(p), 0, None)
+    assert [r["t"] for r in recs] == [r1["t"]]
+    p.write_text(json.dumps(r1) + "\n" + json.dumps(r2) + "\n")
+    recs, off2 = read_new(str(p), off, r1["t"])
+    assert [r["t"] for r in recs] == [r2["t"]] and off2 > off
+    assert read_new(str(p), off2, r2["t"])[0] == []
+    p.write_text(json.dumps(r2) + "\n")  # file replaced by a shorter one: start over, the time filter still holds
+    assert read_new(str(p), off2, r1["t"])[0][0]["t"] == r2["t"]
+
+
+# ---- price context -------------------------------------------------------------------------------------------
+def test_series_prices_and_no_lookahead():
+    bars = [{"t": 0, "o": 100, "h": 105, "l": 99, "c": 104}, {"t": H, "o": 104, "h": 110, "l": 103, "c": 109}]
+    s = Series([(bars, H)])
+    assert s.px_at(30 * 60_000) == 100 and s.px_at(H + 1) == 104
+    assert s.px_at(3 * H) == 109                                  # gap after the last bar: its close
+    assert s.px_at(-1) is None and s.px_at(H + 30 * H) is None    # before any bar / a day stale
+    cut = Series([(bars, H)], until_ms=H + 10 * 60_000)           # at 1:10 only the open of the 1:00 bar is known
+    assert cut.hourly(0, 2 * H)[-1] == {"t": H, "o": 104, "h": 104, "l": 104, "c": 104, "v": 0.0}
+    vol = [b | {"v": 2.0} for b in bars]
+    assert Series([(vol, H)]).traded_usd(0, 2 * H) == pytest.approx(2 * 104 + 2 * 109)
+    assert Series([(vol, H)], until_ms=H + 1).traded_usd(0, 2 * H) == pytest.approx(2 * 104)  # nothing from the open bar
+    fine = [{"t": H + 5 * 60_000 * k, "o": 104 + k, "h": 104 + k, "l": 104 + k, "c": 105 + k} for k in range(6)]
+    assert Series([(fine, 300_000), (bars, H)]).px_at(H + 21 * 60_000) == 108   # the finer, fresher bar wins
+
+
+def test_price_context_numbers():
+    hl = PathHL({"xyz:BRENTOIL": oil_path}, T0)
+    t_ref = T0 - timedelta(minutes=10)
+    s = Series([(hl.candles("xyz:BRENTOIL", "5m", ms(T0 - timedelta(days=3)), ms(T0)), M5),
+                (hl.candles("xyz:BRENTOIL", "1h", ms(T0 - timedelta(days=21)), ms(T0)), H)])
+    c = price_context(s, t_ref, T0, WK.open)
+    assert c["now"] == pytest.approx(90.0) and c["since_headline"] == pytest.approx(0.0)
+    assert c["change_20d"] == pytest.approx((90 / (90 * 1.18) - 1) * 100, abs=0.2)
+    assert c["range_pos"] == pytest.approx(0.0, abs=0.01)
+    o = oriented(c, -1)
+    assert o["change_20d"] > 15  # for a short call the 20-day fall is a move in its direction
+    txt = user_text(T0, WK, [{"id": 1, "market": "xyz:BRENTOIL", "desc": "Brent crude oil", "cls": "commodity", "direction": "long",
+                              "expected_move_pct": 3.0, "confidence": 0.65, "horizon_hours": 48, "reason": "tanker hit",
+                              "headline": {"title": "Tanker hit in Hormuz", "source": "Test", "published": t_ref.isoformat()},
+                              "ctx": c, "related": [], "earlier": [{"t": (T0 - timedelta(hours=5)).isoformat(), "direction": "long",
+                                                                    "title": "Earlier tanker hit", "price": 90.9}]}], {})
+    assert "Call 1: xyz:BRENTOIL LONG" in txt and "20 days: -15.3%" in txt and "expects the price to rise 3.0%" in txt
+    assert "Earlier tanker hit" in txt and "price since then -1.0%" in txt
+    assert "of an average day before the weekend" in txt
+
+
+# ---- the check's answer --------------------------------------------------------------------------------------
+def test_parse_checks_tolerates_wrapping_and_bad_entries():
+    text = ('Thinking... {"draft": 1}\n```json\n{"checks": [{"id": 1, "verdict": "Priced In", "remaining_move_pct": 0.3, '
+            '"confidence": 0.4, "reason": "r"}, {"id": 2, "verdict": "maybe", "remaining_move_pct": 1, "confidence": 0.5, "reason": ""}, '
+            '{"id": "3", "verdict": "not_priced", "remaining_move_pct": "2.5", "confidence": 0.7, "reason": "fresh"}]}\n```')
+    got, bad = parse_checks(text)
+    assert set(got) == {1, 3} and bad == 1 and got[1]["verdict"] == "priced_in" and got[3]["remaining_move_pct"] == 2.5
+    assert parse_checks("no json here") == (None, 0)
+
+
+def test_decide():
+    pc = CONFIG["price_check"]
+    assert decide({"verdict": "not_priced", "remaining_move_pct": 2.0, "confidence": 0.65}, pc, 1.0) == ("follow", "not_priced")
+    assert decide({"verdict": "partly_priced", "remaining_move_pct": 0.6, "confidence": 0.7}, pc, 1.0)[0] == "skip"
+    assert decide({"verdict": "partly_priced", "remaining_move_pct": 2.0, "confidence": 0.55}, pc, 1.0)[0] == "skip"
+    assert decide({"verdict": "priced_in", "remaining_move_pct": 2.0, "confidence": 0.9}, pc, 1.0) == ("skip", "priced in")
+    over = {"verdict": "overshot", "remaining_move_pct": -2.0, "confidence": 0.65}
+    assert decide(over, pc, 1.0)[0] == "skip"
+    assert decide(over, pc | {"fade_overshoot": True}, 1.0) == ("fade", "overshot")
+
+
+ANSWER = {"checks": [{"id": 1, "verdict": "partly_priced", "remaining_move_pct": 1.5, "confidence": 0.62, "reason": "r"}]}
+
+
+def checker(fake, **pc):
+    cfg = copy.deepcopy(CONFIG)
+    cfg["price_check"].update(pc)
+    return PriceChecker(cfg, key="test-key", base_url=fake.url, sleep=lambda s: None)
+
+
+def test_checker_drops_schema_on_server_error_and_falls_back_on_daily_limit():
+    fake = FakeGemini()
+    try:
+        fake.script["gemma-4-31b-it"] = [(500, {"error": {"code": 500, "status": "INTERNAL", "message": "Internal error"}}),
+                                         quota_429("GenerateRequestsPerDayPerProjectPerModel-FreeTier")]
+        fake.script["gemma-4-26b-a4b-it"] = [ok(ANSWER, "gemma-4-26b-a4b-it")]
+        ck = checker(fake)
+        ck.bind({})
+        res = ck.check("Call 1: xyz:BRENTOIL LONG")
+        assert res["model"] == "gemma-4-26b-a4b-it" and res["checks"][1]["verdict"] == "partly_priced"
+        first, second = fake.requests[0]["body"], fake.requests[1]["body"]
+        assert "responseJsonSchema" in first["generationConfig"] and "responseJsonSchema" not in second["generationConfig"]
+        assert '"checks"' in second["systemInstruction"]["parts"][0]["text"]           # shape spelled out without a schema
+        assert fake.requests[0]["headers"].get("x-goog-api-key") == "test-key" and "key=" not in fake.requests[0]["path"]
+        assert ck.left("gemma-4-31b-it") == 0 and "daily limit" in ck.summary()
+    finally:
+        fake.srv.shutdown()
+
+
+def test_checker_moves_instructions_into_the_message_when_refused():
+    fake = FakeGemini()
+    try:
+        fake.script["gemma-4-31b-it"] = [(400, {"error": {"code": 400, "status": "INVALID_ARGUMENT",
+                                                          "message": "Developer instruction is not enabled for models/gemma-4-31b-it"}}),
+                                         ok(ANSWER, "gemma-4-31b-it")]
+        ck = checker(fake)
+        ck.bind({})
+        assert ck.check("Call 1: xyz:CL LONG")["checks"][1]["remaining_move_pct"] == 1.5
+        b = fake.requests[1]["body"]
+        assert "systemInstruction" not in b and b["contents"][0]["parts"][0]["text"].startswith("You are the second analyst")
+    finally:
+        fake.srv.shutdown()
+
+
+# ---- the bot -------------------------------------------------------------------------------------------------
+def test_priced_in_call_is_skipped_and_fresh_one_traded(tmp_path):
+    fc = FakeChecker({"xyz:BRENTOIL": {"verdict": "priced_in", "remaining_move_pct": 0.2, "confidence": 0.4, "reason": "war in the price"}})
+    bot, hl, cfg = make(tmp_path, {"xyz:BRENTOIL": oil_path, "xyz:CL": oil_path, "BTC": flat(90_000.0), "xyz:SP500": flat(6000.0),
+                                   "xyz:XYZ100": flat(25_000.0), "xyz:NVDA": flat(180.0)}, fc)
+    append(cfg, reading(T0 - timedelta(hours=2), "old news", [call()]))  # before this bot's first look: stale, ignored
+    append(cfg, reading(T0, "Tanker hit near Hormuz", [call()]))
+    append(cfg, reading(T0, "Nvidia guidance cut", [call("xyz:NVDA", "short", 3.0, 0.6)]))
+    bot.tick(T0)
+    assert "xyz:BRENTOIL" not in bot.s["positions"]
+    p = bot.s["positions"]["xyz:NVDA"]
+    assert p["side"] == -1 and p["kind"] == "follow" and p["expected_move_pct"] == 2.0 and p["confidence"] == 0.65
+    assert p["exit_by"] == WK.stock_exit.isoformat() and p["stop"] == pytest.approx(p["entry"] * 1.02)
+    acts = {c["market"]: c for c in bot.s["checks"]}
+    assert acts["xyz:BRENTOIL"]["verdict"] == "priced_in" and acts["xyz:BRENTOIL"]["action"] == "skip"
+    text = fc.texts[0]
+    assert "Call 1: xyz:BRENTOIL LONG" in text and "Call 2: xyz:NVDA SHORT" in text and "Related: xyz:CL" in text
+    assert "1 calls in readings older than 30 min" in open(bot.path("events.log")).read()
+    assert "old news" not in text
+    # the same call again a minute later: already holding, no second check
+    append(cfg, reading(T0 + timedelta(minutes=1), "Nvidia guidance cut, more", [call("xyz:NVDA", "short", 3.0, 0.6)]))
+    hl.now = T0 + timedelta(minutes=1)
+    bot.tick(T0 + timedelta(minutes=1))
+    assert len(fc.texts) == 1 and bot.s["checks"][-1]["why"] == "already holding this direction"
+    # Monday 10:00 New York: closed on time, trades.csv carries the check's verdict
+    hl.now = WK.stock_exit
+    bot.tick(WK.stock_exit)
+    assert not bot.s["positions"]
+    row = open(bot.path("trades.csv")).read().splitlines()
+    assert row[0].endswith("kind,verdict,first_reading_confidence,first_reading_move_pct") and ",time," in row[1] and "follow,not_priced" in row[1]
+    status = open(bot.path("STATUS.md")).read()
+    assert "Price-aware headline bot status" in status and "Latest calls looked at" in status
+
+
+def test_below_bar_calls_are_ignored_and_no_key_means_no_trades(tmp_path):
+    bot, hl, cfg = make(tmp_path, {"xyz:BRENTOIL": oil_path, "BTC": flat(90_000.0), "xyz:SP500": flat(6000.0)}, None)
+    append(cfg, reading(T0, "weak", [call(conf=0.55)]))
+    append(cfg, reading(T0, "strong", [call(conf=0.7)]))
+    bot.tick(T0)
+    assert not bot.s["positions"]
+    assert [c["why"] for c in bot.s["checks"]] == ["no price check (no GEMINI_API_KEY)"]
+
+
+def test_overshoot_is_faded_only_when_switched_on(tmp_path):
+    over = {"xyz:NVDA": {"verdict": "overshot", "remaining_move_pct": -2.5, "confidence": 0.66, "reason": "thin book ran too far"}}
+    for fade, expect in ((False, None), (True, 1)):
+        bot, hl, cfg = make(tmp_path / str(fade), {"xyz:NVDA": flat(180.0), "xyz:XYZ100": flat(25_000.0), "BTC": flat(90_000.0),
+                                                   "xyz:SP500": flat(6000.0)}, FakeChecker(over))
+        bot.pc["fade_overshoot"] = fade
+        append(cfg, reading(T0, "Nvidia hit by probe", [call("xyz:NVDA", "short", 3.0, 0.65)]))
+        bot.tick(T0)
+        got = bot.s["positions"].get("xyz:NVDA")
+        assert (got["side"] if got else None) == expect
+        if got:
+            assert got["kind"] == "fade"
+
+
+def test_opposite_call_closes_and_crypto_exit_at_horizon(tmp_path):
+    fc = FakeChecker()
+    bot, hl, cfg = make(tmp_path, {"BTC": flat(90_000.0), "xyz:SP500": flat(6000.0)}, fc)
+    append(cfg, reading(T0, "Exchange hacked", [call("BTC", "short", 2.5, 0.7, 6)]))
+    bot.tick(T0)
+    p = bot.s["positions"]["BTC"]
+    assert datetime.fromisoformat(p["exit_by"]) == T0 + timedelta(hours=6)
+    t1 = T0 + timedelta(minutes=30)
+    hl.now = t1
+    append(cfg, reading(t1, "Hack funds recovered", [call("BTC", "long", 2.0, 0.65, 6)]))
+    bot.tick(t1)
+    assert "BTC" not in bot.s["positions"] and bot.s["checks"][-1]["why"] == "closed the opposite position"
+    assert ",reversed_by_headline," in open(bot.path("trades.csv")).read()
