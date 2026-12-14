@@ -320,8 +320,17 @@ def ask(stage: str, budget_min: float, workers: int, save_cmd: str | None, think
     g = Gemma(models, {m: Pacer(rpm=20, tpm=t) for m, t in per_model.items()}, thinking=thinking)
     log(f"models {per_model} (input tokens a minute), thinking {thinking}, {workers} workers, {'spread' if spread else 'first model preferred'}")
     t0 = time.time()
-    c = run_all(g, reqs, done, write, budget_min * 60, workers=workers, log=log, on_progress=save, spread=spread)
-    log(g.stats_line())
+    progress = p("answers", f"{stage}.progress.txt")    # saved with the answers, so a run can be watched while it works
+
+    def plog(msg):
+        log(msg)
+        with open(progress, "a") as f:
+            f.write(f"{datetime.now(UTC):%Y-%m-%d %H:%M:%S} {msg}\n")
+
+    plog(f"start: {len(reqs) - len(done & {r['id'] for r in reqs})} to ask; models {per_model}, {workers} workers")
+    c = run_all(g, reqs, done, write, budget_min * 60, workers=workers, log=plog, on_progress=save, spread=spread,
+                progress_every=10)
+    plog(g.stats_line())
     out.close()
     save()
     left = len(reqs) - len(answers(stage).keys() & {r["id"] for r in reqs})
