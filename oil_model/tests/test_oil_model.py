@@ -295,3 +295,11 @@ def test_unavailable_model_is_skipped():
     g = client([gone, ok('{"items": []}')])
     res = g.ask("sys", "user", None, "items")
     assert "gemma-4-31b-it" in g.spent and res["data"] == {"items": []}
+
+
+def test_runaway_sheets_are_asked_again():
+    good = {"situation": ["Hormuz open"], "routine": [], "expected": ["talks"], "premium": "high", "premium_why": "x",
+            "tighter_than_assumed": ["closure"], "looser_than_assumed": ["deal"]}
+    assert prompts.sheet_ok(good)
+    assert not prompts.sheet_ok(dict(good, situation=["Brent near $110", "*ta* Brent near", "*ta* Brent near"]))
+    assert not prompts.sheet_ok(dict(good, situation=["Brent " + "-" * 400]))

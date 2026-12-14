@@ -33,12 +33,14 @@ jobs:
         run: bash oil_model/ci/load_state.sh
       - name: Ask Gemma
         run: |
-          # run.txt: stage, minutes, parallel requests, thinking level, input tokens a minute (per model, comma-separated),
-          # models (first preferred), first|spread|alternate, seconds to wait for one answer
-          read -r STAGE BUDGET WORKERS THINKING TPM MODELS SPREAD TIMEOUT < oil_model/bt_inputs/run.txt
-          python -m oil_model.backtest ask "$STAGE" --budget-min "$BUDGET" --workers "$WORKERS" --thinking "$THINKING" \
-            --tpm "$TPM" --models "$MODELS" --spread "${SPREAD:-first}" --timeout "${TIMEOUT:-300}" \
-            --save-cmd "bash oil_model/ci/save_state.sh"
+          # run.txt, one stage a line, run in order: stage, minutes, parallel requests, thinking level, input tokens a minute
+          # (per model, comma-separated), models (first preferred), first|spread|alternate, seconds to wait for one answer
+          while read -r STAGE BUDGET WORKERS THINKING TPM MODELS SPREAD TIMEOUT; do
+            [ -n "$STAGE" ] || continue
+            python -m oil_model.backtest ask "$STAGE" --budget-min "$BUDGET" --workers "$WORKERS" --thinking "$THINKING" \
+              --tpm "$TPM" --models "$MODELS" --spread "${SPREAD:-first}" --timeout "${TIMEOUT:-300}" \
+              --save-cmd "bash oil_model/ci/save_state.sh" < /dev/null
+          done < oil_model/bt_inputs/run.txt
       - name: Save answers
         if: always()
         run: bash oil_model/ci/save_state.sh

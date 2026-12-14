@@ -78,10 +78,15 @@ def clean_items(items) -> list[str]:
 
 
 def sheet_ok(s: dict) -> bool:
-    """A usable sheet: a premium, no garbled pieces, and something in the situation and in both directions."""
+    """A usable sheet: a premium, no garbled pieces, no runaway repetition (items repeated or far over the 20 words asked
+    for), and something in the situation and in both directions."""
     if s.get("premium") not in ("low", "moderate", "high"):
         return False
-    if any(isinstance(x, str) and DEBRIS.search(x) for k in SHEET_LISTS for x in (s.get(k) or [])):
+    for k in SHEET_LISTS:
+        items = [x for x in s.get(k) or [] if isinstance(x, str)]
+        if any(DEBRIS.search(x) or len(x) > 300 for x in items) or len(set(clean_items(items))) < len(clean_items(items)):
+            return False
+    if len(str(s.get("premium_why", ""))) > 400:
         return False
     return all(clean_items(s.get(k)) for k in ("situation", "tighter_than_assumed", "looser_than_assumed"))
 
