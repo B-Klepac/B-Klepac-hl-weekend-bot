@@ -196,7 +196,7 @@ MODELS = ["gemma-4-31b-it", "gemma-4-26b-a4b-it"]
 
 
 def ask(stage: str, budget_min: float, workers: int, save_cmd: str | None, thinking: str | None, log=print, now=None,
-        tpm: int = 14000, models: list[str] | None = None):
+        tpm: list[int] | None = None, models: list[str] | None = None, spread: bool = False):
     from .gemma import Gemma, Pacer, run_all
     left_min = weekday_minutes_left(now or datetime.now(UTC))
     if left_min < budget_min:
@@ -221,10 +221,14 @@ def ask(stage: str, budget_min: float, workers: int, save_cmd: str | None, think
         if save_cmd:
             subprocess.run(save_cmd, shell=True, check=False)
 
-    g = Gemma(models or MODELS, Pacer(rpm=20, tpm=tpm), thinking=thinking)
-    log(f"models {', '.join(g.models)}, thinking {thinking}, {workers} workers, pacing {tpm} input tokens a minute")
+    models = models or MODELS
+    tpm = tpm or [14000]
+    per_model = {m: tpm[min(i, len(tpm) - 1)] for i, m in enumerate(models)}
+    g = Gemma(models, {m: Pacer(rpm=20, tpm=t) for m, t in per_model.items()}, thinking=thinking)
+    log(f"models {per_model} (input tokens a minute), thinking {thinking}, {workers} workers, {'spread' if spread else 'first model preferred'}")
     t0 = time.time()
-    c = run_all(g, reqs, done, write, budget_min * 60, workers=workers, log=log, on_progress=save)
+    c = run_all(g, reqs, done, write, budget_min * 60, workers=workers, log=log, on_progress=save, spread=spread)
+    log(g.stats_line())
     out.close()
     save()
     left = len(reqs) - len(answers(stage).keys() & {r["id"] for r in reqs})
@@ -430,8 +434,9 @@ def main(argv=None):
     a.add_argument("--workers", type=int, default=4)
     a.add_argument("--save-cmd")
     a.add_argument("--thinking", default="HIGH")
-    a.add_argument("--tpm", type=int, default=14000)
+    a.add_argument("--tpm", default="14000", help="input tokens a minute, one value or one per model (comma-separated)")
     a.add_argument("--models", default="", help="comma-separated, first is preferred")
+    a.add_argument("--spread", default="first", help="'spread': requests take turns on which model goes first")
     sub.add_parser("score")
     x = ap.parse_args(argv)
     if x.cmd == "candles":
@@ -439,8 +444,9 @@ def main(argv=None):
     elif x.cmd == "build":
         {"screen": build_screen, "sheet": build_sheet, "judge": build_judge}[x.stage]()
     elif x.cmd == "ask":
-        ask(x.stage, x.budget_min, x.workers, x.save_cmd, None if x.thinking in ("", "none") else x.thinking, tpm=x.tpm,
-            models=[m for m in x.models.split(",") if m] or None)
+        ask(x.stage, x.budget_min, x.workers, x.save_cmd, None if x.thinking in ("", "none") else x.thinking,
+            tpm=[int(v) for v in x.tpm.split(",") if v], models=[m for m in x.models.split(",") if m] or None,
+            spread=x.spread == "spread")
     else:
         score()
 

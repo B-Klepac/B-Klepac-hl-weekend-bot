@@ -37,20 +37,30 @@ class Pacer:
             self.hold_until = max(self.hold_until, self.clock() + seconds)
 
     def take(self, tokens: int):
+        """Wait until a request of this size fits, record it, and return its handle (for release())."""
         tokens = min(tokens, self.tpm)
         while True:
             with self.lock:
                 now = self.clock()
                 while self.events and now - self.events[0][0] >= 60:
                     self.events.popleft()
-                used = sum(t for _, t in self.events)
+                used = sum(e[1] for e in self.events)
                 wait = self.hold_until - now
                 if wait <= 0 and len(self.events) < self.rpm and used + tokens <= self.tpm:
-                    self.events.append((now, tokens))
-                    return
+                    ev = [now, tokens]
+                    self.events.append(ev)
+                    return ev
                 if wait <= 0:
                     wait = 60 - (now - self.events[0][0]) + 0.05 if self.events else 1.0
             self.sleep(max(0.2, min(wait, 30)))
+
+    def release(self, ev):
+        """A request the server turned away unprocessed (busy, network error) does not count against the budget."""
+        with self.lock:
+            try:
+                self.events.remove(ev)
+            except ValueError:
+                pass
 
 
 def parse_json(text: str, key: str) -> dict | None:
@@ -70,10 +80,12 @@ def parse_json(text: str, key: str) -> dict | None:
 class Gemma:
     """generateContent with fallbacks for features a model refuses, retries when the free tier is busy, and pacing."""
 
-    def __init__(self, models: list[str], pacer: Pacer, thinking: str | None = "HIGH", max_output_tokens: int = 16000,
+    def __init__(self, models: list[str], pacer: "Pacer | dict[str, Pacer]", thinking: str | None = "HIGH", max_output_tokens: int = 16000,
                  timeout_s: int = 300, busy_retry_s=(15, 45, 90), key: str | None = None, base_url: str | None = None,
                  sleep=time.sleep):
-        self.models, self.pacer, self.thinking = models, pacer, thinking
+        # one pacer per model: Google's per-minute limits are per model
+        self.models, self.thinking = models, thinking
+        self.pacers = pacer if isinstance(pacer, dict) else {m: pacer for m in models}
         self.max_out, self.timeout, self.busy_retry_s = max_output_tokens, timeout_s, list(busy_retry_s)
         self.key = key if key is not None else gemini_key()
         self.base = (base_url or os.environ.get("GEMINI_BASE_URL") or BASE_URL).rstrip("/")
@@ -83,6 +95,15 @@ class Gemma:
         self.off: dict[str, set] = {"schema": set(), "thinking": set(), "system": set(), "safety": set()}
         self.spent: set[str] = set()   # models out of daily allowance (or missing)
         self.lock = threading.Lock()
+        self.stats: dict[str, dict[str, int]] = {m: {"sent": 0, "ok": 0, "busy": 0, "limit": 0, "other": 0} for m in models}
+
+    def count(self, model: str, what: str):
+        with self.lock:
+            self.stats.setdefault(model, {}).setdefault(what, 0)
+            self.stats[model][what] += 1
+
+    def stats_line(self) -> str:
+        return "; ".join(f"{m}: " + ", ".join(f"{k} {v}" for k, v in st.items()) for m, st in self.stats.items())
 
     def body(self, model: str, system: str, user: str, schema: dict | None) -> dict:
         gen = {"maxOutputTokens": self.max_out, "responseMimeType": "application/json"}
@@ -102,13 +123,16 @@ class Gemma:
     def call(self, model: str, system: str, user: str, schema: dict | None, key: str, notes: list) -> dict | None:
         """One answer from one model: {model, data, finish, usage, seconds}; None if this model can't answer now."""
         busy, sent_without = 0, set()
+        pacer = self.pacers[model]
         for _ in range(12):
-            self.pacer.take(est_tokens(system, user))
+            ev = pacer.take(est_tokens(system, user))
+            self.count(model, "sent")
             t0 = time.time()
             try:
                 r = self.http.post(f"{self.base}/v1beta/models/{model}:generateContent", json=self.body(model, system, user, schema),
                                    timeout=self.timeout, headers={"x-goog-api-key": self.key, "Content-Type": "application/json"})
             except requests.RequestException as e:
+                self.count(model, "other")
                 notes.append(f"{model}: {type(e).__name__}")
                 if busy >= len(self.busy_retry_s):
                     return None
@@ -117,6 +141,7 @@ class Gemma:
                 continue
             secs = round(time.time() - t0, 1)
             if r.status_code == 200:
+                self.count(model, "ok")
                 try:
                     data = r.json()
                 except ValueError:
@@ -142,7 +167,8 @@ class Gemma:
                     notes.append(f"{model}: daily limit reached")
                     return None
                 delay = _retry_delay(details) or 30.0
-                self.pacer.hold(min(delay, 90))
+                self.count(model, "limit")
+                pacer.hold(min(delay, 90))
                 notes.append(f"{model}: per-minute limit, waiting {delay:.0f}s")
                 continue
             if r.status_code == 400 and "API_KEY_INVALID" in reasons:
@@ -154,9 +180,12 @@ class Gemma:
                     self.off["schema"].add(model)   # Gemma's free tier was reported to fail with answer schemas ("Internal error")
                     notes.append(f"{model}: 500 with the answer schema, retrying without it")
                     continue
+                self.count(model, "busy")
+                pacer.release(ev)
                 if busy >= len(self.busy_retry_s):
                     notes.append(f"{model}: busy ({r.status_code}), giving up on this model for this request")
                     return None
+                notes.append(f"{model}: busy ({r.status_code}), retry {busy + 1}")
                 self.sleep(self.busy_retry_s[busy])
                 busy += 1
                 continue
@@ -184,12 +213,12 @@ class Gemma:
             return None
         return None
 
-    def ask(self, system: str, user: str, schema: dict | None, key: str) -> dict:
-        """The first model's usable answer, or {'error': ...}."""
+    def ask(self, system: str, user: str, schema: dict | None, key: str, order: list[str] | None = None) -> dict:
+        """The first model's usable answer (models tried in `order`, default self.models), or {'error': ...}."""
         if not self.key:
             raise GeminiError("no GEMINI_API_KEY secret")
         notes = []
-        for m in self.models:
+        for m in order or self.models:
             if m in self.spent:
                 continue
             res = self.call(m, system, user, schema, key, notes)
@@ -199,21 +228,23 @@ class Gemma:
 
 
 def run_all(gemma: Gemma, reqs: list[dict], done: set[str], write, budget_s: float, workers: int = 4, log=print,
-            on_progress=None, progress_every: int = 20) -> dict:
+            on_progress=None, progress_every: int = 20, spread: bool = False) -> dict:
     """Send every request whose id is not in done, in parallel, until the time budget runs out. write(record) is called (under a
-    lock) for each answer; on_progress() every progress_every answers. Returns counts."""
+    lock) for each answer; on_progress() every progress_every answers. spread: requests take turns on which model goes
+    first (each model has its own per-minute allowance). Returns counts."""
     todo = [r for r in reqs if r["id"] not in done]
     stop_at = time.time() + budget_s
     lock = threading.Lock()
     counts = {"todo": len(todo), "ok": 0, "failed": 0, "skipped_time": 0}
 
-    def one(rq):
+    def one(rq, k):
         if time.time() > stop_at or (gemma.models and all(m in gemma.spent for m in gemma.models)):
             return rq, None
-        return rq, gemma.ask(rq["system"], rq["user"], rq.get("schema"), rq["key"])
+        order = gemma.models[k % len(gemma.models):] + gemma.models[:k % len(gemma.models)] if spread else None
+        return rq, gemma.ask(rq["system"], rq["user"], rq.get("schema"), rq["key"], order=order)
 
     with ThreadPoolExecutor(workers) as ex:
-        futs = [ex.submit(one, rq) for rq in todo]
+        futs = [ex.submit(one, rq, k) for k, rq in enumerate(todo)]
         for f in as_completed(futs):
             rq, res = f.result()
             with lock:
@@ -228,7 +259,8 @@ def run_all(gemma: Gemma, reqs: list[dict], done: set[str], write, budget_s: flo
                 write({"id": rq["id"], "model": res["model"], "data": res["data"], "finish": res["finish"],
                        "usage": res["usage"], "seconds": res["seconds"], "notes": res.get("notes", [])[-5:]})
                 if counts["ok"] % progress_every == 0:
-                    log(f"{counts['ok']} answered, {counts['failed']} failed, {len(todo) - counts['ok'] - counts['failed']} left")
+                    log(f"{counts['ok']} answered, {counts['failed']} failed, {len(todo) - counts['ok'] - counts['failed']} left. "
+                        f"{gemma.stats_line()}")
                     if on_progress:
                         on_progress()
     return counts

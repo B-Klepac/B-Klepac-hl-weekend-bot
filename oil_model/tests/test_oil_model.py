@@ -186,3 +186,21 @@ def test_thinking_dropped_after_400():
     g.ask("sys", "user", None, "items")
     assert "thinkingConfig" in g.http.bodies[0]["generationConfig"]
     assert "thinkingConfig" not in g.http.bodies[1]["generationConfig"]
+
+
+def test_busy_answers_do_not_use_the_budget():
+    c = FakeClock()
+    pc = gemma.Pacer(rpm=100, tpm=5000, clock=c, sleep=c.sleep)
+    ev = pc.take(4000)
+    pc.release(ev)
+    pc.take(4000)          # fits again without waiting
+    assert c.t == 0
+
+
+def test_spread_alternates_first_model():
+    g = client([ok('{"items": []}') for _ in range(4)], models=("a", "b"))
+    reqs = [{"id": str(i), "system": "s", "user": "u", "key": "items"} for i in range(4)]
+    gemma.run_all(g, reqs, set(), lambda r: None, budget_s=60, workers=1, log=lambda *a, **k: None, spread=True)
+    firsts = [u.split("/models/")[1].split(":")[0] for u in g.http.urls]
+    assert sorted(firsts) == ["a", "a", "b", "b"]
+    assert g.stats["a"]["ok"] == 2 and g.stats["b"]["ok"] == 2
