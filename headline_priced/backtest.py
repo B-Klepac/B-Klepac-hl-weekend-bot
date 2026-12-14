@@ -11,7 +11,7 @@ knowledge ends before these weekends. `simulate` then replays the original's rul
 rules on the same Hyperliquid candles. Files live in headline_priced/state/backtest/.
 """
 from __future__ import annotations
-import argparse, csv, glob, hashlib, json, os, shutil, sys, time
+import argparse, csv, glob, hashlib, json, os, shutil, subprocess, sys, time
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from headline_bot.backtest import LATENCY, Sim, first_bar_from, mean, slip_bps
@@ -157,7 +157,7 @@ def build(readings: list[str], universes: list[str], log=print, hl=None):
 
 
 # ---- ask the model (GitHub Actions, where the key is) ------------------------------------------------------
-def ask(budget_min: float, log=print, checker=None, pause_s: float = 2.0):
+def ask(budget_min: float, log=print, checker=None, pause_s: float = 2.0, save_cmd: str | None = None, save_every: int = 15):
     os.makedirs(DIR, exist_ok=True)
     if os.path.exists(INPUTS):  # a committed set of requests (a run on GitHub) replaces the saved one
         shutil.copy(INPUTS, path("requests.jsonl"))
@@ -179,7 +179,7 @@ def ask(budget_min: float, log=print, checker=None, pause_s: float = 2.0):
     todo = [r for r in reqs if (r["key"], r["hash"]) not in done]
     log(f"{len(reqs)} requests, {len(done)} answered before, {len(todo)} to ask")
     n_ok = 0
-    for r in todo:
+    for i, r in enumerate(todo, 1):
         if time.time() > stop_at:
             log("time budget used; run again to continue")
             break
@@ -196,6 +196,10 @@ def ask(budget_min: float, log=print, checker=None, pause_s: float = 2.0):
         with open(path("answers.jsonl"), "a") as f:
             f.write(json.dumps(rec) + "\n")
         json.dump(state, open(path("allowance.json"), "w"))
+        if i % save_every == 0:
+            log(f"{i}/{len(todo)} asked, {n_ok} answered")
+            if save_cmd:
+                subprocess.run(save_cmd, shell=True, check=False)  # partial results reach the state branch during a long run
         time.sleep(pause_s)  # stay well inside the per-minute allowance
     log(f"answered {n_ok} now; allowance today: {ck.summary()}")
 
@@ -443,6 +447,7 @@ if __name__ == "__main__":
     ap.add_argument("--readings", nargs="*", default=[])
     ap.add_argument("--universe", nargs="*", default=[])
     ap.add_argument("--budget-min", type=float, default=60.0)
+    ap.add_argument("--save-cmd", help="ask: command that saves partial results every 15 requests")
     ap.add_argument("--fade", action="store_true")
     ap.add_argument("--candidate-bar", type=float, help="simulate: price-check calls from this first-reading confidence")
     a = ap.parse_args()
@@ -450,7 +455,7 @@ if __name__ == "__main__":
     if a.step == "build":
         build(a.readings, a.universe)
     elif a.step == "ask":
-        ask(a.budget_min)
+        ask(a.budget_min, save_cmd=a.save_cmd)
     else:
         simulate(a.readings, a.universe, fade=a.fade, candidate_bar=a.candidate_bar)
     sys.exit(0)

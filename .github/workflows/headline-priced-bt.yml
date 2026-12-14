@@ -17,6 +17,7 @@ jobs:
     timeout-minutes: 180
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      PYTHONUNBUFFERED: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,8 +32,16 @@ jobs:
         run: bash headline_priced/ci/load_state.sh
       - name: Models this key can use
         run: python -m headline_priced.run --models | head -80
+      - name: Copy the headline bot's readings (read-only)
+        run: bash headline_priced/ci/pull_readings.sh
+      - name: Price-check the latest live calls with today's prices (no trades)
+        run: python -m headline_priced.run --check | tail -60
+      - name: Save the check report
+        env:
+          SAVE_ONLY: checks
+        run: bash headline_priced/ci/save_state.sh
       - name: Ask the price check
-        run: python -m headline_priced.backtest ask --budget-min 165
+        run: python -m headline_priced.backtest ask --budget-min 160 --save-cmd "SAVE_ONLY=backtest bash headline_priced/ci/save_state.sh"
       - name: Save state
         if: always()
         env:

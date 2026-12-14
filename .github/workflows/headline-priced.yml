@@ -34,6 +34,7 @@ jobs:
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       MODE: ${{ inputs.mode || 'loop' }}
+      PYTHONUNBUFFERED: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -57,7 +58,7 @@ jobs:
             once)   python -m headline_priced.run --once ;;
             check)  python -m headline_priced.run --check ;;
             models) python -m headline_priced.run --models ;;
-            bt-ask) python -m headline_priced.backtest ask --budget-min 170 ;;
+            bt-ask) python -m headline_priced.backtest ask --budget-min 170 --save-cmd "SAVE_ONLY=backtest bash headline_priced/ci/save_state.sh" ;;
           esac
       - name: Save state
         if: always()
