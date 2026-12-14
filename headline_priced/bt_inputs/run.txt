@@ -1,2 +1,2 @@
 Touch this file to rerun the temporary backtest workflow (removed before merge).
-run 4: finish the requests run 3 could not answer in its time budget; request timeout 150 s.
+run 5: ask what runs 3-4 could not answer, with a second pass over failures.

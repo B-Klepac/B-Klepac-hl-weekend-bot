@@ -183,11 +183,14 @@ def ask(budget_min: float, log=print, checker=None, pause_s: float = 2.0, save_c
         r["hash"] = rhash(r["text"])
     todo = [r for r in reqs if (r["key"], r["hash"]) not in done]
     log(f"{len(reqs)} requests, {len(done)} answered before, {len(todo)} to ask")
-    n_ok = 0
-    for i, r in enumerate(todo, 1):
+    n_ok, asked, failed, again = 0, 0, [], False
+    queue = list(todo)
+    while queue:
+        r = queue.pop(0)
         if time.time() > stop_at:
             log("time budget used; run again to continue")
             break
+        asked += 1
         try:
             res = ck.check(r["text"])
             rec = {"key": r["key"], "hash": r["hash"], "model": res["model"], "seconds": res["seconds"], "usage": res["usage"], "notes": res.get("notes", []),
@@ -196,16 +199,21 @@ def ask(budget_min: float, log=print, checker=None, pause_s: float = 2.0, save_c
         except Exception as e:
             rec = {"key": r["key"], "hash": r["hash"], "error": f"{type(e).__name__}: {str(e)[:300]}", "checks": None}
             log(f"{r['key']}: {rec['error']}")
+            failed.append(r)
             if "GeminiError" in rec["error"]:
                 break
         with open(path("answers.jsonl"), "a") as f:
             f.write(json.dumps(rec) + "\n")
         json.dump(state, open(path("allowance.json"), "w"))
-        if i % save_every == 0:
-            log(f"{i}/{len(todo)} asked, {n_ok} answered")
+        if asked % save_every == 0:
+            log(f"{asked} asked, {n_ok} answered")
             if save_cmd:
                 subprocess.run(save_cmd, shell=True, check=False)  # partial results reach the state branch during a long run
         time.sleep(pause_s)  # stay well inside the per-minute allowance
+        if not queue and failed and not again:  # the free tier is often busy: ask the failed ones once more
+            again, queue, failed = True, failed, []
+            log(f"{len(queue)} failed; asking them once more in a minute")
+            time.sleep(60)
     log(f"answered {n_ok} now; allowance today: {ck.summary()}")
 
 
