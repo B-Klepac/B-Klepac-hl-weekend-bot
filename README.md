@@ -90,7 +90,7 @@ python fetch_all_hip3.py      # every live HIP-3 market (slow: ~20 min)
 python research_all_stocks.py # full stock study -> results/all_stocks_*.csv, all_stocks_report.md
 python research_crypto.py     # crypto parameter grid + weekday control
 python research_news_check.py headlines|sheets|evaluate   # news check backtest (stand-in reading of GDELT headlines)
-python -m pytest tests -q     # offline tests of the news check
+python -m pytest tests -q     # offline tests: news check; paper trader on markets with no recent trades
 python paper.py               # paper trader loop (or --once, --status)
 ```
 Settings are in `config.py`. Locally, paper state goes to `paper/`.
