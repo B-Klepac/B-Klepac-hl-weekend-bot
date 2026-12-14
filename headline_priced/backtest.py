@@ -419,23 +419,52 @@ def report(per_b, per_m, base, mine, rows, fade, candidate_bar, sfx, log=print):
                  f"{sum(1 for t in tr if t['pnl_usd'] > 0)} winners; {sum(1 for v in per.values() if v['pnl'] > 0)} of {len(per)} weekends up.**")
     L += ["", "## Does the verdict sort the calls?", "",
           "Every price-checked call: the market's move in the first reading's direction from the entry bar, in bps: mean (share right).", "",
-          "| verdict | calls | +1h | +4h | to exit |", "|---|---|---|---|---|"]
+          "Calls on the same market, side and weekend move together, so the last column counts each such group once (the mean of "
+          "its calls).", "",
+          "| verdict | calls | +1h | +4h | to exit | groups | to exit, per group |", "|---|---|---|---|---|---|---|"]
     by = defaultdict(list)
+    pending = [r for r in rows if r.get("fwd_exit_bps") is None]
     for r in rows:
-        by[r["verdict"]].append(r)
+        if r.get("fwd_exit_bps") is not None:
+            by[r["verdict"]].append(r)
+
+    def groups(rs):
+        g = defaultdict(list)
+        for r in rs:
+            if r.get("fwd_exit_bps") is not None:
+                g[(r["weekend"], r["market"], r["direction"])].append(r["fwd_exit_bps"])
+        return [mean(x) for x in g.values()]
     for v in ("not_priced", "partly_priced", "priced_in", "overshot"):
         rs = by.get(v, [])
+        gs = groups(rs)
         L.append(f"| {v} | {len(rs)} | {stat([r['fwd_1h_bps'] for r in rs if r.get('fwd_1h_bps') is not None])} | "
                  f"{stat([r['fwd_4h_bps'] for r in rs if r.get('fwd_4h_bps') is not None])} | "
-                 f"{stat([r['fwd_exit_bps'] for r in rs if r.get('fwd_exit_bps') is not None])} |")
+                 f"{stat([r['fwd_exit_bps'] for r in rs if r.get('fwd_exit_bps') is not None])} | {len(gs)} | {stat(gs)} |")
+    if pending:
+        L.append(f"\n{len(pending)} checked calls are not counted: their weekend's exit has not passed yet, or there were no candles.")
     for lo, hi in ((0.60, 1.01), (0.0, 0.60)):
-        rs = [r for r in rows if lo <= r["confidence"] < hi]
+        rs = [r for r in rows if lo <= r["confidence"] < hi and r.get("fwd_exit_bps") is not None]
         L.append(f"\nFirst reading confidence {lo:.2f}-{min(hi, 1):.2f}: " + ", ".join(
             f"{v} {len([r for r in rs if r['verdict'] == v])} -> {stat([r['fwd_exit_bps'] for r in rs if r['verdict'] == v and r.get('fwd_exit_bps') is not None])}"
             for v in ("not_priced", "partly_priced", "priced_in", "overshot")))
+    bar = CONFIG["price_check"]["candidate_min_confidence"] if candidate_bar is None else candidate_bar
+    cand = [r for r in rows if r["confidence"] >= bar and r.get("fwd_exit_bps") is not None]
+    L += ["", f"Where the two bots disagree (calls from confidence {bar:.2f}; move to exit in the call's direction, bps: mean (share right)):", "",
+          "| headline bot | price-aware | calls | to exit |", "|---|---|---|---|"]
+    for o in (True, False):
+        for m in (True, False):
+            rs = [r["fwd_exit_bps"] for r in cand if r["original"].startswith("open") == o and r["priced_aware"].startswith("open") == m]
+            L.append(f"| {'opened' if o else 'skipped'} | {'opened' if m else 'skipped'} | {len(rs)} | {stat(rs)} |")
     tradable = [r for r in rows if r["verdict"] in CONFIG["price_check"]["follow_verdicts"]]
+    rest = [r for r in rows if r not in tradable]
     L += ["", "Trade-worthy by the check (not or partly priced, any confidence): " + stat([r["fwd_exit_bps"] for r in tradable if r.get("fwd_exit_bps") is not None])
-          + "; the rest: " + stat([r["fwd_exit_bps"] for r in rows if r not in tradable and r.get("fwd_exit_bps") is not None]) + ".", ""]
+          + f" ({stat(groups(tradable))} per group); the rest: " + stat([r["fwd_exit_bps"] for r in rest if r.get("fwd_exit_bps") is not None])
+          + f" ({stat(groups(rest))} per group).", ""]
+    for name, s_ in (("Headline bot", base), ("Price-aware", mine)):
+        tr = sorted(t["pnl_usd"] for t in s_.trades)
+        if len(tr) > 2:
+            L.append(f"{name} without its best and worst trade: ${sum(tr[1:-1]):+,.2f} on {len(tr) - 2} trades.")
+    L.append("")
     L += ["## Price-aware trades", "", "| weekend | market | side | P&L | net bps | exit | headline |", "|---|---|---|---|---|---|---|"]
     L += [f"| {t['weekend']} | {t['market']} | {'L' if t['side'] > 0 else 'S'} | ${t['pnl_usd']:+.2f} | {t['net_bps']:+.0f} | {t['reason']} | "
           f"{t['headline'][:80].replace('|', '/')} |" for t in mine.trades]

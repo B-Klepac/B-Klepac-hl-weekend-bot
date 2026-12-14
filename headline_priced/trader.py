@@ -111,6 +111,7 @@ class PricedTrader(Trader):
             else:
                 keep.append(c)
         if gone:
+            self.s["weekend"]["unchecked"] = self.s["weekend"].get("unchecked", 0) + gone
             self.log(f"gave up on {gone} call(s) whose price check kept failing until their reading was "
                      f"{self.src['max_reading_age_min']} min old")
         self.s["retry"] = keep
@@ -350,7 +351,9 @@ class PricedTrader(Trader):
             L.append(f"\nLatest reading of the headline bot seen: {fmt(datetime.fromisoformat(self.s['src_t']))} ({lag:.0f} min ago).")
         if w.get("key"):
             n_chk = sum(1 for c in s["checks"] if c.get("verdict") and c["t"] >= w.get("started", ""))
-            L.append(f"This weekend: {w.get('readings', 0)} readings followed, {n_chk} calls price-checked (of the last 80 shown below).")
+            L.append(f"This weekend: {w.get('readings', 0)} readings followed, {n_chk} calls price-checked (of the last 80 shown below)"
+                     + (f", {w['unchecked']} calls not traded because the price check stayed unavailable (Gemma busy) for "
+                        f"{self.src['max_reading_age_min']} minutes" if w.get("unchecked") else "") + ".")
         if self.checker is not None:
             L.append(f"Price checks today (free daily allowance, separate from the headline bot's Gemini models): {self.checker.summary()}.")
         else:

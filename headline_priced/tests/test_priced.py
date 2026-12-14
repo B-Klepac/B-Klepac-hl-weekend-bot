@@ -387,3 +387,4 @@ def test_failed_checks_are_tried_again_while_the_reading_is_fresh(tmp_path):
     hl.now = t1 + timedelta(minutes=31)
     bot.tick(hl.now)
     assert not bot.s["retry"] and "gave up on 1 call" in open(bot.path("events.log")).read()
+    assert "1 calls not traded because the price check stayed unavailable" in open(bot.path("STATUS.md")).read()
