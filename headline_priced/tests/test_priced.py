@@ -295,3 +295,15 @@ def test_opposite_call_closes_and_crypto_exit_at_horizon(tmp_path):
     bot.tick(t1)
     assert "BTC" not in bot.s["positions"] and bot.s["checks"][-1]["why"] == "closed the opposite position"
     assert ",reversed_by_headline," in open(bot.path("trades.csv")).read()
+
+
+def test_two_calls_on_one_market_in_one_batch_open_one_position(tmp_path):
+    # different headlines, opposite calls on the same market, read together: the first one opens, the second can't replace it
+    bot, hl, cfg = make(tmp_path, {"xyz:NVDA": flat(180.0), "xyz:XYZ100": flat(25_000.0), "BTC": flat(90_000.0),
+                                   "xyz:SP500": flat(6000.0)}, FakeChecker())
+    append(cfg, reading(T0, "Nvidia wins huge order", [call("xyz:NVDA", "long", 3.0, 0.7)]))
+    append(cfg, reading(T0, "Nvidia hit by export ban", [call("xyz:NVDA", "short", 3.0, 0.7)]))
+    bot.tick(T0)
+    assert bot.s["positions"]["xyz:NVDA"]["side"] == 1
+    assert [c["action"] for c in bot.s["checks"]] == ["follow", "skip"]
+    assert bot.s["checks"][-1]["why"] == "a position in this market was opened on another call just before"

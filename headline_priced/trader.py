@@ -225,6 +225,10 @@ class PricedTrader(Trader):
         side0 = 1 if it["direction"] == "long" else -1
         side = side0 if action == "follow" else -side0
         exp, conf = abs(chk["remaining_move_pct"]), chk["confidence"]
+        if sym in self.s["positions"]:  # e.g. a long and a short call on one market in the same batch: the first one stands
+            return "skip", "a position in this market was opened on another call just before"
+        if len(self.s["positions"]) >= T["max_positions"]:
+            return "skip", "max positions open"
         size = T["min_notional_usd"] + (T["max_notional_usd"] - T["min_notional_usd"]) * clamp((conf - T["min_confidence"]) / 0.25, 0, 1)
         size = min(size, T["max_gross_usd"] - sum(p["notional"] for p in self.s["positions"].values()))
         if size < T["min_notional_usd"]:
