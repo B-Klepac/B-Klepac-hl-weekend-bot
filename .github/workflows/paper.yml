@@ -9,9 +9,10 @@ on:
   schedule:
     - cron: "7 20-23 * * 5"          # Fri 20:07-23:07 UTC (crypto window opens Fri 16:00 New York)
     - cron: "7 * * * 6,0"            # Sat and Sun, hourly
-    - cron: "7 0-16 * * 1"           # Mon to 16:07 UTC (US exit Mon 10:00 New York = 14:00/15:00 UTC)
+    - cron: "7 0-16 * * 1"           # Mon to 16:07 UTC: the last exit is Asia's at 03:00 UTC, but GitHub drops many slots,
+                                     # so later runs make sure every exit is booked while 1-minute prices still exist
     - cron: "22,37,52 21-23 * * 0"   # Sun 21-24 UTC every 15 min: Asia and US entries, crypto window end
-    - cron: "22,37,52 0-3 * * 1"     # Mon 00-04 UTC every 15 min: Asia exits
+    - cron: "22,37,52 0-3 * * 1"     # Mon 00-04 UTC every 15 min: Asia exits, US exit (Sun 21:00 New York = 02:00 UTC)
   workflow_dispatch:
 permissions:
   contents: write
