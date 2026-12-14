@@ -17,7 +17,8 @@ CONFIG["source"] = {
 
 CONFIG["price_check"] = {
     # Calls from the original's readings that get a price check. The original trades from 0.60 on.
-    "candidate_min_confidence": 0.60,   # GUESS, see README (backtest)
+    "candidate_min_confidence": 0.60,   # the headline bot's bar; 0.55 did about as well in the backtest, but live those are
+                                        # unconfirmed Flash-Lite calls (README, backtest)
     "context_min_confidence": 0.55,     # calls from here on are shown to later checks as earlier calls on the market
     "candidate_min_move_pct": 1.0,
     "max_calls_per_request": 8,
@@ -25,7 +26,7 @@ CONFIG["price_check"] = {
     # After the check (code, not the model): trade only these verdicts, with the model's remaining move and confidence
     "follow_verdicts": ["not_priced", "partly_priced"],
     "min_confidence": 0.60,          # GUESS: same bar as the original
-    "fade_overshoot": False,         # GUESS: True = trade against moves the check calls an overshoot (off: see README)
+    "fade_overshoot": False,         # True = trade against moves the check calls an overshoot (never answered in the backtest)
     # Who checks: Gemma 4 on the Gemini API's free tier. Its daily allowance (about 14,400 requests a day per Google
     # project in late 2026) is separate from the Gemini models the original bot reads with, so checks never use up
     # the original's quota. Gemini models can be added here, but they share the original bot's daily allowance.

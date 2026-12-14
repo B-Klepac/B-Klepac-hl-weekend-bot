@@ -83,12 +83,45 @@ python -m headline_priced.backtest ask                                          
 python -m headline_priced.backtest simulate --readings ... --universe ...               # -> report.md, trades_*.csv, calls_checked.csv
 ```
 
-Results: see `priced/backtest/report.md` on the state branch.
+### Results (8 past weekends, 16 Oct to 4 Dec 2026)
+
+The headline bot's own readings only exist from 12 December, so both bots replay the same stand-in reading of those weekends'
+headlines (the one the headline bot was tested on): same calls, candles, sizes, stops and exits. 112 price checks, almost all
+by `gemma-4-31b-it`, each seeing only candles up to the call's time (Gemma 4 came out in April 2026, before these events).
+
+| default settings (calls from 0.60) | trades | P&L | per trade | weekends up | without its best and worst trade |
+|---|---|---|---|---|---|
+| headline bot | 17 | +$10 | +14 bps | 3 of 8 | +$6 |
+| price-aware | 17 | +$83 | +150 bps | 3 of 8 | +$34 |
+
+- The price-aware bot did better on 5 of the 8 weekends, but most of the gap is one trade: a WLFI short after the USD1
+  stablecoin run (+$70), which the headline bot skipped because WLFI had bounced after the headline. Of the other 5 calls
+  where the two bots disagreed, the check was right once and wrong twice, and two were the same Nvidia short taken on
+  different headlines.
+- The check's verdicts do carry information. Over all 88 checked calls whose outcome is known (from confidence 0.55), calls it
+  judged priced in went the call's way 17% of the time (12 market-weekend groups, -400 bps per group to the exit); calls it
+  judged not or partly priced went the call's way 64% of the time (33 groups, +247 bps per group).
+- Oil dominates (73% of these calls), and there the split is only relative: the 47 oil calls Gemma called "not priced"
+  still lost (-77 bps per call, 40% right), just less than the 15 it called priced in (-179 bps, 13% right). It does not
+  fix the oil escalation longs.
+  Outside oil the split was sharp but small: not or partly priced +462 bps per call (20 calls, 80% right), priced in
+  -862 bps (4 calls, 1 right).
+- 17 of the 19 "priced in" verdicts were on calls below the 0.60 bar, which neither bot trades by default, so at the default
+  the check changed only 6 of 33 candidate calls.
+- Checking calls from 0.55: 29 trades, +$71, 4 of 8 weekends up. Not the default: live, calls between 0.55 and 0.60 are
+  Flash-Lite screening calls that Gemini 4 Hydrogen never re-read, unlike the stand-in reading.
+- Gemma never answered "overshot", so `fade_overshoot` made no difference; it stays off.
+
+Read it as evidence that the check knows something, not as proof that it makes money: eight weekends, one story, and a P&L
+gap that rests on one trade. Running both bots on paper side by side will tell more. Full report, trade lists and every
+checked call with its verdict and outcome: `priced/backtest/` on the state branch (`report.md`, `calls_checked.csv`).
 
 ## Caveats
 
 - It can only trade what the headline bot reads: when the headline bot's Gemini allowance runs out and calls are dropped,
   this bot sees no calls either.
-- One to eleven minutes later than the headline bot, and a model call of 10 to 60 seconds on top.
+- One to eleven minutes later than the headline bot, and a model call of 10 to 105 seconds on top; minutes when Gemma is busy.
+- Gemma's free tier was busy for about a third of requests on 14 December. Calls whose check is still unavailable 30 minutes
+  after their reading are not traded (the status page counts them).
 - Small samples: a handful of weekends, dominated by one story (oil and the Iran war). Every threshold is a guess.
 - Simulated fills against the live order book; funding ignored; US holidays not handled, as in the headline bot.
