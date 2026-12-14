@@ -22,8 +22,8 @@ import argparse, csv, glob, gzip, hashlib, json, os, random, statistics, subproc
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 from .market import Series, context, fetch_candles, load_candles, typical_move
-from .prompts import (JUDGE, JUDGE_SCHEMA, SCREEN, SCREEN_SCHEMA, SHEET, SHEET_SCHEMA, judge_user, screen_user, sheet_text,
-                      sheet_user)
+from .prompts import (JUDGE, JUDGE_SCHEMA, SCREEN, SCREEN_SCHEMA, SHEET, SHEET_SCHEMA, judge_user, screen_user, sheet_ok,
+                      sheet_text, sheet_user)
 
 UTC = timezone.utc
 HERE = os.path.dirname(__file__)
@@ -75,13 +75,15 @@ def read_inputs(stage: str) -> list[dict]:
 
 
 def answers(stage: str) -> dict[str, dict]:
+    """Usable answers by request id (a garbled sheet is left out, so the next run asks for it again)."""
     fn = p("answers", f"{stage}.jsonl")
     out = {}
     if os.path.exists(fn):
         for line in open(fn):
             if line.strip():
                 a = json.loads(line)
-                out[a["id"]] = a
+                if stage != "sheet" or sheet_ok(a["data"]):
+                    out[a["id"]] = a
     return out
 
 

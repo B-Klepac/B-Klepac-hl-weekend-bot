@@ -254,3 +254,13 @@ def test_pacer_learns_real_token_counts():
     assert pc.events[-1][1] == 1000 and g.ratio > 1.1
     g.ask("s" * 200, "u" * 1800, None, "items")
     assert pc.events[-1][1] == 1000 and "counted/estimated" in g.stats_line()
+
+
+def test_garbled_sheets_are_asked_again():
+    good = {"situation": ["Hormuz open", ""], "routine": [], "expected": ["talks"], "premium": "high", "premium_why": "x",
+            "tighter_than_assumed": ["closure"], "looser_than_assumed": ["deal", ", "]}
+    assert prompts.sheet_ok(good) and "- , " not in prompts.sheet_text(good) and "- \n" not in prompts.sheet_text(good) + "\n"
+    garbled = dict(good, situation=["Hormuz open", ']', 'routine": ['])
+    assert not prompts.sheet_ok(garbled)
+    assert not prompts.sheet_ok(dict(good, premium="extreme"))
+    assert not prompts.sheet_ok(dict(good, looser_than_assumed=["", " , "]))
