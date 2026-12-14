@@ -80,3 +80,7 @@
 2026-12-13 23:33Z OPEN  asia_fade    xyz:MINIMAX  SHORT $500 @ 31.3623  {'weekend_move_bps': 776, 'stop': 32.63312, 'exit_by': '2026-12-14 03:00:00+00:00'}
 2026-12-13 23:33Z OPEN  asia_fade    xyz:GIGADEV  SHORT $500 @ 33.3876  {'weekend_move_bps': 288, 'stop': 34.75784, 'exit_by': '2026-12-14 03:00:00+00:00'}
 2026-12-13 23:59Z CLOSE asia_fade    xyz:SOFTBANK @ 22.1911 stop  pnl $-22.98
+2026-12-14 01:30Z CLOSE asia_fade    xyz:SKHX     @ 920.366 time  pnl $-2.07
+2026-12-14 01:30Z CLOSE asia_fade    xyz:SMSN     @ 135.421 time  pnl $+8.33
+2026-12-14 01:30Z CLOSE asia_fade    xyz:KIOXIA   @ 53.978 time  pnl $+24.29
+2026-12-14 01:30Z CLOSE asia_fade    xyz:HYUNDAI  @ 206.486 time  pnl $+3.96
