@@ -1,4 +1,4 @@
-# Models for this key, 2026-12-14 09:14Z (Mon 04:14 NY)
+# Models for this key, 2026-12-14 10:10Z (Mon 05:10 NY)
 
 | model | name | input tokens | output tokens | methods | thinking |
 |---|---|---|---|---|---|

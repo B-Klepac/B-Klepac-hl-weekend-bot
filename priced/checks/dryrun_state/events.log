@@ -1,2 +1,2 @@
-2026-12-14 09:14:21Z weekend dry-run: 67 markets; window 2026-12-13 09:14Z (Sun 04:14 NY) -> 2026-12-14 19:14Z (Mon 14:14 NY)
-2026-12-14 09:20:37Z price check failed: Unavailable: gemma-4-31b-it: busy (503); gemma-4-26b-a4b-it: ReadTimeout
+2026-12-14 10:11:02Z weekend dry-run: 69 markets; window 2026-12-13 10:11Z (Sun 05:11 NY) -> 2026-12-14 20:11Z (Mon 15:11 NY)
+2026-12-14 10:12:49Z gemma-4-31b-it checked 4 call(s) in 84.1 s: xyz:NET long -> priced_in; ADA short -> priced_in; BTC short -> priced_in; BTC short -> priced_in; 0 opened
