@@ -64,6 +64,13 @@ def fetch_candles(path: str, coins=("xyz:BRENTOIL", "xyz:CL")) -> dict[str, list
     return cache
 
 
+def typical_move(s: Series, t: datetime) -> float | None:
+    """Mean absolute day-on-day change over the 28 days before t (a fraction)."""
+    daily = [s.last_before(t - timedelta(days=k)) for k in range(0, 29)]
+    moves = [abs(daily[k] / daily[k + 1] - 1) for k in range(28) if daily[k] and daily[k + 1]]
+    return statistics.mean(moves) if moves else None
+
+
 def pct(a: float | None, b: float | None) -> str:
     return "n/a" if not a or not b else f"{(a / b - 1) * 100:+.1f}%"
 

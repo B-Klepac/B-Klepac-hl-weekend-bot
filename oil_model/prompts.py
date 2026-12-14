@@ -82,10 +82,10 @@ def sheet_text(s: dict) -> str:
 
 
 # ---- judge ----------------------------------------------------------------------------------------------------------
-JUDGE = """You judge oil news against what the oil price already assumes, for an oil-market research project. You are given the "what the market assumes" sheet written at the start of the day, the Brent price history up to then, the headlines seen earlier today for context, and numbered new headlines to judge.
+JUDGE = """You judge oil news against what the oil price already assumes, for an oil-market research project. You are given the "what the market assumes" sheet written at the start of the day, the Brent price history up to then, the latest earlier headlines for context, and numbered new headlines to judge (oldest first).
 
 For each numbered headline answer:
-- new: "new" (a development the sheet and the earlier headlines do not cover), "update" (adds real substance to a known story: a confirmation, a bigger scale, an official decision), or "repeat" (already covered: the same story again, a routine incident of a kind the sheet lists, or a rehash).
+- new: "new" (a development that the sheet, the earlier headlines and the numbered headlines before it do not cover), "update" (adds real substance to a known story: a confirmation, a bigger scale, an official decision), or "repeat" (already covered: the same story again, a routine incident of a kind the sheet lists, or a rehash).
 - src: "confirmed" (official, verified, or reported as fact by more than one side), "claim" (one party's claim, threat or unverified report), or "analysis" (forecast, opinion or market commentary).
 - vs: compared with what the sheet says the price assumes, does this make the outlook for oil supply "tighter" (more disruption or risk, or less supply, than assumed, so oil should rise), "looser" (less disruption or risk, more supply, or weaker demand than assumed, so oil should fall), or is it "as_assumed" (in line with what is priced, routine, or not material)?
 - size: "minor", "significant", or "major" (a regime change, for example a confirmed full closure or full reopening of the Strait of Hormuz, a signed deal or ceasefire, a large new loss of supply).
@@ -105,8 +105,8 @@ JUDGE_SCHEMA = {"type": "object", "properties": {"items": {"type": "array", "ite
 def judge_user(sheet_as_of: str, sheet: str, market: str, context: list[dict], rows: list[dict]) -> str:
     lines = [f'"What the market assumes" sheet, written {sheet_as_of}:', sheet, "", market, ""]
     if context:
-        lines.append("Earlier headlines today (context only, do not judge):")
-        lines += [f"{r['seen'][11:16]} {r['title']}" for r in context]
+        lines.append("Earlier headlines (context only, do not judge):")
+        lines += [f"{r['seen'][5:16].replace('T', ' ')} {r['title']}" for r in context]
         lines.append("")
     lines.append("Headlines to judge:")
     lines += [f"{i}. [{r['seen'][5:16].replace('T', ' ')} UTC] {r['title']}" for i, r in enumerate(rows, 1)]

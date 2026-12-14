@@ -14,13 +14,14 @@ Stages (files under oil_model/state/bt/ here; on GitHub the answers live on the 
 
 Point in time: each day's sheet is written at 00:00 UTC from headlines seen before then and prices of bars closed before
 then; a headline counts as seen when its 15-minute GDELT window ended and is acted on READ_DELAY later, at the open of
-the next hourly bar.
+the next hourly bar. The judge reads headlines in groups of up to JUDGE_SPAN hours, so every headline of a group is acted
+on only after the group's last one ("asof"): the judge never sees news from after the moment of acting.
 """
 from __future__ import annotations
 import argparse, csv, glob, gzip, hashlib, json, os, random, statistics, subprocess, sys, time
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
-from .market import Series, context, fetch_candles, load_candles
+from .market import Series, context, fetch_candles, load_candles, typical_move
 from .prompts import (JUDGE, JUDGE_SCHEMA, SCREEN, SCREEN_SCHEMA, SHEET, SHEET_SCHEMA, judge_user, screen_user, sheet_text,
                       sheet_user)
 
@@ -34,8 +35,9 @@ PROMPT_VERSION = 1
 SCREEN_BATCH = 100        # headlines per screen request (about 3k input tokens)
 SHEET_DAYS = 3            # days of headlines behind each sheet
 SHEET_MAX = 240           # headlines per sheet request at most (Gemma's free tier caps a request at about 16k tokens)
-JUDGE_BATCH = 40
-JUDGE_CONTEXT = 25
+JUDGE_BATCH = 40          # headlines per judge request at most
+JUDGE_SPAN = 3            # hours of headlines per judge request at most; all of them are acted on after the last one
+JUDGE_CONTEXT = 30        # earlier relevant headlines shown for context (last 24 hours)
 READ_DELAY = timedelta(minutes=5)
 
 
@@ -191,29 +193,84 @@ def sheets() -> dict[str, dict]:
     return {rq["day"]: ans[rq["id"]]["data"] for rq in read_inputs("sheet") if rq["id"] in ans}
 
 
+def hour_of(r: dict) -> datetime:
+    return datetime.fromisoformat(r["seen"]).replace(minute=0, second=0, microsecond=0)
+
+
+def judge_groups(todo: list[dict]) -> list[list[dict]]:
+    """Headlines in blocks of JUDGE_SPAN clock hours (UTC, from midnight). A block with more than JUDGE_BATCH headlines is cut
+    at hour boundaries, and a single hour with more is cut into parts (all of them are acted on at the same hourly open)."""
+    blocks = defaultdict(list)
+    for r in todo:
+        h = hour_of(r)
+        blocks[(h.date(), h.hour // JUDGE_SPAN)].append(r)
+    out = []
+    for key in sorted(blocks):
+        hours = defaultdict(list)
+        for r in blocks[key]:
+            hours[hour_of(r)].append(r)
+        cur = []
+        for h in sorted(hours):
+            hr = hours[h]
+            if cur and len(cur) + len(hr) > JUDGE_BATCH:
+                out.append(cur)
+                cur = []
+            if len(hr) > JUDGE_BATCH:
+                out += [hr[k:k + JUDGE_BATCH] for k in range(0, len(hr), JUDGE_BATCH)]
+            else:
+                cur += hr
+        if cur:
+            out.append(cur)
+    return out
+
+
+def judge_request(chunk: list[dict], rel: list[dict], sh: dict, s: Series, asof: str | None = None) -> dict:
+    day = chunk[0]["seen"][:10]
+    t = datetime.fromisoformat(day).replace(tzinfo=UTC)
+    first = chunk[0]["seen"]
+    lo = (datetime.fromisoformat(first) - timedelta(hours=24)).isoformat()
+    ctx = [r for r in rel if lo <= r["seen"] < first][-JUDGE_CONTEXT:]
+    user = judge_user(f"{t:%a %Y-%m-%d} 00:00 UTC", sheet_text(sh[day]), context(s, t), ctx, chunk)
+    return {"id": rhash("judge", user), "day": day, "asof": asof or max(r["seen"] for r in chunk),
+            "uids": [r["uid"] for r in chunk], "user": user}
+
+
 def build_judge(log=print):
     rows = load_headlines()
     rel = relevant(rows, screened(rows))
     sh = sheets()
     s = Series(load_candles(p("candles.json"))["xyz:BRENTOIL"])
-    by_day = defaultdict(list)
-    for r in rel:
-        by_day[r["seen"][:10]].append(r)
-    reqs, missing = [], 0
-    for day in sorted(by_day):
-        if day not in sh:
-            missing += 1
+    todo = [r for r in rel if r["kind"] in ("event", "claim")]
+    reqs, missing = [], set()
+    for g in judge_groups(todo):
+        if g[0]["seen"][:10] not in sh:
+            missing.add(g[0]["seen"][:10])
             continue
-        t = datetime.fromisoformat(day).replace(tzinfo=UTC)
-        todo = [r for r in by_day[day] if r["kind"] in ("event", "claim")]
-        allday = by_day[day]
-        for k in range(0, len(todo), JUDGE_BATCH):
-            chunk = todo[k:k + JUDGE_BATCH]
-            ctx = [r for r in allday if r["seen"] < chunk[0]["seen"]][-JUDGE_CONTEXT:]
-            user = judge_user(f"{t:%a %Y-%m-%d} 00:00 UTC", sheet_text(sh[day]), context(s, t), ctx, chunk)
-            reqs.append({"id": rhash("judge", user), "day": day, "uids": [r["uid"] for r in chunk], "user": user})
-    log(f"{missing} days without a sheet skipped")
+        reqs.append(judge_request(g, rel, sh, s))
+    log(f"{len(missing)} days without a sheet skipped")
     write_inputs("judge", reqs, log)
+
+
+def fill_judge(log=print):
+    """Ask again for headlines the judge skipped, in new requests that keep their group's moment of acting."""
+    reqs = read_inputs("judge")
+    rows = load_headlines()
+    rel = relevant(rows, screened(rows))
+    by_uid = {r["uid"]: r for r in rel}
+    sh = sheets()
+    s = Series(load_candles(p("candles.json"))["xyz:BRENTOIL"])
+    miss = set(unlabelled("judge"))
+    known = {rq["id"] for rq in reqs}
+    new = []
+    for rq in reqs:
+        chunk = [by_uid[u] for u in rq["uids"] if u in miss and u in by_uid]
+        if chunk:
+            nr = judge_request(chunk, rel, sh, s, asof=rq["asof"])
+            if nr["id"] not in known:
+                new.append(nr)
+                known.add(nr["id"])
+    log(f"judge: {len(miss)} headlines came back without a label; {len(new)} new requests appended")
+    write_inputs("judge", reqs + new, log)
 
 
 # ---- ask (GitHub) ---------------------------------------------------------------------------------------------------
@@ -305,14 +362,20 @@ def labels(log=print) -> list[dict]:
             except (TypeError, ValueError, KeyError, IndexError):
                 continue
             r = by_uid[u]
-            out.append(r | scr.get(u, {}) | {"new": it.get("new"), "src": it.get("src"), "vs": it.get("vs"), "size": it.get("size")})
+            out.append(r | scr.get(u, {}) | {"asof": rq["asof"], "sheet_day": rq["day"], "new": it.get("new"), "src": it.get("src"),
+                                              "vs": it.get("vs"), "size": it.get("size")})
     return out
+
+
+def acted(r: dict) -> datetime:
+    """When the bot would act on a headline: READ_DELAY after the last headline of its judge group was seen."""
+    return datetime.fromisoformat(r.get("asof") or r["seen"]) + READ_DELAY
 
 
 def returns(s: Series, rows: list[dict]) -> list[dict]:
     out = []
     for r in rows:
-        t = datetime.fromisoformat(r["seen"]) + READ_DELAY
+        t = acted(r)
         e = s.entry_at(t)
         if not e:
             continue
@@ -344,7 +407,7 @@ def stat(vals: list[float]) -> str:
 
 def cluster(r: dict) -> str:
     """Headlines that share an outcome: the same UTC day on weekdays, the same weekend (Monday exit) in the weekend window."""
-    return "wk" + monday_exit(datetime.fromisoformat(r["seen"])).date().isoformat() if r["weekend"] else r["seen"][:10]
+    return "wk" + monday_exit(acted(r)).date().isoformat() if r["weekend"] else acted(r).date().isoformat()
 
 
 def day_t(rows: list[dict], key: str) -> str:
@@ -362,9 +425,18 @@ def day_t(rows: list[dict], key: str) -> str:
 
 def momentum(s: Series, r: dict) -> int | None:
     """Direction of Brent's last 24 hours before the headline was acted on."""
-    t = datetime.fromisoformat(r["seen"]) + READ_DELAY
+    t = acted(r)
     a, b = s.last_before(t), s.last_before(t - timedelta(hours=24))
     return None if not a or not b or a == b else (1 if a > b else -1)
+
+
+def moved_already(s: Series, r: dict) -> bool:
+    """Brent already moved at least a typical day's move in the judge's direction between the sheet (00:00 UTC) and the
+    moment of acting: the news may be in the price already."""
+    sg = SIDE.get(r.get("vs"))
+    t0 = datetime.fromisoformat(r["sheet_day"]).replace(tzinfo=UTC)
+    a, b, tm = s.last_before(acted(r)), s.last_before(t0), typical_move(s, t0)
+    return bool(sg and a and b and tm and sg * (a / b - 1) >= tm)
 
 
 def judged(r):
@@ -390,6 +462,7 @@ def rule_set(s: Series):
         "judge: tighter/looser, any": lambda r: SIDE.get(r.get("vs")),
         "judge: new or update, significant or major": lambda r: SIDE.get(r["vs"]) if judged(r) else None,
         "judge + premium asymmetry": asym,
+        "judge, unless Brent already moved a typical day that way": lambda r: SIDE.get(r["vs"]) if judged(r) and not moved_already(s, r) else None,
         "judge: major only": lambda r: SIDE.get(r["vs"]) if r.get("size") == "major" else None,
         "baseline: always short": lambda r: -1,
         "baseline: last 24h momentum": lambda r: momentum(s, r),
@@ -421,9 +494,9 @@ def crosstab(rows, key) -> list[str]:
 def score(log=print):
     s = Series(load_candles(p("candles.json"))["xyz:BRENTOIL"])
     prem = {d: sh.get("premium") for d, sh in sheets().items()}
-    rows = [r | {"premium": prem.get(r["seen"][:10])} for r in returns(s, labels())]
+    rows = [r | {"premium": prem.get(r["sheet_day"])} for r in returns(s, labels())]
     os.makedirs(BT, exist_ok=True)
-    cols = ["seen", "domain", "title", "kind", "dir", "new", "src", "vs", "size", "premium", "weekend", "entry", "px", "r_4h", "r_24h", "r_mon"]
+    cols = ["seen", "asof", "domain", "title", "kind", "dir", "new", "src", "vs", "size", "premium", "weekend", "entry", "px", "r_4h", "r_24h", "r_mon"]
     with open(p("labels.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
@@ -432,8 +505,8 @@ def score(log=print):
     wk = [r for r in rows if r["weekend"]]
     lines = [f"# Oil priced-in judgment, backtest ({datetime.now(UTC):%Y-%m-%d %H:%M} UTC)", "",
              f"{len(rows)} judged headlines (events and claims the screen found relevant) with prices, {len(wk)} in the weekend window "
-             f"(Fri 16:00 to Sun 18:00 New York). Moves are Brent (xyz:BRENTOIL) in the rule's direction, from the next hourly open "
-             f"after the headline, before costs (about 20-30 bps a round trip). 'per day' averages the headlines of each day "
+             f"(Fri 16:00 to Sun 18:00 New York). Moves are Brent (xyz:BRENTOIL) in the rule's direction, from the first hourly open "
+             f"after the last headline of the headline's judge group (groups span up to {JUDGE_SPAN} hours), before costs (about 20-30 bps a round trip). 'per day' averages the headlines of each day "
              f"(each weekend) first, since they share one outcome, and t is across days.", ""]
     for part, sub, keys, tkey in (("All headlines", rows, ["r_4h", "r_24h"], "r_24h"),
                                   ("Weekdays", [r for r in rows if not r["weekend"]], ["r_4h", "r_24h"], "r_24h"),
@@ -463,7 +536,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("candles")
     b = sub.add_parser("build")
-    b.add_argument("stage", choices=list(STAGES) + ["screen-fill"])
+    b.add_argument("stage", choices=list(STAGES) + ["screen-fill", "judge-fill"])
     a = sub.add_parser("ask")
     a.add_argument("stage", choices=list(STAGES))
     a.add_argument("--budget-min", type=float, default=300)
@@ -478,7 +551,7 @@ def main(argv=None):
     if x.cmd == "candles":
         fetch_candles(p("candles.json"))
     elif x.cmd == "build":
-        {"screen": build_screen, "sheet": build_sheet, "judge": build_judge, "screen-fill": fill_screen}[x.stage]()
+        {"screen": build_screen, "sheet": build_sheet, "judge": build_judge, "screen-fill": fill_screen, "judge-fill": fill_judge}[x.stage]()
     elif x.cmd == "ask":
         ask(x.stage, x.budget_min, x.workers, x.save_cmd, None if x.thinking in ("", "none") else x.thinking,
             tpm=[int(v) for v in x.tpm.split(",") if v], models=[m for m in x.models.split(",") if m] or None,

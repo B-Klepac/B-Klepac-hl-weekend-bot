@@ -224,3 +224,20 @@ def test_unlabelled_items_are_asked_again(tmp_path, monkeypatch):
     backtest.fill_screen(log=lambda *a: None)          # idempotent
     after = backtest.read_inputs("screen")
     assert len(after) == 3 and after[-1]["uids"] == ["u1"] and "1. Oil news 1" in after[-1]["user"]
+
+
+def test_judge_groups_stay_in_blocks_and_split_busy_hours(monkeypatch):
+    monkeypatch.setattr(backtest, "JUDGE_BATCH", 4)
+    def r(k, ts):
+        return {"uid": f"u{k}", "seen": f"2026-11-02T{ts}:00+00:00", "title": f"h{k}"}
+    todo = [r(0, "00:15"), r(1, "01:30"), r(2, "02:45"),                     # one 3-hour block
+            r(3, "03:00"), r(4, "03:15"), r(5, "04:00"), r(6, "04:30"), r(7, "05:00"),   # 5 > 4: cut before 05:00
+            r(8, "06:00"), r(9, "06:00"), r(10, "06:15"), r(11, "06:30"), r(12, "06:45")]  # one hour with 5: split
+    g = [[x["uid"] for x in grp] for grp in backtest.judge_groups(todo)]
+    assert g == [["u0", "u1", "u2"], ["u3", "u4", "u5", "u6"], ["u7"], ["u8", "u9", "u10", "u11"], ["u12"]]
+
+
+def test_acting_time_is_after_the_groups_last_headline():
+    r = {"seen": "2026-11-02T00:15:00+00:00", "asof": "2026-11-02T02:45:00+00:00"}
+    assert backtest.acted(r) == datetime(2026, 11, 2, 2, 50, tzinfo=UTC)
+    assert backtest.acted({"seen": "2026-11-02T00:15:00+00:00"}) == datetime(2026, 11, 2, 0, 20, tzinfo=UTC)
