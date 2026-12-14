@@ -37,7 +37,7 @@ SHEET_DAYS = 3            # days of headlines behind each sheet
 SHEET_MAX = 240           # headlines per sheet request at most (Gemma's free tier caps a request at about 16k tokens)
 JUDGE_BATCH = 40          # headlines per judge request at most
 JUDGE_SPAN = 3            # hours of headlines per judge request at most; all of them are acted on after the last one
-JUDGE_CONTEXT = 30        # earlier relevant headlines shown for context (last 24 hours)
+JUDGE_CONTEXT = 20        # earlier relevant headlines shown for context (last 24 hours)
 READ_DELAY = timedelta(minutes=5)
 
 
@@ -232,7 +232,7 @@ def judge_request(chunk: list[dict], rel: list[dict], sh: dict, s: Series, asof:
     first = chunk[0]["seen"]
     lo = (datetime.fromisoformat(first) - timedelta(hours=24)).isoformat()
     ctx = [r for r in rel if lo <= r["seen"] < first][-JUDGE_CONTEXT:]
-    user = judge_user(f"{t:%a %Y-%m-%d} 00:00 UTC", sheet_text(sh[day]), context(s, t), ctx, chunk)
+    user = judge_user(f"{t:%a %Y-%m-%d} 00:00 UTC", sheet_text(sh[day]), context(s, t, days_shown=5), ctx, chunk)
     return {"id": rhash("judge", user), "day": day, "asof": asof or max(r["seen"] for r in chunk),
             "uids": [r["uid"] for r in chunk], "user": user}
 
