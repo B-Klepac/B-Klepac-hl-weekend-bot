@@ -64,8 +64,12 @@ Variables) if it exists, else by the last manual run with mode `use-gemini` or `
   every minute for up to 5.5 hours, and the next scheduled run waits in the queue and takes over as soon as it ends:
   the bot watches the news without gaps. A manual run with mode `loop` starts such a run at once. New headlines are read in two stages
   (`gemini.py`): `gemini-3.5-flash-lite` (about 500 free requests a day) reads every new batch, about every 1 to 3
-  minutes; when its reading would open a trade, `gemini-4-hydrogen` (Google's strongest free model, about 20 a day)
-  reads the same batch again and the bot acts on that second reading. Each stage falls back to other free models
+  minutes; when it makes a call of at least 0.70 that would pass the trading checks, on a market the bot does not
+  already hold that way and not a repeat of a call a re-read turned down in the last 3 hours, `gemini-4-hydrogen`
+  (Google's strongest free model, about 20 a day) reads the same batch again and the bot acts on that second reading.
+  Only a second reading trades: first-reading calls held back by these rules are dropped, and counted on the status
+  page (on 13 Dec 2026 re-reads of 0.60-0.69 calls never held up, and the day's re-reads ran out at 15:27 UTC with
+  7.5 hours of the window left). Each stage falls back to other free models
   (`gemini-3.1-flash-lite`; `gemini-3.8-flash`, `gemini-3.6-flash`) when one reaches its daily limit, and calls are
   spaced so the day's allowance lasts (limits reset at midnight Pacific time, 19:00 Sydney time in December). A
   headline is usually acted on 2 to 6 minutes after the feed shows it. Without the key the bot falls back to `session`.
@@ -104,7 +108,8 @@ Google always wins (the model is skipped until midnight Pacific). The status pag
 
 - Results are on the `headline-state` branch, folder `headline/`: `STATUS.md` (open positions, P&L, the latest calls
   and which model made them, Gemini's requests today, feed health), `trades.csv`, `decisions.jsonl` (every reading:
-  headlines in, calls out, what the bot did and why; with Gemini also the first reading when the batch was re-read) and
+  headlines in, calls out, what the bot did and why; with Gemini also the first reading when it was re-read or some of
+  its calls were dropped, and which first-reading calls were held back and why) and
   `events.log`.
 - Manual runs from the Actions tab: `once` (one normal pass), `apply` (a pass plus a session's answer in the `calls`
   input), `check` (fetch every feed and dry-run the pipeline with keyword rules in place of Claude, report in
@@ -140,7 +145,9 @@ positions, and the market list is today's.
 - Claude's knowledge ends in mid-2026 (Gemini 4 Hydrogen's in March 2026); the prompt says so and asks the model to
   judge each headline on its own text. Gemini Flash-Lite is a much smaller model than Claude Opus: its readings only
   decide which batches the stronger model re-reads. When every stronger model is used up for the day, calls that
-  needed a re-read are dropped until midnight Pacific (`trade_unconfirmed` in `config.py` changes that).
+  needed a re-read are dropped until midnight Pacific (`trade_unconfirmed` in `config.py` changes that). The 0.70
+  re-read bar and the 3-hour repeat rule (`confirm_min_screen_confidence`, `confirm_repeat_hours`) were set from one
+  weekend's readings: guesses, not tested results.
 - Headlines are untrusted internet text. Claude's answer is forced into a fixed JSON shape, only markets from the
   list are accepted, and every size and risk limit is enforced in code.
 - GitHub's scheduler can start runs late or skip them, feeds change or block bots, and RSS items can arrive minutes

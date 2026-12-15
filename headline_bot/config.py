@@ -39,7 +39,12 @@ CONFIG = {
         "confirm_max_output_tokens": 32000,
         "min_gap_s": 60,                    # at most one screen call a minute (free limit is 15 a minute)
         "max_gap_s": 900,                   # ... and at least one every 15 minutes while headlines wait
-        "confirm_margin": 0.0,              # re-read when a first-reading call reaches min_confidence minus this
+        # A screen call that would pass the trading checks gets a re-read only when (see GeminiInterpreter.plan):
+        "confirm_min_screen_confidence": 0.70,  # GUESS: the screen is at least this sure. Dec 11-14: of 93 screen calls at
+                                                # 0.60-0.69 none held up on a re-read; 8 of 29 at 0.70-0.74 did. Below it: never traded
+        "confirm_skip_held": True,          # ... the bot does not hold that market in that direction already (it would skip it)
+        "confirm_repeat_hours": 3.0,        # GUESS: ... and no re-read turned that market and direction down this recently,
+                                            # unless the screen is now more confident (repeat copies of one story)
         "trade_unconfirmed": False,         # when no stronger model is left today: True = act on the first reading alone
         "max_retry_wait_s": 30,             # wait this long at most for a per-minute limit, else try the next model
         "pause_after_error_min": 30,        # after a key or access error, wait this long before trying again

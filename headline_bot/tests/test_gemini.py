@@ -202,11 +202,91 @@ def test_no_reread_left_drops_the_calls(fake):
     assert res["model"] == "gemini-3.5-flash-lite (not re-read)"
     assert res["batch"].relevant[0].reason == "hack" and res["batch"].relevant[0].calls == []
     assert any("its calls are dropped" in n for n in res["notes"])
+    assert res["detail"]["flagged_ids"] == [1] and res["detail"]["first_reading"]["assessments"][0]["calls"][0]["confidence"] == 0.8
     assert {m for m, why in it.u["spent"].items() if why == "model not found"} == set(CONFIG["gemini"]["confirm_models"])
-    fake.script["gemini-3.5-flash-lite"] = [ok({"relevant": [{"id": 1, "reason": "hack", "calls": [call(conf=0.8)]}]}, "gemini-3.5-flash-lite")]
+    fake.script["gemini-3.5-flash-lite"] = [ok({"relevant": [{"id": 1, "reason": "hack", "calls": [call(conf=0.8), call(direction="long", conf=0.65)]}]},
+                                               "gemini-3.5-flash-lite")]
     it.g["trade_unconfirmed"] = True
     res = it.assess(MARKETS, USER)
-    assert res["batch"].relevant[0].calls[0].confidence == 0.8 and any("acting on the first reading" in n for n in res["notes"])
+    assert any("acting on the first reading" in n for n in res["notes"])
+    assert [c.confidence for c in res["batch"].relevant[0].calls] == [0.8]  # a call below the re-read bar never trades
+
+
+def test_screen_calls_below_the_reread_bar_are_not_reread_or_traded(fake):
+    first = {"relevant": [{"id": 1, "reason": "hack", "calls": [call(conf=0.65), call(market="SP500", direction="long", conf=0.5)]}]}
+    fake.script["gemini-3.5-flash-lite"] = [ok(first, "gemini-3.5-flash-lite")]
+    it = reader(fake)
+    res = it.assess(MARKETS, USER)
+    assert fake.models() == ["gemini-3.5-flash-lite"]  # 0.65 passes the bot's 0.60 bar but not the 0.70 re-read bar
+    assert res["model"] == "gemini-3.5-flash-lite"
+    calls = res["batch"].relevant[0].calls  # the 0.65 call is dropped; the 0.50 call stays (the bot skips it anyway)
+    assert [(c.market, c.confidence) for c in calls] == [("SP500", 0.5)]
+    d = res["detail"]
+    assert d["flagged_ids"] == [] and d["first_reading"]["assessments"] == first["relevant"]  # what the screen said is kept
+    assert d["held_back"] == [{"id": 1, "market": "BTC", "direction": "short", "confidence": 0.65, "why": "screen confidence below 0.70"}]
+    assert it.u["held_back"] == {"screen confidence below 0.70": 1}
+    assert it.summary().endswith("; screen calls not re-read: 1 screen confidence below 0.70")
+    # a reading with nothing held back or dropped saves no first reading
+    fake.script["gemini-3.5-flash-lite"] = [ok({"relevant": [{"id": 1, "reason": "x", "calls": [call(conf=0.5)]}]}, "gemini-3.5-flash-lite")]
+    res = it.assess(MARKETS, USER)
+    assert res["detail"]["first_reading"] is None and res["detail"]["held_back"] == [] and res["batch"].relevant[0].calls[0].confidence == 0.5
+
+
+def test_no_reread_for_a_market_already_held_that_way(fake):
+    it = reader(fake)
+    it.bind({"positions": {"BTC": {"side": -1}}})  # the bot holds a BTC short
+    fake.script["gemini-3.5-flash-lite"] = [ok({"relevant": [{"id": 1, "reason": "hack", "calls": [call(conf=0.8)]}]}, "gemini-3.5-flash-lite")]
+    res = it.assess(MARKETS, USER)
+    assert fake.models() == ["gemini-3.5-flash-lite"]  # could not trade: the bot would skip it as already held
+    assert res["batch"].relevant[0].calls[0].confidence == 0.8  # kept in the record (the first bot's news check reads it)
+    assert res["detail"]["held_back"][0]["why"] == "already holding this direction"
+    # the opposite direction could close the position: that is re-read
+    fake.script["gemini-3.5-flash-lite"] = [ok({"relevant": [{"id": 1, "reason": "x", "calls": [call(direction="long", conf=0.8)]}]},
+                                               "gemini-3.5-flash-lite")]
+    fake.script["gemini-4-hydrogen"] = [ok({"relevant": []}, "gemini-4-hydrogen")]
+    res = it.assess(MARKETS, USER)
+    assert fake.models()[-1] == "gemini-4-hydrogen" and res["detail"]["flagged_ids"] == [1]
+    # trade.xyz markets named without their prefix count as the listed market
+    it.bind({"positions": {"xyz:SP500": {"side": 1}}})
+    fake.script["gemini-3.5-flash-lite"] = [ok({"relevant": [{"id": 1, "reason": "x", "calls": [call(market="SP500", direction="long", conf=0.9)]}]},
+                                               "gemini-3.5-flash-lite")]
+    res = it.assess(MARKETS, USER)
+    assert fake.models()[-1] == "gemini-3.5-flash-lite" and res["detail"]["held_back"][0]["market"] == "xyz:SP500"
+
+
+def test_a_story_turned_down_is_not_reread_again_for_a_while(fake, monkeypatch):
+    now = [datetime(2026, 12, 13, 15, 0, tzinfo=UTC)]
+    monkeypatch.setattr(gm, "utcnow", lambda: now[0])
+    it = reader(fake)
+
+    def screen(conf):
+        fake.script["gemini-3.5-flash-lite"] = [ok({"relevant": [{"id": 1, "reason": "tanker", "calls": [call(conf=conf)]}]},
+                                                   "gemini-3.5-flash-lite")]
+
+    screen(0.72)
+    fake.script["gemini-4-hydrogen"] = [ok({"relevant": [{"id": 1, "reason": "old news", "calls": []}]}, "gemini-4-hydrogen")]
+    it.assess(MARKETS, USER)
+    assert fake.models() == ["gemini-3.5-flash-lite", "gemini-4-hydrogen"]
+    assert it.u["turned_down"] == {"BTC|short": {"t": now[0].isoformat(), "conf": 0.72}}
+    now[0] += timedelta(hours=1)  # another copy of the story, no more confident: not re-read, not traded
+    screen(0.72)
+    res = it.assess(MARKETS, USER)
+    assert fake.models()[-1] == "gemini-3.5-flash-lite" and res["batch"].relevant[0].calls == []
+    assert res["detail"]["held_back"][0]["why"] == "turned down by a re-read in the last 3 h"
+    screen(0.8)  # the screen is now more confident: re-read, and this time the stronger model backs the call
+    fake.script["gemini-4-hydrogen"] = [ok({"relevant": [{"id": 1, "reason": "new detail", "calls": [call(conf=0.7)]}]}, "gemini-4-hydrogen")]
+    res = it.assess(MARKETS, USER)
+    assert fake.models()[-1] == "gemini-4-hydrogen" and res["batch"].relevant[0].calls[0].confidence == 0.7
+    assert it.u["turned_down"] == {}
+    # turned down again; after 3 hours the same call is worth a re-read again
+    screen(0.72)
+    fake.script["gemini-4-hydrogen"] = [ok({"relevant": []}, "gemini-4-hydrogen")]
+    it.assess(MARKETS, USER)
+    now[0] += timedelta(hours=3, minutes=1)
+    screen(0.72)
+    fake.script["gemini-4-hydrogen"] = [ok({"relevant": []}, "gemini-4-hydrogen")]
+    it.assess(MARKETS, USER)
+    assert fake.models().count("gemini-4-hydrogen") == 4
 
 
 def test_project_wide_refusal_stops_at_once(fake):
@@ -271,10 +351,19 @@ def test_trader_reads_with_gemini(fake, tmp_path, monkeypatch, days_later):
     assert bot.s["last_calls"][-1]["by"].startswith("gemini-4-hydrogen")
     assert bot.s["gemini"]["used"] == {"gemini-3.5-flash-lite": 1, "gemini-4-hydrogen": 1}  # kept in the bot's state
     assert "gemini-4-hydrogen (re-read after gemini-3.5-flash-lite) read 2 headlines: 1 relevant, 1 calls, 1 opened" in open(bot.path("events.log")).read()
+    # another copy of the story: the bot already holds BTC short, so no re-read is spent on it
+    fake.script["gemini-3.5-flash-lite"] = [ok({"relevant": [{"id": 1, "reason": "hack follow-up", "calls": [call(conf=0.8)]}]},
+                                               "gemini-3.5-flash-lite")]
+    bot.s["pending"], bot.s["last_llm"] = [headline("Exchange confirms $400 million bitcoin theft")], 0
+    bot.decide(T0, wk, bot.mids())
+    rec = json.loads(open(bot.path("decisions.jsonl")).read().splitlines()[-1])
+    assert fake.models() == ["gemini-3.5-flash-lite", "gemini-4-hydrogen", "gemini-3.5-flash-lite"]
+    assert rec["actions"][0]["why"] == "already holding this direction" and rec["detail"]["held_back"][0]["market"] == "BTC"
     bot.tick(T0 + timedelta(seconds=5))  # too soon for another reading; writes the status page
     assert bot.s["reader"] == "gemini"
     status = open(bot.path("STATUS.md")).read()
-    assert "Google Gemini on its free tier" in status and "gemini-3.5-flash-lite 1/450" in status and "| gemini-4-hydrogen (re-read) |" in status
+    assert "Google Gemini on its free tier" in status and "gemini-3.5-flash-lite 2/450" in status and "| gemini-4-hydrogen (re-read) |" in status
+    assert "screen calls not re-read: 1 already holding this direction" in status
 
 
 def test_reader_choice_and_switch(tmp_path, monkeypatch):
