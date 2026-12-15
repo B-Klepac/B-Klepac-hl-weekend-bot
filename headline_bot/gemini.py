@@ -6,8 +6,11 @@ reset at midnight Pacific time), so reading happens in two stages:
 
     screen    a fast model with a large daily allowance (gemini-3.5-flash-lite, about 500 requests a day) reads every new
               batch of headlines, so news is read within minutes of the bot seeing it;
-    re-read   when the screen's reading would open a trade, a stronger model with a small allowance (gemini-4-hydrogen,
-              about 20 a day) reads the same batch again, and the bot acts on that second reading.
+    re-read   when the screen makes a call that is confident enough (0.70 by default) on a market the bot does not hold
+              that way already, and that is not a repeat of a call a re-read turned down in the last few hours, a
+              stronger model with a small allowance (gemini-4-hydrogen, about 20 a day) reads the same batch again, and
+              the bot acts on that second reading. Only a re-read can trade: screen calls that would pass the bot's
+              checks are never traded on their own (see plan()).
 
 Each stage falls back to the next model in its list when a model hits its daily limit or is unavailable. Screen calls are
 spaced out so the day's allowance lasts until the reading window closes or the Pacific day ends. Requests and their
@@ -137,6 +140,7 @@ class GeminiInterpreter:
         self.base = (base_url or os.environ.get("GEMINI_BASE_URL") or BASE_URL).rstrip("/")
         self.http = requests.Session()
         self.sleep = sleep
+        self.state: dict = {}                # the bot's state (open positions), from bind()
         self.u: dict = {}
         self.no_thinking: set[str] = set()   # models that refused the thinking setting
         self.no_schema: set[str] = set()     # models that refused the answer schema (plain JSON mode instead)
@@ -145,15 +149,18 @@ class GeminiInterpreter:
 
     # ---- daily allowances ---------------------------------------------------------------------------
     def bind(self, state: dict):
-        """Keep the request counts in the bot's state, so they survive from one GitHub run to the next."""
+        """Keep the request counts in the bot's state, so they survive from one GitHub run to the next. The open
+        positions there tell plan() which calls need no re-read."""
+        self.state = state
         self.u = state.setdefault("gemini", {})
 
     def _roll(self, now: datetime | None = None):
         day = (now or utcnow()).astimezone(PACIFIC).date().isoformat()
         if day > self.u.get("day", ""):  # a new Pacific day: Google's daily counts start again
-            self.u.update(day=day, used={}, spent={})
+            self.u.update(day=day, used={}, spent={}, held_back={})
         self.u.setdefault("used", {})
         self.u.setdefault("spent", {})
+        self.u.setdefault("held_back", {})
 
     def cap(self, model: str, stage: str) -> int:
         return int(self.g["daily_requests"].get(model, self.g["default_daily_requests"][stage]))
@@ -186,7 +193,11 @@ class GeminiInterpreter:
             for m in self.models(stage):
                 s = self.u["spent"].get(m)
                 parts.append(f"{m} {self.u['used'].get(m, 0)}/{self.cap(m, stage)}" + (f" ({s})" if s else ""))
-        return ", ".join(parts)
+        out = ", ".join(parts)
+        hb = self.u["held_back"]
+        if hb:  # screen calls that passed the bot's first checks but were not worth a re-read (see plan())
+            out += "; screen calls not re-read: " + ", ".join(f"{n} {why}" for why, n in sorted(hb.items(), key=lambda x: -x[1]))
+        return out
 
     # ---- one request ----------------------------------------------------------------------------------
     def request_body(self, model: str, stage: str, markets_text: str, user_text: str) -> dict:
@@ -296,21 +307,91 @@ class GeminiInterpreter:
             notes.append(f"Gemini {m} gave no usable answer ({res['finish']})")
         raise Unavailable("; ".join(problems) or f"every {stage} model is used up for today")
 
-    # ---- the bot's entry point ----------------------------------------------------------------------
-    def flagged(self, batch: Batch, markets_text: str) -> list[int]:
-        """Headline ids whose screen calls would pass the bot's first checks, so the stronger model should re-read."""
+    # ---- which screen calls get a re-read ------------------------------------------------------------
+    @staticmethod
+    def _symbol(market: str, markets_text: str) -> str | None:
+        """The call's market as listed (trade.xyz names can come without their 'xyz:' prefix), or None if not listed."""
+        m = market.strip()
+        for s in (m, f"xyz:{m}"):
+            if f"- {s}:" in markets_text:
+                return s
+        return None
+
+    def _passes(self, c, markets_text: str) -> str | None:
+        """The listed symbol when this call would pass the bot's first checks (listed, confidence, expected move), else None."""
         T = self.cfg["trading"]
-        bar = T["min_confidence"] - self.g["confirm_margin"]
-        out = []
+        sym = self._symbol(c.market, markets_text)
+        if sym and c.confidence >= T["min_confidence"] and c.expected_move_pct >= T["min_expected_move_pct"]:
+            return sym
+        return None
+
+    def _holds(self, sym: str, direction: str) -> bool:
+        p = (self.state.get("positions") or {}).get(sym)
+        return bool(p) and p.get("side") == (1 if direction == "long" else -1)
+
+    def _turned_down(self, now: datetime) -> dict:
+        """Markets and directions a re-read did not back within the last confirm_repeat_hours: {"SYM|long": {t, conf}}."""
+        cut = (now - timedelta(hours=self.g["confirm_repeat_hours"])).isoformat()
+        self.u["turned_down"] = {k: v for k, v in self.u.get("turned_down", {}).items() if v["t"] >= cut}
+        return self.u["turned_down"]
+
+    def plan(self, batch: Batch, markets_text: str, now: datetime | None = None) -> tuple[list[int], list[dict], list[dict]]:
+        """Which headlines of the screen's reading the stronger model re-reads: (their ids, the screen calls that earned the
+        re-read, the screen calls held back with the reason). Only calls that would pass the bot's first checks count, and
+        such a call earns a re-read only when
+        - the screen is confident enough (confirm_min_screen_confidence, above the bot's own bar): on Dec 11-14, none of
+          the 93 screen calls at 0.60-0.69 held up when re-read,
+        - the bot does not already hold that market in that direction (the call could not trade), and
+        - a re-read in the last confirm_repeat_hours did not already turn down that market and direction, unless the
+          screen is now more confident: repeat copies of one story (Dec 13: the same tanker story was flagged 30 times).
+        A call held back is never traded (see _screen_only)."""
+        now = now or utcnow()
+        bar = self.g["confirm_min_screen_confidence"]
+        down = self._turned_down(now)
+        flagged, flags, held = [], [], []
         for a in batch.relevant:
             for c in a.calls:
-                m = c.market.strip()
-                listed = f"- {m}:" in markets_text or f"- xyz:{m}:" in markets_text
-                if listed and c.confidence >= bar and c.expected_move_pct >= T["min_expected_move_pct"]:
-                    out.append(a.id)
-                    break
-        return out
+                sym = self._passes(c, markets_text)
+                if not sym:
+                    continue
+                call = {"id": a.id, "market": sym, "direction": c.direction, "confidence": round(c.confidence, 3)}
+                prev = down.get(f"{sym}|{c.direction}")
+                if self.g["confirm_skip_held"] and self._holds(sym, c.direction):
+                    held.append(call | {"why": "already holding this direction"})
+                elif c.confidence < bar:
+                    held.append(call | {"why": f"screen confidence below {bar:.2f}"})
+                elif prev and c.confidence <= prev["conf"]:
+                    held.append(call | {"why": f"turned down by a re-read in the last {self.g['confirm_repeat_hours']:g} h"})
+                else:
+                    flags.append(call)
+                    if a.id not in flagged:
+                        flagged.append(a.id)
+        return flagged, flags, held
 
+    def _remember(self, flags: list[dict], confirm: Batch, markets_text: str, now: datetime):
+        """After a re-read: note each flagged market and direction the stronger model did not back with a call of its own
+        that passes the bot's first checks, so a repeat of the story within confirm_repeat_hours is not re-read again."""
+        backed = {f"{sym}|{c.direction}" for a in confirm.relevant for c in a.calls if (sym := self._passes(c, markets_text))}
+        down = self.u.setdefault("turned_down", {})
+        for f in flags:
+            k = f"{f['market']}|{f['direction']}"
+            if k in backed:
+                down.pop(k, None)
+            else:
+                down[k] = {"t": now.isoformat(), "conf": max(f["confidence"], down.get(k, {}).get("conf", 0.0))}
+
+    def _screen_only(self, batch: Batch, markets_text: str, keep: set) -> Batch:
+        """The screen's reading as the bot acts on it when nothing was re-read: a call that would pass the bot's first checks
+        is removed, unless it is in keep (id, market, direction) or on a market the bot already holds that way (the bot
+        skips those anyway: they stay in the record, where the first bot's crypto news check looks)."""
+        out = []
+        for a in batch.relevant:
+            calls = [c for c in a.calls if (sym := self._passes(c, markets_text)) is None
+                     or (a.id, sym, c.direction) in keep or self._holds(sym, c.direction)]
+            out.append(a.model_copy(update={"calls": calls}))
+        return Batch(relevant=out)
+
+    # ---- the bot's entry point ----------------------------------------------------------------------
     def assess(self, markets_text: str, user_text: str) -> dict:
         if not self.key:
             raise GeminiError("no GEMINI_API_KEY secret")
@@ -325,19 +406,25 @@ class GeminiInterpreter:
         except Unavailable as e:
             screen = None
             notes.append(f"no Gemini screen model available ({str(e)[:200]}); a stronger model reads this batch")
-        flagged = self.flagged(screen["batch"], markets_text) if screen else []
+        now = utcnow()
+        flagged, flags, held = self.plan(screen["batch"], markets_text, now) if screen else ([], [], [])
+        for h in held:
+            self.u["held_back"][h["why"]] = self.u["held_back"].get(h["why"], 0) + 1
         final, confirm = screen, None
         if screen is None or flagged:
             try:
                 confirm = final = self.read("confirm", markets_text, user_text, notes)
+                if screen:
+                    self._remember(flags, confirm["batch"], markets_text, now)
             except (Unavailable, GeminiError) as e:
                 if screen is None:
                     raise Unavailable(f"no Gemini model can read now: {str(e)[:300]}")
                 keep = self.g["trade_unconfirmed"]
                 notes.append(f"no Gemini re-read available ({str(e)[:160]}); "
                              + ("acting on the first reading" if keep else "its calls are dropped"))
-                if not keep:
-                    final = screen | {"batch": Batch(relevant=[a.model_copy(update={"calls": []}) for a in screen["batch"].relevant])}
+        if confirm is None:  # the screen's reading stands, without the calls that needed a re-read
+            keep = {(f["id"], f["market"], f["direction"]) for f in flags} if self.g["trade_unconfirmed"] else set()
+            final = screen | {"batch": self._screen_only(screen["batch"], markets_text, keep)}
         self.u.pop("last_error", None)
         self.u.pop("paused_until", None)
         if final["bad"]:
@@ -350,6 +437,8 @@ class GeminiInterpreter:
             label = final["model"]
         brief = lambda r: {"model": r["model"], "seconds": r["seconds"], "usage": r["usage"],
                            "assessments": [a.model_dump() for a in r["batch"].relevant]}
+        n_calls = lambda b: sum(len(a.calls) for a in b.relevant)
+        changed = screen is not None and (confirm is not None or n_calls(final["batch"]) < n_calls(screen["batch"]))
         return {"model": label, "stop_reason": "end_turn", "cost_usd": 0.0, "usage": final["usage"], "batch": final["batch"],
-                "notes": notes, "detail": {"first_reading": brief(screen) if (screen and confirm) else None,
-                                           "flagged_ids": flagged, "seconds": final["seconds"], "allowance": self.summary()}}
+                "notes": notes, "detail": {"first_reading": brief(screen) if changed else None, "flagged_ids": flagged,
+                                           "held_back": held, "seconds": final["seconds"], "allowance": self.summary()}}
