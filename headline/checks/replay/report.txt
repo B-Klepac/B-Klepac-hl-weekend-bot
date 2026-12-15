@@ -1,0 +1,17 @@
+Gemini readings: 473 (67 re-read live, 53 dropped for want of a re-read); Claude readings: 17
+Under the rules: 8 re-reads; 7 batches wanted one that is not known (Counter({'no re-read known': 7}))
+Screen calls held back: {'screen confidence below 0.70': 106, 'already holding this direction': 59, 'turned down by a re-read in the last 3 h': 5}
+  Pacific day 2026-12-12: 5 re-reads of 54
+  Pacific day 2026-12-13: 3 re-reads of 54
+
+Trades on Hyperliquid candles (53 dropped batches read again):
+live: 2 trades, +6.22 USD
+   xyz:BRENTOIL     long  $  300 12-12T09:30 -> 12-14T15:00 time                   +2.54  Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says
+   xyz:CL           long  $  440 12-13T03:55 -> 12-14T15:00 time                   +3.68  "Violating" supertanker explodes after hitting mines in Hormuz Strait: Iran's IR
+dropped batches re-read, no limit: 2 trades, +6.22 USD
+   xyz:BRENTOIL     long  $  300 12-12T09:30 -> 12-14T15:00 time                   +2.54  Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says
+   xyz:CL           long  $  440 12-13T03:55 -> 12-14T15:00 time                   +3.68  "Violating" supertanker explodes after hitting mines in Hormuz Strait: Iran's IR
+re-read rules: 2 trades, +6.22 USD
+   xyz:BRENTOIL     long  $  300 12-12T09:30 -> 12-14T15:00 time                   +2.54  Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says
+   xyz:CL           long  $  440 12-13T03:55 -> 12-14T15:00 time                   +3.68  "Violating" supertanker explodes after hitting mines in Hormuz Strait: Iran's IR
+rules: 8 re-reads; held back {'screen confidence below 0.70': 106, 'already holding this direction': 59, 'turned down by a re-read in the last 3 h': 5}
