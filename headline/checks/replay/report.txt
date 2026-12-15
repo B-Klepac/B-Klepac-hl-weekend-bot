@@ -1,17 +1,23 @@
 Gemini readings: 473 (67 re-read live, 53 dropped for want of a re-read); Claude readings: 17
-Under the rules: 8 re-reads; 7 batches wanted one that is not known (Counter({'no re-read known': 7}))
-Screen calls held back: {'screen confidence below 0.70': 106, 'already holding this direction': 59, 'turned down by a re-read in the last 3 h': 5}
+Under the rules: 12 re-reads; 2 batches wanted one that is not known (Counter({'no re-read known': 2}))
+Screen calls held back: {'screen confidence below 0.70': 106, 'already holding this direction': 59, 'turned down by a re-read in the last 3 h': 6}
   Pacific day 2026-12-12: 5 re-reads of 54
-  Pacific day 2026-12-13: 3 re-reads of 54
+  Pacific day 2026-12-13: 7 re-reads of 54
 
 Trades on Hyperliquid candles (53 dropped batches read again):
 live: 2 trades, +6.22 USD
    xyz:BRENTOIL     long  $  300 12-12T09:30 -> 12-14T15:00 time                   +2.54  Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says
    xyz:CL           long  $  440 12-13T03:55 -> 12-14T15:00 time                   +3.68  "Violating" supertanker explodes after hitting mines in Hormuz Strait: Iran's IR
-dropped batches re-read, no limit: 2 trades, +6.22 USD
+dropped batches re-read, no limit: 5 trades, -7.07 USD
    xyz:BRENTOIL     long  $  300 12-12T09:30 -> 12-14T15:00 time                   +2.54  Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says
    xyz:CL           long  $  440 12-13T03:55 -> 12-14T15:00 time                   +3.68  "Violating" supertanker explodes after hitting mines in Hormuz Strait: Iran's IR
-re-read rules: 2 trades, +6.22 USD
+   xyz:NVDA         short $  580 12-13T17:25 -> 12-14T15:00 time                   +0.34  US Expands Export Controls on Quantum and Chip Technologies Worldwide
+   xyz:AMD          short $  440 12-13T17:25 -> 12-14T14:45 stop                   -9.82  US Expands Export Controls on Quantum and Chip Technologies Worldwide
+   xyz:XYZ100       short $  440 12-13T17:25 -> 12-14T15:00 time                   -3.81  US Expands Export Controls on Quantum and Chip Technologies Worldwide
+re-read rules: 5 trades, -7.07 USD
    xyz:BRENTOIL     long  $  300 12-12T09:30 -> 12-14T15:00 time                   +2.54  Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says
    xyz:CL           long  $  440 12-13T03:55 -> 12-14T15:00 time                   +3.68  "Violating" supertanker explodes after hitting mines in Hormuz Strait: Iran's IR
-rules: 8 re-reads; held back {'screen confidence below 0.70': 106, 'already holding this direction': 59, 'turned down by a re-read in the last 3 h': 5}
+   xyz:NVDA         short $  580 12-13T17:25 -> 12-14T15:00 time                   +0.34  US Expands Export Controls on Quantum and Chip Technologies Worldwide
+   xyz:AMD          short $  440 12-13T17:25 -> 12-14T14:45 stop                   -9.82  US Expands Export Controls on Quantum and Chip Technologies Worldwide
+   xyz:XYZ100       short $  440 12-13T17:25 -> 12-14T15:00 time                   -3.81  US Expands Export Controls on Quantum and Chip Technologies Worldwide
+rules: 12 re-reads; held back {'screen confidence below 0.70': 97, 'already holding this direction': 68, 'turned down by a re-read in the last 3 h': 6}
