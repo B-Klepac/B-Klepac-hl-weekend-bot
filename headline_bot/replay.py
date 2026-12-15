@@ -157,55 +157,64 @@ def gating(recs, trades, universe, rereads=None, log=print) -> Gate:
 
 
 # ---- reading the dropped batches again ------------------------------------------------------------------------------
-def reread(recs, trades, universe, out: str = OUT, max_batches: int = 80, log=print):
+def reread(recs, trades, universe, out: str = OUT, max_batches: int = 80, minutes: float = 45, retry_wait_s: float = 60,
+           log=print):
     """Read every dropped batch again: screen model, then the stronger model when a screen call would pass the bot's first
-    checks. Calls at 0.70+ are re-read first (they decide the rules' result), the rest while the allowance lasts.
-    Appends to rereads.jsonl and skips batches already there, so a second run continues where one stopped."""
+    checks. Calls at 0.70+ are re-read first (they decide the rules' result), then the rest. The stronger models are
+    often busy (503): wait and try again until `minutes` have passed. rereads.jsonl is rewritten after every reading,
+    and a later run continues with what is missing."""
     os.makedirs(out, exist_ok=True)
     p = os.path.join(out, "rereads.jsonl")
-    done = {r["t"] for r in read_jsonl(p)}
+    rows = {r["t"]: r for r in read_jsonl(p)}
     it = GeminiInterpreter(copy.deepcopy(CONFIG))
     if not it.key:
         raise SystemExit("no GEMINI_API_KEY")
     it.bind({})
     markets = market_block(universe)
-    todo = [(rec, now, text) for rec, now, text in prompts(recs, trades) if kind(rec) == "dropped" and rec["t"] not in done]
-    log(f"{len(todo)} dropped batches to read again ({len(done)} already done)")
-    screened = []
-    for rec, now, text in todo[:max_batches]:
+    deadline = time.time() + minutes * 60
+    brief = lambda r: {"model": r["model"], "assessments": [a.model_dump() for a in r["batch"].relevant]}
+
+    def save():
+        with open(p, "w", encoding="utf-8") as f:
+            f.writelines(json.dumps(rows[t]) + "\n" for t in sorted(rows))
+
+    texts = {rec["t"]: text for rec, now, text in prompts(recs, trades) if kind(rec) == "dropped"}
+    todo = [t for t in texts if t not in rows][:max_batches]
+    log(f"{len(texts)} dropped batches: {len(todo)} to screen, "
+        f"{sum(1 for r in rows.values() if r['screen_top'] > 0 and not r['confirm'])} screened but not re-read")
+    for t in todo:
         notes = []
         try:
-            s = it.read("screen", markets, text, notes)
+            s = it.read("screen", markets, texts[t], notes)
         except Unavailable as e:
-            log(f"{rec['t']}: no screen model: {str(e)[:200]}")
+            log(f"{t[:16]}: no screen model: {str(e)[:200]}")
             break
         calls = [c for a in s["batch"].relevant for c in a.calls if it._passes(c, markets)]
         top = max((c.confidence for c in calls), default=0.0)
-        screened.append((rec, text, s, top, notes))
-        log(f"{rec['t'][:16]} screen {s['model']}: {len(calls)} calls pass the first checks, top {top:.2f}")
+        rows[t] = {"t": t, "screen": brief(s), "screen_top": top, "confirm": None, "notes": notes}
+        save()
+        log(f"{t[:16]} screen {s['model']}: {len(calls)} calls pass the first checks, top {top:.2f}")
         time.sleep(4)  # free limit: 15 requests a minute
     bar = CONFIG["gemini"]["confirm_min_screen_confidence"]
-    order = sorted(range(len(screened)), key=lambda i: (screened[i][3] < bar, i))  # 0.70+ first, then in time order
-    confirms, no_more = {}, False
-    for i in order:
-        rec, text, s, top, notes = screened[i]
-        if top <= 0 or no_more:
-            continue
-        try:
-            confirms[i] = it.read("confirm", markets, text, notes)
-            log(f"{rec['t'][:16]} re-read {confirms[i]['model']}: "
-                f"{sum(len(a.calls) for a in confirms[i]['batch'].relevant)} calls")
-        except Unavailable as e:
-            log(f"{rec['t'][:16]}: no stronger model left: {str(e)[:200]}")
-            no_more = True
+    want = sorted((t for t, r in rows.items() if t in texts and r["screen_top"] > 0 and not r["confirm"]),
+                  key=lambda t: (rows[t]["screen_top"] < bar, t))  # 0.70+ first, then in time order
+    for t in want:
+        while True:
+            try:
+                c = it.read("confirm", markets, texts[t], rows[t]["notes"])
+                rows[t]["confirm"] = brief(c)
+                save()
+                log(f"{t[:16]} re-read {c['model']}: {sum(len(a.calls) for a in c['batch'].relevant)} calls")
+                break
+            except Unavailable as e:
+                spent = all(it.left(m, "confirm") <= 0 for m in it.models("confirm"))
+                if spent or time.time() + retry_wait_s > deadline:
+                    log(f"{t[:16]}: stopped, {'every stronger model is used up today' if spent else 'out of time'}: {str(e)[:200]}")
+                    return log(f"requests: {it.summary()}")
+                log(f"{t[:16]}: stronger models busy, waiting {retry_wait_s:.0f} s ({str(e)[:120]})")
+                time.sleep(retry_wait_s)
         time.sleep(3)
-    brief = lambda r: {"model": r["model"], "assessments": [a.model_dump() for a in r["batch"].relevant]}
-    with open(p, "a", encoding="utf-8") as f:
-        for i, (rec, text, s, top, notes) in enumerate(screened):
-            c = confirms.get(i)
-            f.write(json.dumps({"t": rec["t"], "screen": brief(s), "screen_top": top, "confirm": brief(c) if c else None,
-                                "confirm_skipped": None if c or top <= 0 else "no stronger model left", "notes": notes}) + "\n")
-    log(f"wrote {len(screened)} readings to {p}; requests: {it.summary()}")
+    log(f"done; requests: {it.summary()}")
 
 
 # ---- trades on candles ----------------------------------------------------------------------------------------------
@@ -283,12 +292,13 @@ def main(argv=None):
     ap.add_argument("--dir", default=DIR, help="a copy of the headline-state branch's headline/ folder")
     ap.add_argument("--rereads", default=None, help="rereads.jsonl (default: <dir>/checks/replay/rereads.jsonl)")
     ap.add_argument("--max-batches", type=int, default=80)
+    ap.add_argument("--minutes", type=float, default=45, help="reread: give up on busy models after this long")
     a = ap.parse_args(argv)
     recs, trades, universe = load(a.dir)
     out = os.path.join(a.dir, "checks", "replay")
     rereads = read_jsonl(a.rereads or os.path.join(out, "rereads.jsonl"))
     if a.step == "reread":
-        return reread(recs, trades, universe, out, a.max_batches)
+        return reread(recs, trades, universe, out, a.max_batches, a.minutes)
     lines = []
 
     def log(s=""):

@@ -35,16 +35,21 @@ def test_gating_and_reread(tmp_path, monkeypatch):
     try:
         fake.script["gemini-3.5-flash-lite"] = [ok({"relevant": [{"id": 1, "reason": "US denies mines", "calls": [
             call(market="CL", direction="short", conf=0.8)]}]}, "gemini-3.5-flash-lite")]
-        fake.script["gemini-4-hydrogen"] = [ok({"relevant": [{"id": 1, "reason": "denial", "calls": [
+        busy = (503, {"error": {"code": 503, "status": "UNAVAILABLE", "message": "This model is currently experiencing high demand."}})
+        fake.script["gemini-4-hydrogen"] = [busy, ok({"relevant": [{"id": 1, "reason": "denial", "calls": [
             call(market="CL", direction="short", conf=0.7)]}]}, "gemini-4-hydrogen")]
         monkeypatch.setenv("GEMINI_API_KEY", "k")
         monkeypatch.setenv("GEMINI_BASE_URL", fake.url)
         monkeypatch.setattr(R.time, "sleep", lambda s: None)
-        R.reread(recs, trades, universe, str(tmp_path / "replay"), log=out.append)
+        R.reread(recs, trades, universe, str(tmp_path / "replay"), minutes=0, log=out.append)  # every stronger model busy: stop
+        assert R.read_jsonl(str(tmp_path / "replay" / "rereads.jsonl"))[0]["confirm"] is None
+        assert any("out of time" in x for x in out)
+        R.reread(recs, trades, universe, str(tmp_path / "replay"), log=out.append)  # continues with the missing re-read
         R.reread(recs, trades, universe, str(tmp_path / "replay"), log=out.append)  # nothing left to read
     finally:
         fake.srv.shutdown()
-    assert fake.models() == ["gemini-3.5-flash-lite", "gemini-4-hydrogen"]
+    assert fake.models()[0] == "gemini-3.5-flash-lite" and fake.models().count("gemini-3.5-flash-lite") == 1
+    assert fake.models()[-1] == "gemini-4-hydrogen" and fake.models().count("gemini-4-hydrogen") == 2
     prompt = fake.requests[0]["body"]["contents"][0]["parts"][0]["text"]
     assert "Earlier headlines" in prompt and "Tanker story 1" in prompt and "[1] published" in prompt and "Tanker story 2" in prompt
     rows = R.read_jsonl(str(tmp_path / "replay" / "rereads.jsonl"))
