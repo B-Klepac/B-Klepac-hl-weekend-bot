@@ -1,14 +1,14 @@
 # Headline bot status
 
-Updated 2026-12-18 21:58Z (Fri 16:58 NY) = Sat 19 Dec 08:58 Sydney. Paper trading only: no keys, no real orders.
+Updated 2026-12-18 22:09Z (Fri 17:09 NY) = Sat 19 Dec 09:09 Sydney. Paper trading only: no keys, no real orders.
 
 Window for weekend of Fri 2026-12-18: reading headlines and opening trades 2026-12-18 21:00Z (Fri 16:00 NY) to 2026-12-20 23:00Z (Sun 18:00 NY) (Sat 19 Dec 08:00 Sydney to Mon 21 Dec 10:00 Sydney). Crypto closed by 2026-12-20 23:00Z (Sun 18:00 NY); stock/index/commodity trades held to 2026-12-21 15:00Z (Mon 10:00 NY). Now: **entry**.
 
 Realized P&L: **$+5.91** on a $10,000 simulated account (since 2026-12-12T08:25 UTC).
 
-This weekend: 198 new headlines queued, 0 waiting to be read, 24 readings, 91 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
+This weekend: 244 new headlines queued, 0 waiting to be read, 29 readings, 91 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
 
-Gemini requests used today, of the free daily allowance (resets Sat 19 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 20/450, gemini-3.1-flash-lite 4/450, gemini-4-hydrogen 2/18, gemini-3.8-flash 0/18, gemini-3.6-flash 1/18; screen calls not re-read: 13 screen confidence below 0.70.
+Gemini requests used today, of the free daily allowance (resets Sat 19 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 25/450, gemini-3.1-flash-lite 4/450, gemini-4-hydrogen 2/18, gemini-3.8-flash 0/18, gemini-3.6-flash 1/18; screen calls not re-read: 18 screen confidence below 0.70, 2 already holding this direction.
 
 ## P&L by weekend (Friday date)
 
@@ -20,16 +20,19 @@ Gemini requests used today, of the free daily allowance (resets Sat 19 Dec 19:00
 
 | market | side | notional | entry | now | unrealized | stop | exit by | headline |
 |---|---|---|---|---|---|---|---|---|
-| xyz:NVDA | SHORT | $356 | 140.93 | 140.825 | $+0.27 | 143.044 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
-| xyz:SMH | SHORT | $300 | 469.715 | 470.225 | $-0.33 | 476.761 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
-| TAO | LONG | $300 | 163.526 | 165.06 | $+2.81 | 159.438 | 2026-12-19T05:36Z | Bittensor upgrades to quantum-resistant signatures with emergency ‘kill switch’ |
-| xyz:RKLB | LONG | $580 | 59.837 | 59.928 | $+0.88 | 58.0419 | 2026-12-21T15:00Z | Rocket Lab completes Iridium acquisition |
-| GALA | SHORT | $440 | 0.00100191 | 0.001006 | $-1.80 | 0.00104199 | 2026-12-19T03:58Z | GALA Exploit Alert: Uniswap, Aave and Curve Tokens Reportedly Stolen |
+| xyz:NVDA | SHORT | $356 | 140.93 | 140.755 | $+0.44 | 143.044 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
+| xyz:SMH | SHORT | $300 | 469.715 | 469.665 | $+0.03 | 476.761 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
+| TAO | LONG | $300 | 163.526 | 164.36 | $+1.53 | 159.438 | 2026-12-19T05:36Z | Bittensor upgrades to quantum-resistant signatures with emergency ‘kill switch’ |
+| xyz:RKLB | LONG | $580 | 59.837 | 59.7695 | $-0.65 | 58.0419 | 2026-12-21T15:00Z | Rocket Lab completes Iridium acquisition |
+| GALA | SHORT | $440 | 0.00100191 | 0.001003 | $-0.48 | 0.00104199 | 2026-12-19T03:58Z | GALA Exploit Alert: Uniswap, Aave and Curve Tokens Reportedly Stolen |
 
 ## Latest calls
 
 | time (UTC) | headline | market | dir | conf | exp move | result | read by |
 |---|---|---|---|---|---|---|---|
+| 12-18T22:09 | Gala Games paused its Ethereum bridge after a s... | GALA | short | 0.70 | 5.0% | skip: already holding this direction | gemini-3.5-flash-lite |
+| 12-18T22:03 | GALA Falls Up to 23% on OKX After 3.5 Billion Tokens Are Minted | GALA | short | 0.80 | 10.0% | skip: already holding this direction | gemini-3.5-flash-lite |
+| 12-18T22:01 | Why cybersecurity stocks are a ‘contra-AI trade’ built to win in almost any scen | xyz:CRWD | long | 0.55 | 2.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-18T21:58 | GALA Exploit Alert: Uniswap, Aave and Curve Tokens Reportedly Stolen | GALA | short | 0.65 | 4.0% | open | gemini-4-hydrogen (re-read) |
 | 12-18T21:55 | Bessent Spoke to Nvidia Board on Security, Company Tells Senator | xyz:NVDA | short | 0.55 | 2.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-18T21:52 | Bitcoin Paper Losses Top $400 Billion After Painful Rout | BTC | short | 0.55 | 2.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
@@ -42,9 +45,6 @@ Gemini requests used today, of the free daily allowance (resets Sat 19 Dec 19:00
 | 12-18T21:21 | Nvidia's New Compliance Rules Require AI Cloud Providers to Trace "Customers' Cu | xyz:NVDA | short | 0.65 | 1.5% | skip: already holding this direction | gemini-4-hydrogen (re-read) |
 | 12-18T21:21 | US Adds 47 Entities to Export Controls to Block Chip Diversions to China | xyz:SMH | short | 0.60 | 1.0% | open | gemini-4-hydrogen (re-read) |
 | 12-18T21:21 | US Adds 47 Entities to Export Controls to Block Chip Diversions to China | xyz:NVDA | short | 0.62 | 1.2% | open | gemini-4-hydrogen (re-read) |
-| 12-18T21:10 | CBO sees higher inflation, more rate hikes and almost jobless growth in 2027 | xyz:TLT | short | 0.55 | 0.8% | skip: confidence below 0.6 | gemini-3.1-flash-lite |
-| 12-18T21:10 | CBO sees higher inflation, more rate hikes and almost jobless growth in 2027 | xyz:XYZ100 | short | 0.55 | 1.2% | skip: confidence below 0.6 | gemini-3.1-flash-lite |
-| 12-18T21:10 | CBO sees higher inflation, more rate hikes and almost jobless growth in 2027 | xyz:SP500 | short | 0.55 | 1.0% | skip: confidence below 0.6 | gemini-3.1-flash-lite |
 
 Feeds: 41 of 43 have worked. Failing: CoinDesk (HTTPError: 429 Client Error: Too Many Requests for); Guardian Business (HTTPError: 403 Client Error: Forbidden for url: ht).
 
