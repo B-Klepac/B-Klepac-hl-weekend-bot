@@ -1,14 +1,14 @@
 # Headline bot status
 
-Updated 2026-12-18 21:36Z (Fri 16:36 NY) = Sat 19 Dec 08:36 Sydney. Paper trading only: no keys, no real orders.
+Updated 2026-12-18 21:54Z (Fri 16:54 NY) = Sat 19 Dec 08:54 Sydney. Paper trading only: no keys, no real orders.
 
 Window for weekend of Fri 2026-12-18: reading headlines and opening trades 2026-12-18 21:00Z (Fri 16:00 NY) to 2026-12-20 23:00Z (Sun 18:00 NY) (Sat 19 Dec 08:00 Sydney to Mon 21 Dec 10:00 Sydney). Crypto closed by 2026-12-20 23:00Z (Sun 18:00 NY); stock/index/commodity trades held to 2026-12-21 15:00Z (Mon 10:00 NY). Now: **entry**.
 
 Realized P&L: **$+5.91** on a $10,000 simulated account (since 2026-12-12T08:25 UTC).
 
-This weekend: 130 new headlines queued, 0 waiting to be read, 19 readings, 91 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
+This weekend: 182 new headlines queued, 0 waiting to be read, 21 readings, 91 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
 
-Gemini requests used today, of the free daily allowance (resets Sat 19 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 15/450, gemini-3.1-flash-lite 4/450, gemini-4-hydrogen 1/18, gemini-3.8-flash 0/18, gemini-3.6-flash 1/18; screen calls not re-read: 8 screen confidence below 0.70.
+Gemini requests used today, of the free daily allowance (resets Sat 19 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 17/450, gemini-3.1-flash-lite 4/450, gemini-4-hydrogen 1/18, gemini-3.8-flash 0/18, gemini-3.6-flash 1/18; screen calls not re-read: 11 screen confidence below 0.70.
 
 ## P&L by weekend (Friday date)
 
@@ -20,15 +20,16 @@ Gemini requests used today, of the free daily allowance (resets Sat 19 Dec 19:00
 
 | market | side | notional | entry | now | unrealized | stop | exit by | headline |
 |---|---|---|---|---|---|---|---|---|
-| xyz:NVDA | SHORT | $356 | 140.93 | 140.705 | $+0.57 | 143.044 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
-| xyz:SMH | SHORT | $300 | 469.715 | 469.61 | $+0.07 | 476.761 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
-| TAO | LONG | $300 | 163.526 | 163.145 | $-0.70 | 159.438 | 2026-12-19T05:36Z | Bittensor upgrades to quantum-resistant signatures with emergency ‘kill switch’ |
-| xyz:RKLB | LONG | $580 | 59.837 | 59.7355 | $-0.98 | 58.0419 | 2026-12-21T15:00Z | Rocket Lab completes Iridium acquisition |
+| xyz:NVDA | SHORT | $356 | 140.93 | 140.825 | $+0.27 | 143.044 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
+| xyz:SMH | SHORT | $300 | 469.715 | 470.01 | $-0.19 | 476.761 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
+| TAO | LONG | $300 | 163.526 | 163.915 | $+0.71 | 159.438 | 2026-12-19T05:36Z | Bittensor upgrades to quantum-resistant signatures with emergency ‘kill switch’ |
+| xyz:RKLB | LONG | $580 | 59.837 | 59.923 | $+0.83 | 58.0419 | 2026-12-21T15:00Z | Rocket Lab completes Iridium acquisition |
 
 ## Latest calls
 
 | time (UTC) | headline | market | dir | conf | exp move | result | read by |
 |---|---|---|---|---|---|---|---|
+| 12-18T21:52 | Bitcoin Paper Losses Top $400 Billion After Painful Rout | BTC | short | 0.55 | 2.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-18T21:36 | Rocket Lab completes Iridium acquisition | xyz:RKLB | long | 0.70 | 3.0% | open | gemini-3.6-flash (re-read) |
 | 12-18T21:36 | Bittensor upgrades to quantum-resistant signatures with emergency ‘kill switch’ | TAO | long | 0.60 | 2.5% | open | gemini-3.6-flash (re-read) |
 | 12-18T21:26 | Congress Is Poised to Take the Lead on AI Regulation in 2027 | xyz:NVDA | short | 0.55 | 2.0% | skip: confidence below 0.6 | gemini-3.1-flash-lite |
@@ -43,7 +44,6 @@ Gemini requests used today, of the free daily allowance (resets Sat 19 Dec 19:00
 | 12-18T21:10 | CBO sees higher inflation, more rate hikes and almost jobless growth in 2027 | xyz:SP500 | short | 0.55 | 1.0% | skip: confidence below 0.6 | gemini-3.1-flash-lite |
 | 12-13T22:55 | US Fed’s Neel Kashkari denies signs that AI industry is a ‘complete bubble’ | xyz:XYZ100 | long | 0.52 | 0.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-13T22:53 | Mexico Echoes US in Playing Down Prospects for Trade Deal at G20 | xyz:SP500 | short | 0.55 | 0.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
-| 12-13T22:38 | Chip-backed AI debt deals surpass $200bn | xyz:NVDA | short | 0.50 | 2.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 
 Feeds: 41 of 43 have worked. Failing: CoinDesk (HTTPError: 429 Client Error: Too Many Requests for); Guardian Business (HTTPError: 403 Client Error: Forbidden for url: ht).
 
