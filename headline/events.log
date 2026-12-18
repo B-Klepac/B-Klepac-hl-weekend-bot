@@ -676,3 +676,12 @@
 2026-12-18 22:29:51Z feed Decrypt: ReadTimeout: HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=15)
 2026-12-18 22:30:55Z feed Google: oil/OPEC: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28OPEC+OR+%22oil+prices%22+OR+refiner
 2026-12-18 22:31:02Z gemini-3.5-flash-lite read 10 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-18 22:32:05Z feed Federal Reserve: HTTPError: 404 Client Error: Not Found for url: https://www.federalreserve.gov/feeds/press_all.xml
+2026-12-18 22:32:07Z Gemini gemini-3.5-flash-lite: 503 UNAVAILABLE This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.; used the next model
+2026-12-18 22:32:07Z gemini-3.1-flash-lite read 1 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-18 22:36:21Z gemini-3.5-flash-lite read 23 headlines: 9 relevant, 2 calls, 0 opened
+2026-12-18 22:38:24Z gemini-3.5-flash-lite read 1 headlines: 1 relevant, 0 calls, 0 opened
+2026-12-18 22:40:28Z gemini-3.5-flash-lite read 1 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-18 22:41:57Z OPEN  xyz:BRENTOIL LONG $356 @ 88.036 (slip 0.2 bps, conf 0.62, exp 2.5%, moved -0.02% since headline, stop 2.5%, exit 2026-12-21 15:00Z (Mon 10:00 NY)) on: Iran says 2nd tanker caught fire in Hormuz
+2026-12-18 22:41:58Z OPEN  xyz:CL LONG $356 @ 80.958 (slip 0.3 bps, conf 0.62, exp 2.5%, moved -0.02% since headline, stop 2.5%, exit 2026-12-21 15:00Z (Mon 10:00 NY)) on: Iran says 2nd tanker caught fire in Hormuz
+2026-12-18 22:41:58Z gemini-4-hydrogen (re-read after gemini-3.5-flash-lite) read 32 headlines: 4 relevant, 3 calls, 2 opened
