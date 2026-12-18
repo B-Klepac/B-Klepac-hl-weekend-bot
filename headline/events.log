@@ -622,3 +622,9 @@
 2026-12-14 15:00:35Z outside the weekend window (off); exiting
 2026-12-14 16:38:05Z outside the weekend window (off); exiting
 2026-12-18 21:00:02Z weekend 2026-12-18: 91 markets; window 2026-12-18 21:00Z (Fri 16:00 NY) -> 2026-12-20 23:00Z (Sun 18:00 NY)
+2026-12-18 21:02:17Z gemini-3.5-flash-lite read 1 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-18 21:04:21Z gemini-3.5-flash-lite read 1 headlines: 1 relevant, 0 calls, 0 opened
+2026-12-18 21:05:30Z gemini-3.5-flash-lite read 6 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-18 21:08:36Z gemini-3.5-flash-lite read 1 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-18 21:10:51Z Gemini gemini-3.5-flash-lite: 503 UNAVAILABLE This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.; used the next model
+2026-12-18 21:10:51Z gemini-3.1-flash-lite read 9 headlines: 2 relevant, 3 calls, 0 opened

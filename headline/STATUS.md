@@ -1,14 +1,14 @@
 # Headline bot status
 
-Updated 2026-12-18 21:00Z (Fri 16:00 NY) = Sat 19 Dec 08:00 Sydney. Paper trading only: no keys, no real orders.
+Updated 2026-12-18 21:10Z (Fri 16:10 NY) = Sat 19 Dec 08:10 Sydney. Paper trading only: no keys, no real orders.
 
 Window for weekend of Fri 2026-12-18: reading headlines and opening trades 2026-12-18 21:00Z (Fri 16:00 NY) to 2026-12-20 23:00Z (Sun 18:00 NY) (Sat 19 Dec 08:00 Sydney to Mon 21 Dec 10:00 Sydney). Crypto closed by 2026-12-20 23:00Z (Sun 18:00 NY); stock/index/commodity trades held to 2026-12-21 15:00Z (Mon 10:00 NY). Now: **entry**.
 
 Realized P&L: **$+5.91** on a $10,000 simulated account (since 2026-12-12T08:25 UTC).
 
-This weekend: 0 new headlines queued, 0 waiting to be read, 0 readings, 91 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
+This weekend: 18 new headlines queued, 0 waiting to be read, 5 readings, 91 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
 
-Gemini requests used today, of the free daily allowance (resets Sat 19 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 0/450, gemini-3.1-flash-lite 0/450, gemini-4-hydrogen 0/18, gemini-3.8-flash 0/18, gemini-3.6-flash 0/18.
+Gemini requests used today, of the free daily allowance (resets Sat 19 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 4/450, gemini-3.1-flash-lite 1/450, gemini-4-hydrogen 0/18, gemini-3.8-flash 0/18, gemini-3.6-flash 0/18; screen calls not re-read: 2 screen confidence below 0.70.
 
 ## P&L by weekend (Friday date)
 
@@ -24,6 +24,9 @@ None.
 
 | time (UTC) | headline | market | dir | conf | exp move | result | read by |
 |---|---|---|---|---|---|---|---|
+| 12-18T21:10 | CBO sees higher inflation, more rate hikes and almost jobless growth in 2027 | xyz:TLT | short | 0.55 | 0.8% | skip: confidence below 0.6 | gemini-3.1-flash-lite |
+| 12-18T21:10 | CBO sees higher inflation, more rate hikes and almost jobless growth in 2027 | xyz:XYZ100 | short | 0.55 | 1.2% | skip: confidence below 0.6 | gemini-3.1-flash-lite |
+| 12-18T21:10 | CBO sees higher inflation, more rate hikes and almost jobless growth in 2027 | xyz:SP500 | short | 0.55 | 1.0% | skip: confidence below 0.6 | gemini-3.1-flash-lite |
 | 12-13T22:55 | US Fed’s Neel Kashkari denies signs that AI industry is a ‘complete bubble’ | xyz:XYZ100 | long | 0.52 | 0.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-13T22:53 | Mexico Echoes US in Playing Down Prospects for Trade Deal at G20 | xyz:SP500 | short | 0.55 | 0.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-13T22:38 | Chip-backed AI debt deals surpass $200bn | xyz:NVDA | short | 0.50 | 2.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
@@ -36,9 +39,6 @@ None.
 | 12-13T21:34 | President Donald Trump says the Federal Reserve is ‘doing everything possible to | xyz:SP500 | short | 0.51 | 0.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-13T20:54 | Putin Announces Deployment of New ICBM Sarmat, Calls It World's Most Powerful | xyz:SP500 | short | 0.55 | 1.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-13T20:32 | Iran says it downed US drone south of Qeshm Island | xyz:CL | long | 0.55 | 2.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
-| 12-13T20:32 | Iran says it downed US drone south of Qeshm Island | xyz:BRENTOIL | long | 0.55 | 2.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
-| 12-13T20:29 | ARK Invest sells another $6.9 million in Nvidia shares as stock slides | xyz:NVDA | short | 0.50 | 1.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
-| 12-13T20:21 | Russia and Ukraine to Observe Holiday Ceasefire, Undertake Prisoner Exchange | xyz:BRENTOIL | short | 0.55 | 1.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 
 Feeds: 41 of 43 have worked. Failing: CoinDesk (HTTPError: 429 Client Error: Too Many Requests for); Guardian Business (HTTPError: 403 Client Error: Forbidden for url: ht).
 
