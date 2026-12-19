@@ -488,7 +488,7 @@
   "llm_calls": 0,
   "headlines": 0,
   "started": "2026-12-19T00:32:41.405699+00:00",
-  "readings": 167,
+  "readings": 170,
   "calls": [
    {
     "t": "2026-12-19T00:32:41.405699+00:00",
@@ -902,6 +902,27 @@
     "direction": "long",
     "title": "At least 200 ships attacked in Hormuz since start of war",
     "price": 80.968
+   },
+   {
+    "t": "2026-12-19T04:51:40.718284+00:00",
+    "market": "xyz:NVDA",
+    "direction": "short",
+    "title": "Trump Administration Blacklists Megaspeed\u2019s Indonesian Unit and 46 Firms Amid Nvidia Chip-Diversion Probe",
+    "price": 141.005
+   },
+   {
+    "t": "2026-12-19T04:51:40.718284+00:00",
+    "market": "xyz:BRENTOIL",
+    "direction": "long",
+    "title": "Iran claims number of naval mines in Hormuz \u201cequal to the number of fish\u201d",
+    "price": 88.006
+   },
+   {
+    "t": "2026-12-19T04:51:40.718284+00:00",
+    "market": "xyz:CL",
+    "direction": "long",
+    "title": "Iran claims number of naval mines in Hormuz \u201cequal to the number of fish\u201d",
+    "price": 80.932
    }
   ]
  },
@@ -914,8 +935,8 @@
  "last_llm": 0.0,
  "last_calls": [],
  "feeds": {},
- "src_t": "2026-12-19T04:36:27.862486+00:00",
- "src_offset": 2397907,
+ "src_t": "2026-12-19T04:49:23.667217+00:00",
+ "src_offset": 2411657,
  "checks": [
   {
    "t": "2026-12-19T00:32:41.405699+00:00",
@@ -1568,6 +1589,54 @@
    "direction": "long",
    "confidence": 0.65,
    "expected_move_pct": 2.0,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T04:51:40.718284+00:00",
+   "reading_t": "2026-12-19T04:47:13.454082+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Trump Administration Blacklists Megaspeed\u2019s Indonesian Unit and 46 Firms Amid Nvidia Chip-Diversion Probe",
+   "source": "Benzinga (Google News)",
+   "published": "2026-12-19T04:37:43+00:00",
+   "market": "xyz:NVDA",
+   "direction": "short",
+   "confidence": 0.65,
+   "expected_move_pct": 1.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T04:51:40.718284+00:00",
+   "reading_t": "2026-12-19T04:47:13.454082+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Iran claims number of naval mines in Hormuz \u201cequal to the number of fish\u201d",
+   "source": "Roya News English (Google News)",
+   "published": "2026-12-19T04:42:07+00:00",
+   "market": "xyz:BRENTOIL",
+   "direction": "long",
+   "confidence": 0.7,
+   "expected_move_pct": 2.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T04:51:40.718284+00:00",
+   "reading_t": "2026-12-19T04:47:13.454082+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Iran claims number of naval mines in Hormuz \u201cequal to the number of fish\u201d",
+   "source": "Roya News English (Google News)",
+   "published": "2026-12-19T04:42:07+00:00",
+   "market": "xyz:CL",
+   "direction": "long",
+   "confidence": 0.7,
+   "expected_move_pct": 2.5,
    "moved_since_headline_pct": null,
    "action": "skip",
    "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",

@@ -1,6 +1,6 @@
 # Price-aware headline bot status
 
-Updated 2026-12-19 04:46Z (Fri 23:46 NY) = Sat 19 Dec 15:46 Sydney. Paper trading only: no keys for trading, no real orders.
+Updated 2026-12-19 04:56Z (Fri 23:56 NY) = Sat 19 Dec 15:56 Sydney. Paper trading only: no keys for trading, no real orders.
 
 Acts on the same headline readings as the headline bot, but before each trade a second model (the price check) sees the market's recent prices and judges how much of the news is already in the price; the bot trades only the move it says is left. On stock, index and commodity perps, whose home markets are shut for the weekend, the check decides only once the price has moved at least half the expected way; until then calls trade like the headline bot's. Same markets, sizes, stops and exit times as the headline bot.
 
@@ -8,8 +8,8 @@ Weekend of Fri 2026-12-18: calls taken 2026-12-18 21:00Z (Fri 16:00 NY) to 2026-
 
 Realized P&L: **$+0.00** on a $10,000 simulated account (since 2026-12-19T00:32 UTC).
 
-Latest reading of the headline bot seen: 2026-12-19 04:36Z (Fri 23:36 NY) (10 min ago).
-This weekend: 167 readings followed, 0 calls price-checked and 0 decided without a check because the price had not really moved yet (counts from the last 80 calls).
+Latest reading of the headline bot seen: 2026-12-19 04:49Z (Fri 23:49 NY) (7 min ago).
+This weekend: 170 readings followed, 0 calls price-checked and 0 decided without a check because the price had not really moved yet (counts from the last 80 calls).
 Price checks today (free daily allowance, separate from the headline bot's Gemini models): gemma-4-31b-it 0, gemma-4-26b-a4b-it 0.
 
 ## P&L by weekend (Friday date)
@@ -31,6 +31,9 @@ Headline bot's open positions: xyz:NVDA SHORT, xyz:SMH SHORT, TAO LONG, xyz:RKLB
 
 | time (UTC) | headline | call | first reading | moved since headline | price check | left | conf | this bot | headline bot |
 |---|---|---|---|---|---|---|---|---|---|
+| 12-19T04:51 | Iran claims number of naval mines in Hormuz “equal to the number of fi | xyz:CL long | 2.5% at 0.70 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
+| 12-19T04:51 | Iran claims number of naval mines in Hormuz “equal to the number of fi | xyz:BRENTOIL long | 2.5% at 0.70 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
+| 12-19T04:51 | Trump Administration Blacklists Megaspeed’s Indonesian Unit and 46 Fir | xyz:NVDA short | 1.5% at 0.65 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
 | 12-19T04:30 | At least 200 ships attacked in Hormuz since start of war | xyz:CL long | 2.0% at 0.65 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
 | 12-19T04:30 | Oil Prices Diverge as Brent Ends the Week Above $90 | xyz:BRENTOIL long | 2.0% at 0.65 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
 | 12-19T04:30 | US tightens grip on AI chip shipments to China amid Nvidia row; adds 4 | xyz:SMH short | 1.5% at 0.75 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
@@ -48,8 +51,5 @@ Headline bot's open positions: xyz:NVDA SHORT, xyz:SMH SHORT, TAO LONG, xyz:RKLB
 | 12-19T03:17 | Nvidia 10-Q Reveals Federal Probes, Warns Export Fines Could Be Materi | xyz:NVDA short | 2.5% at 0.65 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
 | 12-19T03:17 | US Adds Megaspeed International Indonesia to Entity List: 5 outlets co | xyz:SMH short | 1.0% at 0.60 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
 | 12-19T03:17 | US Adds Megaspeed International Indonesia to Entity List: 5 outlets co | xyz:NVDA short | 1.5% at 0.60 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
-| 12-19T02:55 | Widening Cracks Threaten AI-Driven Fundraising Boom in Taiwan | xyz:SMH short | 1.5% at 0.60 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
-| 12-19T02:45 | Iran reports another oil tanker striking sea mine in Strait of Hormuz | xyz:BRENTOIL long | 1.5% at 0.60 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
-| 12-19T02:45 | Iranian Attacks on Tankers Raise Global Oil Price Concerns | xyz:CL long | 2.0% at 0.60 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
 
 Files: `trades.csv` (closed trades, with the check's verdict), `checks.jsonl` (every call looked at: the prices it saw, the check's answer and what each bot did), `events.log`.
