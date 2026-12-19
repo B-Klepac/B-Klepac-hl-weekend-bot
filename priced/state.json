@@ -488,7 +488,7 @@
   "llm_calls": 0,
   "headlines": 0,
   "started": "2026-12-19T00:32:41.405699+00:00",
-  "readings": 132,
+  "readings": 135,
   "calls": [
    {
     "t": "2026-12-19T00:32:41.405699+00:00",
@@ -671,6 +671,27 @@
     "direction": "long",
     "title": "RKLB, IRDM Stocks Edge Higher After FCC Clears Rocket Lab's $8B Iridium Takeover",
     "price": 60.022
+   },
+   {
+    "t": "2026-12-19T02:45:45.753511+00:00",
+    "market": "xyz:BRENTOIL",
+    "direction": "long",
+    "title": "Iranian Attacks on Tankers Raise Global Oil Price Concerns",
+    "price": 87.9755
+   },
+   {
+    "t": "2026-12-19T02:45:45.753511+00:00",
+    "market": "xyz:CL",
+    "direction": "long",
+    "title": "Iranian Attacks on Tankers Raise Global Oil Price Concerns",
+    "price": 80.897
+   },
+   {
+    "t": "2026-12-19T02:45:45.753511+00:00",
+    "market": "xyz:BRENTOIL",
+    "direction": "long",
+    "title": "Iran reports another oil tanker striking sea mine in Strait of Hormuz",
+    "price": 87.9755
    }
   ]
  },
@@ -683,8 +704,8 @@
  "last_llm": 0.0,
  "last_calls": [],
  "feeds": {},
- "src_t": "2026-12-19T02:30:29.394777+00:00",
- "src_offset": 2237293,
+ "src_t": "2026-12-19T02:45:09.895927+00:00",
+ "src_offset": 2246492,
  "checks": [
   {
    "t": "2026-12-19T00:32:41.405699+00:00",
@@ -1001,6 +1022,54 @@
    "direction": "long",
    "confidence": 0.7,
    "expected_move_pct": 2.0,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T02:45:45.753511+00:00",
+   "reading_t": "2026-12-19T02:35:45.052942+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Iranian Attacks on Tankers Raise Global Oil Price Concerns",
+   "source": "Realnews Magazine (Google News)",
+   "published": "2026-12-19T02:35:11+00:00",
+   "market": "xyz:BRENTOIL",
+   "direction": "long",
+   "confidence": 0.6,
+   "expected_move_pct": 2.0,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T02:45:45.753511+00:00",
+   "reading_t": "2026-12-19T02:35:45.052942+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Iranian Attacks on Tankers Raise Global Oil Price Concerns",
+   "source": "Realnews Magazine (Google News)",
+   "published": "2026-12-19T02:35:11+00:00",
+   "market": "xyz:CL",
+   "direction": "long",
+   "confidence": 0.6,
+   "expected_move_pct": 2.0,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T02:45:45.753511+00:00",
+   "reading_t": "2026-12-19T02:35:45.052942+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Iran reports another oil tanker striking sea mine in Strait of Hormuz",
+   "source": "www.trend.az (Google News)",
+   "published": "2026-12-19T02:33:19+00:00",
+   "market": "xyz:BRENTOIL",
+   "direction": "long",
+   "confidence": 0.6,
+   "expected_move_pct": 1.5,
    "moved_since_headline_pct": null,
    "action": "skip",
    "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
