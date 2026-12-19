@@ -488,7 +488,7 @@
   "llm_calls": 0,
   "headlines": 0,
   "started": "2026-12-19T00:32:41.405699+00:00",
-  "readings": 186,
+  "readings": 190,
   "calls": [
    {
     "t": "2026-12-19T00:32:41.405699+00:00",
@@ -1007,6 +1007,48 @@
     "direction": "long",
     "title": "Power station attacked in Saudi Arabia; Houthis claim wider strikes on Saudi energy infrastructure",
     "price": 81.025
+   },
+   {
+    "t": "2026-12-19T06:06:18.590374+00:00",
+    "market": "xyz:ORCL",
+    "direction": "short",
+    "title": "OpenAI, Oracle\u2019s Natural Gas Pipeline For Project Jupiter Data Center In New Mexico Delayed Again",
+    "price": 121.51
+   },
+   {
+    "t": "2026-12-19T06:06:18.590374+00:00",
+    "market": "xyz:BRENTOIL",
+    "direction": "long",
+    "title": "Two tankers catch fire in Hormuz after ignoring Iran\u2019s warnings",
+    "price": 88.0965
+   },
+   {
+    "t": "2026-12-19T06:06:18.590374+00:00",
+    "market": "xyz:NVDA",
+    "direction": "short",
+    "title": "Investigations deepen around Nvidia and Jensen Huang",
+    "price": 140.975
+   },
+   {
+    "t": "2026-12-19T06:06:18.590374+00:00",
+    "market": "xyz:BRENTOIL",
+    "direction": "long",
+    "title": "Drone attacks on Krasnodar and Rostov: fire at an oil refinery, 350 people evacuated",
+    "price": 88.0965
+   },
+   {
+    "t": "2026-12-19T06:06:18.590374+00:00",
+    "market": "xyz:CL",
+    "direction": "long",
+    "title": "Drone attacks on Krasnodar and Rostov: fire at an oil refinery, 350 people evacuated",
+    "price": 81.03
+   },
+   {
+    "t": "2026-12-19T06:06:18.590374+00:00",
+    "market": "xyz:NVDA",
+    "direction": "short",
+    "title": "DOJ tried to question Commerce official on role in Nvidia chip smuggling probe, World News",
+    "price": 140.975
    }
   ]
  },
@@ -1070,8 +1112,8 @@
  "last_llm": 0.0,
  "last_calls": [],
  "feeds": {},
- "src_t": "2026-12-19T05:52:10.975233+00:00",
- "src_offset": 2483114,
+ "src_t": "2026-12-19T06:02:40.226634+00:00",
+ "src_offset": 2495908,
  "checks": [
   {
    "t": "2026-12-19T00:32:41.405699+00:00",
@@ -1978,6 +2020,102 @@
    "direction": "long",
    "confidence": 0.6,
    "expected_move_pct": 3.0,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T06:06:18.590374+00:00",
+   "reading_t": "2026-12-19T05:56:23.241127+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "OpenAI, Oracle\u2019s Natural Gas Pipeline For Project Jupiter Data Center In New Mexico Delayed Again",
+   "source": "TradingView (Google News)",
+   "published": "2026-12-19T05:27:00+00:00",
+   "market": "xyz:ORCL",
+   "direction": "short",
+   "confidence": 0.7,
+   "expected_move_pct": 2.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T06:06:18.590374+00:00",
+   "reading_t": "2026-12-19T05:56:23.241127+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Two tankers catch fire in Hormuz after ignoring Iran\u2019s warnings",
+   "source": "The Siasat Daily (Google News)",
+   "published": "2026-12-19T05:50:44+00:00",
+   "market": "xyz:BRENTOIL",
+   "direction": "long",
+   "confidence": 0.75,
+   "expected_move_pct": 2.0,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T06:06:18.590374+00:00",
+   "reading_t": "2026-12-19T05:57:26.656871+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Investigations deepen around Nvidia and Jensen Huang",
+   "source": "The Verge (Google News)",
+   "published": "2026-12-19T05:10:49+00:00",
+   "market": "xyz:NVDA",
+   "direction": "short",
+   "confidence": 0.6,
+   "expected_move_pct": 2.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T06:06:18.590374+00:00",
+   "reading_t": "2026-12-19T06:01:37.707463+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Drone attacks on Krasnodar and Rostov: fire at an oil refinery, 350 people evacuated",
+   "source": "Zamin.uz (Google News)",
+   "published": "2026-12-19T05:56:00+00:00",
+   "market": "xyz:BRENTOIL",
+   "direction": "long",
+   "confidence": 0.65,
+   "expected_move_pct": 2.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T06:06:18.590374+00:00",
+   "reading_t": "2026-12-19T06:01:37.707463+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Drone attacks on Krasnodar and Rostov: fire at an oil refinery, 350 people evacuated",
+   "source": "Zamin.uz (Google News)",
+   "published": "2026-12-19T05:56:00+00:00",
+   "market": "xyz:CL",
+   "direction": "long",
+   "confidence": 0.65,
+   "expected_move_pct": 2.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T06:06:18.590374+00:00",
+   "reading_t": "2026-12-19T06:02:40.226634+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "DOJ tried to question Commerce official on role in Nvidia chip smuggling probe, World News",
+   "source": "AsiaOne.com (Google News)",
+   "published": "2026-12-19T05:51:23+00:00",
+   "market": "xyz:NVDA",
+   "direction": "short",
+   "confidence": 0.6,
+   "expected_move_pct": 1.5,
    "moved_since_headline_pct": null,
    "action": "skip",
    "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
