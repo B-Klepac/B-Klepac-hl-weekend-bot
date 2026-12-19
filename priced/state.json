@@ -488,7 +488,7 @@
   "llm_calls": 0,
   "headlines": 0,
   "started": "2026-12-19T00:32:41.405699+00:00",
-  "readings": 284,
+  "readings": 288,
   "calls": [
    {
     "t": "2026-12-19T00:32:41.405699+00:00",
@@ -1392,6 +1392,27 @@
     "direction": "long",
     "title": "Trump gives Iran a 10-day timeline in Board of Peace meeting on whether he'll continue talks or strike",
     "price": 80.981
+   },
+   {
+    "t": "2026-12-19T10:21:51.387941+00:00",
+    "market": "xyz:BRENTOIL",
+    "direction": "long",
+    "title": "Ilski Oil Refinery on Fire in Krasnodar Krai Following Drone Attack",
+    "price": 88.0395
+   },
+   {
+    "t": "2026-12-19T10:21:51.387941+00:00",
+    "market": "xyz:CL",
+    "direction": "long",
+    "title": "Ilski Oil Refinery on Fire in Krasnodar Krai Following Drone Attack",
+    "price": 80.989
+   },
+   {
+    "t": "2026-12-19T10:21:51.387941+00:00",
+    "market": "xyz:SP500",
+    "direction": "short",
+    "title": "Trump Administration Weighs Military Action Against Cuba",
+    "price": 7317.75
    }
   ]
  },
@@ -1505,41 +1526,9 @@
  "last_llm": 0.0,
  "last_calls": [],
  "feeds": {},
- "src_t": "2026-12-19T10:06:41.489874+00:00",
- "src_offset": 2763252,
+ "src_t": "2026-12-19T10:21:25.174113+00:00",
+ "src_offset": 2798031,
  "checks": [
-  {
-   "t": "2026-12-19T03:17:14.354602+00:00",
-   "reading_t": "2026-12-19T03:07:14.592619+00:00",
-   "read_by": "gemini-3.5-flash-lite",
-   "title": "Nvidia 10-Q Reveals Federal Probes, Warns Export Fines Could Be Material",
-   "source": "Thailand Business News (Google News)",
-   "published": "2026-12-19T01:26:06+00:00",
-   "market": "xyz:NVDA",
-   "direction": "short",
-   "confidence": 0.65,
-   "expected_move_pct": 2.5,
-   "moved_since_headline_pct": null,
-   "action": "skip",
-   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
-   "original": "skip: already holding this direction"
-  },
-  {
-   "t": "2026-12-19T03:17:14.354602+00:00",
-   "reading_t": "2026-12-19T03:07:14.592619+00:00",
-   "read_by": "gemini-3.5-flash-lite",
-   "title": "Nvidia 10-Q Reveals Federal Probes, Warns Export Fines Could Be Material",
-   "source": "Thailand Business News (Google News)",
-   "published": "2026-12-19T01:26:06+00:00",
-   "market": "xyz:SMH",
-   "direction": "short",
-   "confidence": 0.6,
-   "expected_move_pct": 1.5,
-   "moved_since_headline_pct": null,
-   "action": "skip",
-   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
-   "original": "skip: already holding this direction"
-  },
   {
    "t": "2026-12-19T03:17:14.354602+00:00",
    "reading_t": "2026-12-19T03:12:25.746945+00:00",
@@ -2811,6 +2800,38 @@
    "direction": "long",
    "confidence": 0.6,
    "expected_move_pct": 3.0,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T10:21:51.387941+00:00",
+   "reading_t": "2026-12-19T10:11:54.976052+00:00",
+   "read_by": "gemini-3.1-flash-lite",
+   "title": "Ilski Oil Refinery on Fire in Krasnodar Krai Following Drone Attack",
+   "source": "REFORM.news (Google News)",
+   "published": "2026-12-19T09:02:23+00:00",
+   "market": "xyz:BRENTOIL",
+   "direction": "long",
+   "confidence": 0.6,
+   "expected_move_pct": 1.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T10:21:51.387941+00:00",
+   "reading_t": "2026-12-19T10:11:54.976052+00:00",
+   "read_by": "gemini-3.1-flash-lite",
+   "title": "Ilski Oil Refinery on Fire in Krasnodar Krai Following Drone Attack",
+   "source": "REFORM.news (Google News)",
+   "published": "2026-12-19T09:02:23+00:00",
+   "market": "xyz:CL",
+   "direction": "long",
+   "confidence": 0.6,
+   "expected_move_pct": 1.5,
    "moved_since_headline_pct": null,
    "action": "skip",
    "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
