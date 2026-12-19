@@ -88,3 +88,4 @@
 2026-12-14 03:00Z CLOSE asia_fade    xyz:MINIMAX  @ 28.5243 time  pnl $+44.35
 2026-12-14 03:00Z CLOSE asia_fade    xyz:GIGADEV  @ 32.6336 time  pnl $+10.39
 2026-12-14 15:00Z CLOSE us_weekend   xyz:PURRDAT  @ 7.62221 time  pnl $-28.47
+2026-12-19 01:00Z OPEN  crypto_shock SOL          SHORT $1,000 @ 59.0373  {'z': 3.53, 'stop': 60.61003466829917, 'exit_by': '2026-12-19 13:00:00+00:00', 'news': 'clear'}
