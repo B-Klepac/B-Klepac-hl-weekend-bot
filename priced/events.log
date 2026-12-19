@@ -7,3 +7,4 @@
 2026-12-19 07:27:28Z OPEN  GALA SHORT $580 @ 0.000992 (follow, not_priced: +5.0% left, conf 0.70; first reading 7.0% at 0.75; moved +0.30% since headline; stop 5.0%, exit 2026-12-19 13:26Z (Sat 08:26 NY)) on: GALA Token Hit by Second Gala Games Hack in Four Months After 3.5B Tokens Minted
 2026-12-19 07:27:28Z gemma-4-31b-it checked 1 call(s) in 31.8 s: GALA short -> not_priced; 1 opened
 2026-12-19 09:19:20Z OPEN  xyz:EWY SHORT $300 @ 125.88 (follow, no_move_yet: +1.5% left, conf 0.60; first reading 1.5% at 0.60; moved -0.07% since headline; stop 1.5%, exit 2026-12-21 15:00Z (Mon 10:00 NY)) on: Trump threatens to pull US troops from South Korea over trade deficit
+2026-12-19 09:34:45Z tick error: RuntimeError: Hyperliquid API unavailable for allMids
