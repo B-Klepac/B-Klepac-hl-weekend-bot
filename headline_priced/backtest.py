@@ -18,11 +18,11 @@ from headline_bot.backtest import LATENCY, Sim, first_bar_from, mean, slip_bps
 from headline_bot.clock import Weekend, utcnow, weekend_for
 from headline_bot.hl import HL
 from headline_bot.markets import fee_bps
-from .checker import PROMPT_VERSION, PriceChecker, decide, in_call_terms
+from .checker import PROMPT_VERSION, PriceChecker, decide, in_call_terms, shut_market_gate
 from .config import CONFIG
 from .context import Series, oriented, price_context, related
 from .prompt import user_text
-from .readings import calls_of
+from .readings import calls_of, unconfirmed
 
 UTC = timezone.utc
 DIR = os.path.join(CONFIG["state_dir"], "backtest")
@@ -238,6 +238,16 @@ def answers() -> dict[tuple[str, str, str], dict]:
     return out
 
 
+def request_items() -> dict[tuple[str, str, str], dict]:
+    """(reading key, market, direction) -> the call as built for the check (with its price context), answered or not."""
+    out = {}
+    for x in open(path("requests.jsonl")):
+        r = json.loads(x)
+        for it in r["items"]:
+            out[(r["reading"], it["market"], it["direction"])] = it | {"t": r["t"], "weekend": r["weekend"]}
+    return out
+
+
 def to_sim(rec: dict, u: dict) -> dict:
     """A reading in the shape headline_bot.backtest.Sim replays: id-based assessments, headline seen = its reference time + lag."""
     heads = []
@@ -250,17 +260,17 @@ def to_sim(rec: dict, u: dict) -> dict:
         a = next((a for a in rec["assessments"] if a.get("id") == i or (a.get("uid") and a.get("uid") == h.get("uid"))), None)
         if a:
             rel.append({"id": i, "reason": a.get("reason", ""), "calls": a.get("calls") or []})
-    return {"t": rec["t"], "key": rec["key"], "headlines": heads, "relevant": rel}
+    return {"t": rec["t"], "key": rec["key"], "model": str(rec.get("model", "")), "headlines": heads, "relevant": rel}
 
 
 class PricedSim(Sim):
     """The original's backtest replay with this bot's rule: a call is traded only on the price check's verdict, with its
     remaining move and confidence; no other priced-in rule."""
 
-    def __init__(self, cfg, universe, hl, checks, fade=False):
+    def __init__(self, cfg, universe, hl, checks, fade=False, items=None, shut_rule=True):
         super().__init__(cfg, universe, hl)
-        self.checks, self.fade = checks, fade
-        self.key = None
+        self.checks, self.fade, self.items, self.shut_rule = checks, fade, items or {}, shut_rule
+        self.key, self.model = None, ""
 
     def run_weekend(self, fri, recs):
         """Sim.run_weekend, remembering which reading each call came from (the checks are keyed by reading)."""
@@ -269,7 +279,7 @@ class PricedSim(Sim):
         for rec in sorted(recs, key=lambda r: r["t"]):
             t = datetime.fromisoformat(rec["t"])
             self.advance(t.timestamp() * 1000)
-            self.key = rec.get("key", "")
+            self.key, self.model = rec.get("key", ""), rec.get("model", "")
             for a in rec["relevant"]:
                 if not 1 <= a["id"] <= len(rec["headlines"]):
                     continue
@@ -289,6 +299,8 @@ class PricedSim(Sim):
             return row | {"why": "not in the market list"}
         if conf < pc["candidate_min_confidence"] or exp < pc["candidate_min_move_pct"]:
             return row | {"why": "below the bar"}
+        if unconfirmed(self.model):
+            return row | {"why": "first reading only"}
         cls = self.u[sym]["cls"]
         bars, ms = self.bars.get(sym, wk)
         i_in = first_bar_from(bars, t + LATENCY)
@@ -310,9 +322,16 @@ class PricedSim(Sim):
                 return row | {"why": "position already stopped"}
             self.close(sym, i_in, px_in, "reversed_by_headline")
             return row | {"action": "close", "why": "opposite call"}
-        if chk is None:
+        it = self.items.get((self.key, sym, c["direction"]))
+        gate = shut_market_gate(it, pc | {"shut_markets_need_move": self.shut_rule}) if it else None
+        if gate:  # shut market that has not really moved: decided without the check, like the live bot
+            action, why, chk = gate
+            row["decided_by"] = "rule"
+        elif chk is None:
             return row | {"why": "no price check"}
-        action, why = decide(chk, pc | {"fade_overshoot": self.fade}, T["min_expected_move_pct"])
+        else:
+            action, why = decide(chk, pc | {"fade_overshoot": self.fade}, T["min_expected_move_pct"])
+            row["decided_by"] = "check"
         if action == "skip":
             return row | {"why": why}
         side = side0 if action == "follow" else -side0
@@ -361,10 +380,12 @@ def replay(sim_cls, readings, u, hl, done_before: datetime, bars=None, **kw):
 
 
 def simulate(readings: list[str], universes: list[str], log=print, hl=None, fade=False, candidate_bar: float | None = None):
+    """Replays the original bot and this bot twice: with the current rules and with the rule for shut markets switched off
+    (how the bot decided before Dec 2026), all on the same candles."""
     u = load_universe(universes)
     recs = load_readings(readings)
     hl = hl or HL()
-    checks = answers()
+    checks, items = answers(), request_items()
     now = utcnow()
     pc = CONFIG["price_check"]
     keep = pc["candidate_min_confidence"]
@@ -372,33 +393,39 @@ def simulate(readings: list[str], universes: list[str], log=print, hl=None, fade
         pc["candidate_min_confidence"] = candidate_bar
     try:
         base, per_b = replay(Sim, recs, u, hl, now)
-        mine, per_m = replay(PricedSim, recs, u, hl, now, bars=base.bars, checks=checks, fade=fade)
+        kw = {"bars": base.bars, "checks": checks, "fade": fade, "items": items}
+        mine, per_m = replay(PricedSim, recs, u, hl, now, shut_rule=pc["shut_markets_need_move"], **kw)
+        old, per_o = replay(PricedSim, recs, u, hl, now, shut_rule=False, **kw)
     finally:
         pc["candidate_min_confidence"] = keep
     k = lambda t, m, d, title: (t, m, d, title)
     fwd = {k(c["t"], c["market"], c["direction"], c["headline"]): c for c in base.calls}
     did = {k(c["t"], c["market"], c["direction"], c["headline"]): c for c in mine.calls}
+    did_old = {k(c["t"], c["market"], c["direction"], c["headline"]): c for c in old.calls}
+    act = lambda c: (c.get("action") or "") + (f": {c['why']}" if c.get("why") else "")
     rows = []
-    for (rk, sym, d), chk in checks.items():
-        it = chk["item"]
-        t = datetime.fromisoformat(chk["t"]).isoformat()
+    for (rk, sym, d), it in items.items():
+        chk = checks.get((rk, sym, d), {})
+        t = datetime.fromisoformat(it["t"]).isoformat()
         key = k(t, sym, d, it["title"])
-        b, m = fwd.get(key, {}), did.get(key, {})
-        rows.append({"weekend": chk["weekend"], "t": t, "market": sym, "direction": d, "headline": it["title"],
+        b, m, o = fwd.get(key, {}), did.get(key, {}), did_old.get(key, {})
+        rows.append({"weekend": it["weekend"], "t": t, "market": sym, "class": it["cls"], "direction": d, "headline": it["title"],
                      "confidence": it["confidence"], "expected_move_pct": it["expected_move_pct"],
                      "moved_since_headline_pct": oriented(it["ctx"], 1 if d == "long" else -1)["since_headline"],
-                     "verdict": chk["verdict"], "price_direction": chk["price_direction"], "move_pct": chk["move_pct"],
-                     "remaining_move_pct": chk["remaining_move_pct"], "check_confidence": chk["confidence"],
-                     "check_reason": chk["reason"], "checked_by": chk["model"],
+                     "moved_weekend_pct": oriented(it["ctx"], 1 if d == "long" else -1)["weekend"],
+                     "verdict": chk.get("verdict", ""), "price_direction": chk.get("price_direction", ""), "move_pct": chk.get("move_pct"),
+                     "remaining_move_pct": chk.get("remaining_move_pct"), "check_confidence": chk.get("confidence"),
+                     "check_reason": chk.get("reason", ""), "checked_by": chk.get("model", ""),
+                     "rule_decides": shut_market_gate(it, pc) is not None,
                      **{x: b.get(x) for x in ("fwd_1h_bps", "fwd_4h_bps", "fwd_12h_bps", "fwd_exit_bps")},
-                     "original": (b.get("action") or "") + (f": {b['why']}" if b.get("why") else ""),
-                     "priced_aware": (m.get("action") or "") + (f": {m['why']}" if m.get("why") else "")})
+                     "original": act(b), "priced_aware": act(m), "priced_aware_before": act(o)})
     rows.sort(key=lambda r: r["t"])
     sfx = ("_fade" if fade else "") + (f"_bar{candidate_bar:.2f}" if candidate_bar is not None else "")
     write(path(f"trades_original{sfx}.csv"), base.trades)
     write(path(f"trades_priced{sfx}.csv"), mine.trades)
+    write(path(f"trades_priced_before{sfx}.csv"), old.trades)
     write(path(f"calls_checked{sfx}.csv"), rows)
-    report(per_b, per_m, base, mine, rows, fade, candidate_bar, sfx, log)
+    report(per_b, per_m, per_o, base, mine, old, rows, fade, candidate_bar, sfx, log)
 
 
 def write(fn, rows):
@@ -411,17 +438,22 @@ def write(fn, rows):
         w.writerows(rows)
 
 
-def report(per_b, per_m, base, mine, rows, fade, candidate_bar, sfx, log=print):
+def report(per_b, per_m, per_o, base, mine, old, rows, fade, candidate_bar, sfx, log=print):
     stat = lambda xs: f"{mean(xs):+.0f} ({sum(1 for x in xs if x > 0) / len(xs):.0%})" if xs else "-"
+    pc = CONFIG["price_check"]
     L = [f"# Price check backtest ({utcnow():%Y-%m-%d %H:%M} UTC)", "",
-         f"Same calls, two rule sets, replayed on Hyperliquid candles. Price-aware bot: calls from confidence "
-         f"{CONFIG['price_check']['candidate_min_confidence'] if candidate_bar is None else candidate_bar:.2f}, "
+         f"Same calls, replayed on Hyperliquid candles: the headline bot, the price-aware bot with today's rules, and the "
+         f"price-aware bot as it decided before the rule for shut markets (stock, index and commodity perps are checked only "
+         f"once the price has moved {pc['shut_market_min_moved_frac']:.0%} of the expected move the call's way"
+         f"{'' if pc['shut_markets_need_move'] else '; switched off in this run'}). Price-aware bot: calls from confidence "
+         f"{pc['candidate_min_confidence'] if candidate_bar is None else candidate_bar:.2f}, "
          f"{'fading' if fade else 'not fading'} overshoots. Only weekends whose Monday exit has passed.", "",
-         "| weekend (Fri) | headline bot trades | P&L | price-aware trades | P&L |", "|---|---|---|---|---|"]
-    for k in sorted(set(per_b) | set(per_m)):
-        b, m = per_b.get(k, {"trades": 0, "pnl": 0}), per_m.get(k, {"trades": 0, "pnl": 0})
-        L.append(f"| {k} | {b['trades']} | ${b['pnl']:+,.2f} | {m['trades']} | ${m['pnl']:+,.2f} |")
-    for name, s, per in (("Headline bot", base, per_b), ("Price-aware", mine, per_m)):
+         "| weekend (Fri) | headline bot trades | P&L | price-aware trades | P&L | before the rule: trades | P&L |",
+         "|---|---|---|---|---|---|---|"]
+    for k in sorted(set(per_b) | set(per_m) | set(per_o)):
+        b, m, o = (x.get(k, {"trades": 0, "pnl": 0}) for x in (per_b, per_m, per_o))
+        L.append(f"| {k} | {b['trades']} | ${b['pnl']:+,.2f} | {m['trades']} | ${m['pnl']:+,.2f} | {o['trades']} | ${o['pnl']:+,.2f} |")
+    for name, s, per in (("Headline bot", base, per_b), ("Price-aware", mine, per_m), ("Price-aware before the rule", old, per_o)):
         tr = s.trades
         L.append(f"\n**{name}: {len(tr)} trades, ${sum(t['pnl_usd'] for t in tr):+,.2f}, average {mean([t['net_bps'] for t in tr]):+.0f} bps net, "
                  f"{sum(1 for t in tr if t['pnl_usd'] > 0)} winners; {sum(1 for v in per.values() if v['pnl'] > 0)} of {len(per)} weekends up.**")
@@ -433,7 +465,7 @@ def report(per_b, per_m, base, mine, rows, fade, candidate_bar, sfx, log=print):
     by = defaultdict(list)
     pending = [r for r in rows if r.get("fwd_exit_bps") is None]
     for r in rows:
-        if r.get("fwd_exit_bps") is not None:
+        if r.get("fwd_exit_bps") is not None and r["verdict"]:
             by[r["verdict"]].append(r)
 
     def groups(rs):
@@ -464,7 +496,7 @@ def report(per_b, per_m, base, mine, rows, fade, candidate_bar, sfx, log=print):
             rs = [r["fwd_exit_bps"] for r in cand if r["original"].startswith("open") == o and r["priced_aware"].startswith("open") == m]
             L.append(f"| {'opened' if o else 'skipped'} | {'opened' if m else 'skipped'} | {len(rs)} | {stat(rs)} |")
     tradable = [r for r in rows if r["verdict"] in CONFIG["price_check"]["follow_verdicts"]]
-    rest = [r for r in rows if r not in tradable]
+    rest = [r for r in rows if r not in tradable and r["verdict"]]
     L += ["", "Trade-worthy by the check (not or partly priced, any confidence): " + stat([r["fwd_exit_bps"] for r in tradable if r.get("fwd_exit_bps") is not None])
           + f" ({stat(groups(tradable))} per group); the rest: " + stat([r["fwd_exit_bps"] for r in rest if r.get("fwd_exit_bps") is not None])
           + f" ({stat(groups(rest))} per group).", ""]
@@ -479,6 +511,27 @@ def report(per_b, per_m, base, mine, rows, fade, candidate_bar, sfx, log=print):
     L += ["", "## Headline bot trades", "", "| weekend | market | side | P&L | net bps | exit | headline |", "|---|---|---|---|---|---|---|"]
     L += [f"| {t['weekend']} | {t['market']} | {'L' if t['side'] > 0 else 'S'} | ${t['pnl_usd']:+.2f} | {t['net_bps']:+.0f} | {t['reason']} | "
           f"{t['headline'][:80].replace('|', '/')} |" for t in base.trades]
+    ruled = [r for r in rows if r["rule_decides"] and r.get("fwd_exit_bps") is not None]
+    L += ["## The rule for shut markets", "",
+          f"{len(ruled)} calls on stock, index and commodity perps had not moved {pc['shut_market_min_moved_frac']:.0%} of the "
+          f"expected move the call's way when checked, so today's bot decides them without the check. Move to exit in the call's "
+          f"direction, bps: mean (share right), by what the check had said:", "",
+          "| check's verdict | calls | to exit | groups | to exit, per group |", "|---|---|---|---|---|"]
+    for v in ("not_priced", "partly_priced", "priced_in", "overshot"):
+        rs = [r for r in ruled if r["verdict"] == v]
+        if rs:
+            L.append(f"| {v} | {len(rs)} | {stat([r['fwd_exit_bps'] for r in rs])} | {len(groups(rs))} | {stat(groups(rs))} |")
+    moved = [r for r in rows if r["class"] != "crypto" and not r["rule_decides"] and r.get("fwd_exit_bps") is not None]
+    L.append(f"\nShut-market calls that had moved, so the check still decides: {len(moved)}, " + ", ".join(
+        f"{v} {len([r for r in moved if r['verdict'] == v])}" for v in ("not_priced", "partly_priced", "priced_in", "overshot")) + ".")
+    changed = [r for r in rows if r["priced_aware"] != r["priced_aware_before"]]
+    L += ["", f"Calls the rule changed ({len(changed)}):", "",
+          "| time | call | first reading | check said | before the rule | now | to exit, bps |", "|---|---|---|---|---|---|---|"]
+    for r in changed:
+        fx = "" if r.get("fwd_exit_bps") is None else f"{r['fwd_exit_bps']:+.0f}"
+        L.append(f"| {r['t'][:16]} | {r['market']} {r['direction']} | {r['expected_move_pct']:.1f}% at {r['confidence']:.2f} | "
+                 f"{r['verdict']} | {r['priced_aware_before'][:60]} | {r['priced_aware'][:60]} | {fx} |")
+    L.append("")
     why = Counter(c["why"] or c["action"] for c in mine.calls if c.get("why") != "below the bar")
     L += ["", "What happened to the price-aware bot's candidate calls: " + ", ".join(f"{k}: {v}" for k, v in why.most_common(15)), ""]
     open(path(f"report{sfx}.md"), "w").write("\n".join(L) + "\n")

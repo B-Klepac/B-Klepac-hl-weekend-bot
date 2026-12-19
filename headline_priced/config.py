@@ -27,6 +27,13 @@ CONFIG["price_check"] = {
     "follow_verdicts": ["not_priced", "partly_priced"],
     "min_confidence": 0.60,          # GUESS: same bar as the original
     "fade_overshoot": False,         # True = trade against moves the check calls an overshoot (never answered in the backtest)
+    # Stock, index and commodity perps (home market shut for the weekend, thin books): the check decides only once the
+    # price has moved at least this share of the first reading's expected move the call's way (since the headline or since
+    # Friday 16:00 New York); before that the call is traded like the original bot's (checker.shut_market_gate). Added
+    # Dec 2026: every "priced in" verdict in the backtest was a flat price read as "the market does not care", and those
+    # calls went the call's way as often as the rest (e.g. 6 of the 13 oil longs of 12-14 Dec, which all won).
+    "shut_markets_need_move": True,
+    "shut_market_min_moved_frac": 0.5,  # the original bot's own "already moved half the expected move" line
     # Who checks: Gemma 4 on the Gemini API's free tier. Its daily allowance (about 14,400 requests a day per Google
     # project in late 2026) is separate from the Gemini models the original bot reads with, so checks never use up
     # the original's quota. Gemini models can be added here, but they share the original bot's daily allowance.

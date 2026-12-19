@@ -8,7 +8,7 @@ import pytest
 from headline_bot.clock import weekend_for
 from headline_bot.config import CONFIG as ORIGINAL
 from headline_bot.tests.test_gemini import FakeGemini, ok, quota_429
-from headline_priced.checker import FakeChecker, PriceChecker, decide, in_call_terms, parse_checks
+from headline_priced.checker import FakeChecker, PriceChecker, decide, in_call_terms, parse_checks, shut_market_gate
 from headline_priced.config import CONFIG
 from headline_priced.context import Series, oriented, price_context
 from headline_priced.prompt import user_text
@@ -208,6 +208,33 @@ def checker(fake, **pc):
     return PriceChecker(cfg, key="test-key", base_url=fake.url, sleep=lambda s: None)
 
 
+def test_shut_markets_need_a_real_move_before_the_check_decides():
+    pc = CONFIG["price_check"]
+    it = lambda cls="commodity", d="long", since=0.0, weekend=0.0: {
+        "cls": cls, "direction": d, "confidence": 0.65, "expected_move_pct": 3.0, "ctx": {"since_headline": since, "weekend": weekend}}
+    # flat oil (12-14 Dec): no check, traded on the first reading's numbers
+    action, why, chk = shut_market_gate(it(), pc)
+    assert action == "follow" and chk["verdict"] == "no_move_yet" and chk["remaining_move_pct"] == 3.0 and chk["confidence"] == 0.65
+    assert in_call_terms(chk, "long")["remaining_move_pct"] == 3.0 and "traded like the original bot" in why
+    # part of the move has happened since the headline: the rest is traded; a short works the same way with the signs flipped
+    assert shut_market_gate(it(since=1.0), pc)[2]["remaining_move_pct"] == 2.0
+    _, _, chk = shut_market_gate(it(d="short", since=-1.0), pc)
+    assert chk["remaining_move_pct"] == 2.0 and chk["price_direction"] == "down"
+    assert in_call_terms(chk, "short")["remaining_move_pct"] == 2.0
+    # half the expected move since the headline, or over the weekend: the check decides
+    assert shut_market_gate(it(since=1.5), pc) is None
+    assert shut_market_gate(it(weekend=1.6), pc) is None
+    assert shut_market_gate(it(d="short", weekend=-2.0), pc) is None
+    # half the move the other way since the headline: skipped, as the original bot does
+    action, why, _ = shut_market_gate(it(since=-1.5), pc)
+    assert action == "skip" and "other way" in why
+    # a weekend move against the call is no reason to skip it
+    assert shut_market_gate(it(weekend=-3.0), pc)[0] == "follow"
+    # crypto trades normally all weekend: the check always decides; and the rule can be switched off
+    assert shut_market_gate(it(cls="crypto"), pc) is None
+    assert shut_market_gate(it(), pc | {"shut_markets_need_move": False}) is None
+
+
 def test_checker_drops_schema_on_server_error_and_falls_back_on_daily_limit():
     fake = FakeGemini()
     try:
@@ -266,23 +293,37 @@ def test_checker_waits_for_a_busy_model_then_tries_the_next():
 
 
 # ---- the bot -------------------------------------------------------------------------------------------------
+def oil_rallied(t):
+    """Brent 2.3% up since Friday 16:00 New York: the weekend book has moved, so there is a price to judge the news by."""
+    return 88.0 if t < ms(WK.open) + 6 * H else 90.0
+
+
 def test_priced_in_call_is_skipped_and_fresh_one_traded(tmp_path):
     fc = FakeChecker({"xyz:BRENTOIL": {"verdict": "priced_in", "price_direction": "up", "move_pct": 0.2, "confidence": 0.4,
-                                       "reason": "war in the price"}})
-    bot, hl, cfg = make(tmp_path, {"xyz:BRENTOIL": oil_path, "xyz:CL": oil_path, "BTC": flat(90_000.0), "xyz:SP500": flat(6000.0),
-                                   "xyz:XYZ100": flat(25_000.0), "xyz:NVDA": flat(180.0)}, fc)
+                                       "reason": "rally already took it in"},
+                      "ETH": {"verdict": "not_priced", "price_direction": "up", "move_pct": 2.0, "confidence": 0.65, "reason": "fresh"}})
+    bot, hl, cfg = make(tmp_path, {"xyz:BRENTOIL": oil_rallied, "xyz:CL": oil_rallied, "BTC": flat(90_000.0), "ETH": flat(3000.0),
+                                   "xyz:SP500": flat(6000.0), "xyz:XYZ100": flat(25_000.0), "xyz:NVDA": flat(180.0)}, fc)
     append(cfg, reading(T0 - timedelta(hours=2), "old news", [call()]))  # before this bot's first look: stale, ignored
     append(cfg, reading(T0, "Tanker hit near Hormuz", [call()]))
+    append(cfg, reading(T0, "Ether ETF inflows jump", [call("ETH", "long", 3.0, 0.6, 12)]))
     append(cfg, reading(T0, "Nvidia guidance cut", [call("xyz:NVDA", "short", 3.0, 0.6)]))
     bot.tick(T0)
     assert "xyz:BRENTOIL" not in bot.s["positions"]
+    p = bot.s["positions"]["ETH"]
+    assert p["side"] == 1 and p["kind"] == "follow" and p["expected_move_pct"] == 2.0 and p["confidence"] == 0.65
+    # NVDA has not moved and its home market is shut: traded like the original bot, on the first reading's numbers, unchecked
     p = bot.s["positions"]["xyz:NVDA"]
-    assert p["side"] == -1 and p["kind"] == "follow" and p["expected_move_pct"] == 2.0 and p["confidence"] == 0.65
-    assert p["exit_by"] == WK.stock_exit.isoformat() and p["stop"] == pytest.approx(p["entry"] * 1.02)
+    assert p["side"] == -1 and p["kind"] == "follow" and p["verdict"] == "no_move_yet"
+    assert p["expected_move_pct"] == 3.0 and p["confidence"] == 0.6
+    assert p["exit_by"] == WK.stock_exit.isoformat() and p["stop"] == pytest.approx(p["entry"] * 1.03)
     acts = {c["market"]: c for c in bot.s["checks"]}
     assert acts["xyz:BRENTOIL"]["verdict"] == "priced_in" and acts["xyz:BRENTOIL"]["action"] == "skip"
+    assert acts["xyz:NVDA"]["checked_by"] == "rule: no real move yet" and "traded like the original bot" in acts["xyz:NVDA"]["why"]
+    assert len(fc.texts) == 1
     text = fc.texts[0]
-    assert "Call 1: xyz:BRENTOIL LONG" in text and "Call 2: xyz:NVDA SHORT" in text and "Related: xyz:CL" in text
+    assert "Call 1: xyz:BRENTOIL LONG" in text and "Call 2: ETH LONG" in text and "Related: xyz:CL" in text
+    assert "NVDA SHORT" not in text
     assert "1 calls in readings older than 30 min" in open(bot.path("events.log")).read()
     assert "old news" not in text
     # the same call again a minute later: already holding, no second check
@@ -295,9 +336,31 @@ def test_priced_in_call_is_skipped_and_fresh_one_traded(tmp_path):
     bot.tick(WK.stock_exit)
     assert not bot.s["positions"]
     row = open(bot.path("trades.csv")).read().splitlines()
-    assert row[0].endswith("kind,verdict,first_reading_confidence,first_reading_move_pct") and ",time," in row[1] and "follow,not_priced" in row[1]
+    assert row[0].endswith("kind,verdict,first_reading_confidence,first_reading_move_pct") and ",time," in row[1] and "follow,no_move_yet" in row[1]
     status = open(bot.path("STATUS.md")).read()
     assert "Price-aware headline bot status" in status and "Latest calls looked at" in status
+    assert "2 calls price-checked and 1 decided without a check" in status
+
+
+def test_shut_market_call_that_moved_the_other_way_is_skipped_unchecked(tmp_path):
+    fc = FakeChecker()
+    dropped = lambda t: 180.0 if t < ms(T0) - 2 * 60_000 else 176.0  # -2.2% just after the headline (T0 - 3 min), against a long
+    bot, hl, cfg = make(tmp_path, {"xyz:NVDA": dropped, "xyz:XYZ100": flat(25_000.0), "BTC": flat(90_000.0),
+                                   "xyz:SP500": flat(6000.0)}, fc)
+    append(cfg, reading(T0, "Nvidia wins huge order", [call("xyz:NVDA", "long", 3.0, 0.7)]))
+    bot.tick(T0)
+    assert not bot.s["positions"] and not fc.texts
+    assert bot.s["checks"][-1]["action"] == "skip" and "the other way since the headline" in bot.s["checks"][-1]["why"]
+
+
+def test_first_reading_calls_the_headline_bot_did_not_re_read_are_not_traded(tmp_path):
+    # since Dec 2026 the headline bot keeps first-reading calls on markets it already holds (no re-read): not confirmed
+    fc = FakeChecker()
+    bot, hl, cfg = make(tmp_path, {"ETH": flat(3000.0), "BTC": flat(90_000.0), "xyz:SP500": flat(6000.0)}, fc)
+    append(cfg, reading(T0, "Ether ETF inflows jump", [call("ETH", "long", 3.0, 0.7, 12)], model="gemini-3.5-flash-lite",
+                        actions=[{"market": "ETH", "action": "skip", "why": "already holding this direction"}]))
+    bot.tick(T0)
+    assert not bot.s["positions"] and not fc.texts and "first reading only" in bot.s["checks"][-1]["why"]
 
 
 def test_below_bar_calls_are_ignored_and_no_key_means_no_trades(tmp_path):
@@ -312,7 +375,8 @@ def test_below_bar_calls_are_ignored_and_no_key_means_no_trades(tmp_path):
 def test_overshoot_is_faded_only_when_switched_on(tmp_path):
     over = {"xyz:NVDA": {"verdict": "overshot", "price_direction": "up", "move_pct": 2.5, "confidence": 0.66, "reason": "thin book ran too far"}}
     for fade, expect in ((False, None), (True, 1)):
-        bot, hl, cfg = make(tmp_path / str(fade), {"xyz:NVDA": flat(180.0), "xyz:XYZ100": flat(25_000.0), "BTC": flat(90_000.0),
+        fell = lambda t: 186.0 if t < ms(WK.open) + 6 * H else 180.0
+        bot, hl, cfg = make(tmp_path / str(fade), {"xyz:NVDA": fell, "xyz:XYZ100": flat(25_000.0), "BTC": flat(90_000.0),
                                                    "xyz:SP500": flat(6000.0)}, FakeChecker(over))
         bot.pc["fade_overshoot"] = fade
         append(cfg, reading(T0, "Nvidia hit by probe", [call("xyz:NVDA", "short", 3.0, 0.65)]))
@@ -364,9 +428,8 @@ class FlakyChecker(FakeChecker):
 
 def test_failed_checks_are_tried_again_while_the_reading_is_fresh(tmp_path):
     fc = FlakyChecker()
-    bot, hl, cfg = make(tmp_path, {"xyz:NVDA": flat(180.0), "xyz:XYZ100": flat(25_000.0), "BTC": flat(90_000.0),
-                                   "xyz:SP500": flat(6000.0), "ETH": flat(3000.0)}, fc)
-    append(cfg, reading(T0, "Nvidia hit by export ban", [call("xyz:NVDA", "short", 3.0, 0.7)]))
+    bot, hl, cfg = make(tmp_path, {"SOL": flat(150.0), "BTC": flat(90_000.0), "xyz:SP500": flat(6000.0), "ETH": flat(3000.0)}, fc)
+    append(cfg, reading(T0, "Solana network halted", [call("SOL", "short", 3.0, 0.7, 12)]))
     bot.tick(T0)
     assert not bot.s["positions"] and len(bot.s["retry"]) == 1 and "trying again" in bot.s["checks"][-1]["why"]
     for minutes, asked in ((1, 1), (3, 2)):                            # not again after 1 minute; again after 3, still busy
@@ -376,7 +439,7 @@ def test_failed_checks_are_tried_again_while_the_reading_is_fresh(tmp_path):
     fc.down = False
     hl.now = T0 + timedelta(minutes=6)
     bot.tick(hl.now)
-    assert bot.s["positions"]["xyz:NVDA"]["side"] == -1 and not bot.s["retry"]
+    assert bot.s["positions"]["SOL"]["side"] == -1 and not bot.s["retry"]
     # a call whose check keeps failing is dropped once its reading is older than 30 minutes
     fc.down = True
     t1 = T0 + timedelta(minutes=10)

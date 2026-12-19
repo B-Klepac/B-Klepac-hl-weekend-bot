@@ -12,10 +12,10 @@ from headline_bot.clock import Weekend, fmt, utcnow, weekend_for
 from headline_bot.hl import HL
 from headline_bot.markets import fee_bps, fill
 from headline_bot.trader import SYD, Trader, clamp
-from .checker import decide, in_call_terms
+from .checker import decide, in_call_terms, shut_market_gate
 from .context import Series, oriented, price_context, related
 from .prompt import user_text
-from .readings import calls_of, read_new
+from .readings import calls_of, read_new, unconfirmed
 
 HOUR_MS = 3_600_000
 
@@ -125,6 +125,8 @@ class PricedTrader(Trader):
             sym = c["market"] = f"xyz:{sym}"
         if c["confidence"] < pc["candidate_min_confidence"] or c["expected_move_pct"] < pc["candidate_min_move_pct"]:
             return ""
+        if unconfirmed(c["model"]):
+            return "first reading only (the headline bot already held this market, so no stronger model re-read it)"
         if sym not in u:
             return "not in the market list"
         side = 1 if c["direction"] == "long" else -1
@@ -197,8 +199,13 @@ class PricedTrader(Trader):
                 continue
             earlier = [e for e in self.s["weekend"].get("calls", []) if e["market"] == sym
                        and datetime.fromisoformat(e["t"]) < now - timedelta(minutes=1)][-self.pc["earlier_calls_shown"]:]
-            items.append(c | {"id": len(items) + 1, "cls": u[sym]["cls"], "desc": u[sym]["desc"], "ctx": ctx,
-                              "related": [(r, x) for r, x in rel if x], "earlier": earlier})
+            it = c | {"id": len(items) + 1, "cls": u[sym]["cls"], "desc": u[sym]["desc"], "ctx": ctx,
+                      "related": [(r, x) for r, x in rel if x], "earlier": earlier}
+            gate = shut_market_gate(it, self.pc) if self.checker is not None else None
+            if gate:  # stock, index or commodity perp that has not really moved yet: no check needed
+                self.act_on_rule(now, wk, mids, it, *gate)
+                continue
+            items.append(it)
         if not items:
             return
         backdrop = {}
@@ -248,6 +255,15 @@ class PricedTrader(Trader):
         self.log(f"{res['model']} checked {len(chunk)} call(s) in {res['seconds']} s: "
                  + "; ".join(f"{it['market']} {it['direction']} -> {res['checks'].get(it['id'], {}).get('verdict', 'no answer')}"
                              for it in chunk) + f"; {opened} opened")
+
+    def act_on_rule(self, now: datetime, wk: Weekend, mids: dict, it: dict, action: str, why: str, chk: dict):
+        """A call decided without the check (checker.shut_market_gate): opened on the first reading's numbers, or skipped."""
+        self.s["checked"][f"{it['market']}|{it['direction']}"] = {"t": now.isoformat(), "verdict": chk["verdict"]}
+        if action != "skip":
+            action, why_open = self.open_checked(it, chk, action, now, wk, mids)
+            if action == "skip":
+                why = why_open
+        self.record(now, it, chk, action, why, {"model": "rule: no real move yet"})
 
     def open_checked(self, it: dict, chk: dict, action: str, now: datetime, wk: Weekend, mids: dict) -> tuple[str, str]:
         """Open a paper trade on the check's numbers. Returns (action, why); ('skip', why) if a trading rule says no."""
@@ -342,7 +358,9 @@ class PricedTrader(Trader):
              f"Updated {fmt(now)} = {syd(now)}. Paper trading only: no keys for trading, no real orders.", "",
              "Acts on the same headline readings as the headline bot, but before each trade a second model (the price check) "
              "sees the market's recent prices and judges how much of the news is already in the price; the bot trades only the "
-             "move it says is left. Same markets, sizes, stops and exit times as the headline bot.", "",
+             "move it says is left. On stock, index and commodity perps, whose home markets are shut for the weekend, the check "
+             "decides only once the price has moved at least half the expected way; until then calls trade like the headline "
+             "bot's. Same markets, sizes, stops and exit times as the headline bot.", "",
              f"Weekend of Fri {wk.key}: calls taken {fmt(wk.open)} to {fmt(wk.entry_close)}; crypto closed by {fmt(wk.crypto_exit)}, "
              f"stock/index/commodity trades held to {fmt(wk.stock_exit)}. Now: **{wk.phase(now)}**.", ""]
         L.append(f"Realized P&L: **${s['realized_usd']:+,.2f}** on a ${self.T['equity_usd']:,} simulated account (since {s['started'][:16]} UTC).")
@@ -350,8 +368,10 @@ class PricedTrader(Trader):
             lag = (now - datetime.fromisoformat(self.s["src_t"])).total_seconds() / 60
             L.append(f"\nLatest reading of the headline bot seen: {fmt(datetime.fromisoformat(self.s['src_t']))} ({lag:.0f} min ago).")
         if w.get("key"):
-            n_chk = sum(1 for c in s["checks"] if c.get("verdict") and c["t"] >= w.get("started", ""))
-            L.append(f"This weekend: {w.get('readings', 0)} readings followed, {n_chk} calls price-checked (of the last 80 shown below)"
+            n_chk = sum(1 for c in s["checks"] if c.get("verdict") not in (None, "no_move_yet") and c["t"] >= w.get("started", ""))
+            n_rule = sum(1 for c in s["checks"] if c.get("verdict") == "no_move_yet" and c["t"] >= w.get("started", ""))
+            L.append(f"This weekend: {w.get('readings', 0)} readings followed, {n_chk} calls price-checked and {n_rule} decided "
+                     f"without a check because the price had not really moved yet (counts from the last 80 calls)"
                      + (f", {w['unchecked']} calls not traded because the price check stayed unavailable (Gemma busy) for "
                         f"{self.src['max_reading_age_min']} minutes" if w.get("unchecked") else "") + ".")
         if self.checker is not None:

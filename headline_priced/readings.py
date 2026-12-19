@@ -8,6 +8,13 @@ import json, os
 from datetime import datetime
 
 
+def unconfirmed(model: str) -> bool:
+    """True for a Gemini first reading that no stronger model re-read. Since Dec 2026 the headline bot drops such calls when
+    they could trade, but keeps the ones on markets it already holds that way (for the first bot's crypto news check); they
+    are first readings only, so this bot does not act on them."""
+    return "gemini" in model.lower() and "re-read after" not in model
+
+
 def calls_of(rec: dict) -> list[dict]:
     """Every call of one reading, with its headline, the reader's reason and what the original bot did with it."""
     heads = rec.get("headlines") or []

@@ -10,6 +10,7 @@ import requests
 from headline_bot.clock import utcnow
 from headline_bot.gemini import (BASE_URL, KEY_PROBLEMS, PACIFIC, SAFETY_OFF, GeminiError, Unavailable, _err, _quota_kind,
                                  _retry_delay, _text, gemini_key)
+from .context import oriented
 
 VERDICTS = ("not_priced", "partly_priced", "priced_in", "overshot")
 DIRECTIONS = {"up": 1, "down": -1, "flat": 0}
@@ -81,6 +82,37 @@ def in_call_terms(chk: dict, direction: str) -> dict:
     """The check plus remaining_move_pct: the expected move from now in the call's direction (negative = against the call)."""
     side = 1 if direction == "long" else -1
     return chk | {"remaining_move_pct": round(DIRECTIONS[chk["price_direction"]] * side * chk["move_pct"], 2)}
+
+
+def shut_market_gate(it: dict, pc: dict) -> tuple[str, str, dict] | None:
+    """Stock, index and commodity perps over the weekend: their home markets are shut and their order books barely trade,
+    so a flat price there says nothing about whether the news is priced in. In the backtest every "priced in" verdict the
+    check gave was of that kind (price flat, "the market does not care"), and those calls went the call's way as often as
+    the others. So on these markets the check only decides once the price has really moved the call's way: at least
+    pc["shut_market_min_moved_frac"] of the first reading's expected move, since the headline or since Friday 16:00 New
+    York, whichever is more. Until then the call is traded the way the original bot trades it, on the first reading's
+    numbers and with its rule for a price that moved the other way, without asking the check.
+
+    it: the call with "cls", "direction", "confidence", "expected_move_pct" and its price context "ctx".
+    Returns None when the check should decide, else (action, why, check-shaped dict with the numbers to trade on)."""
+    if not pc.get("shut_markets_need_move") or it["cls"] == "crypto":
+        return None
+    side = 1 if it["direction"] == "long" else -1
+    o = oriented(it["ctx"], side)
+    since, weekend = o.get("since_headline") or 0.0, o.get("weekend") or 0.0
+    exp, frac = it["expected_move_pct"], pc["shut_market_min_moved_frac"]
+    moved = max(since, weekend)
+    if moved >= frac * exp:
+        return None
+    if since <= -frac * exp:  # the original bot's rule: half the expected move the other way since the headline
+        why = f"market moved {since:.2f}% the other way since the headline (the original bot's rule)"
+        rem, action = 0.0, "skip"
+    else:
+        why = (f"no real move yet ({moved:+.2f}% of the {exp:.1f}% expected) and its home market is shut: "
+               f"traded like the original bot, no price check needed")
+        rem, action = round(exp - max(since, 0.0), 2), "follow"
+    return action, why, {"verdict": "no_move_yet", "price_direction": "up" if side > 0 else "down", "move_pct": rem,
+                         "remaining_move_pct": rem, "confidence": it["confidence"], "reason": why}
 
 
 def decide(chk: dict, pc: dict, min_move: float) -> tuple[str, str]:

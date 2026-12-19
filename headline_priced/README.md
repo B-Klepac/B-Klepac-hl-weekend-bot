@@ -22,8 +22,16 @@ was already priced, and one more tanker hit did not change that.
    calls. The headline bot saves its state about every 10 minutes, so this bot acts 1 to 11 minutes after the headline bot.
 2. **Same first filters.** Calls with confidence >= 0.60 and an expected move >= 1% on a listed market (the headline bot's own
    bar), not already held, no cooldown, loss limit, position or exposure limit hit. Readings that are more than 30 minutes old
-   when this bot first sees them are not acted on.
-3. **Price check** (`checker.py`). A second model sees the call, its headline and the first reader's reasoning, together with
+   when this bot first sees them are not acted on, and neither are Gemini first readings that no stronger model re-read (the
+   headline bot keeps those only on markets it already holds).
+3. **Has the price really moved?** (`checker.shut_market_gate`, added December 2026). Stock, index and commodity perps trade
+   on thin books over the weekend while their home markets are shut, so a flat price there says nothing about whether the
+   news is priced in. On these markets the bot asks the price check only once the price has moved at least half of the
+   expected move the call's way, since the headline or since Friday 16:00 New York, whichever is more. Until then it trades
+   the call the way the headline bot does: on the first reading's move and confidence, skipping it only if the price already
+   moved half the expected move the other way since the headline. Crypto, which trades normally all weekend, is always
+   checked. Why: see the results below.
+4. **Price check** (`checker.py`). A second model sees the call, its headline and the first reader's reasoning, together with
    the market's prices (`context.py`, from Hyperliquid candles):
    - the move since the headline, and in the 6 hours before it;
    - the move since Friday 16:00 New York and how much has traded since then compared with an average day (stock, index and
@@ -38,11 +46,11 @@ was already priced, and one more tanker hit did not change that.
    sign on short calls, so it is asked for the price's direction instead.) When Gemma is busy (the free tier often answers
    503 "high demand"), the bot waits and asks again, then tries the other Gemma model, and calls whose check failed are
    tried again every 3 minutes while their reading is less than 30 minutes old.
-4. **Decide** (code). Trade only `not_priced` or `partly_priced` calls with at least 1% left and confidence >= 0.60, sized on
+5. **Decide** (code). Trade only `not_priced` or `partly_priced` calls with at least 1% left and confidence >= 0.60, sized on
    the check's confidence ($300 at 0.60 up to $1,000 at 0.85) with the stop at the remaining move (1.5% to 8%). The remaining
    move must still cover 3x the round-trip cost. `overshot` is not traded by default; with `fade_overshoot` on, the bot would
    bet on part of the move reversing.
-5. **Exits**: as the headline bot: crypto at the call's horizon or Sunday 18:00 New York, everything else Monday 10:00 New York;
+6. **Exits**: as the headline bot: crypto at the call's horizon or Sunday 18:00 New York, everything else Monday 10:00 New York;
    stops checked every minute; an opposite call closes a position.
 
 Settings are in `config.py`; everything not set there is the headline bot's (`headline_bot/config.py`).
@@ -85,47 +93,48 @@ python -m headline_priced.backtest simulate --readings ... --universe ...       
 
 ### Results (8 past weekends plus 12-14 December)
 
-The headline bot's own readings only exist from 12 December, so for the 8 weekends from 16 October to 4 December both bots
+The headline bot's own readings only exist from 12 December, so for the 8 weekends from 16 October to 4 December the bots
 replay the same stand-in reading of the headlines (the one the headline bot was tested on); for 12-14 December they replay
-the headline bot's own live readings. Same calls, candles, sizes, stops and exits for both. 112 price checks on 132 calls,
+the headline bot's own live readings. Same calls, candles, sizes, stops and exits for all. 112 price checks on 132 calls,
 almost all by `gemma-4-31b-it`, each seeing only candles up to the call's time (Gemma 4 came out in April 2026, before
-these events).
+these events). Re-run on 19 December; "before the rule" is the bot without step 3, as it was until then.
 
 | default settings (calls from 0.60) | trades | P&L | per trade | weekends up | without its best and worst trade |
 |---|---|---|---|---|---|
 | headline bot, 8 past weekends | 17 | +$10 | +14 bps | 3 of 8 | +$6 |
-| price-aware, 8 past weekends | 17 | +$83 | +150 bps | 3 of 8 | +$34 |
-| headline bot, 12-14 Dec | 2 | +$6 | +84 bps | 1 of 1 | |
-| price-aware, 12-14 Dec | 2 | +$7 | +84 bps | 1 of 1 | |
+| price-aware, 8 past weekends | 18 | +$85 | +139 bps | 3 of 8 | +$36 |
+| price-aware before the rule, 8 past weekends | 17 | +$83 | +150 bps | 3 of 8 | +$34 |
+| headline bot, 12-14 Dec | 2 | +$6.22 | +84 bps | 1 of 1 | |
+| price-aware, 12-14 Dec | 2 | +$6.22 | +84 bps | 1 of 1 | |
+| price-aware before the rule, 12-14 Dec | 2 | +$7.42 | +84 bps | 1 of 1 | |
 | headline bot, all 9 | 19 | +$16 | +21 bps | 4 of 9 | +$12 |
-| price-aware, all 9 | 19 | +$90 | +143 bps | 4 of 9 | +$41 |
+| price-aware, all 9 | 20 | +$91 | +133 bps | 4 of 9 | +$42 |
+| price-aware before the rule, all 9 | 19 | +$90 | +143 bps | 4 of 9 | +$41 |
 
-- On the past weekends the price-aware bot did better on 5 of 8, but most of the gap is one trade: a WLFI short after the
-  USD1 stablecoin run (+$70), which the headline bot skipped because WLFI had bounced after the headline. Of the other 5
-  calls where the two bots disagreed, the check was right once and wrong twice, and two were the same Nvidia short taken on
-  different headlines.
-- On 12-14 December both bots took the same two trades, Brent and WTI longs on tanker attacks near Hormuz, closed at
-  Monday's 10:00 New York exit, only sized differently (the headline bot's actual paper trades made +$5.90; the replay
-  +$6.22).
-- **Whether the verdicts carry information is unclear.** On the 8 past weekends they looked useful: calls judged priced in
-  went the call's way 20% of the time (20 calls, 13 market-weekend groups, -347 bps per group to the exit), calls judged
-  not or partly priced 53% (70 calls, 33 groups, +247 bps per group). On 12-14 December they pointed the wrong way: oil
-  rose on escalation headlines after weeks of falling, so all 13 oil-long calls won while Gemma had called 6 of them
-  priced in, and all 5 oil-short calls lost while it called them not priced; calls judged priced in went the call's way
-  80% of the time (20 calls, 8 groups). Over all 9 weekends: priced in 50% (21 groups, -200 bps per group), not or partly
-  priced 54% (45 groups, +185 bps per group).
-- Oil dominates (63% of the calls). On the past weekends Gemma's "not priced" oil calls still lost (-73 bps per call, 42%
-  right), just less than its "priced in" ones (-179 bps, 13% right): it did not fix the oil escalation longs then, and it
-  doubted them in the one weekend they worked.
-- 36 of the 40 "priced in" verdicts were on calls below the 0.60 bar, which neither bot trades by default, so at the default
-  the check changes few trades (6 of 42 candidate calls, all on the past weekends).
-- Checking calls from 0.55: 34 trades, +$82, 5 of 9 weekends up. Not the default: live, calls between 0.55 and 0.60 are
-  Flash-Lite screening calls that Gemini 4 Hydrogen never re-read, unlike the stand-in reading.
+- Most of the gap to the headline bot is one trade: a WLFI short after the USD1 stablecoin run (+$70), which the headline
+  bot skipped because WLFI had bounced after the headline. Crypto is still always price-checked.
+- **Why the rule (step 3).** Every one of the 40 "priced in" verdicts Gemma gave was on a flat price ("the market has
+  ignored similar headlines"), never on a price that had already moved; on 12-14 December it called 6 of the 13 oil-long
+  calls priced in, and all 13 won. Calls on the same market, side and weekend share their Monday exit, and there the calls
+  Gemma judged priced in ended within 53 bps of the ones it judged not priced (11 such groups, average difference -4 bps):
+  the verdict changed with how many similar headlines had come before, not with how the trade went. Over all 9 weekends
+  calls judged priced in went the call's way 50% of the time, the rest 54%. Only 13 of the 119 stock, index and commodity
+  calls had moved half the expected way when checked, so with the rule the bot trades nearly all of these like the
+  headline bot, and the check matters for crypto and for markets that have already moved.
+- **What the rule changed** at the default: 3 calls in 9 weekends. An Oct 17 Brent long now taken (-196 bps to the exit),
+  a Nov 21 Brent short now taken (+230 bps), and with that short open, a Nov 21 Brent long that lost 270 bps became a close
+  instead. +$91 instead of +$90. On 12-14 December the same two trades: they now trade on the headline bot's numbers, so
+  they are sized like its trades (+$6.22 instead of +$7.42). None of last weekend's 6 "priced in" oil calls had cost a
+  trade: the bot already held Brent and WTI for two of them, and the other four were below 0.60.
+- Checking calls from 0.55 instead: 39 trades, +$67 with the rule, against 34 trades, +$82 before it. There the rule let
+  through six more of the calls Gemma had blocked, and five of them lost (Brent longs on Oct 17 and 23, a Nov 21 Nvidia
+  short, a Dec 13 Tesla short and a Dec 13 S&P 500 short; a Nov 29 EWY long won). Not the default: live, calls between 0.55
+  and 0.60 are Flash-Lite screening calls that no stronger model re-read.
 - Gemma never answered "overshot", so `fade_overshoot` made no difference; it stays off.
 
-Read it as a hint at most: nine weekends, one dominant story, a P&L gap that rests on one trade, and verdicts that helped
-on the past weekends and misled on the live one. Running both bots on paper side by side is the way to find out. Full
-report, trade lists and every checked call with its verdict, reason and outcome: `results/` (`report.md`,
+Read it as a hint at most: nine weekends, one dominant story (oil and the Iran war, 63% of the calls), and a P&L gap that
+rests on one trade. Running the bots on paper side by side is the way to find out. Full report (with every call the rule
+changed), trade lists and every checked call with its verdict, reason and outcome: `results/` (`report.md`,
 `report_bar0.55.md`, `calls_checked.csv`, `trades_*.csv`); the prompts and Gemma's answers are in `priced/backtest/` on the
 state branch.
 
