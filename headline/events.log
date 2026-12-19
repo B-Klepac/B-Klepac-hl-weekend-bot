@@ -842,3 +842,10 @@
 2026-12-19 05:04:52Z Gemini gemini-3.8-flash: 503 UNAVAILABLE This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.; used the next model
 2026-12-19 05:04:53Z OPEN  xyz:ORCL SHORT $440 @ 121.212 (slip 1.4 bps, conf 0.65, exp 2.0%, moved -0.04% since headline, stop 2.0%, exit 2026-12-21 15:00Z (Mon 10:00 NY)) on: Oracle's New Mexico Power Timeline Slips Three Months as Analysts Rework Their Models
 2026-12-19 05:04:53Z gemini-3.6-flash (re-read after gemini-3.5-flash-lite) read 23 headlines: 3 relevant, 1 calls, 1 opened
+2026-12-19 05:07:59Z gemini-3.5-flash-lite read 2 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-19 05:09:07Z gemini-3.5-flash-lite read 19 headlines: 1 relevant, 2 calls, 0 opened
+2026-12-19 05:16:59Z Gemini gemini-3.5-flash-lite: 503 UNAVAILABLE This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.; used the next model
+2026-12-19 05:16:59Z Gemini gemini-4-hydrogen: ReadTimeout; used the next model
+2026-12-19 05:16:59Z Gemini gemini-3.6-flash: 503 UNAVAILABLE This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.; used the next model
+2026-12-19 05:16:59Z no Gemini re-read available (gemini-4-hydrogen: ReadTimeout; gemini-3.8-flash: 503 UNAVAILABLE This model is currently experiencing high demand. Spikes in demand are usually temporary. Plea); its calls are dropped
+2026-12-19 05:16:59Z gemini-3.1-flash-lite (not re-read) read 17 headlines: 5 relevant, 2 calls, 0 opened
