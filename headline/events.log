@@ -759,3 +759,6 @@
 2026-12-19 01:03:17Z gemini-3.5-flash-lite read 2 headlines: 0 relevant, 0 calls, 0 opened
 2026-12-19 01:05:27Z gemini-3.5-flash-lite read 27 headlines: 0 relevant, 0 calls, 0 opened
 2026-12-19 01:10:42Z gemini-3.5-flash-lite read 23 headlines: 3 relevant, 4 calls, 0 opened
+2026-12-19 01:19:17Z Gemini gemini-4-hydrogen: ReadTimeout; used the next model
+2026-12-19 01:19:17Z gemini-3.8-flash (re-read after gemini-3.5-flash-lite) read 26 headlines: 2 relevant, 0 calls, 0 opened
+2026-12-19 01:21:27Z gemini-3.5-flash-lite read 12 headlines: 1 relevant, 0 calls, 0 opened
