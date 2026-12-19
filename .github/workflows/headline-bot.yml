@@ -24,9 +24,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "once = one normal pass; apply = one pass plus a Claude session's answer (calls input); check = fetch every feed and dry-run with keyword rules; smoke = check plus one real Claude API call (about $0.05); gemini-test = check plus a test of every Gemini model (free); use-gemini / use-session = switch who reads the headlines; loop = with Gemini, keep reading for up to 5.5 hours (otherwise one pass); bt-* = backtest steps (see headline_bot/backtest.py)"
+        description: "once = one normal pass; apply = one pass plus a Claude session's answer (calls input); check = fetch every feed and dry-run with keyword rules; smoke = check plus one real Claude API call (about $0.05); gemini-test = check plus a test of every Gemini model (free); use-gemini / use-session = switch who reads the headlines; loop = with Gemini, keep reading for up to 5.5 hours (otherwise one pass); replay = read the latest weekend's batches that missed a Gemini re-read again and replay its trades (free, about 100 requests, headline_bot/replay.py); bt-* = backtest steps (see headline_bot/backtest.py)"
         type: choice
-        options: [once, loop, apply, check, smoke, gemini-test, use-gemini, use-session, bt-history, bt-pilot, bt-collect, bt-submit]
+        options: [once, loop, apply, check, smoke, gemini-test, use-gemini, use-session, replay, bt-history, bt-pilot, bt-collect, bt-submit]
         default: once
       calls:
         description: "apply: the Claude session's answer, as JSON (written by python -m headline_bot.session push)"
@@ -44,7 +44,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ (github.event_name == 'schedule' || inputs.mode == 'loop') && 350 || (inputs.mode == 'bt-history' || inputs.mode == 'gemini-test') && 20 || 10 }}
+    timeout-minutes: ${{ (github.event_name == 'schedule' || inputs.mode == 'loop') && 350 || inputs.mode == 'replay' && 60 || (inputs.mode == 'bt-history' || inputs.mode == 'gemini-test') && 20 || 10 }}
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -81,6 +81,7 @@ jobs:
             gemini-test) python -m headline_bot.run --check --gemini ;;                      # about 7 free Gemini requests
             use-gemini)  python -m headline_bot.run --set-reader gemini ;;                   # tests the key first
             use-session) python -m headline_bot.run --set-reader session ;;
+            replay) python -m headline_bot.replay reread; python -m headline_bot.replay simulate ;;  # free Gemini requests; report in checks/replay/
             bt-history) python -m headline_bot.backtest history --weekends 8 --budget-min 15 ;;  # GDELT files, no Claude cost
             bt-pilot)   python -m headline_bot.backtest submit --pilot ;;                    # Claude: latest weekend only
             bt-collect) python -m headline_bot.backtest collect ;;

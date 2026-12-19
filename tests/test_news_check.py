@@ -12,7 +12,7 @@ from hlwb import news_check
 NC = CONFIG["crypto_shock"]["news_check"]
 UTC = "UTC"
 BAR_OPEN = pd.Timestamp("2026-12-12 12:00", tz=UTC)   # Saturday, inside the Dec 11-13 crypto window
-DECIDE = BAR_OPEN + pd.Timedelta(minutes=67)           # bar closes 13:00, the paper trader decides 13:07
+DECIDE = BAR_OPEN + pd.Timedelta(minutes=67)           # a decision time after the bar closes at 13:00 (given explicitly)
 
 
 def gemini_reading(t, calls, published, title="Hackers drain $400 million from a major exchange"):
@@ -121,7 +121,7 @@ class FakeHL:
         start = pd.Timestamp(start_ms, unit="ms", tz=UTC)
         if interval == "1h":
             return self.h1[self.h1.index >= start]
-        idx = pd.date_range(start.ceil("1min"), "2026-12-12 15:00", freq="1min", tz=UTC)
+        idx = pd.date_range(start.ceil("1min"), pd.Timestamp("2026-12-12 15:00", tz=UTC), freq="1min")
         return pd.DataFrame({"open": self.px, "high": self.px, "low": self.px, "close": self.px, "volume": 1.0, "trades": 1}, index=idx)
 
     def mids(self, dex=""):
@@ -164,7 +164,7 @@ def test_paper_fades_when_the_news_is_clear(bot, tmp_path):
     write(tmp_path / "decisions.jsonl", [gemini_reading("2026-12-12T12:20:00+00:00", [call("BTC", "long", 0.7)], "2026-12-12T12:12:00+00:00")])
     run(bot)
     pos = bot.s["positions"]["BTC"]
-    assert pos["side"] == 1 and pos["news"] == "clear" and pos["opened"].startswith("2026-12-12 13:07")
+    assert pos["side"] == 1 and pos["news"] == "clear" and pos["opened"].startswith("2026-12-12 13:00")   # at the bar close
 
 
 def test_paper_fades_unchecked_without_readings(bot, tmp_path):
