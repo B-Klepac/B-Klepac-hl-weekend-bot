@@ -1,14 +1,14 @@
 # Headline bot status
 
-Updated 2026-12-19 03:58Z (Fri 22:58 NY) = Sat 19 Dec 14:58 Sydney. Paper trading only: no keys, no real orders.
+Updated 2026-12-19 04:09Z (Fri 23:09 NY) = Sat 19 Dec 15:09 Sydney. Paper trading only: no keys, no real orders.
 
 Window for weekend of Fri 2026-12-18: reading headlines and opening trades 2026-12-18 21:00Z (Fri 16:00 NY) to 2026-12-20 23:00Z (Sun 18:00 NY) (Sat 19 Dec 08:00 Sydney to Mon 21 Dec 10:00 Sydney). Crypto closed by 2026-12-20 23:00Z (Sun 18:00 NY); stock/index/commodity trades held to 2026-12-21 15:00Z (Mon 10:00 NY). Now: **entry**.
 
 Realized P&L: **$+22.58** on a $10,000 simulated account (since 2026-12-12T08:25 UTC).
 
-This weekend: 1432 new headlines queued, 0 waiting to be read, 154 readings, 91 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
+This weekend: 1510 new headlines queued, 0 waiting to be read, 159 readings, 91 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
 
-Gemini requests used today, of the free daily allowance (resets Sat 19 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 143/450, gemini-3.1-flash-lite 11/450, gemini-4-hydrogen 6/18, gemini-3.8-flash 1/18, gemini-3.6-flash 1/18; screen calls not re-read: 73 screen confidence below 0.70, 55 already holding this direction.
+Gemini requests used today, of the free daily allowance (resets Sat 19 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 147/450, gemini-3.1-flash-lite 12/450, gemini-4-hydrogen 6/18, gemini-3.8-flash 1/18, gemini-3.6-flash 1/18; screen calls not re-read: 75 screen confidence below 0.70, 55 already holding this direction.
 
 ## P&L by weekend (Friday date)
 
@@ -21,12 +21,12 @@ Gemini requests used today, of the free daily allowance (resets Sat 19 Dec 19:00
 
 | market | side | notional | entry | now | unrealized | stop | exit by | headline |
 |---|---|---|---|---|---|---|---|---|
-| xyz:NVDA | SHORT | $356 | 140.93 | 141.025 | $-0.24 | 143.044 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
-| xyz:SMH | SHORT | $300 | 469.715 | 472.665 | $-1.88 | 476.761 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
-| TAO | LONG | $300 | 163.526 | 170.335 | $+12.49 | 159.438 | 2026-12-19T05:36Z | Bittensor upgrades to quantum-resistant signatures with emergency ‘kill switch’ |
-| xyz:RKLB | LONG | $580 | 59.837 | 60.01 | $+1.68 | 58.0419 | 2026-12-21T15:00Z | Rocket Lab completes Iridium acquisition |
-| xyz:BRENTOIL | LONG | $356 | 88.036 | 88.0815 | $+0.18 | 85.8351 | 2026-12-21T15:00Z | Iran says 2nd tanker caught fire in Hormuz |
-| xyz:CL | LONG | $356 | 80.958 | 81.002 | $+0.19 | 78.934 | 2026-12-21T15:00Z | Iran says 2nd tanker caught fire in Hormuz |
+| xyz:NVDA | SHORT | $356 | 140.93 | 141.015 | $-0.21 | 143.044 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
+| xyz:SMH | SHORT | $300 | 469.715 | 472.68 | $-1.89 | 476.761 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
+| TAO | LONG | $300 | 163.526 | 169.875 | $+11.65 | 159.438 | 2026-12-19T05:36Z | Bittensor upgrades to quantum-resistant signatures with emergency ‘kill switch’ |
+| xyz:RKLB | LONG | $580 | 59.837 | 60.0355 | $+1.92 | 58.0419 | 2026-12-21T15:00Z | Rocket Lab completes Iridium acquisition |
+| xyz:BRENTOIL | LONG | $356 | 88.036 | 88.0725 | $+0.15 | 85.8351 | 2026-12-21T15:00Z | Iran says 2nd tanker caught fire in Hormuz |
+| xyz:CL | LONG | $356 | 80.958 | 80.973 | $+0.07 | 78.934 | 2026-12-21T15:00Z | Iran says 2nd tanker caught fire in Hormuz |
 
 ## Latest calls
 

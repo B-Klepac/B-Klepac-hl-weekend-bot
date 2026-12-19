@@ -815,3 +815,10 @@
 2026-12-19 03:49:24Z gemini-3.5-flash-lite read 22 headlines: 0 relevant, 0 calls, 0 opened
 2026-12-19 03:54:38Z gemini-3.5-flash-lite read 18 headlines: 4 relevant, 2 calls, 0 opened
 2026-12-19 03:58:42Z CLOSE GALA @ 0.000963054 time: P&L $+16.68
+2026-12-19 03:59:53Z gemini-3.5-flash-lite read 20 headlines: 1 relevant, 0 calls, 0 opened
+2026-12-19 04:02:58Z Gemini gemini-3.5-flash-lite: 503 UNAVAILABLE This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.; used the next model
+2026-12-19 04:02:58Z gemini-3.1-flash-lite read 6 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-19 04:05:02Z feed AP via Google: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Aapnews.com+when%3A2h&hl=en-US&g
+2026-12-19 04:05:08Z gemini-3.5-flash-lite read 37 headlines: 1 relevant, 0 calls, 0 opened
+2026-12-19 04:07:12Z gemini-3.5-flash-lite read 9 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-19 04:09:15Z gemini-3.5-flash-lite read 6 headlines: 0 relevant, 0 calls, 0 opened
