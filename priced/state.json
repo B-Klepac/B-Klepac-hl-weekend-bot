@@ -488,7 +488,7 @@
   "llm_calls": 0,
   "headlines": 0,
   "started": "2026-12-19T00:32:41.405699+00:00",
-  "readings": 233,
+  "readings": 238,
   "calls": [
    {
     "t": "2026-12-19T00:32:41.405699+00:00",
@@ -1189,6 +1189,13 @@
     "direction": "long",
     "title": "Drones Hit Russia\u2019s Rostvertol Helicopter Plant After Strike on Ilsky Oil Refinery",
     "price": 88.058
+   },
+   {
+    "t": "2026-12-19T07:44:45.357300+00:00",
+    "market": "xyz:SMH",
+    "direction": "short",
+    "title": "U.S. adds 10 Taiwan firms, 2 individuals to Entity List",
+    "price": 472.52
    }
   ]
  },
@@ -1277,25 +1284,9 @@
  "last_llm": 0.0,
  "last_calls": [],
  "feeds": {},
- "src_t": "2026-12-19T07:33:18.306040+00:00",
- "src_offset": 2601941,
+ "src_t": "2026-12-19T07:43:47.788138+00:00",
+ "src_offset": 2607764,
  "checks": [
-  {
-   "t": "2026-12-19T00:49:57.722147+00:00",
-   "reading_t": "2026-12-19T00:43:35.342152+00:00",
-   "read_by": "gemini-3.1-flash-lite",
-   "title": "EU adopts 22nd Russia sanctions package as truce terms widen",
-   "source": "Daily Voice Of Asia (Google News)",
-   "published": "2026-12-19T00:38:49+00:00",
-   "market": "xyz:BRENTOIL",
-   "direction": "long",
-   "confidence": 0.6,
-   "expected_move_pct": 2.5,
-   "moved_since_headline_pct": null,
-   "action": "skip",
-   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
-   "original": "skip: already holding this direction"
-  },
   {
    "t": "2026-12-19T00:49:57.722147+00:00",
    "reading_t": "2026-12-19T00:43:35.342152+00:00",
@@ -2576,6 +2567,22 @@
    "direction": "long",
    "confidence": 0.6,
    "expected_move_pct": 2.0,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T07:44:45.357300+00:00",
+   "reading_t": "2026-12-19T07:38:33.623594+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "U.S. adds 10 Taiwan firms, 2 individuals to Entity List",
+   "source": "Focus Taiwan (Google News)",
+   "published": "2026-12-19T07:27:00+00:00",
+   "market": "xyz:SMH",
+   "direction": "short",
+   "confidence": 0.65,
+   "expected_move_pct": 1.5,
    "moved_since_headline_pct": null,
    "action": "skip",
    "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
