@@ -1,6 +1,6 @@
 # Price-aware headline bot status
 
-Updated 2026-12-19 12:13Z (Sat 07:13 NY) = Sat 19 Dec 23:13 Sydney. Paper trading only: no keys for trading, no real orders.
+Updated 2026-12-19 12:23Z (Sat 07:23 NY) = Sat 19 Dec 23:23 Sydney. Paper trading only: no keys for trading, no real orders.
 
 Acts on the same headline readings as the headline bot, but before each trade a second model (the price check) sees the market's recent prices and judges how much of the news is already in the price; the bot trades only the move it says is left. On stock, index and commodity perps, whose home markets are shut for the weekend, the check decides only once the price has moved at least half the expected way; until then calls trade like the headline bot's. Same markets, sizes, stops and exit times as the headline bot.
 
@@ -8,8 +8,8 @@ Weekend of Fri 2026-12-18: calls taken 2026-12-18 21:00Z (Fri 16:00 NY) to 2026-
 
 Realized P&L: **$+0.00** on a $10,000 simulated account (since 2026-12-19T00:32 UTC).
 
-Latest reading of the headline bot seen: 2026-12-19 12:08Z (Sat 07:08 NY) (5 min ago).
-This weekend: 324 readings followed, 1 calls price-checked and 2 decided without a check because the price had not really moved yet (counts from the last 80 calls).
+Latest reading of the headline bot seen: 2026-12-19 12:17Z (Sat 07:17 NY) (6 min ago).
+This weekend: 328 readings followed, 1 calls price-checked and 2 decided without a check because the price had not really moved yet (counts from the last 80 calls).
 Price checks today (free daily allowance, separate from the headline bot's Gemini models): gemma-4-31b-it 0, gemma-4-26b-a4b-it 0.
 
 ## P&L by weekend (Friday date)
@@ -25,10 +25,10 @@ The headline bot's column counts from its own start (2026-12-12); this bot start
 
 | market | side | kind | notional | entry | now | unrealized | stop | exit by | check | headline |
 |---|---|---|---|---|---|---|---|---|---|---|
-| xyz:ORCL | SHORT | follow | $440 | 121.212 | 121.055 | $+0.57 | 123.637 | 2026-12-21T15:00Z | no_move_yet: no real move yet (-0.04% of the 2.0% expected) and its home market is shut: trad | Oracle's New Mexico Power Timeline Slips Three Months as Analysts Rework Their M |
-| xyz:ANT | LONG | follow | $440 | 154.89 | 153.815 | $-3.05 | 148.756 | 2026-12-21T15:00Z | no_move_yet: no real move yet (+1.49% of the 4.0% expected) and its home market is shut: trad | Anthropic Takes 2.4% of Nasdaq-100 as Funds Must Buy $18.7B |
-| GALA | SHORT | follow | $580 | 0.000992 | 0.000997 | $-2.92 | 0.0010416 | 2026-12-19T13:26Z | not_priced: The price has barely moved since the headline, despite high weekend volume (362% | GALA Token Hit by Second Gala Games Hack in Four Months After 3.5B Tokens Minted |
-| xyz:EWY | SHORT | follow | $300 | 125.88 | 125.85 | $+0.07 | 127.768 | 2026-12-21T15:00Z | no_move_yet: no real move yet (-0.07% of the 1.5% expected) and its home market is shut: trad | Trump threatens to pull US troops from South Korea over trade deficit |
+| xyz:ORCL | SHORT | follow | $440 | 121.212 | 121.14 | $+0.26 | 123.637 | 2026-12-21T15:00Z | no_move_yet: no real move yet (-0.04% of the 2.0% expected) and its home market is shut: trad | Oracle's New Mexico Power Timeline Slips Three Months as Analysts Rework Their M |
+| xyz:ANT | LONG | follow | $440 | 154.89 | 153.795 | $-3.11 | 148.756 | 2026-12-21T15:00Z | no_move_yet: no real move yet (+1.49% of the 4.0% expected) and its home market is shut: trad | Anthropic Takes 2.4% of Nasdaq-100 as Funds Must Buy $18.7B |
+| GALA | SHORT | follow | $580 | 0.000992 | 0.000994 | $-1.17 | 0.0010416 | 2026-12-19T13:26Z | not_priced: The price has barely moved since the headline, despite high weekend volume (362% | GALA Token Hit by Second Gala Games Hack in Four Months After 3.5B Tokens Minted |
+| xyz:EWY | SHORT | follow | $300 | 125.88 | 125.835 | $+0.11 | 127.768 | 2026-12-21T15:00Z | no_move_yet: no real move yet (-0.07% of the 1.5% expected) and its home market is shut: trad | Trump threatens to pull US troops from South Korea over trade deficit |
 
 Headline bot's open positions: xyz:NVDA SHORT, xyz:SMH SHORT, xyz:RKLB LONG, xyz:BRENTOIL LONG, xyz:CL LONG, xyz:ORCL SHORT, xyz:ANT LONG, GALA SHORT.
 
