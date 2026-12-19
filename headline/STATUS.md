@@ -1,14 +1,14 @@
 # Headline bot status
 
-Updated 2026-12-19 12:41Z (Sat 07:41 NY) = Sat 19 Dec 23:41 Sydney. Paper trading only: no keys, no real orders.
+Updated 2026-12-19 12:51Z (Sat 07:51 NY) = Sat 19 Dec 23:51 Sydney. Paper trading only: no keys, no real orders.
 
 Window for weekend of Fri 2026-12-18: reading headlines and opening trades 2026-12-18 21:00Z (Fri 16:00 NY) to 2026-12-20 23:00Z (Sun 18:00 NY) (Sat 19 Dec 08:00 Sydney to Mon 21 Dec 10:00 Sydney). Crypto closed by 2026-12-20 23:00Z (Sun 18:00 NY); stock/index/commodity trades held to 2026-12-21 15:00Z (Mon 10:00 NY). Now: **entry**.
 
 Realized P&L: **$+39.23** on a $10,000 simulated account (since 2026-12-12T08:25 UTC).
 
-This weekend: 3084 new headlines queued, 0 waiting to be read, 332 readings, 91 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
+This weekend: 3103 new headlines queued, 0 waiting to be read, 334 readings, 91 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
 
-Gemini requests used today, of the free daily allowance (resets Sun 20 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 82/450, gemini-3.1-flash-lite 6/450, gemini-4-hydrogen 1/18, gemini-3.8-flash 2/18, gemini-3.6-flash 0/18; screen calls not re-read: 42 already holding this direction, 22 screen confidence below 0.70.
+Gemini requests used today, of the free daily allowance (resets Sun 20 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 84/450, gemini-3.1-flash-lite 6/450, gemini-4-hydrogen 1/18, gemini-3.8-flash 2/18, gemini-3.6-flash 0/18; screen calls not re-read: 42 already holding this direction, 22 screen confidence below 0.70.
 
 ## P&L by weekend (Friday date)
 
@@ -21,14 +21,14 @@ Gemini requests used today, of the free daily allowance (resets Sun 20 Dec 19:00
 
 | market | side | notional | entry | now | unrealized | stop | exit by | headline |
 |---|---|---|---|---|---|---|---|---|
-| xyz:NVDA | SHORT | $356 | 140.93 | 141.285 | $-0.90 | 143.044 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
-| xyz:SMH | SHORT | $300 | 469.715 | 472.03 | $-1.48 | 476.761 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
-| xyz:RKLB | LONG | $580 | 59.837 | 60.2165 | $+3.68 | 58.0419 | 2026-12-21T15:00Z | Rocket Lab completes Iridium acquisition |
-| xyz:BRENTOIL | LONG | $356 | 88.036 | 88.0485 | $+0.05 | 85.8351 | 2026-12-21T15:00Z | Iran says 2nd tanker caught fire in Hormuz |
-| xyz:CL | LONG | $356 | 80.958 | 80.972 | $+0.06 | 78.934 | 2026-12-21T15:00Z | Iran says 2nd tanker caught fire in Hormuz |
-| xyz:ORCL | SHORT | $440 | 121.212 | 121.06 | $+0.55 | 123.637 | 2026-12-21T15:00Z | Oracle's New Mexico Power Timeline Slips Three Months as Analysts Rework Their Models |
-| xyz:ANT | LONG | $440 | 154.9 | 153.39 | $-4.29 | 148.704 | 2026-12-21T15:00Z | Anthropic Takes 2.4% of Nasdaq-100 as Funds Must Buy $18.7B |
-| GALA | SHORT | $720 | 0.000992555 | 0.000989 | $+2.58 | 0.00106203 | 2026-12-19T13:16Z | GALA Token Hit by Second Gala Games Hack in Four Months After 3.5B Tokens Minted |
+| xyz:NVDA | SHORT | $356 | 140.93 | 141.335 | $-1.02 | 143.044 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
+| xyz:SMH | SHORT | $300 | 469.715 | 472.4 | $-1.71 | 476.761 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
+| xyz:RKLB | LONG | $580 | 59.837 | 60.244 | $+3.95 | 58.0419 | 2026-12-21T15:00Z | Rocket Lab completes Iridium acquisition |
+| xyz:BRENTOIL | LONG | $356 | 88.036 | 88.0555 | $+0.08 | 85.8351 | 2026-12-21T15:00Z | Iran says 2nd tanker caught fire in Hormuz |
+| xyz:CL | LONG | $356 | 80.958 | 80.977 | $+0.08 | 78.934 | 2026-12-21T15:00Z | Iran says 2nd tanker caught fire in Hormuz |
+| xyz:ORCL | SHORT | $440 | 121.212 | 121.08 | $+0.48 | 123.637 | 2026-12-21T15:00Z | Oracle's New Mexico Power Timeline Slips Three Months as Analysts Rework Their Models |
+| xyz:ANT | LONG | $440 | 154.9 | 153.255 | $-4.67 | 148.704 | 2026-12-21T15:00Z | Anthropic Takes 2.4% of Nasdaq-100 as Funds Must Buy $18.7B |
+| GALA | SHORT | $720 | 0.000992555 | 0.000996 | $-2.50 | 0.00106203 | 2026-12-19T13:16Z | GALA Token Hit by Second Gala Games Hack in Four Months After 3.5B Tokens Minted |
 
 ## Latest calls
 
