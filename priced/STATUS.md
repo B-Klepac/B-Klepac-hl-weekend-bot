@@ -1,6 +1,6 @@
 # Price-aware headline bot status
 
-Updated 2026-12-19 03:25Z (Fri 22:25 NY) = Sat 19 Dec 14:25 Sydney. Paper trading only: no keys for trading, no real orders.
+Updated 2026-12-19 03:35Z (Fri 22:35 NY) = Sat 19 Dec 14:35 Sydney. Paper trading only: no keys for trading, no real orders.
 
 Acts on the same headline readings as the headline bot, but before each trade a second model (the price check) sees the market's recent prices and judges how much of the news is already in the price; the bot trades only the move it says is left. On stock, index and commodity perps, whose home markets are shut for the weekend, the check decides only once the price has moved at least half the expected way; until then calls trade like the headline bot's. Same markets, sizes, stops and exit times as the headline bot.
 
@@ -8,8 +8,8 @@ Weekend of Fri 2026-12-18: calls taken 2026-12-18 21:00Z (Fri 16:00 NY) to 2026-
 
 Realized P&L: **$+0.00** on a $10,000 simulated account (since 2026-12-19T00:32 UTC).
 
-Latest reading of the headline bot seen: 2026-12-19 03:16Z (Fri 22:16 NY) (9 min ago).
-This weekend: 144 readings followed, 0 calls price-checked and 0 decided without a check because the price had not really moved yet (counts from the last 80 calls).
+Latest reading of the headline bot seen: 2026-12-19 03:25Z (Fri 22:25 NY) (10 min ago).
+This weekend: 147 readings followed, 0 calls price-checked and 0 decided without a check because the price had not really moved yet (counts from the last 80 calls).
 Price checks today (free daily allowance, separate from the headline bot's Gemini models): gemma-4-31b-it 0, gemma-4-26b-a4b-it 0.
 
 ## P&L by weekend (Friday date)
@@ -30,6 +30,7 @@ Headline bot's open positions: xyz:NVDA SHORT, xyz:SMH SHORT, TAO LONG, xyz:RKLB
 
 | time (UTC) | headline | call | first reading | moved since headline | price check | left | conf | this bot | headline bot |
 |---|---|---|---|---|---|---|---|---|---|
+| 12-19T03:27 | Nvidia board says it spoke to Clayton and Bessent after Huang resigned | xyz:NVDA short | 3.0% at 0.70 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
 | 12-19T03:17 | Washington Moves to Wire an Off Switch Into Nvidia's AI Chips as Senat | xyz:SMH short | 1.5% at 0.60 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
 | 12-19T03:17 | Washington Moves to Wire an Off Switch Into Nvidia's AI Chips as Senat | xyz:NVDA short | 2.0% at 0.60 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
 | 12-19T03:17 | Nvidia 10-Q Reveals Federal Probes, Warns Export Fines Could Be Materi | xyz:SMH short | 1.5% at 0.60 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
@@ -49,6 +50,5 @@ Headline bot's open positions: xyz:NVDA SHORT, xyz:SMH SHORT, TAO LONG, xyz:RKLB
 | 12-19T01:11 | About 100 Nvidia Chips Suspected of Flowing to China; Taiwan Authoriti | xyz:NVDA short | 2.0% at 0.65 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
 | 12-19T01:11 | US Senate panel threatens to compel Nvidia board to testify on China c | xyz:SMH short | 1.5% at 0.60 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
 | 12-19T01:11 | US Senate panel threatens to compel Nvidia board to testify on China c | xyz:NVDA short | 2.5% at 0.65 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
-| 12-19T00:49 | DOJ tried to question Commerce official on role in Nvidia chip smuggli | xyz:NVDA short | 2.5% at 0.65 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
 
 Files: `trades.csv` (closed trades, with the check's verdict), `checks.jsonl` (every call looked at: the prices it saw, the check's answer and what each bot did), `events.log`.
