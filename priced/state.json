@@ -488,7 +488,7 @@
   "llm_calls": 0,
   "headlines": 0,
   "started": "2026-12-19T00:32:41.405699+00:00",
-  "readings": 276,
+  "readings": 278,
   "calls": [
    {
     "t": "2026-12-19T00:32:41.405699+00:00",
@@ -1315,6 +1315,34 @@
     "direction": "short",
     "title": "Nearly 100 Nvidia AI chips were stolen from a Foxconn factory.",
     "price": 141.255
+   },
+   {
+    "t": "2026-12-19T09:50:19.539424+00:00",
+    "market": "xyz:SMH",
+    "direction": "short",
+    "title": "Taiwan looks into 12 entities listed for US export restrictions",
+    "price": 472.425
+   },
+   {
+    "t": "2026-12-19T09:50:19.539424+00:00",
+    "market": "xyz:BRENTOIL",
+    "direction": "long",
+    "title": "Shafaq News..IRGC: Two tankers hit mines in Hormuz",
+    "price": 88.0005
+   },
+   {
+    "t": "2026-12-19T09:50:19.539424+00:00",
+    "market": "xyz:CL",
+    "direction": "long",
+    "title": "Shafaq News..IRGC: Two tankers hit mines in Hormuz",
+    "price": 80.955
+   },
+   {
+    "t": "2026-12-19T09:50:19.539424+00:00",
+    "market": "xyz:BRENTOIL",
+    "direction": "long",
+    "title": "IRGC: Two 'violating' oil tankers exploded in Hormuz",
+    "price": 88.0005
    }
   ]
  },
@@ -1428,73 +1456,9 @@
  "last_llm": 0.0,
  "last_calls": [],
  "feeds": {},
- "src_t": "2026-12-19T09:33:55.402825+00:00",
- "src_offset": 2732696,
+ "src_t": "2026-12-19T09:45:35.981821+00:00",
+ "src_offset": 2742753,
  "checks": [
-  {
-   "t": "2026-12-19T02:04:06.111272+00:00",
-   "reading_t": "2026-12-19T01:58:47.009209+00:00",
-   "read_by": "gemini-3.5-flash-lite",
-   "title": "US bars 47 entities in Singapore, Malaysia, other countries from buying Nvidia AI chips",
-   "source": "The Edge Singapore (Google News)",
-   "published": "2026-12-19T01:47:57+00:00",
-   "market": "xyz:SMH",
-   "direction": "short",
-   "confidence": 0.65,
-   "expected_move_pct": 1.2,
-   "moved_since_headline_pct": null,
-   "action": "skip",
-   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
-   "original": "skip: already holding this direction"
-  },
-  {
-   "t": "2026-12-19T02:35:36.143455+00:00",
-   "reading_t": "2026-12-19T02:25:16.219085+00:00",
-   "read_by": "gemini-3.5-flash-lite",
-   "title": "Iran says two oil tankers hit naval mines in Strait of Hormuz",
-   "source": "Mathrubhumi English (Google News)",
-   "published": "2026-12-19T02:15:01+00:00",
-   "market": "xyz:BRENTOIL",
-   "direction": "long",
-   "confidence": 0.65,
-   "expected_move_pct": 2.5,
-   "moved_since_headline_pct": null,
-   "action": "skip",
-   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
-   "original": "skip: already holding this direction"
-  },
-  {
-   "t": "2026-12-19T02:35:36.143455+00:00",
-   "reading_t": "2026-12-19T02:25:16.219085+00:00",
-   "read_by": "gemini-3.5-flash-lite",
-   "title": "Iran says two oil tankers hit naval mines in Strait of Hormuz",
-   "source": "Mathrubhumi English (Google News)",
-   "published": "2026-12-19T02:15:01+00:00",
-   "market": "xyz:CL",
-   "direction": "long",
-   "confidence": 0.65,
-   "expected_move_pct": 2.5,
-   "moved_since_headline_pct": null,
-   "action": "skip",
-   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
-   "original": "skip: already holding this direction"
-  },
-  {
-   "t": "2026-12-19T02:35:36.143455+00:00",
-   "reading_t": "2026-12-19T02:30:29.394777+00:00",
-   "read_by": "gemini-3.5-flash-lite",
-   "title": "RKLB, IRDM Stocks Edge Higher After FCC Clears Rocket Lab's $8B Iridium Takeover",
-   "source": "Stocktwits (Google News)",
-   "published": "2026-12-19T01:29:42+00:00",
-   "market": "xyz:RKLB",
-   "direction": "long",
-   "confidence": 0.7,
-   "expected_move_pct": 2.0,
-   "moved_since_headline_pct": null,
-   "action": "skip",
-   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
-   "original": "skip: already holding this direction"
-  },
   {
    "t": "2026-12-19T02:45:45.753511+00:00",
    "reading_t": "2026-12-19T02:35:45.052942+00:00",
@@ -2738,6 +2702,70 @@
    "check_confidence": 0.6,
    "check_reason": "no real move yet (-0.07% of the 1.5% expected) and its home market is shut: traded like the original bot, no price check needed",
    "checked_by": "rule: no real move yet"
+  },
+  {
+   "t": "2026-12-19T09:50:19.539424+00:00",
+   "reading_t": "2026-12-19T09:45:35.981821+00:00",
+   "read_by": "gemini-3.1-flash-lite",
+   "title": "Taiwan looks into 12 entities listed for US export restrictions",
+   "source": "Taiwan News (Google News)",
+   "published": "2026-12-19T09:35:00+00:00",
+   "market": "xyz:SMH",
+   "direction": "short",
+   "confidence": 0.6,
+   "expected_move_pct": 2.0,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T09:50:19.539424+00:00",
+   "reading_t": "2026-12-19T09:45:35.981821+00:00",
+   "read_by": "gemini-3.1-flash-lite",
+   "title": "Shafaq News..IRGC: Two tankers hit mines in Hormuz",
+   "source": "\u0634\u0641\u0642 \u0646\u064a\u0648\u0632 (Google News)",
+   "published": "2026-12-19T09:28:24+00:00",
+   "market": "xyz:BRENTOIL",
+   "direction": "long",
+   "confidence": 0.7,
+   "expected_move_pct": 3.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T09:50:19.539424+00:00",
+   "reading_t": "2026-12-19T09:45:35.981821+00:00",
+   "read_by": "gemini-3.1-flash-lite",
+   "title": "Shafaq News..IRGC: Two tankers hit mines in Hormuz",
+   "source": "\u0634\u0641\u0642 \u0646\u064a\u0648\u0632 (Google News)",
+   "published": "2026-12-19T09:28:24+00:00",
+   "market": "xyz:CL",
+   "direction": "long",
+   "confidence": 0.7,
+   "expected_move_pct": 3.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T09:50:19.539424+00:00",
+   "reading_t": "2026-12-19T09:45:35.981821+00:00",
+   "read_by": "gemini-3.1-flash-lite",
+   "title": "IRGC: Two 'violating' oil tankers exploded in Hormuz",
+   "source": "Breakingthenews.net (Google News)",
+   "published": "2026-12-19T08:33:00+00:00",
+   "market": "xyz:BRENTOIL",
+   "direction": "long",
+   "confidence": 0.6,
+   "expected_move_pct": 2.0,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
   }
  ],
  "checked": {
