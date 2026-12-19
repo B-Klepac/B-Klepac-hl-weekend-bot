@@ -488,7 +488,7 @@
   "llm_calls": 0,
   "headlines": 0,
   "started": "2026-12-19T00:32:41.405699+00:00",
-  "readings": 291,
+  "readings": 294,
   "calls": [
    {
     "t": "2026-12-19T00:32:41.405699+00:00",
@@ -1448,6 +1448,27 @@
     "direction": "long",
     "title": "Irans expanding strikes threaten oil shipments as Hormuz security crisis deepens",
     "price": 80.988
+   },
+   {
+    "t": "2026-12-19T10:46:14.368630+00:00",
+    "market": "xyz:TSLA",
+    "direction": "long",
+    "title": "A $29,990 Car You Don\u2019t Even Drive? Meet Tesla\u2019s First Cybercab Buyers",
+    "price": 394.445
+   },
+   {
+    "t": "2026-12-19T10:46:14.368630+00:00",
+    "market": "xyz:NVDA",
+    "direction": "short",
+    "title": "Nvidia stock faces China shipment halt amid export scrutiny",
+    "price": 141.245
+   },
+   {
+    "t": "2026-12-19T10:46:14.368630+00:00",
+    "market": "xyz:SMH",
+    "direction": "short",
+    "title": "Nvidia stock faces China shipment halt amid export scrutiny",
+    "price": 472.39
    }
   ]
  },
@@ -1561,41 +1582,9 @@
  "last_llm": 0.0,
  "last_calls": [],
  "feeds": {},
- "src_t": "2026-12-19T10:32:05.626080+00:00",
- "src_offset": 2813127,
+ "src_t": "2026-12-19T10:44:15.203108+00:00",
+ "src_offset": 2825763,
  "checks": [
-  {
-   "t": "2026-12-19T04:20:12.593452+00:00",
-   "reading_t": "2026-12-19T04:10:16.729696+00:00",
-   "read_by": "gemini-3.5-flash-lite",
-   "title": "US targets Megaspeed affiliates in fresh crackdown on Nvidia chip exports",
-   "source": "Business Standard (Google News)",
-   "published": "2026-12-19T03:54:37+00:00",
-   "market": "xyz:NVDA",
-   "direction": "short",
-   "confidence": 0.7,
-   "expected_move_pct": 1.5,
-   "moved_since_headline_pct": null,
-   "action": "skip",
-   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
-   "original": "skip: already holding this direction"
-  },
-  {
-   "t": "2026-12-19T04:20:12.593452+00:00",
-   "reading_t": "2026-12-19T04:10:16.729696+00:00",
-   "read_by": "gemini-3.5-flash-lite",
-   "title": "US targets Megaspeed affiliates in fresh crackdown on Nvidia chip exports",
-   "source": "Business Standard (Google News)",
-   "published": "2026-12-19T03:54:37+00:00",
-   "market": "xyz:SMH",
-   "direction": "short",
-   "confidence": 0.7,
-   "expected_move_pct": 1.0,
-   "moved_since_headline_pct": null,
-   "action": "skip",
-   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
-   "original": "skip: already holding this direction"
-  },
   {
    "t": "2026-12-19T04:20:12.593452+00:00",
    "reading_t": "2026-12-19T04:10:16.729696+00:00",
@@ -2867,6 +2856,38 @@
    "direction": "long",
    "confidence": 0.7,
    "expected_move_pct": 2.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T10:46:14.368630+00:00",
+   "reading_t": "2026-12-19T10:36:59.157113+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Nvidia stock faces China shipment halt amid export scrutiny",
+   "source": "AD HOC NEWS (Google News)",
+   "published": "2026-12-19T10:26:29+00:00",
+   "market": "xyz:NVDA",
+   "direction": "short",
+   "confidence": 0.6,
+   "expected_move_pct": 2.0,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T10:46:14.368630+00:00",
+   "reading_t": "2026-12-19T10:36:59.157113+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Nvidia stock faces China shipment halt amid export scrutiny",
+   "source": "AD HOC NEWS (Google News)",
+   "published": "2026-12-19T10:26:29+00:00",
+   "market": "xyz:SMH",
+   "direction": "short",
+   "confidence": 0.6,
+   "expected_move_pct": 1.5,
    "moved_since_headline_pct": null,
    "action": "skip",
    "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
