@@ -488,7 +488,7 @@
   "llm_calls": 0,
   "headlines": 0,
   "started": "2026-12-19T00:32:41.405699+00:00",
-  "readings": 173,
+  "readings": 176,
   "calls": [
    {
     "t": "2026-12-19T00:32:41.405699+00:00",
@@ -930,6 +930,20 @@
     "direction": "short",
     "title": "Oracle's New Mexico Power Timeline Slips Three Months as Analysts Rework Their Models",
     "price": 121.23
+   },
+   {
+    "t": "2026-12-19T05:17:07.195450+00:00",
+    "market": "xyz:BRENTOIL",
+    "direction": "long",
+    "title": "Iran expands attacks beyond the Strait of Hormuz, threatening to choke oil supplies",
+    "price": 88.0265
+   },
+   {
+    "t": "2026-12-19T05:17:07.195450+00:00",
+    "market": "xyz:CL",
+    "direction": "long",
+    "title": "Iran expands attacks beyond the Strait of Hormuz, threatening to choke oil supplies",
+    "price": 80.942
    }
   ]
  },
@@ -968,8 +982,8 @@
  "last_llm": 0.0,
  "last_calls": [],
  "feeds": {},
- "src_t": "2026-12-19T05:02:58.189554+00:00",
- "src_offset": 2428352,
+ "src_t": "2026-12-19T05:14:11.592107+00:00",
+ "src_offset": 2444067,
  "checks": [
   {
    "t": "2026-12-19T00:32:41.405699+00:00",
@@ -1697,6 +1711,38 @@
    "check_confidence": 0.65,
    "check_reason": "no real move yet (-0.04% of the 2.0% expected) and its home market is shut: traded like the original bot, no price check needed",
    "checked_by": "rule: no real move yet"
+  },
+  {
+   "t": "2026-12-19T05:17:07.195450+00:00",
+   "reading_t": "2026-12-19T05:08:59.343560+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Iran expands attacks beyond the Strait of Hormuz, threatening to choke oil supplies",
+   "source": "CNN (Google News)",
+   "published": "2026-12-19T05:01:21+00:00",
+   "market": "xyz:BRENTOIL",
+   "direction": "long",
+   "confidence": 0.7,
+   "expected_move_pct": 3.0,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T05:17:07.195450+00:00",
+   "reading_t": "2026-12-19T05:08:59.343560+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Iran expands attacks beyond the Strait of Hormuz, threatening to choke oil supplies",
+   "source": "CNN (Google News)",
+   "published": "2026-12-19T05:01:21+00:00",
+   "market": "xyz:CL",
+   "direction": "long",
+   "confidence": 0.7,
+   "expected_move_pct": 3.0,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
   }
  ],
  "checked": {
