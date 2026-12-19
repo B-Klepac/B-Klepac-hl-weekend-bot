@@ -924,3 +924,9 @@
 2026-12-19 07:49:09Z gemini-3.5-flash-lite read 2 headlines: 2 relevant, 1 calls, 0 opened
 2026-12-19 07:53:17Z gemini-3.5-flash-lite read 5 headlines: 3 relevant, 0 calls, 0 opened
 2026-12-19 07:54:22Z gemini-3.5-flash-lite read 7 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-19 07:58:31Z gemini-3.5-flash-lite read 2 headlines: 2 relevant, 2 calls, 0 opened
+2026-12-19 08:00:37Z Gemini gemini-3.5-flash-lite: 503 UNAVAILABLE This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.; used the next model
+2026-12-19 08:00:37Z Gemini gemini-3.1-flash-lite: 503 UNAVAILABLE This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.; used the next model
+2026-12-19 08:00:37Z no Gemini screen model available (gemini-3.5-flash-lite: 503 UNAVAILABLE This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.; gemini-3.1-flash-lite: 503 UNAVAILABLE This mo); a stronger model reads this batch
+2026-12-19 08:00:37Z gemini-4-hydrogen read 4 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-19 08:03:45Z gemini-3.5-flash-lite read 17 headlines: 2 relevant, 0 calls, 0 opened
