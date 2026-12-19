@@ -488,7 +488,7 @@
   "llm_calls": 0,
   "headlines": 0,
   "started": "2026-12-19T00:32:41.405699+00:00",
-  "readings": 147,
+  "readings": 150,
   "calls": [
    {
     "t": "2026-12-19T00:32:41.405699+00:00",
@@ -783,6 +783,48 @@
     "direction": "short",
     "title": "Nvidia board says it spoke to Clayton and Bessent after Huang resigned",
     "price": 141.055
+   },
+   {
+    "t": "2026-12-19T03:38:33.530191+00:00",
+    "market": "xyz:NVDA",
+    "direction": "short",
+    "title": "Bessent Challenges Lutnick Over Nvidia Chip Export Scandal",
+    "price": 140.965
+   },
+   {
+    "t": "2026-12-19T03:38:33.530191+00:00",
+    "market": "AAVE",
+    "direction": "short",
+    "title": "SEC staff\u2019s new crypto lending position puts Aave and Morpho\u2019s control over yields in focus",
+    "price": 97.2615
+   },
+   {
+    "t": "2026-12-19T03:38:33.530191+00:00",
+    "market": "xyz:BRENTOIL",
+    "direction": "long",
+    "title": "Iran War Disrupts Gulf Shipping as 200 Attacks Target Commercial Vessels",
+    "price": 88.1045
+   },
+   {
+    "t": "2026-12-19T03:38:33.530191+00:00",
+    "market": "xyz:CL",
+    "direction": "long",
+    "title": "Iran War Disrupts Gulf Shipping as 200 Attacks Target Commercial Vessels",
+    "price": 81.029
+   },
+   {
+    "t": "2026-12-19T03:38:33.530191+00:00",
+    "market": "BTC",
+    "direction": "short",
+    "title": "Binance hack: How the biggest crypto heist unfolded \u2014 the mystery firm, North Korea links behind $6.3 billion theft",
+    "price": 46847.5
+   },
+   {
+    "t": "2026-12-19T03:38:33.530191+00:00",
+    "market": "xyz:SPCX",
+    "direction": "long",
+    "title": "SpaceX Stock Forecast: TD Cowen Sees 47% Upside for SPCX",
+    "price": 155.935
    }
   ]
  },
@@ -795,8 +837,8 @@
  "last_llm": 0.0,
  "last_calls": [],
  "feeds": {},
- "src_t": "2026-12-19T03:25:08.563873+00:00",
- "src_offset": 2304472,
+ "src_t": "2026-12-19T03:35:39.367021+00:00",
+ "src_offset": 2317017,
  "checks": [
   {
    "t": "2026-12-19T00:32:41.405699+00:00",
@@ -1289,6 +1331,38 @@
    "direction": "short",
    "confidence": 0.7,
    "expected_move_pct": 3.0,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T03:38:33.530191+00:00",
+   "reading_t": "2026-12-19T03:33:28.542691+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Iran War Disrupts Gulf Shipping as 200 Attacks Target Commercial Vessels",
+   "source": "Arab Times Kuwait News (Google News)",
+   "published": "2026-12-19T03:31:06+00:00",
+   "market": "xyz:BRENTOIL",
+   "direction": "long",
+   "confidence": 0.6,
+   "expected_move_pct": 1.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T03:38:33.530191+00:00",
+   "reading_t": "2026-12-19T03:33:28.542691+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Iran War Disrupts Gulf Shipping as 200 Attacks Target Commercial Vessels",
+   "source": "Arab Times Kuwait News (Google News)",
+   "published": "2026-12-19T03:31:06+00:00",
+   "market": "xyz:CL",
+   "direction": "long",
+   "confidence": 0.6,
+   "expected_move_pct": 1.5,
    "moved_since_headline_pct": null,
    "action": "skip",
    "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
