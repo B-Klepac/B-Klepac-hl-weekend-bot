@@ -1,6 +1,6 @@
 # Price-aware headline bot status
 
-Updated 2026-12-19 07:47Z (Sat 02:47 NY) = Sat 19 Dec 18:47 Sydney. Paper trading only: no keys for trading, no real orders.
+Updated 2026-12-19 07:57Z (Sat 02:57 NY) = Sat 19 Dec 18:57 Sydney. Paper trading only: no keys for trading, no real orders.
 
 Acts on the same headline readings as the headline bot, but before each trade a second model (the price check) sees the market's recent prices and judges how much of the news is already in the price; the bot trades only the move it says is left. On stock, index and commodity perps, whose home markets are shut for the weekend, the check decides only once the price has moved at least half the expected way; until then calls trade like the headline bot's. Same markets, sizes, stops and exit times as the headline bot.
 
@@ -8,8 +8,8 @@ Weekend of Fri 2026-12-18: calls taken 2026-12-18 21:00Z (Fri 16:00 NY) to 2026-
 
 Realized P&L: **$+0.00** on a $10,000 simulated account (since 2026-12-19T00:32 UTC).
 
-Latest reading of the headline bot seen: 2026-12-19 07:43Z (Sat 02:43 NY) (4 min ago).
-This weekend: 238 readings followed, 1 calls price-checked and 2 decided without a check because the price had not really moved yet (counts from the last 80 calls).
+Latest reading of the headline bot seen: 2026-12-19 07:54Z (Sat 02:54 NY) (4 min ago).
+This weekend: 242 readings followed, 1 calls price-checked and 2 decided without a check because the price had not really moved yet (counts from the last 80 calls).
 Price checks today (free daily allowance, separate from the headline bot's Gemini models): gemma-4-31b-it 1, gemma-4-26b-a4b-it 1.
 
 ## P&L by weekend (Friday date)
@@ -25,9 +25,9 @@ The headline bot's column counts from its own start (2026-12-12); this bot start
 
 | market | side | kind | notional | entry | now | unrealized | stop | exit by | check | headline |
 |---|---|---|---|---|---|---|---|---|---|---|
-| xyz:ORCL | SHORT | follow | $440 | 121.212 | 121.52 | $-1.12 | 123.637 | 2026-12-21T15:00Z | no_move_yet: no real move yet (-0.04% of the 2.0% expected) and its home market is shut: trad | Oracle's New Mexico Power Timeline Slips Three Months as Analysts Rework Their M |
-| xyz:ANT | LONG | follow | $440 | 154.89 | 154.7 | $-0.54 | 148.756 | 2026-12-21T15:00Z | no_move_yet: no real move yet (+1.49% of the 4.0% expected) and its home market is shut: trad | Anthropic Takes 2.4% of Nasdaq-100 as Funds Must Buy $18.7B |
-| GALA | SHORT | follow | $580 | 0.000992 | 0.000996 | $-2.34 | 0.0010416 | 2026-12-19T13:26Z | not_priced: The price has barely moved since the headline, despite high weekend volume (362% | GALA Token Hit by Second Gala Games Hack in Four Months After 3.5B Tokens Minted |
+| xyz:ORCL | SHORT | follow | $440 | 121.212 | 121.59 | $-1.37 | 123.637 | 2026-12-21T15:00Z | no_move_yet: no real move yet (-0.04% of the 2.0% expected) and its home market is shut: trad | Oracle's New Mexico Power Timeline Slips Three Months as Analysts Rework Their M |
+| xyz:ANT | LONG | follow | $440 | 154.89 | 154.745 | $-0.41 | 148.756 | 2026-12-21T15:00Z | no_move_yet: no real move yet (+1.49% of the 4.0% expected) and its home market is shut: trad | Anthropic Takes 2.4% of Nasdaq-100 as Funds Must Buy $18.7B |
+| GALA | SHORT | follow | $580 | 0.000992 | 0.001002 | $-5.85 | 0.0010416 | 2026-12-19T13:26Z | not_priced: The price has barely moved since the headline, despite high weekend volume (362% | GALA Token Hit by Second Gala Games Hack in Four Months After 3.5B Tokens Minted |
 
 Headline bot's open positions: xyz:NVDA SHORT, xyz:SMH SHORT, xyz:RKLB LONG, xyz:BRENTOIL LONG, xyz:CL LONG, xyz:ORCL SHORT, xyz:ANT LONG, GALA SHORT.
 
@@ -35,6 +35,7 @@ Headline bot's open positions: xyz:NVDA SHORT, xyz:SMH SHORT, xyz:RKLB LONG, xyz
 
 | time (UTC) | headline | call | first reading | moved since headline | price check | left | conf | this bot | headline bot |
 |---|---|---|---|---|---|---|---|---|---|
+| 12-19T07:54 | Oracle-OpenAI data centre gas pipeline delayed for three months | xyz:ORCL short | 2.0% at 0.70 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
 | 12-19T07:44 | U.S. adds 10 Taiwan firms, 2 individuals to Entity List | xyz:SMH short | 1.5% at 0.65 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
 | 12-19T07:33 | Drones Hit Russia’s Rostvertol Helicopter Plant After Strike on Ilsky  | xyz:BRENTOIL long | 2.0% at 0.60 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
 | 12-19T07:26 | GALA Token Hit by Second Gala Games Hack in Four Months After 3.5B Tok | GALA short | 7.0% at 0.75 | +0.30% | not_priced: The price has barely moved since the headline, despite high weekend volume (362% of averag | +5.0% | 0.70 | follow | open |
@@ -54,6 +55,5 @@ Headline bot's open positions: xyz:NVDA SHORT, xyz:SMH SHORT, xyz:RKLB LONG, xyz
 | 12-19T06:27 | Strait of Hormuz Latest: Iran Hits Record Eight Ships in a Day as Mine | xyz:BRENTOIL long | 3.0% at 0.70 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
 | 12-19T06:27 | 2nd non-compliant otanker explodes in east of Hormuz Strait | xyz:CL long | 2.5% at 0.70 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
 | 12-19T06:27 | 2nd non-compliant otanker explodes in east of Hormuz Strait | xyz:BRENTOIL long | 2.5% at 0.70 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
-| 12-19T06:16 | US imposes fresh sanctions targeting Iran’s energy trade | xyz:CL long | 2.5% at 0.70 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
 
 Files: `trades.csv` (closed trades, with the check's verdict), `checks.jsonl` (every call looked at: the prices it saw, the check's answer and what each bot did), `events.log`.
