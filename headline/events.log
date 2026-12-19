@@ -960,3 +960,7 @@
 2026-12-19 09:03:36Z gemini-3.1-flash-lite read 28 headlines: 3 relevant, 1 calls, 0 opened
 2026-12-19 09:05:39Z gemini-3.5-flash-lite read 1 headlines: 1 relevant, 1 calls, 0 opened
 2026-12-19 09:07:47Z gemini-3.5-flash-lite read 17 headlines: 2 relevant, 3 calls, 0 opened
+2026-12-19 09:11:56Z Gemini gemini-4-hydrogen: 503 UNAVAILABLE This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.; used the next model
+2026-12-19 09:11:56Z gemini-3.8-flash (re-read after gemini-3.1-flash-lite) read 2 headlines: 1 relevant, 1 calls, 0 opened
+2026-12-19 09:14:07Z gemini-3.5-flash-lite read 30 headlines: 1 relevant, 2 calls, 0 opened
+2026-12-19 09:18:20Z gemini-3.1-flash-lite read 15 headlines: 2 relevant, 2 calls, 0 opened
