@@ -488,7 +488,7 @@
   "llm_calls": 0,
   "headlines": 0,
   "started": "2026-12-19T00:32:41.405699+00:00",
-  "readings": 200,
+  "readings": 205,
   "calls": [
    {
     "t": "2026-12-19T00:32:41.405699+00:00",
@@ -1119,6 +1119,41 @@
     "direction": "long",
     "title": "Saudi Arabia says Missile Strike on Jazan Power Station, No Casualties",
     "price": 81.012
+   },
+   {
+    "t": "2026-12-19T06:37:51.399208+00:00",
+    "market": "xyz:BRENTOIL",
+    "direction": "long",
+    "title": "Strait of Hormuz Faces 200 Shipping Attacks Since Iran War",
+    "price": 88.0545
+   },
+   {
+    "t": "2026-12-19T06:37:51.399208+00:00",
+    "market": "xyz:CL",
+    "direction": "long",
+    "title": "Strait of Hormuz Faces 200 Shipping Attacks Since Iran War",
+    "price": 80.978
+   },
+   {
+    "t": "2026-12-19T06:37:51.399208+00:00",
+    "market": "xyz:BRENTOIL",
+    "direction": "long",
+    "title": "Iran releases first footage of naval mines in Strait of Hormuz",
+    "price": 88.0545
+   },
+   {
+    "t": "2026-12-19T06:37:51.399208+00:00",
+    "market": "xyz:CL",
+    "direction": "long",
+    "title": "Iran releases first footage of naval mines in Strait of Hormuz",
+    "price": 80.978
+   },
+   {
+    "t": "2026-12-19T06:37:51.399208+00:00",
+    "market": "xyz:NVDA",
+    "direction": "short",
+    "title": "Bessent Furious Over Lutnick\u2019s Testimony Blaming Him for Nvidia Chip Export Delays",
+    "price": 141.155
    }
   ]
  },
@@ -1182,8 +1217,8 @@
  "last_llm": 0.0,
  "last_calls": [],
  "feeds": {},
- "src_t": "2026-12-19T06:25:49.869340+00:00",
- "src_offset": 2524218,
+ "src_t": "2026-12-19T06:34:11.762003+00:00",
+ "src_offset": 2541807,
  "checks": [
   {
    "t": "2026-12-19T00:32:41.405699+00:00",
@@ -2346,6 +2381,86 @@
    "direction": "long",
    "confidence": 0.6,
    "expected_move_pct": 2.0,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T06:37:51.399208+00:00",
+   "reading_t": "2026-12-19T06:27:54.325835+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Strait of Hormuz Faces 200 Shipping Attacks Since Iran War",
+   "source": "newsalert.com.pk (Google News)",
+   "published": "2026-12-19T06:21:27+00:00",
+   "market": "xyz:BRENTOIL",
+   "direction": "long",
+   "confidence": 0.65,
+   "expected_move_pct": 2.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T06:37:51.399208+00:00",
+   "reading_t": "2026-12-19T06:27:54.325835+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Strait of Hormuz Faces 200 Shipping Attacks Since Iran War",
+   "source": "newsalert.com.pk (Google News)",
+   "published": "2026-12-19T06:21:27+00:00",
+   "market": "xyz:CL",
+   "direction": "long",
+   "confidence": 0.65,
+   "expected_move_pct": 2.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T06:37:51.399208+00:00",
+   "reading_t": "2026-12-19T06:33:09.161529+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Iran releases first footage of naval mines in Strait of Hormuz",
+   "source": "Modern Ghana (Google News)",
+   "published": "2026-12-19T06:20:00+00:00",
+   "market": "xyz:BRENTOIL",
+   "direction": "long",
+   "confidence": 0.65,
+   "expected_move_pct": 2.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T06:37:51.399208+00:00",
+   "reading_t": "2026-12-19T06:33:09.161529+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Iran releases first footage of naval mines in Strait of Hormuz",
+   "source": "Modern Ghana (Google News)",
+   "published": "2026-12-19T06:20:00+00:00",
+   "market": "xyz:CL",
+   "direction": "long",
+   "confidence": 0.65,
+   "expected_move_pct": 2.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T06:37:51.399208+00:00",
+   "reading_t": "2026-12-19T06:34:11.762003+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Bessent Furious Over Lutnick\u2019s Testimony Blaming Him for Nvidia Chip Export Delays",
+   "source": "SSBCrack (Google News)",
+   "published": "2026-12-19T05:35:18+00:00",
+   "market": "xyz:NVDA",
+   "direction": "short",
+   "confidence": 0.6,
+   "expected_move_pct": 1.5,
    "moved_since_headline_pct": null,
    "action": "skip",
    "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
