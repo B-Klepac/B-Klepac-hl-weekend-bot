@@ -4,3 +4,5 @@
 2026-12-19 05:45:34Z OPEN  xyz:ANT LONG $440 @ 154.89 (follow, no_move_yet: +4.0% left, conf 0.65; first reading 4.0% at 0.65; moved +0.04% since headline; stop 4.0%, exit 2026-12-21 15:00Z (Mon 10:00 NY)) on: Anthropic Takes 2.4% of Nasdaq-100 as Funds Must Buy $18.7B
 2026-12-19 07:22:18Z price check failed: Unavailable: gemma-4-31b-it: busy (503); gemma-4-26b-a4b-it: RECITATION
 2026-12-19 07:25:51Z price check failed: Unavailable: gemma-4-31b-it: busy (503); gemma-4-26b-a4b-it: busy (503)
+2026-12-19 07:27:28Z OPEN  GALA SHORT $580 @ 0.000992 (follow, not_priced: +5.0% left, conf 0.70; first reading 7.0% at 0.75; moved +0.30% since headline; stop 5.0%, exit 2026-12-19 13:26Z (Sat 08:26 NY)) on: GALA Token Hit by Second Gala Games Hack in Four Months After 3.5B Tokens Minted
+2026-12-19 07:27:28Z gemma-4-31b-it checked 1 call(s) in 31.8 s: GALA short -> not_priced; 1 opened
