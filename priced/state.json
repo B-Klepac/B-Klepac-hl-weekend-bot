@@ -488,7 +488,7 @@
   "llm_calls": 0,
   "headlines": 0,
   "started": "2026-12-19T00:32:41.405699+00:00",
-  "readings": 337,
+  "readings": 340,
   "calls": [
    {
     "t": "2026-12-19T00:32:41.405699+00:00",
@@ -1609,6 +1609,20 @@
     "direction": "short",
     "title": "Fed\u2019s Beth Hammack signals more rate hikes in 2027: What it could mean for job market",
     "price": 27891.5
+   },
+   {
+    "t": "2026-12-19T13:14:17.545498+00:00",
+    "market": "BTC",
+    "direction": "short",
+    "title": "Tether's $6 billion loss on gold, bitcoin bets renew USDT reserve concerns",
+    "price": 47272.5
+   },
+   {
+    "t": "2026-12-19T13:14:17.545498+00:00",
+    "market": "ETH",
+    "direction": "short",
+    "title": "Tether's $6 billion loss on gold, bitcoin bets renew USDT reserve concerns",
+    "price": 1564.15
    }
   ]
  },
@@ -1722,8 +1736,8 @@
  "last_llm": 0.0,
  "last_calls": [],
  "feeds": {},
- "src_t": "2026-12-19T13:01:45.316109+00:00",
- "src_offset": 2963810,
+ "src_t": "2026-12-19T13:10:12.273702+00:00",
+ "src_offset": 2978995,
  "checks": [
   {
    "t": "2026-12-19T05:38:26.350515+00:00",
