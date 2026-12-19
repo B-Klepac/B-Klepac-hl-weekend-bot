@@ -488,7 +488,7 @@
   "llm_calls": 0,
   "headlines": 0,
   "started": "2026-12-19T00:32:41.405699+00:00",
-  "readings": 227,
+  "readings": 233,
   "calls": [
    {
     "t": "2026-12-19T00:32:41.405699+00:00",
@@ -1182,6 +1182,13 @@
     "direction": "short",
     "title": "GALA Token Hit by Second Gala Games Hack in Four Months After 3.5B Tokens Minted",
     "price": 0.000993
+   },
+   {
+    "t": "2026-12-19T07:33:34.277660+00:00",
+    "market": "xyz:BRENTOIL",
+    "direction": "long",
+    "title": "Drones Hit Russia\u2019s Rostvertol Helicopter Plant After Strike on Ilsky Oil Refinery",
+    "price": 88.058
    }
   ]
  },
@@ -1270,25 +1277,9 @@
  "last_llm": 0.0,
  "last_calls": [],
  "feeds": {},
- "src_t": "2026-12-19T07:22:23.112592+00:00",
- "src_offset": 2593828,
+ "src_t": "2026-12-19T07:33:18.306040+00:00",
+ "src_offset": 2601941,
  "checks": [
-  {
-   "t": "2026-12-19T00:38:48.130105+00:00",
-   "reading_t": "2026-12-19T00:33:02.338202+00:00",
-   "read_by": "gemini-3.5-flash-lite",
-   "title": "Ukraine-bound tanker attacked in Romanian territorial waters",
-   "source": "The New Voice of Ukraine (Google News)",
-   "published": "2026-12-19T00:15:00+00:00",
-   "market": "xyz:BRENTOIL",
-   "direction": "long",
-   "confidence": 0.6,
-   "expected_move_pct": 1.5,
-   "moved_since_headline_pct": null,
-   "action": "skip",
-   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
-   "original": "skip: already holding this direction"
-  },
   {
    "t": "2026-12-19T00:49:57.722147+00:00",
    "reading_t": "2026-12-19T00:43:35.342152+00:00",
@@ -2573,6 +2564,22 @@
    "check_confidence": 0.7,
    "check_reason": "The price has barely moved since the headline, despite high weekend volume (362% of average), suggesting the news is not yet priced in. The token is already in a long-term downtrend and the second hack in four months is a fundamental step change (dilution), justifying a further move down.",
    "checked_by": "gemma-4-31b-it"
+  },
+  {
+   "t": "2026-12-19T07:33:34.277660+00:00",
+   "reading_t": "2026-12-19T07:32:08.730483+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Drones Hit Russia\u2019s Rostvertol Helicopter Plant After Strike on Ilsky Oil Refinery",
+   "source": "Kyiv Post (Google News)",
+   "published": "2026-12-19T07:25:59+00:00",
+   "market": "xyz:BRENTOIL",
+   "direction": "long",
+   "confidence": 0.6,
+   "expected_move_pct": 2.0,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
   }
  ],
  "checked": {
