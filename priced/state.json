@@ -488,7 +488,7 @@
   "llm_calls": 0,
   "headlines": 0,
   "started": "2026-12-19T00:32:41.405699+00:00",
-  "readings": 253,
+  "readings": 258,
   "calls": [
    {
     "t": "2026-12-19T00:32:41.405699+00:00",
@@ -1231,6 +1231,13 @@
     "direction": "short",
     "title": "China Extends Rubber Anti-Dumping Duties on US, EU and Korea",
     "price": 125.855
+   },
+   {
+    "t": "2026-12-19T08:36:35.004672+00:00",
+    "market": "xyz:EWY",
+    "direction": "short",
+    "title": "US adds nine Malaysia-linked entities to trade blacklist",
+    "price": 125.845
    }
   ]
  },
@@ -1319,8 +1326,8 @@
  "last_llm": 0.0,
  "last_calls": [],
  "feeds": {},
- "src_t": "2026-12-19T08:24:38.427901+00:00",
- "src_offset": 2654138,
+ "src_t": "2026-12-19T08:36:11.679442+00:00",
+ "src_offset": 2665971,
  "checks": [
   {
    "t": "2026-12-19T00:49:57.722147+00:00",
