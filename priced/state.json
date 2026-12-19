@@ -488,7 +488,7 @@
   "llm_calls": 0,
   "headlines": 0,
   "started": "2026-12-19T00:32:41.405699+00:00",
-  "readings": 194,
+  "readings": 200,
   "calls": [
    {
     "t": "2026-12-19T00:32:41.405699+00:00",
@@ -1077,6 +1077,48 @@
     "direction": "long",
     "title": "US imposes fresh sanctions targeting Iran\u2019s energy trade",
     "price": 81.027
+   },
+   {
+    "t": "2026-12-19T06:27:40.578389+00:00",
+    "market": "xyz:BRENTOIL",
+    "direction": "long",
+    "title": "2nd non-compliant otanker explodes in east of Hormuz Strait",
+    "price": 88.0715
+   },
+   {
+    "t": "2026-12-19T06:27:40.578389+00:00",
+    "market": "xyz:CL",
+    "direction": "long",
+    "title": "2nd non-compliant otanker explodes in east of Hormuz Strait",
+    "price": 81.012
+   },
+   {
+    "t": "2026-12-19T06:27:40.578389+00:00",
+    "market": "xyz:BRENTOIL",
+    "direction": "long",
+    "title": "Strait of Hormuz Latest: Iran Hits Record Eight Ships in a Day as Mines, Fires and Oil Fears Shake Shipping",
+    "price": 88.0715
+   },
+   {
+    "t": "2026-12-19T06:27:40.578389+00:00",
+    "market": "xyz:CL",
+    "direction": "long",
+    "title": "Strait of Hormuz Latest: Iran Hits Record Eight Ships in a Day as Mines, Fires and Oil Fears Shake Shipping",
+    "price": 81.012
+   },
+   {
+    "t": "2026-12-19T06:27:40.578389+00:00",
+    "market": "xyz:BRENTOIL",
+    "direction": "long",
+    "title": "Saudi Arabia says Missile Strike on Jazan Power Station, No Casualties",
+    "price": 88.0715
+   },
+   {
+    "t": "2026-12-19T06:27:40.578389+00:00",
+    "market": "xyz:CL",
+    "direction": "long",
+    "title": "Saudi Arabia says Missile Strike on Jazan Power Station, No Casualties",
+    "price": 81.012
    }
   ]
  },
@@ -1140,8 +1182,8 @@
  "last_llm": 0.0,
  "last_calls": [],
  "feeds": {},
- "src_t": "2026-12-19T06:13:09.865661+00:00",
- "src_offset": 2509551,
+ "src_t": "2026-12-19T06:25:49.869340+00:00",
+ "src_offset": 2524218,
  "checks": [
   {
    "t": "2026-12-19T00:32:41.405699+00:00",
@@ -2208,6 +2250,102 @@
    "direction": "long",
    "confidence": 0.7,
    "expected_move_pct": 2.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T06:27:40.578389+00:00",
+   "reading_t": "2026-12-19T06:17:22.690014+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "2nd non-compliant otanker explodes in east of Hormuz Strait",
+   "source": "Mehr News Agency (Google News)",
+   "published": "2026-12-19T06:14:00+00:00",
+   "market": "xyz:BRENTOIL",
+   "direction": "long",
+   "confidence": 0.7,
+   "expected_move_pct": 2.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T06:27:40.578389+00:00",
+   "reading_t": "2026-12-19T06:17:22.690014+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "2nd non-compliant otanker explodes in east of Hormuz Strait",
+   "source": "Mehr News Agency (Google News)",
+   "published": "2026-12-19T06:14:00+00:00",
+   "market": "xyz:CL",
+   "direction": "long",
+   "confidence": 0.7,
+   "expected_move_pct": 2.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T06:27:40.578389+00:00",
+   "reading_t": "2026-12-19T06:22:38.579466+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Strait of Hormuz Latest: Iran Hits Record Eight Ships in a Day as Mines, Fires and Oil Fears Shake Shipping",
+   "source": "International Business Times Australia (Google News)",
+   "published": "2026-12-19T06:06:13+00:00",
+   "market": "xyz:BRENTOIL",
+   "direction": "long",
+   "confidence": 0.7,
+   "expected_move_pct": 3.0,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T06:27:40.578389+00:00",
+   "reading_t": "2026-12-19T06:22:38.579466+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Strait of Hormuz Latest: Iran Hits Record Eight Ships in a Day as Mines, Fires and Oil Fears Shake Shipping",
+   "source": "International Business Times Australia (Google News)",
+   "published": "2026-12-19T06:06:13+00:00",
+   "market": "xyz:CL",
+   "direction": "long",
+   "confidence": 0.7,
+   "expected_move_pct": 3.0,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T06:27:40.578389+00:00",
+   "reading_t": "2026-12-19T06:23:41.139455+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Saudi Arabia says Missile Strike on Jazan Power Station, No Casualties",
+   "source": "Kurdistan24 (Google News)",
+   "published": "2026-12-19T06:19:22+00:00",
+   "market": "xyz:BRENTOIL",
+   "direction": "long",
+   "confidence": 0.6,
+   "expected_move_pct": 2.0,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T06:27:40.578389+00:00",
+   "reading_t": "2026-12-19T06:23:41.139455+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Saudi Arabia says Missile Strike on Jazan Power Station, No Casualties",
+   "source": "Kurdistan24 (Google News)",
+   "published": "2026-12-19T06:19:22+00:00",
+   "market": "xyz:CL",
+   "direction": "long",
+   "confidence": 0.6,
+   "expected_move_pct": 2.0,
    "moved_since_headline_pct": null,
    "action": "skip",
    "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
