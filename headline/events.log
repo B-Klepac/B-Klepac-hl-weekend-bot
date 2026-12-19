@@ -1026,3 +1026,6 @@
 2026-12-19 12:13:19Z gemini-3.5-flash-lite read 1 headlines: 0 relevant, 0 calls, 0 opened
 2026-12-19 12:15:22Z gemini-3.5-flash-lite read 1 headlines: 0 relevant, 0 calls, 0 opened
 2026-12-19 12:17:31Z gemini-3.5-flash-lite read 10 headlines: 1 relevant, 0 calls, 0 opened
+2026-12-19 12:21:45Z gemini-3.5-flash-lite read 19 headlines: 3 relevant, 4 calls, 0 opened
+2026-12-19 12:26:52Z feed Google: tariffs/sanctions: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28tariff+OR+tariffs+OR+sanctions+OR+e
+2026-12-19 12:26:57Z gemini-3.5-flash-lite read 3 headlines: 1 relevant, 0 calls, 0 opened
