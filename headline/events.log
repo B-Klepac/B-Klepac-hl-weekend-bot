@@ -855,3 +855,6 @@
 2026-12-19 05:30:40Z gemini-3.5-flash-lite read 14 headlines: 5 relevant, 3 calls, 0 opened
 2026-12-19 05:35:53Z gemini-3.5-flash-lite read 19 headlines: 2 relevant, 1 calls, 0 opened
 2026-12-19 05:37:56Z CLOSE TAO @ 172.75 time: P&L $+16.64
+2026-12-19 05:41:04Z feed Google: oil/OPEC: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28OPEC+OR+%22oil+prices%22+OR+refiner
+2026-12-19 05:44:53Z OPEN  xyz:ANT LONG $440 @ 154.9 (slip 0.3 bps, conf 0.65, exp 4.0%, moved +0.04% since headline, stop 4.0%, exit 2026-12-21 15:00Z (Mon 10:00 NY)) on: Anthropic Takes 2.4% of Nasdaq-100 as Funds Must Buy $18.7B
+2026-12-19 05:44:53Z gemini-3.8-flash (re-read after gemini-3.5-flash-lite) read 26 headlines: 4 relevant, 1 calls, 1 opened
