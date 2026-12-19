@@ -488,7 +488,7 @@
   "llm_calls": 0,
   "headlines": 0,
   "started": "2026-12-19T00:32:41.405699+00:00",
-  "readings": 273,
+  "readings": 275,
   "calls": [
    {
     "t": "2026-12-19T00:32:41.405699+00:00",
@@ -1308,6 +1308,13 @@
     "direction": "long",
     "title": "Iran touts AI drone upgrade as it renews threats over Strait of Hormuz",
     "price": 80.958
+   },
+   {
+    "t": "2026-12-19T09:29:29.113937+00:00",
+    "market": "xyz:NVDA",
+    "direction": "short",
+    "title": "Nearly 100 Nvidia AI chips were stolen from a Foxconn factory.",
+    "price": 141.255
    }
   ]
  },
@@ -1421,8 +1428,8 @@
  "last_llm": 0.0,
  "last_calls": [],
  "feeds": {},
- "src_t": "2026-12-19T09:18:11.067975+00:00",
- "src_offset": 2719198,
+ "src_t": "2026-12-19T09:28:40.898592+00:00",
+ "src_offset": 2726781,
  "checks": [
   {
    "t": "2026-12-19T02:04:06.111272+00:00",
