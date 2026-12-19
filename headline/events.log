@@ -784,3 +784,9 @@
 2026-12-19 02:25:24Z gemini-3.5-flash-lite read 4 headlines: 1 relevant, 2 calls, 0 opened
 2026-12-19 02:30:38Z gemini-3.5-flash-lite read 4 headlines: 1 relevant, 1 calls, 0 opened
 2026-12-19 02:34:43Z feed Federal Reserve: HTTPError: 404 Client Error: Not Found for url: https://www.federalreserve.gov/feeds/press_all.xml
+2026-12-19 02:35:50Z feed Google: central banks: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28%22Federal+Reserve%22+OR+Powell+OR+
+2026-12-19 02:35:53Z gemini-3.5-flash-lite read 12 headlines: 2 relevant, 3 calls, 0 opened
+2026-12-19 02:41:00Z feed Reuters via Google: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Areuters.com+when%3A2h&hl=en-US&
+2026-12-19 02:41:02Z feed Google: oil/OPEC: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28OPEC+OR+%22oil+prices%22+OR+refiner
+2026-12-19 02:41:06Z gemini-3.5-flash-lite read 9 headlines: 2 relevant, 0 calls, 0 opened
+2026-12-19 02:45:12Z gemini-3.5-flash-lite read 1 headlines: 0 relevant, 0 calls, 0 opened
