@@ -488,7 +488,7 @@
   "llm_calls": 0,
   "headlines": 0,
   "started": "2026-12-19T00:32:41.405699+00:00",
-  "readings": 138,
+  "readings": 141,
   "calls": [
    {
     "t": "2026-12-19T00:32:41.405699+00:00",
@@ -699,6 +699,20 @@
     "direction": "short",
     "title": "Widening Cracks Threaten AI-Driven Fundraising Boom in Taiwan",
     "price": 472.81
+   },
+   {
+    "t": "2026-12-19T03:07:04.991049+00:00",
+    "market": "xyz:BRENTOIL",
+    "direction": "long",
+    "title": "Nigeria\u2019s Crude Oil Production Drops to 1.542m bpd in October \u2013 OPEC",
+    "price": 88.0085
+   },
+   {
+    "t": "2026-12-19T03:07:04.991049+00:00",
+    "market": "xyz:CL",
+    "direction": "long",
+    "title": "Nigeria\u2019s Crude Oil Production Drops to 1.542m bpd in October \u2013 OPEC",
+    "price": 80.929
    }
   ]
  },
@@ -711,8 +725,8 @@
  "last_llm": 0.0,
  "last_calls": [],
  "feeds": {},
- "src_t": "2026-12-19T02:51:30.593648+00:00",
- "src_offset": 2256278,
+ "src_t": "2026-12-19T03:04:08.454073+00:00",
+ "src_offset": 2271502,
  "checks": [
   {
    "t": "2026-12-19T00:32:41.405699+00:00",
