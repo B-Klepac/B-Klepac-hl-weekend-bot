@@ -488,7 +488,7 @@
   "llm_calls": 0,
   "headlines": 0,
   "started": "2026-12-19T00:32:41.405699+00:00",
-  "readings": 179,
+  "readings": 182,
   "calls": [
    {
     "t": "2026-12-19T00:32:41.405699+00:00",
@@ -958,6 +958,41 @@
     "direction": "short",
     "title": "US blacklists Megaspeed\u2019s Indonesian unit and 46 others amid Nvidia chip crackdown",
     "price": 473.025
+   },
+   {
+    "t": "2026-12-19T05:38:26.350515+00:00",
+    "market": "xyz:NVDA",
+    "direction": "short",
+    "title": "Senators Press Lutnick Over Nvidia Export Control Scandal",
+    "price": 140.985
+   },
+   {
+    "t": "2026-12-19T05:38:26.350515+00:00",
+    "market": "xyz:BRENTOIL",
+    "direction": "long",
+    "title": "Oil prices rise in global markets",
+    "price": 88.013
+   },
+   {
+    "t": "2026-12-19T05:38:26.350515+00:00",
+    "market": "xyz:CL",
+    "direction": "long",
+    "title": "Strait of Hormuz attacks drive oil tanker insurance premiums higher",
+    "price": 80.969
+   },
+   {
+    "t": "2026-12-19T05:38:26.350515+00:00",
+    "market": "xyz:NVDA",
+    "direction": "short",
+    "title": "Nvidia makes GPU renters police chip use after Nov. 19 China rule",
+    "price": 140.985
+   },
+   {
+    "t": "2026-12-19T05:45:31.898276+00:00",
+    "market": "xyz:ANT",
+    "direction": "long",
+    "title": "Anthropic Takes 2.4% of Nasdaq-100 as Funds Must Buy $18.7B",
+    "price": 154.895
    }
   ]
  },
@@ -987,6 +1022,31 @@
    "orig_conf": 0.65,
    "orig_exp": 2.0,
    "check_reason": "no real move yet (-0.04% of the 2.0% expected) and its home market is shut: traded like the original bot, no price check needed"
+  },
+  "xyz:ANT": {
+   "cls": "new_or_pre_ipo",
+   "side": 1,
+   "notional": 440.0,
+   "entry": 154.89,
+   "entry_mid": 154.885,
+   "slip_bps": 0.3,
+   "fee_bps": 9.0,
+   "stop": 148.75635599999998,
+   "tp": null,
+   "exit_by": "2026-12-21T15:00:00+00:00",
+   "opened": "2026-12-19T05:45:31.898276+00:00",
+   "weekend": "2026-12-18",
+   "headline": "Anthropic Takes 2.4% of Nasdaq-100 as Funds Must Buy $18.7B",
+   "source": "Altcoin Buzz (Google News)",
+   "published": "2026-12-19T05:37:34+00:00",
+   "confidence": 0.65,
+   "expected_move_pct": 3.96,
+   "already_moved_pct": 0.04,
+   "kind": "follow",
+   "verdict": "no_move_yet",
+   "orig_conf": 0.65,
+   "orig_exp": 4.0,
+   "check_reason": "no real move yet (+1.49% of the 4.0% expected) and its home market is shut: traded like the original bot, no price check needed"
   }
  },
  "cooldown": {},
@@ -996,8 +1056,8 @@
  "last_llm": 0.0,
  "last_calls": [],
  "feeds": {},
- "src_t": "2026-12-19T05:25:17.256078+00:00",
- "src_offset": 2451815,
+ "src_t": "2026-12-19T05:40:59.738722+00:00",
+ "src_offset": 2474294,
  "checks": [
   {
    "t": "2026-12-19T00:32:41.405699+00:00",
@@ -1789,11 +1849,102 @@
    "action": "skip",
    "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
    "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T05:38:26.350515+00:00",
+   "reading_t": "2026-12-19T05:30:31.109141+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Senators Press Lutnick Over Nvidia Export Control Scandal",
+   "source": "bsinews.id (Google News)",
+   "published": "2026-12-19T05:17:29+00:00",
+   "market": "xyz:NVDA",
+   "direction": "short",
+   "confidence": 0.6,
+   "expected_move_pct": 1.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T05:38:26.350515+00:00",
+   "reading_t": "2026-12-19T05:30:31.109141+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Oil prices rise in global markets",
+   "source": "Apa.az (Google News)",
+   "published": "2026-12-19T05:25:00+00:00",
+   "market": "xyz:BRENTOIL",
+   "direction": "long",
+   "confidence": 0.6,
+   "expected_move_pct": 2.0,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T05:38:26.350515+00:00",
+   "reading_t": "2026-12-19T05:30:31.109141+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Strait of Hormuz attacks drive oil tanker insurance premiums higher",
+   "source": "NewsBytes (Google News)",
+   "published": "2026-12-19T05:23:33+00:00",
+   "market": "xyz:CL",
+   "direction": "long",
+   "confidence": 0.6,
+   "expected_move_pct": 2.0,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T05:38:26.350515+00:00",
+   "reading_t": "2026-12-19T05:35:45.368196+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Nvidia makes GPU renters police chip use after Nov. 19 China rule",
+   "source": "Dealroom (Google News)",
+   "published": "2026-12-19T05:31:53+00:00",
+   "market": "xyz:NVDA",
+   "direction": "short",
+   "confidence": 0.6,
+   "expected_move_pct": 1.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T05:45:31.898276+00:00",
+   "reading_t": "2026-12-19T05:40:59.738722+00:00",
+   "read_by": "gemini-3.8-flash (re-read after gemini-3.5-flash-lite)",
+   "title": "Anthropic Takes 2.4% of Nasdaq-100 as Funds Must Buy $18.7B",
+   "source": "Altcoin Buzz (Google News)",
+   "published": "2026-12-19T05:37:34+00:00",
+   "market": "xyz:ANT",
+   "direction": "long",
+   "confidence": 0.65,
+   "expected_move_pct": 4.0,
+   "moved_since_headline_pct": 0.04,
+   "action": "follow",
+   "why": "no real move yet (+1.49% of the 4.0% expected) and its home market is shut: traded like the original bot, no price check needed",
+   "original": "open",
+   "verdict": "no_move_yet",
+   "price_direction": "up",
+   "move_pct": 3.96,
+   "remaining_move_pct": 3.96,
+   "check_confidence": 0.65,
+   "check_reason": "no real move yet (+1.49% of the 4.0% expected) and its home market is shut: traded like the original bot, no price check needed",
+   "checked_by": "rule: no real move yet"
   }
  ],
  "checked": {
   "xyz:ORCL|short": {
    "t": "2026-12-19T05:05:53.183531+00:00",
+   "verdict": "no_move_yet"
+  },
+  "xyz:ANT|long": {
+   "t": "2026-12-19T05:45:31.898276+00:00",
    "verdict": "no_move_yet"
   }
  },
