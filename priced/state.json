@@ -488,7 +488,7 @@
   "llm_calls": 0,
   "headlines": 0,
   "started": "2026-12-19T00:32:41.405699+00:00",
-  "readings": 141,
+  "readings": 144,
   "calls": [
    {
     "t": "2026-12-19T00:32:41.405699+00:00",
@@ -713,6 +713,48 @@
     "direction": "long",
     "title": "Nigeria\u2019s Crude Oil Production Drops to 1.542m bpd in October \u2013 OPEC",
     "price": 80.929
+   },
+   {
+    "t": "2026-12-19T03:17:14.354602+00:00",
+    "market": "xyz:NVDA",
+    "direction": "short",
+    "title": "US Adds Megaspeed International Indonesia to Entity List: 5 outlets compared",
+    "price": 141.175
+   },
+   {
+    "t": "2026-12-19T03:17:14.354602+00:00",
+    "market": "xyz:SMH",
+    "direction": "short",
+    "title": "US Adds Megaspeed International Indonesia to Entity List: 5 outlets compared",
+    "price": 472.975
+   },
+   {
+    "t": "2026-12-19T03:17:14.354602+00:00",
+    "market": "xyz:NVDA",
+    "direction": "short",
+    "title": "Nvidia 10-Q Reveals Federal Probes, Warns Export Fines Could Be Material",
+    "price": 141.175
+   },
+   {
+    "t": "2026-12-19T03:17:14.354602+00:00",
+    "market": "xyz:SMH",
+    "direction": "short",
+    "title": "Nvidia 10-Q Reveals Federal Probes, Warns Export Fines Could Be Material",
+    "price": 472.975
+   },
+   {
+    "t": "2026-12-19T03:17:14.354602+00:00",
+    "market": "xyz:NVDA",
+    "direction": "short",
+    "title": "Washington Moves to Wire an Off Switch Into Nvidia's AI Chips as Senate Pressure Mounts",
+    "price": 141.175
+   },
+   {
+    "t": "2026-12-19T03:17:14.354602+00:00",
+    "market": "xyz:SMH",
+    "direction": "short",
+    "title": "Washington Moves to Wire an Off Switch Into Nvidia's AI Chips as Senate Pressure Mounts",
+    "price": 472.975
    }
   ]
  },
@@ -725,8 +767,8 @@
  "last_llm": 0.0,
  "last_calls": [],
  "feeds": {},
- "src_t": "2026-12-19T03:04:08.454073+00:00",
- "src_offset": 2271502,
+ "src_t": "2026-12-19T03:16:38.303497+00:00",
+ "src_offset": 2288114,
  "checks": [
   {
    "t": "2026-12-19T00:32:41.405699+00:00",
@@ -1103,6 +1145,102 @@
    "title": "Widening Cracks Threaten AI-Driven Fundraising Boom in Taiwan",
    "source": "Bloomberg Technology",
    "published": "2026-12-19T02:00:00+00:00",
+   "market": "xyz:SMH",
+   "direction": "short",
+   "confidence": 0.6,
+   "expected_move_pct": 1.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T03:17:14.354602+00:00",
+   "reading_t": "2026-12-19T03:07:14.592619+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "US Adds Megaspeed International Indonesia to Entity List: 5 outlets compared",
+   "source": "NewsCord (Google News)",
+   "published": "2026-12-19T01:07:45+00:00",
+   "market": "xyz:NVDA",
+   "direction": "short",
+   "confidence": 0.6,
+   "expected_move_pct": 1.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T03:17:14.354602+00:00",
+   "reading_t": "2026-12-19T03:07:14.592619+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "US Adds Megaspeed International Indonesia to Entity List: 5 outlets compared",
+   "source": "NewsCord (Google News)",
+   "published": "2026-12-19T01:07:45+00:00",
+   "market": "xyz:SMH",
+   "direction": "short",
+   "confidence": 0.6,
+   "expected_move_pct": 1.0,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T03:17:14.354602+00:00",
+   "reading_t": "2026-12-19T03:07:14.592619+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Nvidia 10-Q Reveals Federal Probes, Warns Export Fines Could Be Material",
+   "source": "Thailand Business News (Google News)",
+   "published": "2026-12-19T01:26:06+00:00",
+   "market": "xyz:NVDA",
+   "direction": "short",
+   "confidence": 0.65,
+   "expected_move_pct": 2.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T03:17:14.354602+00:00",
+   "reading_t": "2026-12-19T03:07:14.592619+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Nvidia 10-Q Reveals Federal Probes, Warns Export Fines Could Be Material",
+   "source": "Thailand Business News (Google News)",
+   "published": "2026-12-19T01:26:06+00:00",
+   "market": "xyz:SMH",
+   "direction": "short",
+   "confidence": 0.6,
+   "expected_move_pct": 1.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T03:17:14.354602+00:00",
+   "reading_t": "2026-12-19T03:12:25.746945+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Washington Moves to Wire an Off Switch Into Nvidia's AI Chips as Senate Pressure Mounts",
+   "source": "AD HOC NEWS (Google News)",
+   "published": "2026-12-19T03:02:19+00:00",
+   "market": "xyz:NVDA",
+   "direction": "short",
+   "confidence": 0.6,
+   "expected_move_pct": 2.0,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T03:17:14.354602+00:00",
+   "reading_t": "2026-12-19T03:12:25.746945+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Washington Moves to Wire an Off Switch Into Nvidia's AI Chips as Senate Pressure Mounts",
+   "source": "AD HOC NEWS (Google News)",
+   "published": "2026-12-19T03:02:19+00:00",
    "market": "xyz:SMH",
    "direction": "short",
    "confidence": 0.6,
