@@ -488,7 +488,7 @@
   "llm_calls": 0,
   "headlines": 0,
   "started": "2026-12-19T00:32:41.405699+00:00",
-  "readings": 101,
+  "readings": 104,
   "calls": [
    {
     "t": "2026-12-19T00:32:41.405699+00:00",
@@ -545,6 +545,55 @@
     "direction": "long",
     "title": "Ukraine-bound tanker attacked in Romanian territorial waters",
     "price": 87.9655
+   },
+   {
+    "t": "2026-12-19T00:49:57.722147+00:00",
+    "market": "xyz:BRENTOIL",
+    "direction": "long",
+    "title": "EU adopts 22nd Russia sanctions package as truce terms widen",
+    "price": 87.932
+   },
+   {
+    "t": "2026-12-19T00:49:57.722147+00:00",
+    "market": "xyz:CL",
+    "direction": "long",
+    "title": "EU adopts 22nd Russia sanctions package as truce terms widen",
+    "price": 80.867
+   },
+   {
+    "t": "2026-12-19T00:49:57.722147+00:00",
+    "market": "xyz:NVDA",
+    "direction": "short",
+    "title": "Three Bipartisan Bills Targeting AI Chip Exports Added To Defense Legislation As Nvidia (NASDAQ: NVDA) Scandal Deepens",
+    "price": 141.855
+   },
+   {
+    "t": "2026-12-19T00:49:57.722147+00:00",
+    "market": "xyz:SMH",
+    "direction": "short",
+    "title": "Three Bipartisan Bills Targeting AI Chip Exports Added To Defense Legislation As Nvidia (NASDAQ: NVDA) Scandal Deepens",
+    "price": 471.13
+   },
+   {
+    "t": "2026-12-19T00:49:57.722147+00:00",
+    "market": "xyz:BRENTOIL",
+    "direction": "long",
+    "title": "Houthis say targeted Saudi gas plant, power stations, refineries",
+    "price": 87.932
+   },
+   {
+    "t": "2026-12-19T00:49:57.722147+00:00",
+    "market": "xyz:CL",
+    "direction": "long",
+    "title": "Houthis say targeted Saudi gas plant, power stations, refineries",
+    "price": 80.867
+   },
+   {
+    "t": "2026-12-19T00:49:57.722147+00:00",
+    "market": "xyz:NVDA",
+    "direction": "short",
+    "title": "DOJ tried to question Commerce official on role in Nvidia chip smuggling probe",
+    "price": 141.855
    }
   ]
  },
@@ -557,8 +606,8 @@
  "last_llm": 0.0,
  "last_calls": [],
  "feeds": {},
- "src_t": "2026-12-19T00:38:18.750169+00:00",
- "src_offset": 2119487,
+ "src_t": "2026-12-19T00:48:57.089178+00:00",
+ "src_offset": 2133928,
  "checks": [
   {
    "t": "2026-12-19T00:32:41.405699+00:00",
@@ -619,6 +668,118 @@
    "direction": "long",
    "confidence": 0.6,
    "expected_move_pct": 1.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T00:49:57.722147+00:00",
+   "reading_t": "2026-12-19T00:43:35.342152+00:00",
+   "read_by": "gemini-3.1-flash-lite",
+   "title": "EU adopts 22nd Russia sanctions package as truce terms widen",
+   "source": "Daily Voice Of Asia (Google News)",
+   "published": "2026-12-19T00:38:49+00:00",
+   "market": "xyz:BRENTOIL",
+   "direction": "long",
+   "confidence": 0.6,
+   "expected_move_pct": 2.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T00:49:57.722147+00:00",
+   "reading_t": "2026-12-19T00:43:35.342152+00:00",
+   "read_by": "gemini-3.1-flash-lite",
+   "title": "EU adopts 22nd Russia sanctions package as truce terms widen",
+   "source": "Daily Voice Of Asia (Google News)",
+   "published": "2026-12-19T00:38:49+00:00",
+   "market": "xyz:CL",
+   "direction": "long",
+   "confidence": 0.6,
+   "expected_move_pct": 2.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T00:49:57.722147+00:00",
+   "reading_t": "2026-12-19T00:43:35.342152+00:00",
+   "read_by": "gemini-3.1-flash-lite",
+   "title": "Three Bipartisan Bills Targeting AI Chip Exports Added To Defense Legislation As Nvidia (NASDAQ: NVDA) Scandal Deepens",
+   "source": "Foreign Policy Journal (Google News)",
+   "published": "2026-12-19T00:35:00+00:00",
+   "market": "xyz:NVDA",
+   "direction": "short",
+   "confidence": 0.75,
+   "expected_move_pct": 4.0,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T00:49:57.722147+00:00",
+   "reading_t": "2026-12-19T00:43:35.342152+00:00",
+   "read_by": "gemini-3.1-flash-lite",
+   "title": "Three Bipartisan Bills Targeting AI Chip Exports Added To Defense Legislation As Nvidia (NASDAQ: NVDA) Scandal Deepens",
+   "source": "Foreign Policy Journal (Google News)",
+   "published": "2026-12-19T00:35:00+00:00",
+   "market": "xyz:SMH",
+   "direction": "short",
+   "confidence": 0.7,
+   "expected_move_pct": 2.0,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T00:49:57.722147+00:00",
+   "reading_t": "2026-12-19T00:43:35.342152+00:00",
+   "read_by": "gemini-3.1-flash-lite",
+   "title": "Houthis say targeted Saudi gas plant, power stations, refineries",
+   "source": "Business Recorder (Google News)",
+   "published": "2026-12-18T22:55:42+00:00",
+   "market": "xyz:BRENTOIL",
+   "direction": "long",
+   "confidence": 0.7,
+   "expected_move_pct": 3.0,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T00:49:57.722147+00:00",
+   "reading_t": "2026-12-19T00:43:35.342152+00:00",
+   "read_by": "gemini-3.1-flash-lite",
+   "title": "Houthis say targeted Saudi gas plant, power stations, refineries",
+   "source": "Business Recorder (Google News)",
+   "published": "2026-12-18T22:55:42+00:00",
+   "market": "xyz:CL",
+   "direction": "long",
+   "confidence": 0.7,
+   "expected_move_pct": 3.0,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T00:49:57.722147+00:00",
+   "reading_t": "2026-12-19T00:48:57.089178+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "DOJ tried to question Commerce official on role in Nvidia chip smuggling probe",
+   "source": "Virginia Business (Google News)",
+   "published": "2026-12-18T22:51:16+00:00",
+   "market": "xyz:NVDA",
+   "direction": "short",
+   "confidence": 0.65,
+   "expected_move_pct": 2.5,
    "moved_since_headline_pct": null,
    "action": "skip",
    "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
