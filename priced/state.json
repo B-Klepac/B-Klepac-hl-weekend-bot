@@ -488,7 +488,7 @@
   "llm_calls": 0,
   "headlines": 0,
   "started": "2026-12-19T00:32:41.405699+00:00",
-  "readings": 152,
+  "readings": 154,
   "calls": [
    {
     "t": "2026-12-19T00:32:41.405699+00:00",
@@ -825,6 +825,20 @@
     "direction": "long",
     "title": "SpaceX Stock Forecast: TD Cowen Sees 47% Upside for SPCX",
     "price": 155.935
+   },
+   {
+    "t": "2026-12-19T03:58:52.319404+00:00",
+    "market": "xyz:BRENTOIL",
+    "direction": "short",
+    "title": "Video | Zelensky Outlines Three-Phase Ukraine Ceasefire Plan After Talks With Donald Trump",
+    "price": 88.08
+   },
+   {
+    "t": "2026-12-19T03:58:52.319404+00:00",
+    "market": "xyz:CL",
+    "direction": "short",
+    "title": "Video | Zelensky Outlines Three-Phase Ukraine Ceasefire Plan After Talks With Donald Trump",
+    "price": 81.002
    }
   ]
  },
@@ -837,8 +851,8 @@
  "last_llm": 0.0,
  "last_calls": [],
  "feeds": {},
- "src_t": "2026-12-19T03:44:00.200416+00:00",
- "src_offset": 2327320,
+ "src_t": "2026-12-19T03:54:29.216642+00:00",
+ "src_offset": 2339716,
  "checks": [
   {
    "t": "2026-12-19T00:32:41.405699+00:00",
