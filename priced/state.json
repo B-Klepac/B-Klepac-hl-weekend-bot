@@ -488,7 +488,7 @@
   "llm_calls": 0,
   "headlines": 0,
   "started": "2026-12-19T00:32:41.405699+00:00",
-  "readings": 109,
+  "readings": 112,
   "calls": [
    {
     "t": "2026-12-19T00:32:41.405699+00:00",
@@ -594,6 +594,34 @@
     "direction": "short",
     "title": "DOJ tried to question Commerce official on role in Nvidia chip smuggling probe",
     "price": 141.855
+   },
+   {
+    "t": "2026-12-19T01:11:17.339603+00:00",
+    "market": "xyz:NVDA",
+    "direction": "short",
+    "title": "US Senate panel threatens to compel Nvidia board to testify on China chip exports",
+    "price": 141.615
+   },
+   {
+    "t": "2026-12-19T01:11:17.339603+00:00",
+    "market": "xyz:SMH",
+    "direction": "short",
+    "title": "US Senate panel threatens to compel Nvidia board to testify on China chip exports",
+    "price": 472.0
+   },
+   {
+    "t": "2026-12-19T01:11:17.339603+00:00",
+    "market": "xyz:NVDA",
+    "direction": "short",
+    "title": "About 100 Nvidia Chips Suspected of Flowing to China; Taiwan Authorities Detain 12 Employees of Foxconn Subsidiary",
+    "price": 141.615
+   },
+   {
+    "t": "2026-12-19T01:11:17.339603+00:00",
+    "market": "xyz:NVDA",
+    "direction": "short",
+    "title": "NVIDIA\u2019s (NVDA) Run:ai Ruling Sets A Strict Early Clock On EU Merger Referral Deadlines",
+    "price": 141.615
    }
   ]
  },
@@ -606,8 +634,8 @@
  "last_llm": 0.0,
  "last_calls": [],
  "feeds": {},
- "src_t": "2026-12-19T01:00:02.934156+00:00",
- "src_offset": 2147416,
+ "src_t": "2026-12-19T01:10:33.156380+00:00",
+ "src_offset": 2163553,
  "checks": [
   {
    "t": "2026-12-19T00:32:41.405699+00:00",
@@ -780,6 +808,54 @@
    "direction": "short",
    "confidence": 0.65,
    "expected_move_pct": 2.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T01:11:17.339603+00:00",
+   "reading_t": "2026-12-19T01:10:33.156380+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "US Senate panel threatens to compel Nvidia board to testify on China chip exports",
+   "source": "ET Enterprise AI (Google News)",
+   "published": "2026-12-19T00:56:15+00:00",
+   "market": "xyz:NVDA",
+   "direction": "short",
+   "confidence": 0.65,
+   "expected_move_pct": 2.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T01:11:17.339603+00:00",
+   "reading_t": "2026-12-19T01:10:33.156380+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "US Senate panel threatens to compel Nvidia board to testify on China chip exports",
+   "source": "ET Enterprise AI (Google News)",
+   "published": "2026-12-19T00:56:15+00:00",
+   "market": "xyz:SMH",
+   "direction": "short",
+   "confidence": 0.6,
+   "expected_move_pct": 1.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T01:11:17.339603+00:00",
+   "reading_t": "2026-12-19T01:10:33.156380+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "About 100 Nvidia Chips Suspected of Flowing to China; Taiwan Authorities Detain 12 Employees of Foxconn Subsidiary",
+   "source": "BigGo Finance (Google News)",
+   "published": "2026-12-19T00:55:00+00:00",
+   "market": "xyz:NVDA",
+   "direction": "short",
+   "confidence": 0.65,
+   "expected_move_pct": 2.0,
    "moved_since_headline_pct": null,
    "action": "skip",
    "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
