@@ -488,7 +488,7 @@
   "llm_calls": 0,
   "headlines": 0,
   "started": "2026-12-19T00:32:41.405699+00:00",
-  "readings": 249,
+  "readings": 253,
   "calls": [
    {
     "t": "2026-12-19T00:32:41.405699+00:00",
@@ -1224,6 +1224,13 @@
     "direction": "long",
     "title": "Two more trespassing oil tankers hit naval mines in Strait of Hormuz, go up in flames: IRGC Navy",
     "price": 81.015
+   },
+   {
+    "t": "2026-12-19T08:26:25.403657+00:00",
+    "market": "xyz:EWY",
+    "direction": "short",
+    "title": "China Extends Rubber Anti-Dumping Duties on US, EU and Korea",
+    "price": 125.855
    }
   ]
  },
@@ -1312,8 +1319,8 @@
  "last_llm": 0.0,
  "last_calls": [],
  "feeds": {},
- "src_t": "2026-12-19T08:14:09.569237+00:00",
- "src_offset": 2638346,
+ "src_t": "2026-12-19T08:24:38.427901+00:00",
+ "src_offset": 2654138,
  "checks": [
   {
    "t": "2026-12-19T00:49:57.722147+00:00",
