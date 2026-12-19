@@ -1,14 +1,14 @@
 # Headline bot status
 
-Updated 2026-12-19 09:39Z (Sat 04:39 NY) = Sat 19 Dec 20:39 Sydney. Paper trading only: no keys, no real orders.
+Updated 2026-12-19 09:49Z (Sat 04:49 NY) = Sat 19 Dec 20:49 Sydney. Paper trading only: no keys, no real orders.
 
 Window for weekend of Fri 2026-12-18: reading headlines and opening trades 2026-12-18 21:00Z (Fri 16:00 NY) to 2026-12-20 23:00Z (Sun 18:00 NY) (Sat 19 Dec 08:00 Sydney to Mon 21 Dec 10:00 Sydney). Crypto closed by 2026-12-20 23:00Z (Sun 18:00 NY); stock/index/commodity trades held to 2026-12-21 15:00Z (Mon 10:00 NY). Now: **entry**.
 
 Realized P&L: **$+39.23** on a $10,000 simulated account (since 2026-12-12T08:25 UTC).
 
-This weekend: 2480 new headlines queued, 0 waiting to be read, 276 readings, 91 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
+This weekend: 2499 new headlines queued, 0 waiting to be read, 278 readings, 91 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
 
-Gemini requests used today, of the free daily allowance (resets Sun 20 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 29/450, gemini-3.1-flash-lite 3/450, gemini-4-hydrogen 0/18, gemini-3.8-flash 1/18, gemini-3.6-flash 0/18; screen calls not re-read: 9 screen confidence below 0.70, 8 already holding this direction.
+Gemini requests used today, of the free daily allowance (resets Sun 20 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 30/450, gemini-3.1-flash-lite 4/450, gemini-4-hydrogen 0/18, gemini-3.8-flash 1/18, gemini-3.6-flash 0/18; screen calls not re-read: 12 already holding this direction, 11 screen confidence below 0.70.
 
 ## P&L by weekend (Friday date)
 
@@ -21,19 +21,23 @@ Gemini requests used today, of the free daily allowance (resets Sun 20 Dec 19:00
 
 | market | side | notional | entry | now | unrealized | stop | exit by | headline |
 |---|---|---|---|---|---|---|---|---|
-| xyz:NVDA | SHORT | $356 | 140.93 | 141.295 | $-0.92 | 143.044 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
-| xyz:SMH | SHORT | $300 | 469.715 | 472.875 | $-2.02 | 476.761 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
-| xyz:RKLB | LONG | $580 | 59.837 | 60.0605 | $+2.17 | 58.0419 | 2026-12-21T15:00Z | Rocket Lab completes Iridium acquisition |
-| xyz:BRENTOIL | LONG | $356 | 88.036 | 88.009 | $-0.11 | 85.8351 | 2026-12-21T15:00Z | Iran says 2nd tanker caught fire in Hormuz |
-| xyz:CL | LONG | $356 | 80.958 | 80.953 | $-0.02 | 78.934 | 2026-12-21T15:00Z | Iran says 2nd tanker caught fire in Hormuz |
-| xyz:ORCL | SHORT | $440 | 121.212 | 121.51 | $-1.08 | 123.637 | 2026-12-21T15:00Z | Oracle's New Mexico Power Timeline Slips Three Months as Analysts Rework Their Models |
-| xyz:ANT | LONG | $440 | 154.9 | 153.855 | $-2.97 | 148.704 | 2026-12-21T15:00Z | Anthropic Takes 2.4% of Nasdaq-100 as Funds Must Buy $18.7B |
-| GALA | SHORT | $720 | 0.000992555 | 0.001016 | $-17.01 | 0.00106203 | 2026-12-19T13:16Z | GALA Token Hit by Second Gala Games Hack in Four Months After 3.5B Tokens Minted |
+| xyz:NVDA | SHORT | $356 | 140.93 | 141.28 | $-0.88 | 143.044 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
+| xyz:SMH | SHORT | $300 | 469.715 | 472.475 | $-1.76 | 476.761 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
+| xyz:RKLB | LONG | $580 | 59.837 | 60.066 | $+2.22 | 58.0419 | 2026-12-21T15:00Z | Rocket Lab completes Iridium acquisition |
+| xyz:BRENTOIL | LONG | $356 | 88.036 | 88.0035 | $-0.13 | 85.8351 | 2026-12-21T15:00Z | Iran says 2nd tanker caught fire in Hormuz |
+| xyz:CL | LONG | $356 | 80.958 | 80.955 | $-0.01 | 78.934 | 2026-12-21T15:00Z | Iran says 2nd tanker caught fire in Hormuz |
+| xyz:ORCL | SHORT | $440 | 121.212 | 121.54 | $-1.19 | 123.637 | 2026-12-21T15:00Z | Oracle's New Mexico Power Timeline Slips Three Months as Analysts Rework Their Models |
+| xyz:ANT | LONG | $440 | 154.9 | 153.97 | $-2.64 | 148.704 | 2026-12-21T15:00Z | Anthropic Takes 2.4% of Nasdaq-100 as Funds Must Buy $18.7B |
+| GALA | SHORT | $720 | 0.000992555 | 0.001017 | $-17.73 | 0.00106203 | 2026-12-19T13:16Z | GALA Token Hit by Second Gala Games Hack in Four Months After 3.5B Tokens Minted |
 
 ## Latest calls
 
 | time (UTC) | headline | market | dir | conf | exp move | result | read by |
 |---|---|---|---|---|---|---|---|
+| 12-19T09:45 | IRGC: Two 'violating' oil tankers exploded in Hormuz | xyz:BRENTOIL | long | 0.60 | 2.0% | skip: already holding this direction | gemini-3.1-flash-lite |
+| 12-19T09:45 | Shafaq News..IRGC: Two tankers hit mines in Hormuz | xyz:CL | long | 0.70 | 3.5% | skip: already holding this direction | gemini-3.1-flash-lite |
+| 12-19T09:45 | Shafaq News..IRGC: Two tankers hit mines in Hormuz | xyz:BRENTOIL | long | 0.70 | 3.5% | skip: already holding this direction | gemini-3.1-flash-lite |
+| 12-19T09:45 | Taiwan looks into 12 entities listed for US export restrictions | xyz:SMH | short | 0.60 | 2.0% | skip: already holding this direction | gemini-3.1-flash-lite |
 | 12-19T09:23 | Nearly 100 Nvidia AI chips were stolen from a Foxconn factory. | xyz:NVDA | short | 0.55 | 1.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-19T09:18 | Iran touts AI drone upgrade as it renews threats over Strait of Hormuz | xyz:CL | long | 0.60 | 2.0% | skip: already holding this direction | gemini-3.1-flash-lite |
 | 12-19T09:18 | Iran touts AI drone upgrade as it renews threats over Strait of Hormuz | xyz:BRENTOIL | long | 0.60 | 2.0% | skip: already holding this direction | gemini-3.1-flash-lite |
@@ -45,10 +49,6 @@ Gemini requests used today, of the free daily allowance (resets Sun 20 Dec 19:00
 | 12-19T09:07 | Drone and missile strikes, not mines, said to be behind attacks on ships in Horm | xyz:BRENTOIL | long | 0.65 | 2.5% | skip: already holding this direction | gemini-3.5-flash-lite |
 | 12-19T09:05 | Taiwan to Investigate Firms Sanctioned by US Over Chip Diversion | xyz:SMH | short | 0.60 | 1.5% | skip: already holding this direction | gemini-3.5-flash-lite |
 | 12-19T09:03 | Bitdeer sells all 257 BTC mined this week as rivals cash out billions | BTC | short | 0.55 | 1.5% | skip: confidence below 0.6 | gemini-3.1-flash-lite |
-| 12-19T08:36 | FBI Uncovers North Korean Hackers’ Fake Crypto Company | BTC | short | 0.51 | 1.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
-| 12-19T08:36 | US adds nine Malaysia-linked entities to trade blacklist | xyz:EWY | short | 0.55 | 1.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
-| 12-19T08:21 | SEC crypto haircuts: 2% stablecoins, 20% bitcoin | BTC | short | 0.51 | 2.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
-| 12-19T08:21 | China Extends Rubber Anti-Dumping Duties on US, EU and Korea | xyz:EWY | short | 0.55 | 1.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 
 Feeds: 41 of 43 have worked. Failing: CoinDesk (HTTPError: 429 Client Error: Too Many Requests for); Guardian Business (HTTPError: 403 Client Error: Forbidden for url: ht).
 
