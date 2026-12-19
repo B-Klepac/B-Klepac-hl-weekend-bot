@@ -13,6 +13,7 @@ NC = CONFIG["crypto_shock"]["news_check"]
 UTC = "UTC"
 BAR_OPEN = pd.Timestamp("2026-12-12 12:00", tz=UTC)   # Saturday, inside the Dec 11-13 crypto window
 DECIDE = BAR_OPEN + pd.Timedelta(minutes=67)           # a decision time after the bar closes at 13:00 (given explicitly)
+RUN_AT = pd.Timestamp("2026-12-12 15:00", tz=UTC)     # when the simulated paper-trader run happens (late, so it catches up)
 
 
 def gemini_reading(t, calls, published, title="Hackers drain $400 million from a major exchange"):
@@ -132,6 +133,8 @@ class FakeHL:
 def bot(tmp_path, monkeypatch):
     for k, f in [("state_file", "state.json"), ("trade_log", "trades.csv"), ("event_log", "events.log"), ("status_file", "STATUS.md")]:
         monkeypatch.setitem(paper.P, k, str(tmp_path / f))
+    # the bot's clock reads the run time, not today's date: the status page counts "Skipped this weekend" by the clock
+    monkeypatch.setattr(paper, "now_utc", lambda: RUN_AT)
     cs = copy.deepcopy(CONFIG["crypto_shock"])
     cs["coins"] = ["BTC"]
     cs["news_check"]["readings_file"] = str(tmp_path / "decisions.jsonl")
@@ -142,7 +145,7 @@ def bot(tmp_path, monkeypatch):
     return b
 
 
-def run(bot, t=pd.Timestamp("2026-12-12 15:00", tz=UTC)):
+def run(bot, t=RUN_AT):
     bot._m1 = {}
     bot.load_news(t)
     bot.crypto(t, bot.hl.mids())
