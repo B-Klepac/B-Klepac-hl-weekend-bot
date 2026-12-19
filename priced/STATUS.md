@@ -1,6 +1,6 @@
 # Price-aware headline bot status
 
-Updated 2026-12-19 05:55Z (Sat 00:55 NY) = Sat 19 Dec 16:55 Sydney. Paper trading only: no keys for trading, no real orders.
+Updated 2026-12-19 06:01Z (Sat 01:01 NY) = Sat 19 Dec 17:01 Sydney. Paper trading only: no keys for trading, no real orders.
 
 Acts on the same headline readings as the headline bot, but before each trade a second model (the price check) sees the market's recent prices and judges how much of the news is already in the price; the bot trades only the move it says is left. On stock, index and commodity perps, whose home markets are shut for the weekend, the check decides only once the price has moved at least half the expected way; until then calls trade like the headline bot's. Same markets, sizes, stops and exit times as the headline bot.
 
@@ -8,7 +8,7 @@ Weekend of Fri 2026-12-18: calls taken 2026-12-18 21:00Z (Fri 16:00 NY) to 2026-
 
 Realized P&L: **$+0.00** on a $10,000 simulated account (since 2026-12-19T00:32 UTC).
 
-Latest reading of the headline bot seen: 2026-12-19 05:52Z (Sat 00:52 NY) (4 min ago).
+Latest reading of the headline bot seen: 2026-12-19 05:52Z (Sat 00:52 NY) (10 min ago).
 This weekend: 186 readings followed, 0 calls price-checked and 2 decided without a check because the price had not really moved yet (counts from the last 80 calls).
 Price checks today (free daily allowance, separate from the headline bot's Gemini models): gemma-4-31b-it 0, gemma-4-26b-a4b-it 0.
 
@@ -25,8 +25,8 @@ The headline bot's column counts from its own start (2026-12-12); this bot start
 
 | market | side | kind | notional | entry | now | unrealized | stop | exit by | check | headline |
 |---|---|---|---|---|---|---|---|---|---|---|
-| xyz:ORCL | SHORT | follow | $440 | 121.212 | 121.545 | $-1.21 | 123.637 | 2026-12-21T15:00Z | no_move_yet: no real move yet (-0.04% of the 2.0% expected) and its home market is shut: trad | Oracle's New Mexico Power Timeline Slips Three Months as Analysts Rework Their M |
-| xyz:ANT | LONG | follow | $440 | 154.89 | 155.135 | $+0.70 | 148.756 | 2026-12-21T15:00Z | no_move_yet: no real move yet (+1.49% of the 4.0% expected) and its home market is shut: trad | Anthropic Takes 2.4% of Nasdaq-100 as Funds Must Buy $18.7B |
+| xyz:ORCL | SHORT | follow | $440 | 121.212 | 121.485 | $-0.99 | 123.637 | 2026-12-21T15:00Z | no_move_yet: no real move yet (-0.04% of the 2.0% expected) and its home market is shut: trad | Oracle's New Mexico Power Timeline Slips Three Months as Analysts Rework Their M |
+| xyz:ANT | LONG | follow | $440 | 154.89 | 155.115 | $+0.64 | 148.756 | 2026-12-21T15:00Z | no_move_yet: no real move yet (+1.49% of the 4.0% expected) and its home market is shut: trad | Anthropic Takes 2.4% of Nasdaq-100 as Funds Must Buy $18.7B |
 
 Headline bot's open positions: xyz:NVDA SHORT, xyz:SMH SHORT, xyz:RKLB LONG, xyz:BRENTOIL LONG, xyz:CL LONG, xyz:ORCL SHORT, xyz:ANT LONG.
 
