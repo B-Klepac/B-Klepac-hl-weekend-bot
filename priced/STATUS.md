@@ -1,6 +1,6 @@
 # Price-aware headline bot status
 
-Updated 2026-12-19 01:23Z (Fri 20:23 NY) = Sat 19 Dec 12:23 Sydney. Paper trading only: no keys for trading, no real orders.
+Updated 2026-12-19 01:33Z (Fri 20:33 NY) = Sat 19 Dec 12:33 Sydney. Paper trading only: no keys for trading, no real orders.
 
 Acts on the same headline readings as the headline bot, but before each trade a second model (the price check) sees the market's recent prices and judges how much of the news is already in the price; the bot trades only the move it says is left. On stock, index and commodity perps, whose home markets are shut for the weekend, the check decides only once the price has moved at least half the expected way; until then calls trade like the headline bot's. Same markets, sizes, stops and exit times as the headline bot.
 
@@ -8,8 +8,8 @@ Weekend of Fri 2026-12-18: calls taken 2026-12-18 21:00Z (Fri 16:00 NY) to 2026-
 
 Realized P&L: **$+0.00** on a $10,000 simulated account (since 2026-12-19T00:32 UTC).
 
-Latest reading of the headline bot seen: 2026-12-19 01:21Z (Fri 20:21 NY) (2 min ago).
-This weekend: 114 readings followed, 0 calls price-checked and 0 decided without a check because the price had not really moved yet (counts from the last 80 calls).
+Latest reading of the headline bot seen: 2026-12-19 01:31Z (Fri 20:31 NY) (2 min ago).
+This weekend: 117 readings followed, 0 calls price-checked and 0 decided without a check because the price had not really moved yet (counts from the last 80 calls).
 Price checks today (free daily allowance, separate from the headline bot's Gemini models): gemma-4-31b-it 0, gemma-4-26b-a4b-it 0.
 
 ## P&L by weekend (Friday date)
@@ -30,6 +30,7 @@ Headline bot's open positions: xyz:NVDA SHORT, xyz:SMH SHORT, TAO LONG, xyz:RKLB
 
 | time (UTC) | headline | call | first reading | moved since headline | price check | left | conf | this bot | headline bot |
 |---|---|---|---|---|---|---|---|---|---|
+| 12-19T01:32 | Nvidia Files 10-Q, Warns Export Control Fines May Be Material | xyz:NVDA short | 2.5% at 0.75 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
 | 12-19T01:11 | About 100 Nvidia Chips Suspected of Flowing to China; Taiwan Authoriti | xyz:NVDA short | 2.0% at 0.65 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
 | 12-19T01:11 | US Senate panel threatens to compel Nvidia board to testify on China c | xyz:SMH short | 1.5% at 0.60 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
 | 12-19T01:11 | US Senate panel threatens to compel Nvidia board to testify on China c | xyz:NVDA short | 2.5% at 0.65 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
