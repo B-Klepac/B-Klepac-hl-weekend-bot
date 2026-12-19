@@ -1,14 +1,14 @@
 # Headline bot status
 
-Updated 2026-12-19 04:19Z (Fri 23:19 NY) = Sat 19 Dec 15:19 Sydney. Paper trading only: no keys, no real orders.
+Updated 2026-12-19 04:30Z (Fri 23:30 NY) = Sat 19 Dec 15:30 Sydney. Paper trading only: no keys, no real orders.
 
 Window for weekend of Fri 2026-12-18: reading headlines and opening trades 2026-12-18 21:00Z (Fri 16:00 NY) to 2026-12-20 23:00Z (Sun 18:00 NY) (Sat 19 Dec 08:00 Sydney to Mon 21 Dec 10:00 Sydney). Crypto closed by 2026-12-20 23:00Z (Sun 18:00 NY); stock/index/commodity trades held to 2026-12-21 15:00Z (Mon 10:00 NY). Now: **entry**.
 
 Realized P&L: **$+22.58** on a $10,000 simulated account (since 2026-12-12T08:25 UTC).
 
-This weekend: 1558 new headlines queued, 0 waiting to be read, 163 readings, 91 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
+This weekend: 1589 new headlines queued, 0 waiting to be read, 165 readings, 91 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
 
-Gemini requests used today, of the free daily allowance (resets Sat 19 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 151/450, gemini-3.1-flash-lite 12/450, gemini-4-hydrogen 6/18, gemini-3.8-flash 1/18, gemini-3.6-flash 1/18; screen calls not re-read: 76 screen confidence below 0.70, 59 already holding this direction.
+Gemini requests used today, of the free daily allowance (resets Sat 19 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 153/450, gemini-3.1-flash-lite 12/450, gemini-4-hydrogen 6/18, gemini-3.8-flash 1/18, gemini-3.6-flash 1/18; screen calls not re-read: 76 screen confidence below 0.70, 63 already holding this direction.
 
 ## P&L by weekend (Friday date)
 
@@ -21,17 +21,21 @@ Gemini requests used today, of the free daily allowance (resets Sat 19 Dec 19:00
 
 | market | side | notional | entry | now | unrealized | stop | exit by | headline |
 |---|---|---|---|---|---|---|---|---|
-| xyz:NVDA | SHORT | $356 | 140.93 | 141.095 | $-0.42 | 143.044 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
-| xyz:SMH | SHORT | $300 | 469.715 | 472.465 | $-1.76 | 476.761 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
-| TAO | LONG | $300 | 163.526 | 170.325 | $+12.47 | 159.438 | 2026-12-19T05:36Z | Bittensor upgrades to quantum-resistant signatures with emergency ‘kill switch’ |
-| xyz:RKLB | LONG | $580 | 59.837 | 60.004 | $+1.62 | 58.0419 | 2026-12-21T15:00Z | Rocket Lab completes Iridium acquisition |
-| xyz:BRENTOIL | LONG | $356 | 88.036 | 88.0555 | $+0.08 | 85.8351 | 2026-12-21T15:00Z | Iran says 2nd tanker caught fire in Hormuz |
-| xyz:CL | LONG | $356 | 80.958 | 80.967 | $+0.04 | 78.934 | 2026-12-21T15:00Z | Iran says 2nd tanker caught fire in Hormuz |
+| xyz:NVDA | SHORT | $356 | 140.93 | 140.995 | $-0.16 | 143.044 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
+| xyz:SMH | SHORT | $300 | 469.715 | 472.26 | $-1.63 | 476.761 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
+| TAO | LONG | $300 | 163.526 | 170.535 | $+12.86 | 159.438 | 2026-12-19T05:36Z | Bittensor upgrades to quantum-resistant signatures with emergency ‘kill switch’ |
+| xyz:RKLB | LONG | $580 | 59.837 | 59.986 | $+1.44 | 58.0419 | 2026-12-21T15:00Z | Rocket Lab completes Iridium acquisition |
+| xyz:BRENTOIL | LONG | $356 | 88.036 | 88.0285 | $-0.03 | 85.8351 | 2026-12-21T15:00Z | Iran says 2nd tanker caught fire in Hormuz |
+| xyz:CL | LONG | $356 | 80.958 | 80.968 | $+0.04 | 78.934 | 2026-12-21T15:00Z | Iran says 2nd tanker caught fire in Hormuz |
 
 ## Latest calls
 
 | time (UTC) | headline | market | dir | conf | exp move | result | read by |
 |---|---|---|---|---|---|---|---|
+| 12-19T04:25 | At least 200 ships attacked in Hormuz since start of war | xyz:CL | long | 0.65 | 2.0% | skip: already holding this direction | gemini-3.5-flash-lite |
+| 12-19T04:25 | Oil Prices Diverge as Brent Ends the Week Above $90 | xyz:BRENTOIL | long | 0.65 | 2.0% | skip: already holding this direction | gemini-3.5-flash-lite |
+| 12-19T04:25 | US tightens grip on AI chip shipments to China amid Nvidia row; adds 47 more ent | xyz:SMH | short | 0.75 | 1.5% | skip: already holding this direction | gemini-3.5-flash-lite |
+| 12-19T04:25 | US tightens grip on AI chip shipments to China amid Nvidia row; adds 47 more ent | xyz:NVDA | short | 0.75 | 2.0% | skip: already holding this direction | gemini-3.5-flash-lite |
 | 12-19T04:15 | HYPE Spot ETF Sees $2.3M Net Inflow on December 18 | HYPE | long | 0.55 | 1.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-19T04:10 | 'In another two weeks, they will have no oil': Trump says US wants to 'finish th | xyz:CL | long | 0.70 | 2.5% | skip: already holding this direction | gemini-3.5-flash-lite |
 | 12-19T04:10 | 'In another two weeks, they will have no oil': Trump says US wants to 'finish th | xyz:BRENTOIL | long | 0.70 | 2.5% | skip: already holding this direction | gemini-3.5-flash-lite |
@@ -43,10 +47,6 @@ Gemini requests used today, of the free daily allowance (resets Sat 19 Dec 19:00
 | 12-19T03:33 | Binance hack: How the biggest crypto heist unfolded — the mystery firm, North Ko | BTC | short | 0.55 | 1.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-19T03:33 | Iran War Disrupts Gulf Shipping as 200 Attacks Target Commercial Vessels | xyz:CL | long | 0.60 | 1.5% | skip: already holding this direction | gemini-3.5-flash-lite |
 | 12-19T03:33 | Iran War Disrupts Gulf Shipping as 200 Attacks Target Commercial Vessels | xyz:BRENTOIL | long | 0.60 | 1.5% | skip: already holding this direction | gemini-3.5-flash-lite |
-| 12-19T03:33 | SEC staff’s new crypto lending position puts Aave and Morpho’s control over yiel | AAVE | short | 0.55 | 2.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
-| 12-19T03:28 | Bessent Challenges Lutnick Over Nvidia Chip Export Scandal | xyz:NVDA | short | 0.55 | 2.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
-| 12-19T03:22 | Nvidia board says it spoke to Clayton and Bessent after Huang resigned | xyz:NVDA | short | 0.70 | 3.0% | skip: already holding this direction | gemini-3.5-flash-lite |
-| 12-19T03:17 | US regulator scraps equities trade-through rule | xyz:HOOD | long | 0.55 | 1.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 
 Feeds: 41 of 43 have worked. Failing: CoinDesk (HTTPError: 429 Client Error: Too Many Requests for); Guardian Business (HTTPError: 403 Client Error: Forbidden for url: ht).
 
