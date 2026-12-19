@@ -1,6 +1,6 @@
 # Price-aware headline bot status
 
-Updated 2026-12-19 05:26Z (Sat 00:26 NY) = Sat 19 Dec 16:26 Sydney. Paper trading only: no keys for trading, no real orders.
+Updated 2026-12-19 05:36Z (Sat 00:36 NY) = Sat 19 Dec 16:36 Sydney. Paper trading only: no keys for trading, no real orders.
 
 Acts on the same headline readings as the headline bot, but before each trade a second model (the price check) sees the market's recent prices and judges how much of the news is already in the price; the bot trades only the move it says is left. On stock, index and commodity perps, whose home markets are shut for the weekend, the check decides only once the price has moved at least half the expected way; until then calls trade like the headline bot's. Same markets, sizes, stops and exit times as the headline bot.
 
@@ -8,8 +8,8 @@ Weekend of Fri 2026-12-18: calls taken 2026-12-18 21:00Z (Fri 16:00 NY) to 2026-
 
 Realized P&L: **$+0.00** on a $10,000 simulated account (since 2026-12-19T00:32 UTC).
 
-Latest reading of the headline bot seen: 2026-12-19 05:14Z (Sat 00:14 NY) (12 min ago).
-This weekend: 176 readings followed, 0 calls price-checked and 1 decided without a check because the price had not really moved yet (counts from the last 80 calls).
+Latest reading of the headline bot seen: 2026-12-19 05:25Z (Sat 00:25 NY) (11 min ago).
+This weekend: 179 readings followed, 0 calls price-checked and 1 decided without a check because the price had not really moved yet (counts from the last 80 calls).
 Price checks today (free daily allowance, separate from the headline bot's Gemini models): gemma-4-31b-it 0, gemma-4-26b-a4b-it 0.
 
 ## P&L by weekend (Friday date)
@@ -25,7 +25,7 @@ The headline bot's column counts from its own start (2026-12-12); this bot start
 
 | market | side | kind | notional | entry | now | unrealized | stop | exit by | check | headline |
 |---|---|---|---|---|---|---|---|---|---|---|
-| xyz:ORCL | SHORT | follow | $440 | 121.212 | 121.545 | $-1.21 | 123.637 | 2026-12-21T15:00Z | no_move_yet: no real move yet (-0.04% of the 2.0% expected) and its home market is shut: trad | Oracle's New Mexico Power Timeline Slips Three Months as Analysts Rework Their M |
+| xyz:ORCL | SHORT | follow | $440 | 121.212 | 121.485 | $-0.99 | 123.637 | 2026-12-21T15:00Z | no_move_yet: no real move yet (-0.04% of the 2.0% expected) and its home market is shut: trad | Oracle's New Mexico Power Timeline Slips Three Months as Analysts Rework Their M |
 
 Headline bot's open positions: xyz:NVDA SHORT, xyz:SMH SHORT, TAO LONG, xyz:RKLB LONG, xyz:BRENTOIL LONG, xyz:CL LONG, xyz:ORCL SHORT.
 
@@ -33,6 +33,8 @@ Headline bot's open positions: xyz:NVDA SHORT, xyz:SMH SHORT, TAO LONG, xyz:RKLB
 
 | time (UTC) | headline | call | first reading | moved since headline | price check | left | conf | this bot | headline bot |
 |---|---|---|---|---|---|---|---|---|---|
+| 12-19T05:28 | US blacklists Megaspeed’s Indonesian unit and 46 others amid Nvidia ch | xyz:SMH short | 1.0% at 0.70 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
+| 12-19T05:28 | US blacklists Megaspeed’s Indonesian unit and 46 others amid Nvidia ch | xyz:NVDA short | 1.5% at 0.70 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
 | 12-19T05:17 | Iran expands attacks beyond the Strait of Hormuz, threatening to choke | xyz:CL long | 3.0% at 0.70 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
 | 12-19T05:17 | Iran expands attacks beyond the Strait of Hormuz, threatening to choke | xyz:BRENTOIL long | 3.0% at 0.70 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
 | 12-19T05:05 | Oracle's New Mexico Power Timeline Slips Three Months as Analysts Rewo | xyz:ORCL short | 2.0% at 0.65 | -0.04% | no_move_yet: no real move yet (-0.04% of the 2.0% expected) and its home market is shut: traded like th | +2.0% | 0.65 | follow | open |
@@ -51,7 +53,5 @@ Headline bot's open positions: xyz:NVDA SHORT, xyz:SMH SHORT, TAO LONG, xyz:RKLB
 | 12-19T03:38 | Iran War Disrupts Gulf Shipping as 200 Attacks Target Commercial Vesse | xyz:BRENTOIL long | 1.5% at 0.60 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
 | 12-19T03:27 | Nvidia board says it spoke to Clayton and Bessent after Huang resigned | xyz:NVDA short | 3.0% at 0.70 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
 | 12-19T03:17 | Washington Moves to Wire an Off Switch Into Nvidia's AI Chips as Senat | xyz:SMH short | 1.5% at 0.60 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
-| 12-19T03:17 | Washington Moves to Wire an Off Switch Into Nvidia's AI Chips as Senat | xyz:NVDA short | 2.0% at 0.60 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
-| 12-19T03:17 | Nvidia 10-Q Reveals Federal Probes, Warns Export Fines Could Be Materi | xyz:SMH short | 1.5% at 0.60 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
 
 Files: `trades.csv` (closed trades, with the check's verdict), `checks.jsonl` (every call looked at: the prices it saw, the check's answer and what each bot did), `events.log`.
