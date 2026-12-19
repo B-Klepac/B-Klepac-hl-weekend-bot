@@ -488,7 +488,7 @@
   "llm_calls": 0,
   "headlines": 0,
   "started": "2026-12-19T00:32:41.405699+00:00",
-  "readings": 242,
+  "readings": 245,
   "calls": [
    {
     "t": "2026-12-19T00:32:41.405699+00:00",
@@ -1210,6 +1210,20 @@
     "direction": "long",
     "title": "China\u2019s November Power Use Rises at Second Half\u2019s Fastest Pace",
     "price": 84.194
+   },
+   {
+    "t": "2026-12-19T08:05:05.186645+00:00",
+    "market": "xyz:BRENTOIL",
+    "direction": "long",
+    "title": "Two more trespassing oil tankers hit naval mines in Strait of Hormuz, go up in flames: IRGC Navy",
+    "price": 88.0745
+   },
+   {
+    "t": "2026-12-19T08:05:05.186645+00:00",
+    "market": "xyz:CL",
+    "direction": "long",
+    "title": "Two more trespassing oil tankers hit naval mines in Strait of Hormuz, go up in flames: IRGC Navy",
+    "price": 81.015
    }
   ]
  },
@@ -1298,41 +1312,9 @@
  "last_llm": 0.0,
  "last_calls": [],
  "feeds": {},
- "src_t": "2026-12-19T07:54:17.139272+00:00",
- "src_offset": 2617910,
+ "src_t": "2026-12-19T08:03:39.734986+00:00",
+ "src_offset": 2626435,
  "checks": [
-  {
-   "t": "2026-12-19T00:49:57.722147+00:00",
-   "reading_t": "2026-12-19T00:43:35.342152+00:00",
-   "read_by": "gemini-3.1-flash-lite",
-   "title": "Three Bipartisan Bills Targeting AI Chip Exports Added To Defense Legislation As Nvidia (NASDAQ: NVDA) Scandal Deepens",
-   "source": "Foreign Policy Journal (Google News)",
-   "published": "2026-12-19T00:35:00+00:00",
-   "market": "xyz:NVDA",
-   "direction": "short",
-   "confidence": 0.75,
-   "expected_move_pct": 4.0,
-   "moved_since_headline_pct": null,
-   "action": "skip",
-   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
-   "original": "skip: already holding this direction"
-  },
-  {
-   "t": "2026-12-19T00:49:57.722147+00:00",
-   "reading_t": "2026-12-19T00:43:35.342152+00:00",
-   "read_by": "gemini-3.1-flash-lite",
-   "title": "Three Bipartisan Bills Targeting AI Chip Exports Added To Defense Legislation As Nvidia (NASDAQ: NVDA) Scandal Deepens",
-   "source": "Foreign Policy Journal (Google News)",
-   "published": "2026-12-19T00:35:00+00:00",
-   "market": "xyz:SMH",
-   "direction": "short",
-   "confidence": 0.7,
-   "expected_move_pct": 2.0,
-   "moved_since_headline_pct": null,
-   "action": "skip",
-   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
-   "original": "skip: already holding this direction"
-  },
   {
    "t": "2026-12-19T00:49:57.722147+00:00",
    "reading_t": "2026-12-19T00:43:35.342152+00:00",
@@ -2601,6 +2583,38 @@
    "action": "skip",
    "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
    "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T08:05:05.186645+00:00",
+   "reading_t": "2026-12-19T07:58:27.802014+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Two more trespassing oil tankers hit naval mines in Strait of Hormuz, go up in flames: IRGC Navy",
+   "source": "PressTV (Google News)",
+   "published": "2026-12-19T07:53:06+00:00",
+   "market": "xyz:BRENTOIL",
+   "direction": "long",
+   "confidence": 0.75,
+   "expected_move_pct": 3.0,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T08:05:05.186645+00:00",
+   "reading_t": "2026-12-19T07:58:27.802014+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Two more trespassing oil tankers hit naval mines in Strait of Hormuz, go up in flames: IRGC Navy",
+   "source": "PressTV (Google News)",
+   "published": "2026-12-19T07:53:06+00:00",
+   "market": "xyz:CL",
+   "direction": "long",
+   "confidence": 0.75,
+   "expected_move_pct": 3.0,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
   }
  ],
  "checked": {
@@ -2619,11 +2633,8 @@
  },
  "retry": [],
  "price_check": {
-  "day": "2026-12-18",
-  "used": {
-   "gemma-4-26b-a4b-it": 1,
-   "gemma-4-31b-it": 1
-  },
+  "day": "2026-12-19",
+  "used": {},
   "spent": {}
  }
 }
