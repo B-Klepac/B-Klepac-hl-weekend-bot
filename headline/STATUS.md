@@ -1,14 +1,14 @@
 # Headline bot status
 
-Updated 2026-12-19 05:01Z (Sat 00:01 NY) = Sat 19 Dec 16:01 Sydney. Paper trading only: no keys, no real orders.
+Updated 2026-12-19 05:02Z (Sat 00:02 NY) = Sat 19 Dec 16:02 Sydney. Paper trading only: no keys, no real orders.
 
 Window for weekend of Fri 2026-12-18: reading headlines and opening trades 2026-12-18 21:00Z (Fri 16:00 NY) to 2026-12-20 23:00Z (Sun 18:00 NY) (Sat 19 Dec 08:00 Sydney to Mon 21 Dec 10:00 Sydney). Crypto closed by 2026-12-20 23:00Z (Sun 18:00 NY); stock/index/commodity trades held to 2026-12-21 15:00Z (Mon 10:00 NY). Now: **entry**.
 
 Realized P&L: **$+22.58** on a $10,000 simulated account (since 2026-12-12T08:25 UTC).
 
-This weekend: 1677 new headlines queued, 0 waiting to be read, 172 readings, 91 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
+This weekend: 1700 new headlines queued, 0 waiting to be read, 173 readings, 91 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
 
-Gemini requests used today, of the free daily allowance (resets Sat 19 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 160/450, gemini-3.1-flash-lite 12/450, gemini-4-hydrogen 6/18, gemini-3.8-flash 2/18, gemini-3.6-flash 1/18; screen calls not re-read: 81 screen confidence below 0.70, 66 already holding this direction.
+Gemini requests used today, of the free daily allowance (resets Sat 19 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 161/450, gemini-3.1-flash-lite 12/450, gemini-4-hydrogen 6/18, gemini-3.8-flash 2/18, gemini-3.6-flash 2/18; screen calls not re-read: 82 screen confidence below 0.70, 68 already holding this direction.
 
 ## P&L by weekend (Friday date)
 
@@ -21,17 +21,19 @@ Gemini requests used today, of the free daily allowance (resets Sat 19 Dec 19:00
 
 | market | side | notional | entry | now | unrealized | stop | exit by | headline |
 |---|---|---|---|---|---|---|---|---|
-| xyz:NVDA | SHORT | $356 | 140.93 | 141.045 | $-0.29 | 143.044 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
-| xyz:SMH | SHORT | $300 | 469.715 | 472.775 | $-1.95 | 476.761 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
-| TAO | LONG | $300 | 163.526 | 172.32 | $+16.13 | 159.438 | 2026-12-19T05:36Z | Bittensor upgrades to quantum-resistant signatures with emergency ‘kill switch’ |
-| xyz:RKLB | LONG | $580 | 59.837 | 60.0055 | $+1.63 | 58.0419 | 2026-12-21T15:00Z | Rocket Lab completes Iridium acquisition |
-| xyz:BRENTOIL | LONG | $356 | 88.036 | 88.0345 | $-0.01 | 85.8351 | 2026-12-21T15:00Z | Iran says 2nd tanker caught fire in Hormuz |
-| xyz:CL | LONG | $356 | 80.958 | 80.955 | $-0.01 | 78.934 | 2026-12-21T15:00Z | Iran says 2nd tanker caught fire in Hormuz |
+| xyz:NVDA | SHORT | $356 | 140.93 | 141.055 | $-0.32 | 143.044 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
+| xyz:SMH | SHORT | $300 | 469.715 | 472.845 | $-2.00 | 476.761 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
+| TAO | LONG | $300 | 163.526 | 172.49 | $+16.44 | 159.438 | 2026-12-19T05:36Z | Bittensor upgrades to quantum-resistant signatures with emergency ‘kill switch’ |
+| xyz:RKLB | LONG | $580 | 59.837 | 60.006 | $+1.64 | 58.0419 | 2026-12-21T15:00Z | Rocket Lab completes Iridium acquisition |
+| xyz:BRENTOIL | LONG | $356 | 88.036 | 88.034 | $-0.01 | 85.8351 | 2026-12-21T15:00Z | Iran says 2nd tanker caught fire in Hormuz |
+| xyz:CL | LONG | $356 | 80.958 | 80.949 | $-0.04 | 78.934 | 2026-12-21T15:00Z | Iran says 2nd tanker caught fire in Hormuz |
+| xyz:ORCL | SHORT | $440 | 121.212 | 121.22 | $-0.03 | 123.637 | 2026-12-21T15:00Z | Oracle's New Mexico Power Timeline Slips Three Months as Analysts Rework Their Models |
 
 ## Latest calls
 
 | time (UTC) | headline | market | dir | conf | exp move | result | read by |
 |---|---|---|---|---|---|---|---|
+| 12-19T05:02 | Oracle's New Mexico Power Timeline Slips Three Months as Analysts Rework Their M | xyz:ORCL | short | 0.65 | 2.0% | open | gemini-3.6-flash (re-read) |
 | 12-19T04:47 | Iran claims number of naval mines in Hormuz “equal to the number of fish” | xyz:CL | long | 0.70 | 2.5% | skip: already holding this direction | gemini-3.5-flash-lite |
 | 12-19T04:47 | Iran claims number of naval mines in Hormuz “equal to the number of fish” | xyz:BRENTOIL | long | 0.70 | 2.5% | skip: already holding this direction | gemini-3.5-flash-lite |
 | 12-19T04:47 | Trump Administration Blacklists Megaspeed’s Indonesian Unit and 46 Firms Amid Nv | xyz:NVDA | short | 0.65 | 1.5% | skip: already holding this direction | gemini-3.5-flash-lite |
@@ -46,7 +48,6 @@ Gemini requests used today, of the free daily allowance (resets Sat 19 Dec 19:00
 | 12-19T04:10 | US targets Megaspeed affiliates in fresh crackdown on Nvidia chip exports | xyz:NVDA | short | 0.70 | 1.5% | skip: already holding this direction | gemini-3.5-flash-lite |
 | 12-19T03:54 | Video | Zelensky Outlines Three-Phase Ukraine Ceasefire Plan After Talks With Do | xyz:CL | short | 0.55 | 2.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-19T03:54 | Video | Zelensky Outlines Three-Phase Ukraine Ceasefire Plan After Talks With Do | xyz:BRENTOIL | short | 0.55 | 2.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
-| 12-19T03:33 | SpaceX Stock Forecast: TD Cowen Sees 47% Upside for SPCX | xyz:SPCX | long | 0.55 | 5.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 
 Feeds: 41 of 43 have worked. Failing: CoinDesk (HTTPError: 429 Client Error: Too Many Requests for); Guardian Business (HTTPError: 403 Client Error: Forbidden for url: ht).
 

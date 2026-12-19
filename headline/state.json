@@ -493,8 +493,8 @@
    "xyz:TQQQ ($2M/day)"
   ],
   "llm_usd": 0.0,
-  "llm_calls": 172,
-  "headlines": 1677,
+  "llm_calls": 173,
+  "headlines": 1700,
   "started": "2026-12-18T21:00:00.000104+00:00"
  },
  "weekend_pnl": {
@@ -621,6 +621,26 @@
    "confidence": 0.62,
    "expected_move_pct": 2.5,
    "already_moved_pct": -0.02
+  },
+  "xyz:ORCL": {
+   "cls": "us_stock",
+   "side": -1,
+   "notional": 440.0,
+   "entry": 121.21249587548326,
+   "entry_mid": 121.22999999999999,
+   "slip_bps": 1.4,
+   "fee_bps": 9.0,
+   "stop": 123.63674579299293,
+   "tp": null,
+   "exit_by": "2026-12-21T15:00:00+00:00",
+   "opened": "2026-12-19T05:02:58.189554+00:00",
+   "weekend": "2026-12-18",
+   "headline": "Oracle's New Mexico Power Timeline Slips Three Months as Analysts Rework Their Models",
+   "source": "AD HOC NEWS (Google News)",
+   "published": "2026-12-19T04:52:03+00:00",
+   "confidence": 0.65,
+   "expected_move_pct": 2.0,
+   "already_moved_pct": -0.04
   }
  },
  "cooldown": {
@@ -10608,193 +10628,32 @@
   "73fda522a6a7b1dd": "2026-12-19T04:57:43.168008+00:00",
   "4539a17e3eeb9ec9": "2026-12-19T04:57:43.168008+00:00",
   "ff0e81d6c8ddd14a": "2026-12-19T04:57:43.168008+00:00",
-  "576f00c9c58a3262": "2026-12-19T04:57:43.168008+00:00"
+  "576f00c9c58a3262": "2026-12-19T04:57:43.168008+00:00",
+  "a8f31d355a5227b3": "2026-12-19T05:02:58.189554+00:00",
+  "341963204d43e213": "2026-12-19T05:02:58.189554+00:00",
+  "3ea5c636bf5df80e": "2026-12-19T05:02:58.189554+00:00",
+  "5668f72c6bb0206a": "2026-12-19T05:02:58.189554+00:00",
+  "f49a6b87b2af7259": "2026-12-19T05:02:58.189554+00:00",
+  "c60711ca6a09807a": "2026-12-19T05:02:58.189554+00:00",
+  "0dd714dab9b7cee7": "2026-12-19T05:02:58.189554+00:00",
+  "1564f8b20afade0f": "2026-12-19T05:02:58.189554+00:00",
+  "72c5876f3aba77ba": "2026-12-19T05:02:58.189554+00:00",
+  "4362a47f4c48b054": "2026-12-19T05:02:58.189554+00:00",
+  "a6b56f576097ae97": "2026-12-19T05:02:58.189554+00:00",
+  "9ed59c65dd2bd16a": "2026-12-19T05:02:58.189554+00:00",
+  "c861d096d68776d1": "2026-12-19T05:02:58.189554+00:00",
+  "7caadeedf45df6d3": "2026-12-19T05:02:58.189554+00:00",
+  "67ef9bf949fd5ed6": "2026-12-19T05:02:58.189554+00:00",
+  "5d06d3fe1c2a3857": "2026-12-19T05:02:58.189554+00:00",
+  "d47342820b6c69b2": "2026-12-19T05:02:58.189554+00:00",
+  "139ee18a75e02f2c": "2026-12-19T05:02:58.189554+00:00",
+  "cb94959923ec53fb": "2026-12-19T05:02:58.189554+00:00",
+  "2538fd4f5578baec": "2026-12-19T05:02:58.189554+00:00",
+  "73dec0406e5d2a5d": "2026-12-19T05:02:58.189554+00:00",
+  "8dd1f6c533f56ab9": "2026-12-19T05:02:58.189554+00:00",
+  "20f18501a4a5d8bc": "2026-12-19T05:02:58.189554+00:00"
  },
  "recent": [
-  {
-   "seen": "2026-12-19T03:12:25.746945+00:00",
-   "source": "LiveChennai (Google News)",
-   "title": "Gold Price Forecast: Will 22-Carat Gold Fall to \u00e2\u201a\u00b990,000 Per Sovereign? US Interest Rates and China's Buying Strategy Under Focus,Gold Rate Today Chennai, Gold Price Forecast 2026, 22 Carat Gold Rate, Gold Price Fall, Gold Rate Prediction, Gold Price 9",
-   "uid": "37b2cc8ad36c7a9d",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T03:12:25.746945+00:00",
-   "source": "TradingView (Google News)",
-   "title": "Top 2 Cryptocurrencies Under $1 To Buy Right Now",
-   "uid": "20c098495df4ed83",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T03:12:25.746945+00:00",
-   "source": "Stocktwits (Google News)",
-   "title": "Jim Cramer Says AMZN Stock Is Ready To \u2018Break Out\u2019 Even As Amazon's NYC Delivery Model Faces Major Shake-Up",
-   "uid": "a90c6329968978b0",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T03:12:25.746945+00:00",
-   "source": "NewsBytes (Google News)",
-   "title": "SEC repeals 21-year-old best-price rule for US stock trades",
-   "uid": "97d5961e7421c4cf",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T03:12:25.746945+00:00",
-   "source": "cfo.economictimes.indiatimes.com (Google News)",
-   "title": "Kotak Mahindra Bank gets RBI approval to acquire up to 9.99 pc stake in IndusInd Bank",
-   "uid": "78d4a6a1824485a4",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T03:12:25.746945+00:00",
-   "source": "CEOWORLD magazine (Google News)",
-   "title": "Aquiline Takes Control of a \u00a329.6 Billion UK Wealth Manager",
-   "uid": "d02bf371bb332bcc",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T03:16:38.303497+00:00",
-   "source": "Al Jazeera",
-   "title": "Bolivian teachers clash with police at rally against education reforms",
-   "uid": "e9fff9e6c3b2610f",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T03:16:38.303497+00:00",
-   "source": "Al Jazeera",
-   "title": "Secret burial sites found in Mexico amid outcry over missing",
-   "uid": "d5c962861290a7f4",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T03:17:44.793373+00:00",
-   "source": "Reuters (Google News)",
-   "title": "5356.JSF - | Stock Price & Latest News",
-   "uid": "edbb301e3d4a993d",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T03:17:44.793373+00:00",
-   "source": "Reuters (Google News)",
-   "title": "Hornets get huge game from bench, top Thunder to extend streak",
-   "uid": "43c7d0f40a9551c8",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T03:17:44.793373+00:00",
-   "source": "Reuters (Google News)",
-   "title": "Penguins rally in third, top Kraken in overtime",
-   "uid": "98a4598f16afc235",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T03:17:44.793373+00:00",
-   "source": "Reuters (Google News)",
-   "title": "Australian retailer Kmart apologises after customers hit in cyberattack",
-   "uid": "adc65a6d279e2d34",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T03:17:44.793373+00:00",
-   "source": "Reuters (Google News)",
-   "title": "Marvel Biosciences Corp (MBCOF.PK) | Stock Price & Latest News",
-   "uid": "1542d1d06565296f",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T03:17:44.793373+00:00",
-   "source": "Reuters (Google News)",
-   "title": "Jayson Tatum, Celtics pour it in from 3 to cruise past Jazz",
-   "uid": "eb8cf8aaa61cdac6",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T03:17:44.793373+00:00",
-   "source": "AP News (Google News)",
-   "title": "Tatum scores 35, Celtics hit season-high 28 3-pointers in 144-129 rout of Jazz",
-   "uid": "6e354aeabde2ee53",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T03:17:44.793373+00:00",
-   "source": "Digg (Google News)",
-   "title": "China says Trump and Xi agreed to cooperate on chips",
-   "uid": "df11dab2747da3e4",
-   "relevant": true,
-   "reason": "China reports agreement between Trump and Xi to cooperate on chips, potentially easing trade tensions."
-  },
-  {
-   "seen": "2026-12-19T03:17:44.793373+00:00",
-   "source": "Head Topics (Google News)",
-   "title": "NNPC Unlocks 218km AKK Pipeline, Supplies First Gas to Abuja",
-   "uid": "227cffb26084ba7b",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T03:17:44.793373+00:00",
-   "source": "Britannica (Google News)",
-   "title": "How did the Cuban missile crisis affect Nikita Khrushchev\u2019s position in the Soviet Union?",
-   "uid": "a22542e0b4f0dafb",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T03:17:44.793373+00:00",
-   "source": "The Times of India (Google News)",
-   "title": "Tens of thousands of bombs, airstrike equipment: Trump clears $7bn arms sale to Israel despite Dems oppn",
-   "uid": "32e7855d317dd922",
-   "relevant": true,
-   "reason": "Trump clears $7 billion arms sale to Israel, impacting defense and geopolitics."
-  },
-  {
-   "seen": "2026-12-19T03:17:44.793373+00:00",
-   "source": "CoinMarketCap (Google News)",
-   "title": "BTC: a +5.06% Day and a -1.42% Week Point Different Ways in CMC Data",
-   "uid": "fb5942acc896e6f2",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T03:17:44.793373+00:00",
-   "source": "The Edge Malaysia (Google News)",
-   "title": "US regulator scraps equities trade-through rule",
-   "uid": "c4032cbe4ce5f600",
-   "relevant": true,
-   "reason": "US regulator scraps equities trade-through rule, impacting market structure and brokerage/exchanges."
-  },
-  {
-   "seen": "2026-12-19T03:17:44.793373+00:00",
-   "source": "www.tokenpost.com (Google News)",
-   "title": "Automated Market Maker Rises 10.02% to Lead Crypto Sector Gains",
-   "uid": "ed516d505f6664ef",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T03:17:44.793373+00:00",
-   "source": "WPXI (Google News)",
-   "title": "Water Crisis Leaves Residents Waiting for Relief",
-   "uid": "50fb3122017163da",
-   "relevant": false,
-   "reason": ""
-  },
   {
    "seen": "2026-12-19T03:17:44.793373+00:00",
    "source": "TriYakNews.com (Google News)",
@@ -13810,24 +13669,195 @@
    "uid": "576f00c9c58a3262",
    "relevant": false,
    "reason": ""
+  },
+  {
+   "seen": "2026-12-19T05:02:58.189554+00:00",
+   "source": "Reuters (Google News)",
+   "title": "367A.JNF - | Stock Price & Latest News",
+   "uid": "a8f31d355a5227b3",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T05:02:58.189554+00:00",
+   "source": "Reuters (Google News)",
+   "title": "Praetorian Acquisition Corp (PTOR.O) | Stock Price & Latest News",
+   "uid": "341963204d43e213",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T05:02:58.189554+00:00",
+   "source": "AP News (Google News)",
+   "title": "Smiley puts up 23 as Belmont knocks off Bradley 75-68",
+   "uid": "3ea5c636bf5df80e",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T05:02:58.189554+00:00",
+   "source": "AP News (Google News)",
+   "title": "Singleton scores 18 points, Buchanan adds double-double and Iowa State beat Missouri State 69-55",
+   "uid": "5668f72c6bb0206a",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T05:02:58.189554+00:00",
+   "source": "AP News (Google News)",
+   "title": "Lakers F Matisse Thybulle injures knee leaves game vs Minnesota in 1st half",
+   "uid": "f49a6b87b2af7259",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T05:02:58.189554+00:00",
+   "source": "AP News (Google News)",
+   "title": "Sabres win NHL-record 4th straight in OT, beating Canadiens 4-3",
+   "uid": "c60711ca6a09807a",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T05:02:58.189554+00:00",
+   "source": "AP News (Google News)",
+   "title": "Connery and William & Mary secure 96-87 OT win over Richmond",
+   "uid": "0dd714dab9b7cee7",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T05:02:58.189554+00:00",
+   "source": "AP News (Google News)",
+   "title": "NCAA Div. I Football Playoff Glance",
+   "uid": "1564f8b20afade0f",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T05:02:58.189554+00:00",
+   "source": "AP News (Google News)",
+   "title": "Why does Nvidia matter? It\u2019s a pillar of the AI industry, Wall Street and the US economy",
+   "uid": "72c5876f3aba77ba",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T05:02:58.189554+00:00",
+   "source": "BigGo Finance (Google News)",
+   "title": "US Sanctions Two Indian Firms, Three Executives in Seven-Country Iran Oil Crackdown",
+   "uid": "4362a47f4c48b054",
+   "relevant": true,
+   "reason": "US sanctions on Indian firms trading Iranian petrochemicals represent routine enforcement with minimal direct impact on global crude supply."
+  },
+  {
+   "seen": "2026-12-19T05:02:58.189554+00:00",
+   "source": "Rappler (Google News)",
+   "title": "The week in photos: December 12-18, 2026",
+   "uid": "a6b56f576097ae97",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T05:02:58.189554+00:00",
+   "source": "Warrington Guardian (Google News)",
+   "title": "Nursing council places interim sanctions on Warrington nurse",
+   "uid": "9ed59c65dd2bd16a",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T05:02:58.189554+00:00",
+   "source": "Odisha Bytes (Google News)",
+   "title": "US Sanctions Two Indian Firms And Three Top Executives Over Iran Petrochemical Trade",
+   "uid": "c861d096d68776d1",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T05:02:58.189554+00:00",
+   "source": "AD HOC NEWS (Google News)",
+   "title": "Oracle's New Mexico Power Timeline Slips Three Months as Analysts Rework Their Models",
+   "uid": "7caadeedf45df6d3",
+   "relevant": true,
+   "reason": "Oracle AI data center power delivery timeline in New Mexico delayed by three months, slowing expected capacity rollout."
+  },
+  {
+   "seen": "2026-12-19T05:02:58.189554+00:00",
+   "source": "NewsCord (Google News)",
+   "title": "IDF strikes suspects breaching Gaza's Yellow Line ceasefire buffer | The Jerusalem Post coverage analysed",
+   "uid": "67ef9bf949fd5ed6",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T05:02:58.189554+00:00",
+   "source": "United News of Bangladesh (Google News)",
+   "title": "Houthis report 2 children killed in Yemen airstrike; other Middle East developments",
+   "uid": "5d06d3fe1c2a3857",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T05:02:58.189554+00:00",
+   "source": "LiveChennai (Google News)",
+   "title": "How US Federal Reserve Interest Rate Decisions Affect Gold Prices in Tamil Nadu",
+   "uid": "d47342820b6c69b2",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T05:02:58.189554+00:00",
+   "source": "Stocktwits (Google News)",
+   "title": "Citi Slashes MSTR Price Target By More Than Half: Bitcoin\u2019s Security Fears Spook Wall Street",
+   "uid": "139ee18a75e02f2c",
+   "relevant": true,
+   "reason": "Citi price target reduction on MicroStrategy is an analyst opinion rather than a new material corporate announcement."
+  },
+  {
+   "seen": "2026-12-19T05:02:58.189554+00:00",
+   "source": "Cryptonews.net (Google News)",
+   "title": "Native USDC Goes Live on Canton for Private Settlement",
+   "uid": "cb94959923ec53fb",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T05:02:58.189554+00:00",
+   "source": "Cryptonews.net (Google News)",
+   "title": "USD Coin (USDC) Binance Perpetuals for Gold and Stocks Launch Dec 21",
+   "uid": "2538fd4f5578baec",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T05:02:58.189554+00:00",
+   "source": "WEEX (Google News)",
+   "title": "Kraken parent Payward plans $1 billion private-company token sale in January",
+   "uid": "73dec0406e5d2a5d",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T05:02:58.189554+00:00",
+   "source": "BusinessLine (Google News)",
+   "title": "Kotak Mahindra Bank gets RBI nod for up to 9.99% IndusInd Bank stake acquisition",
+   "uid": "8dd1f6c533f56ab9",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T05:02:58.189554+00:00",
+   "source": "Free Press Journal (Google News)",
+   "title": "RBI Paves Way For Kotak\u2019s Stake Acquisition In IndusInd Bank, Caps Holding At 9.99%",
+   "uid": "20f18501a4a5d8bc",
+   "relevant": false,
+   "reason": ""
   }
  ],
  "pending": [],
- "last_llm": 1797656272.1642902,
+ "last_llm": 1797656692.6577177,
  "last_calls": [
-  {
-   "t": "2026-12-19T03:07:14.592619+00:00",
-   "title": "US Adds Megaspeed International Indonesia to Entity List: 5 outlets compared",
-   "source": "NewsCord (Google News)",
-   "by": "gemini-3.5-flash-lite",
-   "market": "xyz:NVDA",
-   "direction": "short",
-   "confidence": 0.6,
-   "expected_move_pct": 1.5,
-   "horizon_h": 60.0,
-   "action": "skip",
-   "why": "already holding this direction"
-  },
   {
    "t": "2026-12-19T03:07:14.592619+00:00",
    "title": "US Adds Megaspeed International Indonesia to Entity List: 5 outlets compared",
@@ -14204,6 +14234,26 @@
    "horizon_h": 58.0,
    "action": "skip",
    "why": "already holding this direction"
+  },
+  {
+   "t": "2026-12-19T05:02:58.189554+00:00",
+   "title": "Oracle's New Mexico Power Timeline Slips Three Months as Analysts Rework Their Models",
+   "source": "AD HOC NEWS (Google News)",
+   "by": "gemini-3.6-flash (re-read after gemini-3.5-flash-lite)",
+   "market": "xyz:ORCL",
+   "direction": "short",
+   "confidence": 0.65,
+   "expected_move_pct": 2.0,
+   "horizon_h": 58.0,
+   "action": "open",
+   "price_at_headline": 121.18,
+   "mid": 121.22999999999999,
+   "already_moved_pct": -0.04,
+   "slippage_bps": 1.4,
+   "notional": 440.0,
+   "entry": 121.21249587548326,
+   "stop_pct": 2.0,
+   "exit_by": "2026-12-21T15:00:00+00:00"
   }
  ],
  "feeds": {
@@ -14455,74 +14505,74 @@
    "ok": 827
   },
   "Reuters via Google": {
-   "last": 1797656265.0736947,
+   "last": 1797656579.0886424,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 346,
+   "ok": 347,
    "skip_until": 1797648658.7810934,
    "last_error": "HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Areuters.com+when%3A2h&hl=en-US&"
   },
   "AP via Google": {
-   "last": 1797656265.9520314,
+   "last": 1797656579.9844115,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 342,
+   "ok": 343,
    "skip_until": 1797653700.0231204,
    "last_error": "HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Aapnews.com+when%3A2h&hl=en-US&g"
   },
   "Google: tariffs/sanctions": {
-   "last": 1797656266.7744973,
+   "last": 1797656580.8225873,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 341,
+   "ok": 342,
    "skip_until": 1797637811.5832894,
    "last_error": "HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28tariff+OR+tariffs+OR+sanctions+OR+e"
   },
   "Google: oil/OPEC": {
-   "last": 1797656267.6581848,
-   "etag": null,
-   "modified": null,
-   "errors": 0,
-   "ok": 339,
-   "skip_until": 1797655275.452009,
-   "last_error": "HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28OPEC+OR+%22oil+prices%22+OR+refiner"
-  },
-  "Google: conflict": {
-   "last": 1797656268.479639,
-   "etag": null,
-   "modified": null,
-   "errors": 0,
-   "ok": 344,
-   "skip_until": 1797649918.3918653,
-   "last_error": "HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28ceasefire+OR+invasion+OR+missile+OR"
-  },
-  "Google: central banks": {
-   "last": 1797656269.286619,
-   "etag": null,
-   "modified": null,
-   "errors": 0,
-   "ok": 341,
-   "skip_until": 1797648345.7807975,
-   "last_error": "HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28%22Federal+Reserve%22+OR+Powell+OR+"
-  },
-  "Google: crypto": {
-   "last": 1797656270.0898416,
-   "etag": null,
-   "modified": null,
-   "errors": 0,
-   "ok": 345,
-   "skip_until": 1797644519.3936055,
-   "last_error": "HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28bitcoin+OR+ethereum+OR+crypto%29+%2"
-  },
-  "Google: deals": {
-   "last": 1797656270.8970058,
+   "last": 1797656581.6864922,
    "etag": null,
    "modified": null,
    "errors": 0,
    "ok": 340,
+   "skip_until": 1797655275.452009,
+   "last_error": "HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28OPEC+OR+%22oil+prices%22+OR+refiner"
+  },
+  "Google: conflict": {
+   "last": 1797656582.53511,
+   "etag": null,
+   "modified": null,
+   "errors": 0,
+   "ok": 345,
+   "skip_until": 1797649918.3918653,
+   "last_error": "HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28ceasefire+OR+invasion+OR+missile+OR"
+  },
+  "Google: central banks": {
+   "last": 1797656583.354549,
+   "etag": null,
+   "modified": null,
+   "errors": 0,
+   "ok": 342,
+   "skip_until": 1797648345.7807975,
+   "last_error": "HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28%22Federal+Reserve%22+OR+Powell+OR+"
+  },
+  "Google: crypto": {
+   "last": 1797656584.2682066,
+   "etag": null,
+   "modified": null,
+   "errors": 0,
+   "ok": 346,
+   "skip_until": 1797644519.3936055,
+   "last_error": "HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28bitcoin+OR+ethereum+OR+crypto%29+%2"
+  },
+  "Google: deals": {
+   "last": 1797656585.9505758,
+   "etag": null,
+   "modified": null,
+   "errors": 0,
+   "ok": 341,
    "skip_until": 1797655275.452009,
    "last_error": "HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28merger+OR+acquisition+OR+%22to+acqu"
   }
@@ -14530,16 +14580,16 @@
  "gemini": {
   "day": "2026-12-18",
   "used": {
-   "gemini-3.5-flash-lite": 160,
+   "gemini-3.5-flash-lite": 161,
    "gemini-3.1-flash-lite": 12,
    "gemini-4-hydrogen": 6,
-   "gemini-3.6-flash": 1,
+   "gemini-3.6-flash": 2,
    "gemini-3.8-flash": 2
   },
   "spent": {},
   "held_back": {
-   "screen confidence below 0.70": 81,
-   "already holding this direction": 66
+   "screen confidence below 0.70": 82,
+   "already holding this direction": 68
   },
   "turned_down": {
    "xyz:EWY|short": {
@@ -14548,6 +14598,10 @@
    },
    "xyz:ORCL|long": {
     "t": "2026-12-19T04:41:50.295627+00:00",
+    "conf": 0.7
+   },
+   "xyz:MSTR|short": {
+    "t": "2026-12-19T05:03:07.856456+00:00",
     "conf": 0.7
    }
   }
