@@ -1,14 +1,14 @@
 # Headline bot status
 
-Updated 2026-12-19 01:42Z (Fri 20:42 NY) = Sat 19 Dec 12:42 Sydney. Paper trading only: no keys, no real orders.
+Updated 2026-12-19 01:52Z (Fri 20:52 NY) = Sat 19 Dec 12:52 Sydney. Paper trading only: no keys, no real orders.
 
 Window for weekend of Fri 2026-12-18: reading headlines and opening trades 2026-12-18 21:00Z (Fri 16:00 NY) to 2026-12-20 23:00Z (Sun 18:00 NY) (Sat 19 Dec 08:00 Sydney to Mon 21 Dec 10:00 Sydney). Crypto closed by 2026-12-20 23:00Z (Sun 18:00 NY); stock/index/commodity trades held to 2026-12-21 15:00Z (Mon 10:00 NY). Now: **entry**.
 
 Realized P&L: **$+5.91** on a $10,000 simulated account (since 2026-12-12T08:25 UTC).
 
-This weekend: 1023 new headlines queued, 0 waiting to be read, 119 readings, 91 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
+This weekend: 1044 new headlines queued, 0 waiting to be read, 121 readings, 91 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
 
-Gemini requests used today, of the free daily allowance (resets Sat 19 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 109/450, gemini-3.1-flash-lite 10/450, gemini-4-hydrogen 5/18, gemini-3.8-flash 1/18, gemini-3.6-flash 1/18; screen calls not re-read: 60 screen confidence below 0.70, 37 already holding this direction.
+Gemini requests used today, of the free daily allowance (resets Sat 19 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 111/450, gemini-3.1-flash-lite 10/450, gemini-4-hydrogen 5/18, gemini-3.8-flash 1/18, gemini-3.6-flash 1/18; screen calls not re-read: 60 screen confidence below 0.70, 37 already holding this direction.
 
 ## P&L by weekend (Friday date)
 
@@ -20,18 +20,19 @@ Gemini requests used today, of the free daily allowance (resets Sat 19 Dec 19:00
 
 | market | side | notional | entry | now | unrealized | stop | exit by | headline |
 |---|---|---|---|---|---|---|---|---|
-| xyz:NVDA | SHORT | $356 | 140.93 | 141.705 | $-1.96 | 143.044 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
-| xyz:SMH | SHORT | $300 | 469.715 | 472.465 | $-1.76 | 476.761 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
-| TAO | LONG | $300 | 163.526 | 169.985 | $+11.85 | 159.438 | 2026-12-19T05:36Z | Bittensor upgrades to quantum-resistant signatures with emergency ‘kill switch’ |
-| xyz:RKLB | LONG | $580 | 59.837 | 60.1385 | $+2.92 | 58.0419 | 2026-12-21T15:00Z | Rocket Lab completes Iridium acquisition |
-| GALA | SHORT | $440 | 0.00100191 | 0.000995 | $+3.03 | 0.00104199 | 2026-12-19T03:58Z | GALA Exploit Alert: Uniswap, Aave and Curve Tokens Reportedly Stolen |
-| xyz:BRENTOIL | LONG | $356 | 88.036 | 87.9285 | $-0.43 | 85.8351 | 2026-12-21T15:00Z | Iran says 2nd tanker caught fire in Hormuz |
-| xyz:CL | LONG | $356 | 80.958 | 80.837 | $-0.53 | 78.934 | 2026-12-21T15:00Z | Iran says 2nd tanker caught fire in Hormuz |
+| xyz:NVDA | SHORT | $356 | 140.93 | 141.685 | $-1.91 | 143.044 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
+| xyz:SMH | SHORT | $300 | 469.715 | 472.59 | $-1.84 | 476.761 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
+| TAO | LONG | $300 | 163.526 | 169.26 | $+10.52 | 159.438 | 2026-12-19T05:36Z | Bittensor upgrades to quantum-resistant signatures with emergency ‘kill switch’ |
+| xyz:RKLB | LONG | $580 | 59.837 | 60.11 | $+2.65 | 58.0419 | 2026-12-21T15:00Z | Rocket Lab completes Iridium acquisition |
+| GALA | SHORT | $440 | 0.00100191 | 0.000989 | $+5.67 | 0.00104199 | 2026-12-19T03:58Z | GALA Exploit Alert: Uniswap, Aave and Curve Tokens Reportedly Stolen |
+| xyz:BRENTOIL | LONG | $356 | 88.036 | 87.8835 | $-0.62 | 85.8351 | 2026-12-21T15:00Z | Iran says 2nd tanker caught fire in Hormuz |
+| xyz:CL | LONG | $356 | 80.958 | 80.806 | $-0.67 | 78.934 | 2026-12-21T15:00Z | Iran says 2nd tanker caught fire in Hormuz |
 
 ## Latest calls
 
 | time (UTC) | headline | market | dir | conf | exp move | result | read by |
 |---|---|---|---|---|---|---|---|
+| 12-19T01:47 | Ethereum Price Prediction 2027: Citi Sees ETH Recovering to $2,453 | ETH | long | 0.55 | 2.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-19T01:42 | Grayscale’s ETHE Adds $9.6 Million to Partial Ether ETF Tally | ETH | long | 0.50 | 1.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-19T01:42 | Nvidia proposes chip ownership model to navigate U.S. export rules | xyz:NVDA | long | 0.50 | 1.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-19T01:31 | Nvidia Files 10-Q, Warns Export Control Fines May Be Material | xyz:NVDA | short | 0.75 | 2.5% | skip: already holding this direction | gemini-3.5-flash-lite |
@@ -46,7 +47,6 @@ Gemini requests used today, of the free daily allowance (resets Sat 19 Dec 19:00
 | 12-19T00:43 | Three Bipartisan Bills Targeting AI Chip Exports Added To Defense Legislation As | xyz:NVDA | short | 0.75 | 4.0% | skip: already holding this direction | gemini-3.1-flash-lite |
 | 12-19T00:43 | EU adopts 22nd Russia sanctions package as truce terms widen | xyz:CL | long | 0.60 | 2.5% | skip: already holding this direction | gemini-3.1-flash-lite |
 | 12-19T00:43 | EU adopts 22nd Russia sanctions package as truce terms widen | xyz:BRENTOIL | long | 0.60 | 2.5% | skip: already holding this direction | gemini-3.1-flash-lite |
-| 12-19T00:33 | Ukraine-bound tanker attacked in Romanian territorial waters | xyz:BRENTOIL | long | 0.60 | 1.5% | skip: already holding this direction | gemini-3.5-flash-lite |
 
 Feeds: 41 of 43 have worked. Failing: CoinDesk (HTTPError: 429 Client Error: Too Many Requests for); Guardian Business (HTTPError: 403 Client Error: Forbidden for url: ht).
 
