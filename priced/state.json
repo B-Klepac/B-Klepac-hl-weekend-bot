@@ -488,7 +488,7 @@
   "llm_calls": 0,
   "headlines": 0,
   "started": "2026-12-19T00:32:41.405699+00:00",
-  "readings": 190,
+  "readings": 194,
   "calls": [
    {
     "t": "2026-12-19T00:32:41.405699+00:00",
@@ -1049,6 +1049,34 @@
     "direction": "short",
     "title": "DOJ tried to question Commerce official on role in Nvidia chip smuggling probe, World News",
     "price": 140.975
+   },
+   {
+    "t": "2026-12-19T06:16:29.406200+00:00",
+    "market": "xyz:BRENTOIL",
+    "direction": "long",
+    "title": "Another oil tanker hits mine and catches fire in Strait of Hormuz",
+    "price": 88.0825
+   },
+   {
+    "t": "2026-12-19T06:16:29.406200+00:00",
+    "market": "xyz:CL",
+    "direction": "long",
+    "title": "Another oil tanker hits mine and catches fire in Strait of Hormuz",
+    "price": 81.027
+   },
+   {
+    "t": "2026-12-19T06:16:29.406200+00:00",
+    "market": "xyz:BRENTOIL",
+    "direction": "long",
+    "title": "US imposes fresh sanctions targeting Iran\u2019s energy trade",
+    "price": 88.0825
+   },
+   {
+    "t": "2026-12-19T06:16:29.406200+00:00",
+    "market": "xyz:CL",
+    "direction": "long",
+    "title": "US imposes fresh sanctions targeting Iran\u2019s energy trade",
+    "price": 81.027
    }
   ]
  },
@@ -1112,8 +1140,8 @@
  "last_llm": 0.0,
  "last_calls": [],
  "feeds": {},
- "src_t": "2026-12-19T06:02:40.226634+00:00",
- "src_offset": 2495908,
+ "src_t": "2026-12-19T06:13:09.865661+00:00",
+ "src_offset": 2509551,
  "checks": [
   {
    "t": "2026-12-19T00:32:41.405699+00:00",
@@ -2116,6 +2144,70 @@
    "direction": "short",
    "confidence": 0.6,
    "expected_move_pct": 1.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T06:16:29.406200+00:00",
+   "reading_t": "2026-12-19T06:06:52.961320+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Another oil tanker hits mine and catches fire in Strait of Hormuz",
+   "source": "Daily Times (Google News)",
+   "published": "2026-12-19T06:05:53+00:00",
+   "market": "xyz:BRENTOIL",
+   "direction": "long",
+   "confidence": 0.75,
+   "expected_move_pct": 2.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T06:16:29.406200+00:00",
+   "reading_t": "2026-12-19T06:06:52.961320+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Another oil tanker hits mine and catches fire in Strait of Hormuz",
+   "source": "Daily Times (Google News)",
+   "published": "2026-12-19T06:05:53+00:00",
+   "market": "xyz:CL",
+   "direction": "long",
+   "confidence": 0.75,
+   "expected_move_pct": 2.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T06:16:29.406200+00:00",
+   "reading_t": "2026-12-19T06:07:56.445112+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "US imposes fresh sanctions targeting Iran\u2019s energy trade",
+   "source": "Rudaw (Google News)",
+   "published": "2026-12-19T05:54:46+00:00",
+   "market": "xyz:BRENTOIL",
+   "direction": "long",
+   "confidence": 0.7,
+   "expected_move_pct": 2.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T06:16:29.406200+00:00",
+   "reading_t": "2026-12-19T06:07:56.445112+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "US imposes fresh sanctions targeting Iran\u2019s energy trade",
+   "source": "Rudaw (Google News)",
+   "published": "2026-12-19T05:54:46+00:00",
+   "market": "xyz:CL",
+   "direction": "long",
+   "confidence": 0.7,
+   "expected_move_pct": 2.5,
    "moved_since_headline_pct": null,
    "action": "skip",
    "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
