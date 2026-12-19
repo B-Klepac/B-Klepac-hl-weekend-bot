@@ -1,14 +1,14 @@
 # Headline bot status
 
-Updated 2026-12-19 03:37Z (Fri 22:37 NY) = Sat 19 Dec 14:37 Sydney. Paper trading only: no keys, no real orders.
+Updated 2026-12-19 03:48Z (Fri 22:48 NY) = Sat 19 Dec 14:48 Sydney. Paper trading only: no keys, no real orders.
 
 Window for weekend of Fri 2026-12-18: reading headlines and opening trades 2026-12-18 21:00Z (Fri 16:00 NY) to 2026-12-20 23:00Z (Sun 18:00 NY) (Sat 19 Dec 08:00 Sydney to Mon 21 Dec 10:00 Sydney). Crypto closed by 2026-12-20 23:00Z (Sun 18:00 NY); stock/index/commodity trades held to 2026-12-21 15:00Z (Mon 10:00 NY). Now: **entry**.
 
 Realized P&L: **$+5.91** on a $10,000 simulated account (since 2026-12-12T08:25 UTC).
 
-This weekend: 1360 new headlines queued, 0 waiting to be read, 150 readings, 91 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
+This weekend: 1392 new headlines queued, 0 waiting to be read, 152 readings, 91 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
 
-Gemini requests used today, of the free daily allowance (resets Sat 19 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 139/450, gemini-3.1-flash-lite 11/450, gemini-4-hydrogen 6/18, gemini-3.8-flash 1/18, gemini-3.6-flash 1/18; screen calls not re-read: 72 screen confidence below 0.70, 55 already holding this direction.
+Gemini requests used today, of the free daily allowance (resets Sat 19 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 141/450, gemini-3.1-flash-lite 11/450, gemini-4-hydrogen 6/18, gemini-3.8-flash 1/18, gemini-3.6-flash 1/18; screen calls not re-read: 72 screen confidence below 0.70, 55 already holding this direction.
 
 ## P&L by weekend (Friday date)
 
@@ -20,13 +20,13 @@ Gemini requests used today, of the free daily allowance (resets Sat 19 Dec 19:00
 
 | market | side | notional | entry | now | unrealized | stop | exit by | headline |
 |---|---|---|---|---|---|---|---|---|
-| xyz:NVDA | SHORT | $356 | 140.93 | 140.885 | $+0.11 | 143.044 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
-| xyz:SMH | SHORT | $300 | 469.715 | 472.505 | $-1.78 | 476.761 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
-| TAO | LONG | $300 | 163.526 | 170.295 | $+12.42 | 159.438 | 2026-12-19T05:36Z | Bittensor upgrades to quantum-resistant signatures with emergency ‘kill switch’ |
-| xyz:RKLB | LONG | $580 | 59.837 | 60.0035 | $+1.61 | 58.0419 | 2026-12-21T15:00Z | Rocket Lab completes Iridium acquisition |
-| GALA | SHORT | $440 | 0.00100191 | 0.000971 | $+13.57 | 0.00104199 | 2026-12-19T03:58Z | GALA Exploit Alert: Uniswap, Aave and Curve Tokens Reportedly Stolen |
-| xyz:BRENTOIL | LONG | $356 | 88.036 | 88.0985 | $+0.25 | 85.8351 | 2026-12-21T15:00Z | Iran says 2nd tanker caught fire in Hormuz |
-| xyz:CL | LONG | $356 | 80.958 | 81.018 | $+0.26 | 78.934 | 2026-12-21T15:00Z | Iran says 2nd tanker caught fire in Hormuz |
+| xyz:NVDA | SHORT | $356 | 140.93 | 141.03 | $-0.25 | 143.044 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
+| xyz:SMH | SHORT | $300 | 469.715 | 472.6 | $-1.84 | 476.761 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
+| TAO | LONG | $300 | 163.526 | 170.175 | $+12.20 | 159.438 | 2026-12-19T05:36Z | Bittensor upgrades to quantum-resistant signatures with emergency ‘kill switch’ |
+| xyz:RKLB | LONG | $580 | 59.837 | 60.007 | $+1.65 | 58.0419 | 2026-12-21T15:00Z | Rocket Lab completes Iridium acquisition |
+| GALA | SHORT | $440 | 0.00100191 | 0.000968 | $+14.89 | 0.00104199 | 2026-12-19T03:58Z | GALA Exploit Alert: Uniswap, Aave and Curve Tokens Reportedly Stolen |
+| xyz:BRENTOIL | LONG | $356 | 88.036 | 88.0725 | $+0.15 | 85.8351 | 2026-12-21T15:00Z | Iran says 2nd tanker caught fire in Hormuz |
+| xyz:CL | LONG | $356 | 80.958 | 80.979 | $+0.09 | 78.934 | 2026-12-21T15:00Z | Iran says 2nd tanker caught fire in Hormuz |
 
 ## Latest calls
 
