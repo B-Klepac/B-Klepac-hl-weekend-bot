@@ -488,7 +488,7 @@
   "llm_calls": 0,
   "headlines": 0,
   "started": "2026-12-19T00:32:41.405699+00:00",
-  "readings": 328,
+  "readings": 330,
   "calls": [
    {
     "t": "2026-12-19T00:32:41.405699+00:00",
@@ -1581,6 +1581,34 @@
     "direction": "long",
     "title": "A fire at an oil refinery has been reported in the Krasnodar Region",
     "price": 88.086
+   },
+   {
+    "t": "2026-12-19T12:31:36.564388+00:00",
+    "market": "xyz:BRENTOIL",
+    "direction": "long",
+    "title": "Iran says 2 oil tankers explode in Strait of Hormuz",
+    "price": 88.0485
+   },
+   {
+    "t": "2026-12-19T12:31:36.564388+00:00",
+    "market": "xyz:CL",
+    "direction": "long",
+    "title": "Iran says 2 oil tankers explode in Strait of Hormuz",
+    "price": 80.963
+   },
+   {
+    "t": "2026-12-19T12:31:36.564388+00:00",
+    "market": "xyz:SP500",
+    "direction": "short",
+    "title": "Fed\u2019s Beth Hammack signals more rate hikes in 2027: What it could mean for job market",
+    "price": 7314.05
+   },
+   {
+    "t": "2026-12-19T12:31:36.564388+00:00",
+    "market": "xyz:XYZ100",
+    "direction": "short",
+    "title": "Fed\u2019s Beth Hammack signals more rate hikes in 2027: What it could mean for job market",
+    "price": 27891.5
    }
   ]
  },
@@ -1694,41 +1722,9 @@
  "last_llm": 0.0,
  "last_calls": [],
  "feeds": {},
- "src_t": "2026-12-19T12:17:29.037871+00:00",
- "src_offset": 2929953,
+ "src_t": "2026-12-19T12:26:49.959324+00:00",
+ "src_offset": 2939584,
  "checks": [
-  {
-   "t": "2026-12-19T05:28:17.221371+00:00",
-   "reading_t": "2026-12-19T05:20:03.468499+00:00",
-   "read_by": "gemini-3.5-flash-lite",
-   "title": "US blacklists Megaspeed\u2019s Indonesian unit and 46 others amid Nvidia chip crackdown",
-   "source": "The Business Times (Google News)",
-   "published": "2026-12-19T05:14:00+00:00",
-   "market": "xyz:SMH",
-   "direction": "short",
-   "confidence": 0.7,
-   "expected_move_pct": 1.0,
-   "moved_since_headline_pct": null,
-   "action": "skip",
-   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
-   "original": "skip: already holding this direction"
-  },
-  {
-   "t": "2026-12-19T05:38:26.350515+00:00",
-   "reading_t": "2026-12-19T05:30:31.109141+00:00",
-   "read_by": "gemini-3.5-flash-lite",
-   "title": "Senators Press Lutnick Over Nvidia Export Control Scandal",
-   "source": "bsinews.id (Google News)",
-   "published": "2026-12-19T05:17:29+00:00",
-   "market": "xyz:NVDA",
-   "direction": "short",
-   "confidence": 0.6,
-   "expected_move_pct": 1.5,
-   "moved_since_headline_pct": null,
-   "action": "skip",
-   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
-   "original": "skip: already holding this direction"
-  },
   {
    "t": "2026-12-19T05:38:26.350515+00:00",
    "reading_t": "2026-12-19T05:30:31.109141+00:00",
@@ -2993,6 +2989,38 @@
    "direction": "long",
    "confidence": 0.6,
    "expected_move_pct": 1.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T12:31:36.564388+00:00",
+   "reading_t": "2026-12-19T12:21:35.952722+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Iran says 2 oil tankers explode in Strait of Hormuz",
+   "source": "United News of Bangladesh (Google News)",
+   "published": "2026-12-19T12:15:53+00:00",
+   "market": "xyz:BRENTOIL",
+   "direction": "long",
+   "confidence": 0.6,
+   "expected_move_pct": 2.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T12:31:36.564388+00:00",
+   "reading_t": "2026-12-19T12:21:35.952722+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Iran says 2 oil tankers explode in Strait of Hormuz",
+   "source": "United News of Bangladesh (Google News)",
+   "published": "2026-12-19T12:15:53+00:00",
+   "market": "xyz:CL",
+   "direction": "long",
+   "confidence": 0.6,
+   "expected_move_pct": 2.5,
    "moved_since_headline_pct": null,
    "action": "skip",
    "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
