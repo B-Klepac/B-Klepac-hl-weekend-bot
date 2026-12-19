@@ -974,3 +974,9 @@
 2026-12-19 09:53:04Z gemini-3.5-flash-lite read 1 headlines: 0 relevant, 0 calls, 0 opened
 2026-12-19 09:55:14Z gemini-3.5-flash-lite read 1 headlines: 0 relevant, 0 calls, 0 opened
 2026-12-19 09:57:23Z gemini-3.5-flash-lite read 10 headlines: 2 relevant, 2 calls, 0 opened
+2026-12-19 10:01:30Z feed AP via Google: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Aapnews.com+when%3A2h&hl=en-US&g
+2026-12-19 10:01:32Z feed Google: oil/OPEC: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28OPEC+OR+%22oil+prices%22+OR+refiner
+2026-12-19 10:01:34Z feed Google: crypto: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28bitcoin+OR+ethereum+OR+crypto%29+%2
+2026-12-19 10:01:37Z gemini-3.5-flash-lite read 14 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-19 10:06:42Z feed Federal Reserve: HTTPError: 404 Client Error: Not Found for url: https://www.federalreserve.gov/feeds/press_all.xml
+2026-12-19 10:06:48Z gemini-3.5-flash-lite read 19 headlines: 2 relevant, 3 calls, 0 opened
