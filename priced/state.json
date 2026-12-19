@@ -488,7 +488,7 @@
   "llm_calls": 0,
   "headlines": 0,
   "started": "2026-12-19T00:32:41.405699+00:00",
-  "readings": 340,
+  "readings": 342,
   "calls": [
    {
     "t": "2026-12-19T00:32:41.405699+00:00",
@@ -1623,6 +1623,13 @@
     "direction": "short",
     "title": "Tether's $6 billion loss on gold, bitcoin bets renew USDT reserve concerns",
     "price": 1564.15
+   },
+   {
+    "t": "2026-12-19T13:17:21.414298+00:00",
+    "market": "xyz:TSM",
+    "direction": "short",
+    "title": "Trump\u2019s Asia Policy Raises Risks for US Allies",
+    "price": 356.38
    }
   ]
  },
@@ -1736,25 +1743,9 @@
  "last_llm": 0.0,
  "last_calls": [],
  "feeds": {},
- "src_t": "2026-12-19T13:10:12.273702+00:00",
- "src_offset": 2978995,
+ "src_t": "2026-12-19T13:16:35.362656+00:00",
+ "src_offset": 2986199,
  "checks": [
-  {
-   "t": "2026-12-19T05:38:26.350515+00:00",
-   "reading_t": "2026-12-19T05:30:31.109141+00:00",
-   "read_by": "gemini-3.5-flash-lite",
-   "title": "Oil prices rise in global markets",
-   "source": "Apa.az (Google News)",
-   "published": "2026-12-19T05:25:00+00:00",
-   "market": "xyz:BRENTOIL",
-   "direction": "long",
-   "confidence": 0.6,
-   "expected_move_pct": 2.0,
-   "moved_since_headline_pct": null,
-   "action": "skip",
-   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
-   "original": "skip: already holding this direction"
-  },
   {
    "t": "2026-12-19T05:38:26.350515+00:00",
    "reading_t": "2026-12-19T05:30:31.109141+00:00",
@@ -3039,6 +3030,22 @@
    "action": "skip",
    "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
    "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T13:17:21.414298+00:00",
+   "reading_t": "2026-12-19T13:16:35.362656+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Trump\u2019s Asia Policy Raises Risks for US Allies",
+   "source": "Bloomberg Technology",
+   "published": "2026-12-19T13:12:02+00:00",
+   "market": "xyz:Ewy",
+   "direction": "short",
+   "confidence": 0.6,
+   "expected_move_pct": 2.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: not in the market list"
   }
  ],
  "checked": {
