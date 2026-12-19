@@ -90,3 +90,4 @@
 2026-12-14 15:00Z CLOSE us_weekend   xyz:PURRDAT  @ 7.62221 time  pnl $-28.47
 2026-12-19 01:00Z OPEN  crypto_shock SOL          SHORT $1,000 @ 59.0373  {'z': 3.53, 'stop': 60.61003466829917, 'exit_by': '2026-12-19 13:00:00+00:00', 'news': 'clear'}
 2026-12-19 02:00Z OPEN  crypto_shock DOGE         SHORT $1,000 @ 0.0497181  {'z': 3.04, 'stop': 0.05107024766175135, 'exit_by': '2026-12-19 14:00:00+00:00', 'news': 'clear'}
+2026-12-19 08:41Z CLOSE crypto_shock SOL          @ 60.6282 stop  pnl $-27.85
