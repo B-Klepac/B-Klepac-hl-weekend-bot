@@ -1,0 +1,635 @@
+{
+ "started": "2026-12-19T00:32:41.238974+00:00",
+ "realized_usd": 0.0,
+ "weekend": {
+  "key": "2026-12-18",
+  "universe": {
+   "BTC": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 3330802941
+   },
+   "ETH": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 1139394200
+   },
+   "SOL": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 139783555
+   },
+   "AVAX": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 3049536
+   },
+   "BNB": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 4730875
+   },
+   "LTC": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 4460234
+   },
+   "DOGE": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 7898467
+   },
+   "SUI": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 4303612
+   },
+   "kPEPE": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 8202433
+   },
+   "LINK": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 6306989
+   },
+   "XRP": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 39139664
+   },
+   "AAVE": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 8028953
+   },
+   "WLD": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 9110688
+   },
+   "UNI": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 7257565
+   },
+   "ADA": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 3970096
+   },
+   "FET": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 2544382
+   },
+   "NEAR": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 16660654
+   },
+   "GALA": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 3075145
+   },
+   "STRK": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 7276332
+   },
+   "TAO": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 7561701
+   },
+   "kFLOKI": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 7888412
+   },
+   "ENA": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 22594234
+   },
+   "HYPE": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 278180616
+   },
+   "FARTCOIN": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 4808444
+   },
+   "TRUMP": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 4000737
+   },
+   "VVV": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 13800952
+   },
+   "INIT": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 6339093
+   },
+   "PUMP": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 13617406
+   },
+   "XPL": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 2257228
+   },
+   "WLFI": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 2381812
+   },
+   "ZEC": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 121709548
+   },
+   "MON": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 7363127
+   },
+   "LIT": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 10888635
+   },
+   "XMR": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 15182700
+   },
+   "PONS": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 2139254
+   },
+   "XTEN": {
+    "cls": "crypto",
+    "desc": "",
+    "adv_usd": 5759706
+   },
+   "xyz:XYZ100": {
+    "cls": "index",
+    "desc": "Nasdaq-100 index",
+    "adv_usd": 593108168
+   },
+   "xyz:TSLA": {
+    "cls": "us_stock",
+    "desc": "Tesla",
+    "adv_usd": 25180544
+   },
+   "xyz:NVDA": {
+    "cls": "us_stock",
+    "desc": "NVIDIA",
+    "adv_usd": 154594163
+   },
+   "xyz:GOLD": {
+    "cls": "commodity",
+    "desc": "gold",
+    "adv_usd": 29408651
+   },
+   "xyz:HOOD": {
+    "cls": "us_stock",
+    "desc": "Robinhood",
+    "adv_usd": 3448298
+   },
+   "xyz:INTC": {
+    "cls": "us_stock",
+    "desc": "Intel",
+    "adv_usd": 21358248
+   },
+   "xyz:PLTR": {
+    "cls": "us_stock",
+    "desc": "Palantir",
+    "adv_usd": 4839141
+   },
+   "xyz:COIN": {
+    "cls": "us_stock",
+    "desc": "Coinbase",
+    "adv_usd": 6703643
+   },
+   "xyz:META": {
+    "cls": "us_stock",
+    "desc": "Meta Platforms",
+    "adv_usd": 23754235
+   },
+   "xyz:AAPL": {
+    "cls": "us_stock",
+    "desc": "Apple",
+    "adv_usd": 46247381
+   },
+   "xyz:MSFT": {
+    "cls": "us_stock",
+    "desc": "Microsoft",
+    "adv_usd": 8022168
+   },
+   "xyz:ORCL": {
+    "cls": "us_stock",
+    "desc": "Oracle",
+    "adv_usd": 6014850
+   },
+   "xyz:GOOGL": {
+    "cls": "us_stock",
+    "desc": "Alphabet (Google)",
+    "adv_usd": 59508602
+   },
+   "xyz:AMZN": {
+    "cls": "us_stock",
+    "desc": "Amazon",
+    "adv_usd": 13647930
+   },
+   "xyz:AMD": {
+    "cls": "us_stock",
+    "desc": "Advanced Micro Devices",
+    "adv_usd": 11443777
+   },
+   "xyz:MU": {
+    "cls": "us_stock",
+    "desc": "Micron Technology",
+    "adv_usd": 162072060
+   },
+   "xyz:SNDK": {
+    "cls": "us_stock",
+    "desc": "SanDisk",
+    "adv_usd": 143953666
+   },
+   "xyz:MSTR": {
+    "cls": "us_stock",
+    "desc": "Strategy (MicroStrategy, holds bitcoin)",
+    "adv_usd": 9198569
+   },
+   "xyz:CRCL": {
+    "cls": "us_stock",
+    "desc": "Circle (USDC issuer)",
+    "adv_usd": 20035072
+   },
+   "xyz:NFLX": {
+    "cls": "us_stock",
+    "desc": "Netflix",
+    "adv_usd": 2002201
+   },
+   "xyz:LLY": {
+    "cls": "us_stock",
+    "desc": "Eli Lilly",
+    "adv_usd": 1560649
+   },
+   "xyz:TSM": {
+    "cls": "us_stock",
+    "desc": "Taiwan Semiconductor (US ADR)",
+    "adv_usd": 5556066
+   },
+   "xyz:SILVER": {
+    "cls": "commodity",
+    "desc": "silver",
+    "adv_usd": 39964860
+   },
+   "xyz:BABA": {
+    "cls": "us_stock",
+    "desc": "Alibaba (US ADR)",
+    "adv_usd": 1438273
+   },
+   "xyz:CL": {
+    "cls": "commodity",
+    "desc": "WTI crude oil",
+    "adv_usd": 20618600
+   },
+   "xyz:COPPER": {
+    "cls": "commodity",
+    "desc": "copper",
+    "adv_usd": 1551173
+   },
+   "xyz:NATGAS": {
+    "cls": "commodity",
+    "desc": "US natural gas",
+    "adv_usd": 11241697
+   },
+   "xyz:PLATINUM": {
+    "cls": "commodity",
+    "desc": "platinum",
+    "adv_usd": 3054264
+   },
+   "xyz:USAR": {
+    "cls": "us_stock",
+    "desc": "USA Rare Earth",
+    "adv_usd": 1496564
+   },
+   "xyz:CRWV": {
+    "cls": "us_stock",
+    "desc": "CoreWeave (AI cloud)",
+    "adv_usd": 14708627
+   },
+   "xyz:PALLADIUM": {
+    "cls": "commodity",
+    "desc": "palladium",
+    "adv_usd": 1260412
+   },
+   "xyz:EWY": {
+    "cls": "us_etf",
+    "desc": "iShares MSCI South Korea ETF",
+    "adv_usd": 15643309
+   },
+   "xyz:BRENTOIL": {
+    "cls": "commodity",
+    "desc": "Brent crude oil",
+    "adv_usd": 26816019
+   },
+   "xyz:HIMS": {
+    "cls": "us_stock",
+    "desc": "Hims & Hers Health",
+    "adv_usd": 2754821
+   },
+   "xyz:SP500": {
+    "cls": "index",
+    "desc": "S&P 500 index",
+    "adv_usd": 299425711
+   },
+   "xyz:LITE": {
+    "cls": "us_stock",
+    "desc": "Lumentum",
+    "adv_usd": 2942401
+   },
+   "xyz:XLE": {
+    "cls": "us_etf",
+    "desc": "Energy Select Sector SPDR ETF",
+    "adv_usd": 2761088
+   },
+   "xyz:MRVL": {
+    "cls": "us_stock",
+    "desc": "Marvell Technology",
+    "adv_usd": 9251936
+   },
+   "xyz:RKLB": {
+    "cls": "us_stock",
+    "desc": "Rocket Lab",
+    "adv_usd": 3609749
+   },
+   "xyz:ARM": {
+    "cls": "us_stock",
+    "desc": "Arm Holdings",
+    "adv_usd": 1165012
+   },
+   "xyz:SPCX": {
+    "cls": "new_or_pre_ipo",
+    "desc": "SpaceX",
+    "adv_usd": 92013254
+   },
+   "xyz:DELL": {
+    "cls": "us_stock",
+    "desc": "Dell Technologies",
+    "adv_usd": 2912156
+   },
+   "xyz:AVGO": {
+    "cls": "us_stock",
+    "desc": "Broadcom",
+    "adv_usd": 5505255
+   },
+   "xyz:NBIS": {
+    "cls": "us_stock",
+    "desc": "Nebius Group (AI cloud)",
+    "adv_usd": 21800535
+   },
+   "xyz:WDC": {
+    "cls": "us_stock",
+    "desc": "Western Digital",
+    "adv_usd": 3281794
+   },
+   "xyz:SMH": {
+    "cls": "us_etf",
+    "desc": "VanEck Semiconductor ETF",
+    "adv_usd": 2886119
+   },
+   "xyz:BE": {
+    "cls": "us_stock",
+    "desc": "Bloom Energy",
+    "adv_usd": 1957389
+   },
+   "xyz:IREN": {
+    "cls": "us_stock",
+    "desc": "IREN (bitcoin miner / AI cloud)",
+    "adv_usd": 7505959
+   },
+   "xyz:NET": {
+    "cls": "us_stock",
+    "desc": "Cloudflare",
+    "adv_usd": 5116834
+   },
+   "xyz:CRWD": {
+    "cls": "us_stock",
+    "desc": "CrowdStrike",
+    "adv_usd": 1648124
+   },
+   "xyz:AAOI": {
+    "cls": "us_stock",
+    "desc": "Applied Optoelectronics",
+    "adv_usd": 1813194
+   },
+   "xyz:MRNA": {
+    "cls": "us_stock",
+    "desc": "Moderna",
+    "adv_usd": 14138024
+   },
+   "xyz:TLT": {
+    "cls": "us_etf",
+    "desc": "iShares 20+ Year Treasury Bond ETF",
+    "adv_usd": 1157174
+   },
+   "xyz:ANT": {
+    "cls": "new_or_pre_ipo",
+    "desc": "Anthropic",
+    "adv_usd": 850096424
+   }
+  },
+  "unknown_hip3": [
+   "xyz:SKHX ($185M/day)",
+   "xyz:JPY ($6M/day)",
+   "xyz:EUR ($4M/day)",
+   "xyz:SMSN ($31M/day)",
+   "xyz:SOFTBANK ($3M/day)",
+   "xyz:KIOXIA ($7M/day)",
+   "xyz:PURRDAT ($3M/day)",
+   "xyz:DRAM ($40M/day)",
+   "xyz:CBRS ($8M/day)",
+   "xyz:MINIMAX ($5M/day)",
+   "xyz:BB ($6M/day)",
+   "xyz:QNT ($3M/day)",
+   "xyz:ZHIPU ($7M/day)",
+   "xyz:STRC ($3M/day)",
+   "xyz:BOT ($1M/day)",
+   "xyz:GIGADEV ($2M/day)",
+   "xyz:SHAZ ($2M/day)",
+   "xyz:SKHY ($45M/day)",
+   "xyz:CXMT ($9M/day)",
+   "xyz:KORU ($26M/day)",
+   "xyz:UNITREE ($12M/day)",
+   "xyz:SOXL ($180M/day)",
+   "xyz:SNXX ($9M/day)",
+   "xyz:MUU ($3M/day)",
+   "xyz:PANW ($7M/day)",
+   "xyz:SOXS ($8M/day)",
+   "xyz:TQQQ ($2M/day)"
+  ],
+  "llm_usd": 0.0,
+  "llm_calls": 0,
+  "headlines": 0,
+  "started": "2026-12-19T00:32:41.405699+00:00",
+  "readings": 101,
+  "calls": [
+   {
+    "t": "2026-12-19T00:32:41.405699+00:00",
+    "market": "xyz:BRENTOIL",
+    "direction": "long",
+    "title": "Major Russian Oil Refinery Hit in Reported Drone Attack",
+    "price": 88.0005
+   },
+   {
+    "t": "2026-12-19T00:32:41.405699+00:00",
+    "market": "xyz:CL",
+    "direction": "long",
+    "title": "Major Russian Oil Refinery Hit in Reported Drone Attack",
+    "price": 80.894
+   },
+   {
+    "t": "2026-12-19T00:32:41.405699+00:00",
+    "market": "xyz:COIN",
+    "direction": "short",
+    "title": "Coinbase Ends AU10TIX Partnership After Breach",
+    "price": 94.498
+   },
+   {
+    "t": "2026-12-19T00:32:41.405699+00:00",
+    "market": "xyz:SMH",
+    "direction": "short",
+    "title": "Trump calls Taiwan-made chips 'made in China'",
+    "price": 471.215
+   },
+   {
+    "t": "2026-12-19T00:32:41.405699+00:00",
+    "market": "xyz:NVDA",
+    "direction": "short",
+    "title": "Bessent seethes and makes a Mar-a-Lago visit after Lutnick blames him in Nvidia scandal",
+    "price": 141.705
+   },
+   {
+    "t": "2026-12-19T00:32:41.405699+00:00",
+    "market": "xyz:BRENTOIL",
+    "direction": "long",
+    "title": "IRGC vows firmer action against unauthorized ship-to-ship transfers",
+    "price": 88.0005
+   },
+   {
+    "t": "2026-12-19T00:32:41.405699+00:00",
+    "market": "xyz:SP500",
+    "direction": "short",
+    "title": "Trump suggests he wants to try again to fire Fed\u2019s Cook, citing interest rates",
+    "price": 7308.05
+   },
+   {
+    "t": "2026-12-19T00:38:48.130105+00:00",
+    "market": "xyz:BRENTOIL",
+    "direction": "long",
+    "title": "Ukraine-bound tanker attacked in Romanian territorial waters",
+    "price": 87.9655
+   }
+  ]
+ },
+ "weekend_pnl": {},
+ "positions": {},
+ "cooldown": {},
+ "seen": {},
+ "recent": [],
+ "pending": [],
+ "last_llm": 0.0,
+ "last_calls": [],
+ "feeds": {},
+ "src_t": "2026-12-19T00:38:18.750169+00:00",
+ "src_offset": 2119487,
+ "checks": [
+  {
+   "t": "2026-12-19T00:32:41.405699+00:00",
+   "reading_t": "2026-12-19T00:11:49.581886+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Major Russian Oil Refinery Hit in Reported Drone Attack",
+   "source": "Kyiv Post (Google News)",
+   "published": "2026-12-19T00:08:31+00:00",
+   "market": "xyz:BRENTOIL",
+   "direction": "long",
+   "confidence": 0.6,
+   "expected_move_pct": 1.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T00:32:41.405699+00:00",
+   "reading_t": "2026-12-19T00:11:49.581886+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Major Russian Oil Refinery Hit in Reported Drone Attack",
+   "source": "Kyiv Post (Google News)",
+   "published": "2026-12-19T00:08:31+00:00",
+   "market": "xyz:CL",
+   "direction": "long",
+   "confidence": 0.6,
+   "expected_move_pct": 1.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T00:32:41.405699+00:00",
+   "reading_t": "2026-12-19T00:17:05.706563+00:00",
+   "read_by": "gemini-3.1-flash-lite",
+   "title": "Trump calls Taiwan-made chips 'made in China'",
+   "source": "DW.com (Google News)",
+   "published": "2026-12-19T00:10:07+00:00",
+   "market": "xyz:SMH",
+   "direction": "short",
+   "confidence": 0.6,
+   "expected_move_pct": 1.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T00:38:48.130105+00:00",
+   "reading_t": "2026-12-19T00:33:02.338202+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Ukraine-bound tanker attacked in Romanian territorial waters",
+   "source": "The New Voice of Ukraine (Google News)",
+   "published": "2026-12-19T00:15:00+00:00",
+   "market": "xyz:BRENTOIL",
+   "direction": "long",
+   "confidence": 0.6,
+   "expected_move_pct": 1.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  }
+ ],
+ "checked": {},
+ "retry": [],
+ "price_check": {
+  "day": "2026-12-18",
+  "used": {},
+  "spent": {}
+ }
+}
