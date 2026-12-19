@@ -488,7 +488,7 @@
   "llm_calls": 0,
   "headlines": 0,
   "started": "2026-12-19T00:32:41.405699+00:00",
-  "readings": 159,
+  "readings": 163,
   "calls": [
    {
     "t": "2026-12-19T00:32:41.405699+00:00",
@@ -839,6 +839,41 @@
     "direction": "short",
     "title": "Video | Zelensky Outlines Three-Phase Ukraine Ceasefire Plan After Talks With Donald Trump",
     "price": 81.002
+   },
+   {
+    "t": "2026-12-19T04:20:12.593452+00:00",
+    "market": "xyz:NVDA",
+    "direction": "short",
+    "title": "US targets Megaspeed affiliates in fresh crackdown on Nvidia chip exports",
+    "price": 141.065
+   },
+   {
+    "t": "2026-12-19T04:20:12.593452+00:00",
+    "market": "xyz:SMH",
+    "direction": "short",
+    "title": "US targets Megaspeed affiliates in fresh crackdown on Nvidia chip exports",
+    "price": 472.46
+   },
+   {
+    "t": "2026-12-19T04:20:12.593452+00:00",
+    "market": "xyz:BRENTOIL",
+    "direction": "long",
+    "title": "'In another two weeks, they will have no oil': Trump says US wants to 'finish the job' with Iran",
+    "price": 88.056
+   },
+   {
+    "t": "2026-12-19T04:20:12.593452+00:00",
+    "market": "xyz:CL",
+    "direction": "long",
+    "title": "'In another two weeks, they will have no oil': Trump says US wants to 'finish the job' with Iran",
+    "price": 80.968
+   },
+   {
+    "t": "2026-12-19T04:20:12.593452+00:00",
+    "market": "HYPE",
+    "direction": "long",
+    "title": "HYPE Spot ETF Sees $2.3M Net Inflow on December 18",
+    "price": 66.1445
    }
   ]
  },
@@ -851,8 +886,8 @@
  "last_llm": 0.0,
  "last_calls": [],
  "feeds": {},
- "src_t": "2026-12-19T04:09:12.811120+00:00",
- "src_offset": 2362309,
+ "src_t": "2026-12-19T04:17:40.508751+00:00",
+ "src_offset": 2379331,
  "checks": [
   {
    "t": "2026-12-19T00:32:41.405699+00:00",
@@ -1377,6 +1412,70 @@
    "direction": "long",
    "confidence": 0.6,
    "expected_move_pct": 1.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T04:20:12.593452+00:00",
+   "reading_t": "2026-12-19T04:10:16.729696+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "US targets Megaspeed affiliates in fresh crackdown on Nvidia chip exports",
+   "source": "Business Standard (Google News)",
+   "published": "2026-12-19T03:54:37+00:00",
+   "market": "xyz:NVDA",
+   "direction": "short",
+   "confidence": 0.7,
+   "expected_move_pct": 1.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T04:20:12.593452+00:00",
+   "reading_t": "2026-12-19T04:10:16.729696+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "US targets Megaspeed affiliates in fresh crackdown on Nvidia chip exports",
+   "source": "Business Standard (Google News)",
+   "published": "2026-12-19T03:54:37+00:00",
+   "market": "xyz:SMH",
+   "direction": "short",
+   "confidence": 0.7,
+   "expected_move_pct": 1.0,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T04:20:12.593452+00:00",
+   "reading_t": "2026-12-19T04:10:16.729696+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "'In another two weeks, they will have no oil': Trump says US wants to 'finish the job' with Iran",
+   "source": "Udayavani (Google News)",
+   "published": "2026-12-19T03:22:57+00:00",
+   "market": "xyz:BRENTOIL",
+   "direction": "long",
+   "confidence": 0.7,
+   "expected_move_pct": 2.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T04:20:12.593452+00:00",
+   "reading_t": "2026-12-19T04:10:16.729696+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "'In another two weeks, they will have no oil': Trump says US wants to 'finish the job' with Iran",
+   "source": "Udayavani (Google News)",
+   "published": "2026-12-19T03:22:57+00:00",
+   "market": "xyz:CL",
+   "direction": "long",
+   "confidence": 0.7,
+   "expected_move_pct": 2.5,
    "moved_since_headline_pct": null,
    "action": "skip",
    "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
