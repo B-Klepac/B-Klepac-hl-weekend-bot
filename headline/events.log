@@ -898,3 +898,11 @@
 2026-12-19 07:04:42Z Gemini gemini-3.5-flash-lite: 503 UNAVAILABLE This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.; used the next model
 2026-12-19 07:04:42Z gemini-3.1-flash-lite read 1 headlines: 0 relevant, 0 calls, 0 opened
 2026-12-19 07:05:50Z gemini-3.5-flash-lite read 16 headlines: 1 relevant, 0 calls, 0 opened
+2026-12-19 07:09:58Z gemini-3.5-flash-lite read 1 headlines: 1 relevant, 2 calls, 0 opened
+2026-12-19 07:11:02Z feed Google: central banks: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28%22Federal+Reserve%22+OR+Powell+OR+
+2026-12-19 07:11:04Z feed Google: deals: HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28merger+OR+acquisition+OR+%22to+acqu
+2026-12-19 07:13:24Z Gemini gemini-4-hydrogen: 503 UNAVAILABLE This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.; used the next model
+2026-12-19 07:13:24Z gemini-3.8-flash (re-read after gemini-3.5-flash-lite) read 15 headlines: 1 relevant, 0 calls, 0 opened
+2026-12-19 07:14:26Z gemini-3.5-flash-lite read 1 headlines: 0 relevant, 0 calls, 0 opened
+2026-12-19 07:18:14Z OPEN  GALA SHORT $720 @ 0.000992555 (slip 9.5 bps, conf 0.75, exp 7.0%, moved +0.05% since headline, stop 7.0%, exit 2026-12-19 13:16Z (Sat 08:16 NY)) on: GALA Token Hit by Second Gala Games Hack in Four Months After 3.5B Tokens Minted
+2026-12-19 07:18:14Z gemini-3.8-flash (re-read after gemini-3.5-flash-lite) read 8 headlines: 2 relevant, 1 calls, 1 opened

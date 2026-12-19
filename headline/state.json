@@ -493,8 +493,8 @@
    "xyz:TQQQ ($2M/day)"
   ],
   "llm_usd": 0.0,
-  "llm_calls": 220,
-  "headlines": 2065,
+  "llm_calls": 224,
+  "headlines": 2090,
   "started": "2026-12-18T21:00:00.000104+00:00"
  },
  "weekend_pnl": {
@@ -641,6 +641,26 @@
    "confidence": 0.65,
    "expected_move_pct": 4.0,
    "already_moved_pct": 0.04
+  },
+  "GALA": {
+   "cls": "crypto",
+   "side": -1,
+   "notional": 720.0,
+   "entry": 0.0009925553071233547,
+   "entry_mid": 0.0009935,
+   "slip_bps": 9.5,
+   "fee_bps": 4.5,
+   "stop": 0.0010620341786219897,
+   "tp": null,
+   "exit_by": "2026-12-19T13:16:27.878300+00:00",
+   "opened": "2026-12-19T07:16:27.878300+00:00",
+   "weekend": "2026-12-18",
+   "headline": "GALA Token Hit by Second Gala Games Hack in Four Months After 3.5B Tokens Minted",
+   "source": "The Crypto Times (Google News)",
+   "published": "2026-12-19T07:10:26+00:00",
+   "confidence": 0.75,
+   "expected_move_pct": 7.0,
+   "already_moved_pct": 0.05
   }
  },
  "cooldown": {
@@ -11027,209 +11047,34 @@
   "3fbf4cb942ed0fce": "2026-12-19T07:05:42.732998+00:00",
   "5a0261f19621c95c": "2026-12-19T07:05:42.732998+00:00",
   "301b023f28391618": "2026-12-19T07:05:42.732998+00:00",
-  "e0b4f2806d12b748": "2026-12-19T07:05:42.732998+00:00"
+  "e0b4f2806d12b748": "2026-12-19T07:05:42.732998+00:00",
+  "4dc90526e6f5bce1": "2026-12-19T07:09:55.253777+00:00",
+  "fca1797fbed0db86": "2026-12-19T07:10:58.668711+00:00",
+  "c5fe65fe58c634e0": "2026-12-19T07:10:58.668711+00:00",
+  "96baae2cb7b5e6f8": "2026-12-19T07:10:58.668711+00:00",
+  "cb7c10117f9b3004": "2026-12-19T07:10:58.668711+00:00",
+  "1dad09d86f737db2": "2026-12-19T07:10:58.668711+00:00",
+  "b26bd4af50f3c380": "2026-12-19T07:10:58.668711+00:00",
+  "9f020bb6dd6fd133": "2026-12-19T07:10:58.668711+00:00",
+  "9bbe153090aeb516": "2026-12-19T07:10:58.668711+00:00",
+  "0ddc1c6a4c2ef870": "2026-12-19T07:10:58.668711+00:00",
+  "f76cad57a3adfd89": "2026-12-19T07:10:58.668711+00:00",
+  "1ddbbc514e2dd112": "2026-12-19T07:10:58.668711+00:00",
+  "a3c13fd7c1e6c290": "2026-12-19T07:10:58.668711+00:00",
+  "cc2a17eda38d817e": "2026-12-19T07:10:58.668711+00:00",
+  "34f6830eba600ff2": "2026-12-19T07:10:58.668711+00:00",
+  "e9d3950f5d1903f9": "2026-12-19T07:10:58.668711+00:00",
+  "b5b4c83c0a10d37c": "2026-12-19T07:14:24.207484+00:00",
+  "935077c413f60f97": "2026-12-19T07:16:27.878300+00:00",
+  "915655d55f126a9f": "2026-12-19T07:16:27.878300+00:00",
+  "4de659469bcd8697": "2026-12-19T07:16:27.878300+00:00",
+  "e80576efce5adb3b": "2026-12-19T07:16:27.878300+00:00",
+  "b6aa0be573fc449e": "2026-12-19T07:16:27.878300+00:00",
+  "771a6ad9bad79938": "2026-12-19T07:16:27.878300+00:00",
+  "311fb51cd469f590": "2026-12-19T07:16:27.878300+00:00",
+  "ea4d766e9ee1d27c": "2026-12-19T07:16:27.878300+00:00"
  },
  "recent": [
-  {
-   "seen": "2026-12-19T04:52:29.750061+00:00",
-   "source": "24 News HD (Google News)",
-   "title": "Iran War Ceasefire Talks in Berlin | Major Diplomatic Efforts Begin",
-   "uid": "c2934c9f709463ea",
-   "relevant": true,
-   "reason": "Diplomatic ceasefire talks begin in Berlin regarding the Iran conflict, introducing potential de-escalation for oil."
-  },
-  {
-   "seen": "2026-12-19T04:52:29.750061+00:00",
-   "source": "theScore (Google News)",
-   "title": "Powell, Bulls snap Spurs' winning streak at 6 games",
-   "uid": "96fd7a111171450d",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T04:52:29.750061+00:00",
-   "source": "24 News HD (Google News)",
-   "title": "Japan Interest Rates Hit 31-Year High! Major Economic Change",
-   "uid": "2f88f570387f75a1",
-   "relevant": true,
-   "reason": "Bank of Japan officially raises interest rates to a 31-year high."
-  },
-  {
-   "seen": "2026-12-19T04:57:43.168008+00:00",
-   "source": "Reuters (Google News)",
-   "title": "Once shunned, Chinese brands now prized at Shanghai's luxury malls",
-   "uid": "7851c24df6c02b4e",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T04:57:43.168008+00:00",
-   "source": "AP News (Google News)",
-   "title": "Suns\u2019 Dillon Brooks says his knee is fine after he makes early exit from win over Bucks",
-   "uid": "a01b64b4bfb162dd",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T04:57:43.168008+00:00",
-   "source": "Hindustan Times (Google News)",
-   "title": "Not just Trump, Jensen Huang also pushed Biden against AI chip export curbs to China: Report | World News",
-   "uid": "a8d2a9e6add6c0ec",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T04:57:43.168008+00:00",
-   "source": "Law360 (Google News)",
-   "title": "DC Circ. Wonders If Late Report Dooms Pipeline Appeal",
-   "uid": "a9f62ced7d49936f",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T04:57:43.168008+00:00",
-   "source": "The Express Tribune (Google News)",
-   "title": "Hormuz shipping comes under at least 200 attacks since Iran war",
-   "uid": "e12f50006756d233",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T04:57:43.168008+00:00",
-   "source": "urbanacres.in (Google News)",
-   "title": "Pavana closed pipeline tender hurdle cleared in Pimpri",
-   "uid": "73fda522a6a7b1dd",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T04:57:43.168008+00:00",
-   "source": "Powell River Peak (Google News)",
-   "title": "Vancouver Whitecaps make history, winning MLS Cup",
-   "uid": "4539a17e3eeb9ec9",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T04:57:43.168008+00:00",
-   "source": "Nasdaq (Google News)",
-   "title": "Scholastic Corporation Completed the Acquisition of Cottage Door Press",
-   "uid": "ff0e81d6c8ddd14a",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T04:57:43.168008+00:00",
-   "source": "The Globe and Mail (Google News)",
-   "title": "Quartzsea Acquisition Corporation Receives Nasdaq Compliance Notice",
-   "uid": "576f00c9c58a3262",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T05:02:58.189554+00:00",
-   "source": "Reuters (Google News)",
-   "title": "367A.JNF - | Stock Price & Latest News",
-   "uid": "a8f31d355a5227b3",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T05:02:58.189554+00:00",
-   "source": "Reuters (Google News)",
-   "title": "Praetorian Acquisition Corp (PTOR.O) | Stock Price & Latest News",
-   "uid": "341963204d43e213",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T05:02:58.189554+00:00",
-   "source": "AP News (Google News)",
-   "title": "Smiley puts up 23 as Belmont knocks off Bradley 75-68",
-   "uid": "3ea5c636bf5df80e",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T05:02:58.189554+00:00",
-   "source": "AP News (Google News)",
-   "title": "Singleton scores 18 points, Buchanan adds double-double and Iowa State beat Missouri State 69-55",
-   "uid": "5668f72c6bb0206a",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T05:02:58.189554+00:00",
-   "source": "AP News (Google News)",
-   "title": "Lakers F Matisse Thybulle injures knee leaves game vs Minnesota in 1st half",
-   "uid": "f49a6b87b2af7259",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T05:02:58.189554+00:00",
-   "source": "AP News (Google News)",
-   "title": "Sabres win NHL-record 4th straight in OT, beating Canadiens 4-3",
-   "uid": "c60711ca6a09807a",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T05:02:58.189554+00:00",
-   "source": "AP News (Google News)",
-   "title": "Connery and William & Mary secure 96-87 OT win over Richmond",
-   "uid": "0dd714dab9b7cee7",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T05:02:58.189554+00:00",
-   "source": "AP News (Google News)",
-   "title": "NCAA Div. I Football Playoff Glance",
-   "uid": "1564f8b20afade0f",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T05:02:58.189554+00:00",
-   "source": "AP News (Google News)",
-   "title": "Why does Nvidia matter? It\u2019s a pillar of the AI industry, Wall Street and the US economy",
-   "uid": "72c5876f3aba77ba",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T05:02:58.189554+00:00",
-   "source": "BigGo Finance (Google News)",
-   "title": "US Sanctions Two Indian Firms, Three Executives in Seven-Country Iran Oil Crackdown",
-   "uid": "4362a47f4c48b054",
-   "relevant": true,
-   "reason": "US sanctions on Indian firms trading Iranian petrochemicals represent routine enforcement with minimal direct impact on global crude supply."
-  },
-  {
-   "seen": "2026-12-19T05:02:58.189554+00:00",
-   "source": "Rappler (Google News)",
-   "title": "The week in photos: December 12-18, 2026",
-   "uid": "a6b56f576097ae97",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T05:02:58.189554+00:00",
-   "source": "Warrington Guardian (Google News)",
-   "title": "Nursing council places interim sanctions on Warrington nurse",
-   "uid": "9ed59c65dd2bd16a",
-   "relevant": false,
-   "reason": ""
-  },
-  {
-   "seen": "2026-12-19T05:02:58.189554+00:00",
-   "source": "Odisha Bytes (Google News)",
-   "title": "US Sanctions Two Indian Firms And Three Top Executives Over Iran Petrochemical Trade",
-   "uid": "c861d096d68776d1",
-   "relevant": false,
-   "reason": ""
-  },
   {
    "seen": "2026-12-19T05:02:58.189554+00:00",
    "source": "AD HOC NEWS (Google News)",
@@ -14229,50 +14074,211 @@
    "uid": "e0b4f2806d12b748",
    "relevant": false,
    "reason": ""
+  },
+  {
+   "seen": "2026-12-19T07:09:55.253777+00:00",
+   "source": "WANA News Agency (Google News)",
+   "title": "Oil Prices Rise as Iran Targets Ship-to-Ship Transfer Operations in Hormuz",
+   "uid": "4dc90526e6f5bce1",
+   "relevant": true,
+   "reason": "Iran targeting ship-to-ship transfer operations in Hormuz escalates the oil supply disruption."
+  },
+  {
+   "seen": "2026-12-19T07:10:58.668711+00:00",
+   "source": "Reuters (Google News)",
+   "title": "Insight: Young people fear AI is taking their jobs. Mounting evidence suggests they're right",
+   "uid": "fca1797fbed0db86",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T07:10:58.668711+00:00",
+   "source": "AP News (Google News)",
+   "title": "Families escaping fights between security forces and gangs shelter in a school.",
+   "uid": "c5fe65fe58c634e0",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T07:10:58.668711+00:00",
+   "source": "Japan Wire by Kyodo News (Google News)",
+   "title": "Kyodo News Digest: Dec. 19",
+   "uid": "96baae2cb7b5e6f8",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T07:10:58.668711+00:00",
+   "source": "BitKE (Google News)",
+   "title": "REGULATION | Binance blocks KuCoin Transactions Following EU Sanctions",
+   "uid": "cb7c10117f9b3004",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T07:10:58.668711+00:00",
+   "source": "IndexBox (Google News)",
+   "title": "China\u2019s Economy: Growth Outlook and Risks for 2027 - News and Statistics",
+   "uid": "1dad09d86f737db2",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T07:10:58.668711+00:00",
+   "source": "qz.com (Google News)",
+   "title": "Micron warning stalls chip rally as Wall Street opens flat",
+   "uid": "b26bd4af50f3c380",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T07:10:58.668711+00:00",
+   "source": "TradingView (Google News)",
+   "title": "Bitdeer Maintains Zero Bitcoin Holdings, Sells 257 BTC This Week",
+   "uid": "9f020bb6dd6fd133",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T07:10:58.668711+00:00",
+   "source": "TradingView (Google News)",
+   "title": "Bitcoin Spot ETFs End Six-Day Outflow Streak With $12.5518 Million Net Inflow",
+   "uid": "9bbe153090aeb516",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T07:10:58.668711+00:00",
+   "source": "\uc7ac\uacbd\uc77c\ubcf4 (Google News)",
+   "title": "Micron expands AI memory investment despite 6% stock drop",
+   "uid": "0ddc1c6a4c2ef870",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T07:10:58.668711+00:00",
+   "source": "www.thehawk.in (Google News)",
+   "title": "100 Nvidia AI chips from Taiwan\u2019s Foxconn facility smuggled to China: Report",
+   "uid": "f76cad57a3adfd89",
+   "relevant": true,
+   "reason": "A report alleges 100 Nvidia AI chips were smuggled from Foxconn to China, but the quantity is too negligible to carry financial or regulatory consequences for Nvidia."
+  },
+  {
+   "seen": "2026-12-19T07:10:58.668711+00:00",
+   "source": "Howl.link (Google News)",
+   "title": "'Israel' signs \u20ac4.7 billion missile deal with Germany",
+   "uid": "1ddbbc514e2dd112",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T07:10:58.668711+00:00",
+   "source": "The i Paper (Google News)",
+   "title": "The bridge strike which could complicate Ukraine\u2019s holiday ceasefire push",
+   "uid": "a3c13fd7c1e6c290",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T07:10:58.668711+00:00",
+   "source": "Traders Union (Google News)",
+   "title": "The price of a hack: Five crypto projects that failed to survive cyberattacks",
+   "uid": "cc2a17eda38d817e",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T07:10:58.668711+00:00",
+   "source": "Pluang (Google News)",
+   "title": "U.S. spot crypto ETFs saw $842.6 million in net outflows for the week ended Dec. 18, led by Bitcoin funds.",
+   "uid": "34f6830eba600ff2",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T07:10:58.668711+00:00",
+   "source": "AD HOC NEWS (Google News)",
+   "title": "Bitcoin Rises While ETF Investors Keep Walking Out the Door",
+   "uid": "e9d3950f5d1903f9",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T07:14:24.207484+00:00",
+   "source": "BBC Business",
+   "title": "Flat owners complain about 'unfair' service charges",
+   "uid": "b5b4c83c0a10d37c",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T07:16:27.878300+00:00",
+   "source": "Al Jazeera",
+   "title": "\u2018I just want my son\u2019: Families of Indian miners reject compensation offer",
+   "uid": "935077c413f60f97",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T07:16:27.878300+00:00",
+   "source": "Reuters (Google News)",
+   "title": "Russian state-backed blockbuster glorifies tsar praised by Putin for war of conquest",
+   "uid": "915655d55f126a9f",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T07:16:27.878300+00:00",
+   "source": "Reuters (Google News)",
+   "title": "XETFs International Semiconductor ETF (ISMH.OQ) | Stock Price & Latest News",
+   "uid": "4de659469bcd8697",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T07:16:27.878300+00:00",
+   "source": "AP News (Google News)",
+   "title": "Brigham Young Cougars football",
+   "uid": "e80576efce5adb3b",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T07:16:27.878300+00:00",
+   "source": "\u0648\u0643\u0627\u0644\u0629 \u0633\u0628\u0623 (Google News)",
+   "title": "Saudi enemy launch airstrike on 21 September Park in Taiz",
+   "uid": "b6aa0be573fc449e",
+   "relevant": false,
+   "reason": ""
+  },
+  {
+   "seen": "2026-12-19T07:16:27.878300+00:00",
+   "source": "Crypto News (Google News)",
+   "title": "Crypto ETFs shed $842.6M as Bitcoin fund outflows wipe out weekly gains",
+   "uid": "771a6ad9bad79938",
+   "relevant": true,
+   "reason": "Backward-looking crypto ETF outflow data that repeats earlier reporting without providing new actionable information."
+  },
+  {
+   "seen": "2026-12-19T07:16:27.878300+00:00",
+   "source": "The Crypto Times (Google News)",
+   "title": "GALA Token Hit by Second Gala Games Hack in Four Months After 3.5B Tokens Minted",
+   "uid": "311fb51cd469f590",
+   "relevant": true,
+   "reason": "Gala Games suffered a security exploit involving the unauthorized minting of 3.5 billion GALA tokens, introducing significant dilution and selling pressure."
+  },
+  {
+   "seen": "2026-12-19T07:16:27.878300+00:00",
+   "source": "CaptainAltcoin (Google News)",
+   "title": "This XRP Price Prediction Points to a Potential 400% Rally Against Bitcoin",
+   "uid": "ea4d766e9ee1d27c",
+   "relevant": false,
+   "reason": ""
   }
  ],
  "pending": [],
- "last_llm": 1797663950.7049847,
+ "last_llm": 1797664693.5685124,
  "last_calls": [
-  {
-   "t": "2026-12-19T05:20:03.468499+00:00",
-   "title": "US blacklists Megaspeed\u2019s Indonesian unit and 46 others amid Nvidia chip crackdown",
-   "source": "The Business Times (Google News)",
-   "by": "gemini-3.5-flash-lite",
-   "market": "xyz:SMH",
-   "direction": "short",
-   "confidence": 0.7,
-   "expected_move_pct": 1.0,
-   "horizon_h": 58.0,
-   "action": "skip",
-   "why": "already holding this direction"
-  },
-  {
-   "t": "2026-12-19T05:30:31.109141+00:00",
-   "title": "Senators Press Lutnick Over Nvidia Export Control Scandal",
-   "source": "bsinews.id (Google News)",
-   "by": "gemini-3.5-flash-lite",
-   "market": "xyz:NVDA",
-   "direction": "short",
-   "confidence": 0.6,
-   "expected_move_pct": 1.5,
-   "horizon_h": 57.0,
-   "action": "skip",
-   "why": "already holding this direction"
-  },
-  {
-   "t": "2026-12-19T05:30:31.109141+00:00",
-   "title": "Oil prices rise in global markets",
-   "source": "Apa.az (Google News)",
-   "by": "gemini-3.5-flash-lite",
-   "market": "xyz:BRENTOIL",
-   "direction": "long",
-   "confidence": 0.6,
-   "expected_move_pct": 2.0,
-   "horizon_h": 57.0,
-   "action": "skip",
-   "why": "already holding this direction"
-  },
   {
    "t": "2026-12-19T05:30:31.109141+00:00",
    "title": "Strait of Hormuz attacks drive oil tanker insurance premiums higher",
@@ -14630,342 +14636,388 @@
    "horizon_h": 56.0,
    "action": "skip",
    "why": "already holding this direction"
+  },
+  {
+   "t": "2026-12-19T07:09:55.253777+00:00",
+   "title": "Oil Prices Rise as Iran Targets Ship-to-Ship Transfer Operations in Hormuz",
+   "source": "WANA News Agency (Google News)",
+   "by": "gemini-3.5-flash-lite",
+   "market": "xyz:BRENTOIL",
+   "direction": "long",
+   "confidence": 0.75,
+   "expected_move_pct": 3.0,
+   "horizon_h": 56.0,
+   "action": "skip",
+   "why": "already holding this direction"
+  },
+  {
+   "t": "2026-12-19T07:09:55.253777+00:00",
+   "title": "Oil Prices Rise as Iran Targets Ship-to-Ship Transfer Operations in Hormuz",
+   "source": "WANA News Agency (Google News)",
+   "by": "gemini-3.5-flash-lite",
+   "market": "xyz:CL",
+   "direction": "long",
+   "confidence": 0.75,
+   "expected_move_pct": 3.0,
+   "horizon_h": 56.0,
+   "action": "skip",
+   "why": "already holding this direction"
+  },
+  {
+   "t": "2026-12-19T07:16:27.878300+00:00",
+   "title": "GALA Token Hit by Second Gala Games Hack in Four Months After 3.5B Tokens Minted",
+   "source": "The Crypto Times (Google News)",
+   "by": "gemini-3.8-flash (re-read after gemini-3.5-flash-lite)",
+   "market": "GALA",
+   "direction": "short",
+   "confidence": 0.75,
+   "expected_move_pct": 7.0,
+   "horizon_h": 6.0,
+   "action": "open",
+   "price_at_headline": 0.000994,
+   "mid": 0.0009935,
+   "already_moved_pct": 0.05,
+   "slippage_bps": 9.5,
+   "notional": 720.0,
+   "entry": 0.0009925553071233547,
+   "stop_pct": 7.0,
+   "exit_by": "2026-12-19T13:16:27.878300+00:00"
   }
  ],
  "feeds": {
   "CoinDesk": {
-   "last": 1797662368.5473106,
-   "errors": 83,
-   "skip_until": 1797662968.5473106,
+   "last": 1797664195.835297,
+   "errors": 84,
+   "skip_until": 1797664795.835297,
    "last_error": "HTTPError: 429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
   },
   "Cointelegraph": {
-   "last": 1797664071.9592962,
+   "last": 1797664588.520564,
    "etag": null,
-   "modified": "Sat, 19 Dec 2026 07:05:26 GMT",
+   "modified": "Sat, 19 Dec 2026 07:15:34 GMT",
    "errors": 0,
-   "ok": 884
+   "ok": 887
   },
   "The Block": {
-   "last": 1797664071.9808881,
+   "last": 1797664588.5498323,
    "etag": "W/\"56446adf6f3368bf295785a1bea23b60\"",
    "modified": "Sat, 19 Dec 2026 05:30:00 GMT",
    "errors": 0,
-   "ok": 884
+   "ok": 887
   },
   "Decrypt": {
-   "last": 1797664071.977458,
+   "last": 1797664588.503375,
    "etag": null,
-   "modified": "Sat, 19 Dec 2026 07:03:32 GMT",
+   "modified": "Sat, 19 Dec 2026 07:13:30 GMT",
    "errors": 0,
-   "ok": 863,
+   "ok": 866,
    "last_error": "ReadTimeout: HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=15)"
   },
   "CryptoSlate": {
-   "last": 1797664071.9450474,
+   "last": 1797664588.5702026,
    "etag": null,
    "modified": "Sat, 19 Dec 2026 05:07:50 GMT",
    "errors": 0,
-   "ok": 884
+   "ok": 887
   },
   "Bitcoin Magazine": {
-   "last": 1797664072.1045108,
+   "last": 1797664588.6046133,
    "etag": "\"7d93053339113f81aa5ba2b7cb1f2a00\"",
    "modified": "Fri, 18 Dec 2026 21:00:02 GMT",
    "errors": 0,
-   "ok": 884
+   "ok": 887
   },
   "Bloomberg Markets": {
-   "last": 1797664072.2567506,
-   "etag": "W/\"3dcb-O6YPXApednnlyOnmiLlYxjan2yA\"",
+   "last": 1797664588.7880516,
+   "etag": "W/\"3dcb-5mIbQ66benaIiWZ/MrQ38NqoIbU\"",
    "modified": null,
    "errors": 0,
-   "ok": 884
+   "ok": 887
   },
   "Bloomberg Politics": {
-   "last": 1797664072.2432356,
-   "etag": "W/\"43cd-4UxMGMT6N4qkDS4XjZTtZJMJ7vE\"",
+   "last": 1797664588.805556,
+   "etag": "W/\"43cd-S4qJchyURrkNiUYgEAgV5NayeB4\"",
    "modified": null,
    "errors": 0,
-   "ok": 884
+   "ok": 887
   },
   "Bloomberg Technology": {
-   "last": 1797664072.2624993,
-   "etag": "W/\"40e4-cTZYImRPY/K5onbuhd3oncifpcg\"",
+   "last": 1797664588.8146005,
+   "etag": "W/\"40e4-hAAWLUqhqvsmKa/u3tX4Y5bO2TI\"",
    "modified": null,
    "errors": 0,
-   "ok": 884
+   "ok": 887
   },
   "Bloomberg Economics": {
-   "last": 1797664072.2343976,
-   "etag": "W/\"3bd5-Kq3XiNnBD5a3tYvYEHsWctQFzDA\"",
+   "last": 1797664588.7780635,
+   "etag": "W/\"3bd5-F8Jlgw2wDk8KE4Fv6P/UOXKUJeQ\"",
    "modified": null,
    "errors": 0,
-   "ok": 884
+   "ok": 887
   },
   "CNBC Top News": {
-   "last": 1797664072.1653092,
+   "last": 1797664588.796053,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 884
+   "ok": 887
   },
   "CNBC Business": {
-   "last": 1797664072.2236278,
+   "last": 1797664588.9356952,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 884
+   "ok": 887
   },
   "CNBC Economy": {
-   "last": 1797664072.175819,
+   "last": 1797664588.748869,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 884
+   "ok": 887
   },
   "CNBC Finance": {
-   "last": 1797664072.2466364,
+   "last": 1797664588.7592568,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 884
+   "ok": 887
   },
   "CNBC Technology": {
-   "last": 1797664072.3667443,
+   "last": 1797664588.890882,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 884
+   "ok": 887
   },
   "MarketWatch Top": {
-   "last": 1797664072.2729535,
-   "etag": "W/\"20a4-l3rjoqOzUnmC+jT4yAnIC2QrwbU\"",
+   "last": 1797664588.9048724,
+   "etag": "W/\"20a4-IRNd8rUYfqgj/OOPDwI1Qe4KCAU\"",
    "modified": null,
    "errors": 0,
-   "ok": 884
+   "ok": 887
   },
   "MarketWatch Bulletins": {
-   "last": 1797664072.295718,
-   "etag": "W/\"126d-nhE3P2qpFrm/6C5pOtznnQyKScg\"",
+   "last": 1797664588.9009936,
+   "etag": "W/\"126d-f3Rfeu/0eZYt8PRlGC/EMtLUam8\"",
    "modified": null,
    "errors": 0,
-   "ok": 884
+   "ok": 887
   },
   "WSJ Markets": {
-   "last": 1797664072.3397312,
-   "etag": "W/\"9e0e-Q+5QJFGDBPrVKwU/f6wY+ZLo76s\"",
+   "last": 1797664588.9110205,
+   "etag": "W/\"9e0e-5cFUr16IbH79pXDPNhNQT4z4GgM\"",
    "modified": null,
    "errors": 0,
-   "ok": 884
+   "ok": 887
   },
   "WSJ World": {
-   "last": 1797664072.3668995,
-   "etag": "W/\"c91e-JbmylG3UtEHzOUaVzhXgp+UDLT4\"",
+   "last": 1797664588.9087963,
+   "etag": "W/\"c91e-+A3JcRvQi8vF8QJ5Npr1/ZLpWXo\"",
    "modified": null,
    "errors": 0,
-   "ok": 884
+   "ok": 887
   },
   "WSJ Business": {
-   "last": 1797664072.3855026,
-   "etag": "W/\"ea9a-TNd/ahG04CjEIir6CEjyj0uTXv0\"",
+   "last": 1797664588.9246283,
+   "etag": "W/\"ea9a-rzf3oWdWkcieYoKIYy5g7ClxGDg\"",
    "modified": null,
    "errors": 0,
-   "ok": 884
+   "ok": 887
   },
   "WSJ Tech": {
-   "last": 1797664072.3342764,
-   "etag": "W/\"6e46-xp5kZMQVTjksrmF9JQu+GQ8I7yY\"",
+   "last": 1797664588.9120226,
+   "etag": "W/\"6e46-bQSPhzES9n4rbZ2aDTyOqLSJ3HA\"",
    "modified": null,
    "errors": 0,
-   "ok": 884
+   "ok": 887
   },
   "FT Home": {
-   "last": 1797664073.0752409,
-   "etag": "W/\"1c09-m6a6Y1fYmgN93vXbIpXfCEs9z00\"",
+   "last": 1797664589.5396545,
+   "etag": "W/\"1c09-xzHBNRs1ryJz92t372vXBS+2jpE\"",
    "modified": null,
    "errors": 0,
-   "ok": 884
+   "ok": 887
   },
   "Seeking Alpha Market Currents": {
-   "last": 1797664072.3910782,
+   "last": 1797664589.0485568,
    "etag": "W/\"dac8d2004249ac6b6fe1c13c0987ea74\"",
    "modified": null,
    "errors": 0,
-   "ok": 884
+   "ok": 887
   },
   "Investing.com Stocks": {
-   "last": 1797664072.4177566,
+   "last": 1797664589.05145,
    "etag": "W/\"132b-662f73f7377b3\"",
    "modified": "Sat, 19 Dec 2026 07:05:21 GMT",
    "errors": 0,
-   "ok": 883,
+   "ok": 886,
    "last_error": "HTTPError: 502 Server Error: Bad Gateway for url: https://www.investing.com/rss/news_25.rss"
   },
   "Investing.com Commodities": {
-   "last": 1797664072.4860828,
+   "last": 1797664589.0524464,
    "etag": "W/\"1308-662f73f735873\"",
    "modified": "Sat, 19 Dec 2026 07:05:21 GMT",
    "errors": 0,
-   "ok": 883,
+   "ok": 886,
    "last_error": "HTTPError: 502 Server Error: Bad Gateway for url: https://www.investing.com/rss/news_11.rss"
   },
   "NYT Business": {
-   "last": 1797664072.5143366,
+   "last": 1797664589.019747,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 884
+   "ok": 887
   },
   "NYT World": {
-   "last": 1797664072.4744887,
+   "last": 1797664588.9835513,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 884
+   "ok": 887
   },
   "BBC Business": {
-   "last": 1797664072.552966,
+   "last": 1797664589.1390727,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 884
+   "ok": 887
   },
   "BBC World": {
-   "last": 1797664072.5450237,
+   "last": 1797664589.1034954,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 883,
+   "ok": 886,
    "last_error": "ReadTimeout: HTTPSConnectionPool(host='feeds.bbci.co.uk', port=443): Read timed out. (read timeout=15)"
   },
   "Guardian Business": {
-   "last": 1797662368.5473106,
-   "errors": 84,
+   "last": 1797664195.835297,
+   "errors": 85,
    "last_error": "HTTPError: 403 Client Error: Forbidden for url: https://www.theguardian.com/business/rss"
   },
   "Al Jazeera": {
-   "last": 1797664072.6510367,
-   "etag": "W/\"41725db97c3a51774f0edffb1de1844e\"",
-   "modified": "Sat, 19 Dec 2026 07:03:16 GMT",
+   "last": 1797664589.1321385,
+   "etag": "W/\"2d14a764d9e1971eed43bbe63105eaa2\"",
+   "modified": "Sat, 19 Dec 2026 07:07:34 GMT",
    "errors": 0,
-   "ok": 884
+   "ok": 887
   },
   "Politico": {
-   "last": 1797664072.5658834,
+   "last": 1797664589.1526966,
    "etag": null,
-   "modified": "Sat, 19 Dec 2026 07:07:48 GMT",
+   "modified": "Sat, 19 Dec 2026 07:16:29 GMT",
    "errors": 0,
-   "ok": 884
+   "ok": 887
   },
   "Federal Reserve": {
-   "last": 1797664072.6076567,
+   "last": 1797664589.1105726,
    "etag": "W/\"c1cf326b658edd1:0\"",
    "modified": "Thu, 17 Dec 2026 20:30:13 GMT",
    "errors": 0,
-   "ok": 872,
+   "ok": 875,
    "last_error": "HTTPError: 404 Client Error: Not Found for url: https://www.federalreserve.gov/feeds/press_all.xml"
   },
   "White House": {
-   "last": 1797664072.617528,
+   "last": 1797664589.1101344,
    "etag": "W/\"f99b3b3f627b1c76017d60a793d81aa0\"",
    "modified": "Sat, 19 Dec 2026 02:19:06 GMT",
    "errors": 0,
-   "ok": 884
+   "ok": 887
   },
   "Trump Truth Social (mirror)": {
-   "last": 1797664072.7390914,
+   "last": 1797664589.262961,
    "etag": null,
    "modified": "Sat, 19 Dec 2026 00:11:40 GMT",
    "errors": 0,
-   "ok": 884
+   "ok": 887
   },
   "Reuters via Google": {
-   "last": 1797663944.751379,
+   "last": 1797664589.7690773,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 370,
+   "ok": 372,
    "skip_until": 1797648658.7810934,
    "last_error": "HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Areuters.com+when%3A2h&hl=en-US&"
   },
   "AP via Google": {
-   "last": 1797663945.4863873,
-   "etag": null,
-   "modified": null,
-   "errors": 0,
-   "ok": 366,
-   "skip_until": 1797653700.0231204,
-   "last_error": "HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Aapnews.com+when%3A2h&hl=en-US&g"
-  },
-  "Google: tariffs/sanctions": {
-   "last": 1797663946.3148952,
-   "etag": null,
-   "modified": null,
-   "errors": 0,
-   "ok": 365,
-   "skip_until": 1797637811.5832894,
-   "last_error": "HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28tariff+OR+tariffs+OR+sanctions+OR+e"
-  },
-  "Google: oil/OPEC": {
-   "last": 1797663880.6658309,
-   "etag": null,
-   "modified": null,
-   "errors": 0,
-   "ok": 361,
-   "skip_until": 1797659460.3576849,
-   "last_error": "HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28OPEC+OR+%22oil+prices%22+OR+refiner"
-  },
-  "Google: conflict": {
-   "last": 1797663947.155078,
+   "last": 1797664590.5191176,
    "etag": null,
    "modified": null,
    "errors": 0,
    "ok": 368,
+   "skip_until": 1797653700.0231204,
+   "last_error": "HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Aapnews.com+when%3A2h&hl=en-US&g"
+  },
+  "Google: tariffs/sanctions": {
+   "last": 1797664591.3372695,
+   "etag": null,
+   "modified": null,
+   "errors": 0,
+   "ok": 367,
+   "skip_until": 1797637811.5832894,
+   "last_error": "HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28tariff+OR+tariffs+OR+sanctions+OR+e"
+  },
+  "Google: oil/OPEC": {
+   "last": 1797664527.3521237,
+   "etag": null,
+   "modified": null,
+   "errors": 0,
+   "ok": 363,
+   "skip_until": 1797659460.3576849,
+   "last_error": "HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28OPEC+OR+%22oil+prices%22+OR+refiner"
+  },
+  "Google: conflict": {
+   "last": 1797664592.1924863,
+   "etag": null,
+   "modified": null,
+   "errors": 0,
+   "ok": 370,
    "skip_until": 1797649918.3918653,
    "last_error": "HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28ceasefire+OR+invasion+OR+missile+OR"
   },
   "Google: central banks": {
-   "last": 1797663947.9790971,
+   "last": 1797664259.2693374,
    "etag": null,
    "modified": null,
-   "errors": 0,
+   "errors": 1,
    "ok": 365,
-   "skip_until": 1797648345.7807975,
+   "skip_until": 1797664859.2693374,
    "last_error": "HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28%22Federal+Reserve%22+OR+Powell+OR+"
   },
   "Google: crypto": {
-   "last": 1797663948.7593062,
+   "last": 1797664592.9869537,
    "etag": null,
    "modified": null,
    "errors": 0,
-   "ok": 369,
+   "ok": 371,
    "skip_until": 1797644519.3936055,
    "last_error": "HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28bitcoin+OR+ethereum+OR+crypto%29+%2"
   },
   "Google: deals": {
-   "last": 1797663949.5808418,
+   "last": 1797664259.2693374,
    "etag": null,
    "modified": null,
-   "errors": 0,
+   "errors": 1,
    "ok": 364,
-   "skip_until": 1797655275.452009,
+   "skip_until": 1797664859.2693374,
    "last_error": "HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28merger+OR+acquisition+OR+%22to+acqu"
   }
  },
  "gemini": {
   "day": "2026-12-18",
   "used": {
-   "gemini-3.5-flash-lite": 206,
+   "gemini-3.5-flash-lite": 210,
    "gemini-3.1-flash-lite": 14,
    "gemini-4-hydrogen": 6,
    "gemini-3.6-flash": 2,
-   "gemini-3.8-flash": 3
+   "gemini-3.8-flash": 5
   },
   "spent": {},
   "held_back": {
-   "screen confidence below 0.70": 99,
-   "already holding this direction": 101
+   "screen confidence below 0.70": 100,
+   "already holding this direction": 105
   },
   "turned_down": {
    "xyz:ORCL|long": {
@@ -14979,6 +15031,10 @@
    "SOL|short": {
     "t": "2026-12-19T05:41:09.535199+00:00",
     "conf": 0.7
+   },
+   "xyz:MU|short": {
+    "t": "2026-12-19T07:11:06.184839+00:00",
+    "conf": 0.75
    }
   }
  },
