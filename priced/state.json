@@ -488,7 +488,7 @@
   "llm_calls": 0,
   "headlines": 0,
   "started": "2026-12-19T00:32:41.405699+00:00",
-  "readings": 304,
+  "readings": 308,
   "calls": [
    {
     "t": "2026-12-19T00:32:41.405699+00:00",
@@ -1518,6 +1518,13 @@
     "direction": "long",
     "title": "Ethereum Quantum Upgrade Narrows Scope, Retires Old Keys",
     "price": 1568.05
+   },
+   {
+    "t": "2026-12-19T11:27:53.996211+00:00",
+    "market": "xyz:SMH",
+    "direction": "short",
+    "title": "U.S. Adds 3 Japanese Firms to Export Control List",
+    "price": 472.385
    }
   ]
  },
@@ -1631,25 +1638,9 @@
  "last_llm": 0.0,
  "last_calls": [],
  "feeds": {},
- "src_t": "2026-12-19T11:16:03.558856+00:00",
- "src_offset": 2862739,
+ "src_t": "2026-12-19T11:24:30.238500+00:00",
+ "src_offset": 2874896,
  "checks": [
-  {
-   "t": "2026-12-19T04:30:21.616893+00:00",
-   "reading_t": "2026-12-19T04:25:58.875364+00:00",
-   "read_by": "gemini-3.5-flash-lite",
-   "title": "Oil Prices Diverge as Brent Ends the Week Above $90",
-   "source": "CEOWORLD magazine (Google News)",
-   "published": "2026-12-19T03:40:01+00:00",
-   "market": "xyz:BRENTOIL",
-   "direction": "long",
-   "confidence": 0.65,
-   "expected_move_pct": 2.0,
-   "moved_since_headline_pct": null,
-   "action": "skip",
-   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
-   "original": "skip: already holding this direction"
-  },
   {
    "t": "2026-12-19T04:30:21.616893+00:00",
    "reading_t": "2026-12-19T04:25:58.875364+00:00",
@@ -2937,6 +2928,22 @@
    "direction": "long",
    "confidence": 0.65,
    "expected_move_pct": 2.5,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T11:27:53.996211+00:00",
+   "reading_t": "2026-12-19T11:18:08.077453+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "U.S. Adds 3 Japanese Firms to Export Control List",
+   "source": "jiji press (Google News)",
+   "published": "2026-12-19T11:17:43+00:00",
+   "market": "xyz:SMH",
+   "direction": "short",
+   "confidence": 0.6,
+   "expected_move_pct": 1.0,
    "moved_since_headline_pct": null,
    "action": "skip",
    "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
