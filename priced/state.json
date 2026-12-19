@@ -488,7 +488,7 @@
   "llm_calls": 0,
   "headlines": 0,
   "started": "2026-12-19T00:32:41.405699+00:00",
-  "readings": 170,
+  "readings": 173,
   "calls": [
    {
     "t": "2026-12-19T00:32:41.405699+00:00",
@@ -923,11 +923,44 @@
     "direction": "long",
     "title": "Iran claims number of naval mines in Hormuz \u201cequal to the number of fish\u201d",
     "price": 80.932
+   },
+   {
+    "t": "2026-12-19T05:05:53.183531+00:00",
+    "market": "xyz:ORCL",
+    "direction": "short",
+    "title": "Oracle's New Mexico Power Timeline Slips Three Months as Analysts Rework Their Models",
+    "price": 121.23
    }
   ]
  },
  "weekend_pnl": {},
- "positions": {},
+ "positions": {
+  "xyz:ORCL": {
+   "cls": "us_stock",
+   "side": -1,
+   "notional": 440.0,
+   "entry": 121.21249587548326,
+   "entry_mid": 121.22999999999999,
+   "slip_bps": 1.4,
+   "fee_bps": 9.0,
+   "stop": 123.63674579299293,
+   "tp": null,
+   "exit_by": "2026-12-21T15:00:00+00:00",
+   "opened": "2026-12-19T05:05:53.183531+00:00",
+   "weekend": "2026-12-18",
+   "headline": "Oracle's New Mexico Power Timeline Slips Three Months as Analysts Rework Their Models",
+   "source": "AD HOC NEWS (Google News)",
+   "published": "2026-12-19T04:52:03+00:00",
+   "confidence": 0.65,
+   "expected_move_pct": 2.0,
+   "already_moved_pct": -0.04,
+   "kind": "follow",
+   "verdict": "no_move_yet",
+   "orig_conf": 0.65,
+   "orig_exp": 2.0,
+   "check_reason": "no real move yet (-0.04% of the 2.0% expected) and its home market is shut: traded like the original bot, no price check needed"
+  }
+ },
  "cooldown": {},
  "seen": {},
  "recent": [],
@@ -935,8 +968,8 @@
  "last_llm": 0.0,
  "last_calls": [],
  "feeds": {},
- "src_t": "2026-12-19T04:49:23.667217+00:00",
- "src_offset": 2411657,
+ "src_t": "2026-12-19T05:02:58.189554+00:00",
+ "src_offset": 2428352,
  "checks": [
   {
    "t": "2026-12-19T00:32:41.405699+00:00",
@@ -1641,9 +1674,37 @@
    "action": "skip",
    "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
    "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T05:05:53.183531+00:00",
+   "reading_t": "2026-12-19T05:02:58.189554+00:00",
+   "read_by": "gemini-3.6-flash (re-read after gemini-3.5-flash-lite)",
+   "title": "Oracle's New Mexico Power Timeline Slips Three Months as Analysts Rework Their Models",
+   "source": "AD HOC NEWS (Google News)",
+   "published": "2026-12-19T04:52:03+00:00",
+   "market": "xyz:ORCL",
+   "direction": "short",
+   "confidence": 0.65,
+   "expected_move_pct": 2.0,
+   "moved_since_headline_pct": -0.04,
+   "action": "follow",
+   "why": "no real move yet (-0.04% of the 2.0% expected) and its home market is shut: traded like the original bot, no price check needed",
+   "original": "open",
+   "verdict": "no_move_yet",
+   "price_direction": "down",
+   "move_pct": 2.0,
+   "remaining_move_pct": 2.0,
+   "check_confidence": 0.65,
+   "check_reason": "no real move yet (-0.04% of the 2.0% expected) and its home market is shut: traded like the original bot, no price check needed",
+   "checked_by": "rule: no real move yet"
   }
  ],
- "checked": {},
+ "checked": {
+  "xyz:ORCL|short": {
+   "t": "2026-12-19T05:05:53.183531+00:00",
+   "verdict": "no_move_yet"
+  }
+ },
  "retry": [],
  "price_check": {
   "day": "2026-12-18",
