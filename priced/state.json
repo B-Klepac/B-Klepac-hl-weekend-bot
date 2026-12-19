@@ -488,7 +488,7 @@
   "llm_calls": 0,
   "headlines": 0,
   "started": "2026-12-19T00:32:41.405699+00:00",
-  "readings": 182,
+  "readings": 186,
   "calls": [
    {
     "t": "2026-12-19T00:32:41.405699+00:00",
@@ -993,6 +993,20 @@
     "direction": "long",
     "title": "Anthropic Takes 2.4% of Nasdaq-100 as Funds Must Buy $18.7B",
     "price": 154.895
+   },
+   {
+    "t": "2026-12-19T05:55:43.380419+00:00",
+    "market": "xyz:BRENTOIL",
+    "direction": "long",
+    "title": "Power station attacked in Saudi Arabia; Houthis claim wider strikes on Saudi energy infrastructure",
+    "price": 88.0945
+   },
+   {
+    "t": "2026-12-19T05:55:43.380419+00:00",
+    "market": "xyz:CL",
+    "direction": "long",
+    "title": "Power station attacked in Saudi Arabia; Houthis claim wider strikes on Saudi energy infrastructure",
+    "price": 81.025
    }
   ]
  },
@@ -1056,8 +1070,8 @@
  "last_llm": 0.0,
  "last_calls": [],
  "feeds": {},
- "src_t": "2026-12-19T05:40:59.738722+00:00",
- "src_offset": 2474294,
+ "src_t": "2026-12-19T05:52:10.975233+00:00",
+ "src_offset": 2483114,
  "checks": [
   {
    "t": "2026-12-19T00:32:41.405699+00:00",
@@ -1936,6 +1950,38 @@
    "check_confidence": 0.65,
    "check_reason": "no real move yet (+1.49% of the 4.0% expected) and its home market is shut: traded like the original bot, no price check needed",
    "checked_by": "rule: no real move yet"
+  },
+  {
+   "t": "2026-12-19T05:55:43.380419+00:00",
+   "reading_t": "2026-12-19T05:51:08.724044+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Power station attacked in Saudi Arabia; Houthis claim wider strikes on Saudi energy infrastructure",
+   "source": "Revoi.in (Google News)",
+   "published": "2026-12-19T05:43:12+00:00",
+   "market": "xyz:BRENTOIL",
+   "direction": "long",
+   "confidence": 0.6,
+   "expected_move_pct": 3.0,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
+  },
+  {
+   "t": "2026-12-19T05:55:43.380419+00:00",
+   "reading_t": "2026-12-19T05:51:08.724044+00:00",
+   "read_by": "gemini-3.5-flash-lite",
+   "title": "Power station attacked in Saudi Arabia; Houthis claim wider strikes on Saudi energy infrastructure",
+   "source": "Revoi.in (Google News)",
+   "published": "2026-12-19T05:43:12+00:00",
+   "market": "xyz:CL",
+   "direction": "long",
+   "confidence": 0.6,
+   "expected_move_pct": 3.0,
+   "moved_since_headline_pct": null,
+   "action": "skip",
+   "why": "first reading only (the headline bot already held this market, so no stronger model re-read it)",
+   "original": "skip: already holding this direction"
   }
  ],
  "checked": {

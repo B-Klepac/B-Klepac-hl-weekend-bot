@@ -1,6 +1,6 @@
 # Price-aware headline bot status
 
-Updated 2026-12-19 05:45Z (Sat 00:45 NY) = Sat 19 Dec 16:45 Sydney. Paper trading only: no keys for trading, no real orders.
+Updated 2026-12-19 05:55Z (Sat 00:55 NY) = Sat 19 Dec 16:55 Sydney. Paper trading only: no keys for trading, no real orders.
 
 Acts on the same headline readings as the headline bot, but before each trade a second model (the price check) sees the market's recent prices and judges how much of the news is already in the price; the bot trades only the move it says is left. On stock, index and commodity perps, whose home markets are shut for the weekend, the check decides only once the price has moved at least half the expected way; until then calls trade like the headline bot's. Same markets, sizes, stops and exit times as the headline bot.
 
@@ -8,8 +8,8 @@ Weekend of Fri 2026-12-18: calls taken 2026-12-18 21:00Z (Fri 16:00 NY) to 2026-
 
 Realized P&L: **$+0.00** on a $10,000 simulated account (since 2026-12-19T00:32 UTC).
 
-Latest reading of the headline bot seen: 2026-12-19 05:40Z (Sat 00:40 NY) (5 min ago).
-This weekend: 182 readings followed, 0 calls price-checked and 2 decided without a check because the price had not really moved yet (counts from the last 80 calls).
+Latest reading of the headline bot seen: 2026-12-19 05:52Z (Sat 00:52 NY) (4 min ago).
+This weekend: 186 readings followed, 0 calls price-checked and 2 decided without a check because the price had not really moved yet (counts from the last 80 calls).
 Price checks today (free daily allowance, separate from the headline bot's Gemini models): gemma-4-31b-it 0, gemma-4-26b-a4b-it 0.
 
 ## P&L by weekend (Friday date)
@@ -25,8 +25,8 @@ The headline bot's column counts from its own start (2026-12-12); this bot start
 
 | market | side | kind | notional | entry | now | unrealized | stop | exit by | check | headline |
 |---|---|---|---|---|---|---|---|---|---|---|
-| xyz:ORCL | SHORT | follow | $440 | 121.212 | 121.525 | $-1.13 | 123.637 | 2026-12-21T15:00Z | no_move_yet: no real move yet (-0.04% of the 2.0% expected) and its home market is shut: trad | Oracle's New Mexico Power Timeline Slips Three Months as Analysts Rework Their M |
-| xyz:ANT | LONG | follow | $440 | 154.89 | 154.895 | $+0.01 | 148.756 | 2026-12-21T15:00Z | no_move_yet: no real move yet (+1.49% of the 4.0% expected) and its home market is shut: trad | Anthropic Takes 2.4% of Nasdaq-100 as Funds Must Buy $18.7B |
+| xyz:ORCL | SHORT | follow | $440 | 121.212 | 121.545 | $-1.21 | 123.637 | 2026-12-21T15:00Z | no_move_yet: no real move yet (-0.04% of the 2.0% expected) and its home market is shut: trad | Oracle's New Mexico Power Timeline Slips Three Months as Analysts Rework Their M |
+| xyz:ANT | LONG | follow | $440 | 154.89 | 155.135 | $+0.70 | 148.756 | 2026-12-21T15:00Z | no_move_yet: no real move yet (+1.49% of the 4.0% expected) and its home market is shut: trad | Anthropic Takes 2.4% of Nasdaq-100 as Funds Must Buy $18.7B |
 
 Headline bot's open positions: xyz:NVDA SHORT, xyz:SMH SHORT, xyz:RKLB LONG, xyz:BRENTOIL LONG, xyz:CL LONG, xyz:ORCL SHORT, xyz:ANT LONG.
 
@@ -34,6 +34,8 @@ Headline bot's open positions: xyz:NVDA SHORT, xyz:SMH SHORT, xyz:RKLB LONG, xyz
 
 | time (UTC) | headline | call | first reading | moved since headline | price check | left | conf | this bot | headline bot |
 |---|---|---|---|---|---|---|---|---|---|
+| 12-19T05:55 | Power station attacked in Saudi Arabia; Houthis claim wider strikes on | xyz:CL long | 3.0% at 0.60 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
+| 12-19T05:55 | Power station attacked in Saudi Arabia; Houthis claim wider strikes on | xyz:BRENTOIL long | 3.0% at 0.60 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
 | 12-19T05:45 | Anthropic Takes 2.4% of Nasdaq-100 as Funds Must Buy $18.7B | xyz:ANT long | 4.0% at 0.65 | +0.04% | no_move_yet: no real move yet (+1.49% of the 4.0% expected) and its home market is shut: traded like th | +4.0% | 0.65 | follow | open |
 | 12-19T05:38 | Nvidia makes GPU renters police chip use after Nov. 19 China rule | xyz:NVDA short | 1.5% at 0.60 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
 | 12-19T05:38 | Strait of Hormuz attacks drive oil tanker insurance premiums higher | xyz:CL long | 2.0% at 0.60 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
@@ -52,7 +54,5 @@ Headline bot's open positions: xyz:NVDA SHORT, xyz:SMH SHORT, xyz:RKLB LONG, xyz
 | 12-19T04:30 | US tightens grip on AI chip shipments to China amid Nvidia row; adds 4 | xyz:SMH short | 1.5% at 0.75 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
 | 12-19T04:30 | US tightens grip on AI chip shipments to China amid Nvidia row; adds 4 | xyz:NVDA short | 2.0% at 0.75 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
 | 12-19T04:20 | 'In another two weeks, they will have no oil': Trump says US wants to  | xyz:CL long | 2.5% at 0.70 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
-| 12-19T04:20 | 'In another two weeks, they will have no oil': Trump says US wants to  | xyz:BRENTOIL long | 2.5% at 0.70 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
-| 12-19T04:20 | US targets Megaspeed affiliates in fresh crackdown on Nvidia chip expo | xyz:SMH short | 1.0% at 0.70 |  |  |  |  | skip: first reading only (the headline bot already held this market, so no stronger model re-read it) | skip: already holding this direction |
 
 Files: `trades.csv` (closed trades, with the check's verdict), `checks.jsonl` (every call looked at: the prices it saw, the check's answer and what each bot did), `events.log`.
