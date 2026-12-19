@@ -1,14 +1,14 @@
 # Headline bot status
 
-Updated 2026-12-19 01:21Z (Fri 20:21 NY) = Sat 19 Dec 12:21 Sydney. Paper trading only: no keys, no real orders.
+Updated 2026-12-19 01:31Z (Fri 20:31 NY) = Sat 19 Dec 12:31 Sydney. Paper trading only: no keys, no real orders.
 
 Window for weekend of Fri 2026-12-18: reading headlines and opening trades 2026-12-18 21:00Z (Fri 16:00 NY) to 2026-12-20 23:00Z (Sun 18:00 NY) (Sat 19 Dec 08:00 Sydney to Mon 21 Dec 10:00 Sydney). Crypto closed by 2026-12-20 23:00Z (Sun 18:00 NY); stock/index/commodity trades held to 2026-12-21 15:00Z (Mon 10:00 NY). Now: **entry**.
 
 Realized P&L: **$+5.91** on a $10,000 simulated account (since 2026-12-12T08:25 UTC).
 
-This weekend: 971 new headlines queued, 0 waiting to be read, 114 readings, 91 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
+This weekend: 996 new headlines queued, 0 waiting to be read, 117 readings, 91 markets tradable. Headlines are read by Google Gemini on its free tier: gemini-3.5-flash-lite reads each new batch within minutes, and when its reading would trade, gemini-4-hydrogen re-reads the batch and the bot acts on that.
 
-Gemini requests used today, of the free daily allowance (resets Sat 19 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 104/450, gemini-3.1-flash-lite 10/450, gemini-4-hydrogen 4/18, gemini-3.8-flash 1/18, gemini-3.6-flash 1/18; screen calls not re-read: 56 screen confidence below 0.70, 36 already holding this direction.
+Gemini requests used today, of the free daily allowance (resets Sat 19 Dec 19:00 Sydney, midnight Pacific): gemini-3.5-flash-lite 107/450, gemini-3.1-flash-lite 10/450, gemini-4-hydrogen 5/18, gemini-3.8-flash 1/18, gemini-3.6-flash 1/18; screen calls not re-read: 59 screen confidence below 0.70, 37 already holding this direction.
 
 ## P&L by weekend (Friday date)
 
@@ -20,18 +20,19 @@ Gemini requests used today, of the free daily allowance (resets Sat 19 Dec 19:00
 
 | market | side | notional | entry | now | unrealized | stop | exit by | headline |
 |---|---|---|---|---|---|---|---|---|
-| xyz:NVDA | SHORT | $356 | 140.93 | 141.445 | $-1.30 | 143.044 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
-| xyz:SMH | SHORT | $300 | 469.715 | 471.705 | $-1.27 | 476.761 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
-| TAO | LONG | $300 | 163.526 | 168.75 | $+9.58 | 159.438 | 2026-12-19T05:36Z | Bittensor upgrades to quantum-resistant signatures with emergency ‘kill switch’ |
-| xyz:RKLB | LONG | $580 | 59.837 | 60.0795 | $+2.35 | 58.0419 | 2026-12-21T15:00Z | Rocket Lab completes Iridium acquisition |
-| GALA | SHORT | $440 | 0.00100191 | 0.000947 | $+24.11 | 0.00104199 | 2026-12-19T03:58Z | GALA Exploit Alert: Uniswap, Aave and Curve Tokens Reportedly Stolen |
-| xyz:BRENTOIL | LONG | $356 | 88.036 | 87.9225 | $-0.46 | 85.8351 | 2026-12-21T15:00Z | Iran says 2nd tanker caught fire in Hormuz |
-| xyz:CL | LONG | $356 | 80.958 | 80.86 | $-0.43 | 78.934 | 2026-12-21T15:00Z | Iran says 2nd tanker caught fire in Hormuz |
+| xyz:NVDA | SHORT | $356 | 140.93 | 141.395 | $-1.17 | 143.044 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
+| xyz:SMH | SHORT | $300 | 469.715 | 471.485 | $-1.13 | 476.761 | 2026-12-21T15:00Z | US Adds 47 Entities to Export Controls to Block Chip Diversions to China |
+| TAO | LONG | $300 | 163.526 | 169.22 | $+10.45 | 159.438 | 2026-12-19T05:36Z | Bittensor upgrades to quantum-resistant signatures with emergency ‘kill switch’ |
+| xyz:RKLB | LONG | $580 | 59.837 | 60.022 | $+1.79 | 58.0419 | 2026-12-21T15:00Z | Rocket Lab completes Iridium acquisition |
+| GALA | SHORT | $440 | 0.00100191 | 0.000963 | $+17.09 | 0.00104199 | 2026-12-19T03:58Z | GALA Exploit Alert: Uniswap, Aave and Curve Tokens Reportedly Stolen |
+| xyz:BRENTOIL | LONG | $356 | 88.036 | 87.8625 | $-0.70 | 85.8351 | 2026-12-21T15:00Z | Iran says 2nd tanker caught fire in Hormuz |
+| xyz:CL | LONG | $356 | 80.958 | 80.81 | $-0.65 | 78.934 | 2026-12-21T15:00Z | Iran says 2nd tanker caught fire in Hormuz |
 
 ## Latest calls
 
 | time (UTC) | headline | market | dir | conf | exp move | result | read by |
 |---|---|---|---|---|---|---|---|
+| 12-19T01:31 | Nvidia Files 10-Q, Warns Export Control Fines May Be Material | xyz:NVDA | short | 0.75 | 2.5% | skip: already holding this direction | gemini-3.5-flash-lite |
 | 12-19T01:10 | NVIDIA’s (NVDA) Run:ai Ruling Sets A Strict Early Clock On EU Merger Referral De | xyz:NVDA | short | 0.55 | 1.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-19T01:10 | About 100 Nvidia Chips Suspected of Flowing to China; Taiwan Authorities Detain  | xyz:NVDA | short | 0.65 | 2.0% | skip: already holding this direction | gemini-3.5-flash-lite |
 | 12-19T01:10 | US Senate panel threatens to compel Nvidia board to testify on China chip export | xyz:SMH | short | 0.60 | 1.5% | skip: already holding this direction | gemini-3.5-flash-lite |
@@ -46,7 +47,6 @@ Gemini requests used today, of the free daily allowance (resets Sat 19 Dec 19:00
 | 12-19T00:33 | Ukraine-bound tanker attacked in Romanian territorial waters | xyz:BRENTOIL | long | 0.60 | 1.5% | skip: already holding this direction | gemini-3.5-flash-lite |
 | 12-19T00:26 | SEC scraps decades-old stock trading rule in major market overhaul | xyz:SP500 | short | 0.50 | 1.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 | 12-19T00:22 | Trump suggests he wants to try again to fire Fed’s Cook, citing interest rates | xyz:SP500 | short | 0.55 | 1.0% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
-| 12-19T00:22 | IRGC vows firmer action against unauthorized ship-to-ship transfers | xyz:BRENTOIL | long | 0.55 | 1.5% | skip: confidence below 0.6 | gemini-3.5-flash-lite |
 
 Feeds: 41 of 43 have worked. Failing: CoinDesk (HTTPError: 429 Client Error: Too Many Requests for); Guardian Business (HTTPError: 403 Client Error: Forbidden for url: ht).
 
