@@ -1,6 +1,6 @@
 # Price-aware headline bot status
 
-Updated 2026-12-19 02:04Z (Fri 21:04 NY) = Sat 19 Dec 13:04 Sydney. Paper trading only: no keys for trading, no real orders.
+Updated 2026-12-19 02:14Z (Fri 21:14 NY) = Sat 19 Dec 13:14 Sydney. Paper trading only: no keys for trading, no real orders.
 
 Acts on the same headline readings as the headline bot, but before each trade a second model (the price check) sees the market's recent prices and judges how much of the news is already in the price; the bot trades only the move it says is left. On stock, index and commodity perps, whose home markets are shut for the weekend, the check decides only once the price has moved at least half the expected way; until then calls trade like the headline bot's. Same markets, sizes, stops and exit times as the headline bot.
 
@@ -8,8 +8,8 @@ Weekend of Fri 2026-12-18: calls taken 2026-12-18 21:00Z (Fri 16:00 NY) to 2026-
 
 Realized P&L: **$+0.00** on a $10,000 simulated account (since 2026-12-19T00:32 UTC).
 
-Latest reading of the headline bot seen: 2026-12-19 02:03Z (Fri 21:03 NY) (1 min ago).
-This weekend: 124 readings followed, 0 calls price-checked and 0 decided without a check because the price had not really moved yet (counts from the last 80 calls).
+Latest reading of the headline bot seen: 2026-12-19 02:11Z (Fri 21:11 NY) (3 min ago).
+This weekend: 127 readings followed, 0 calls price-checked and 0 decided without a check because the price had not really moved yet (counts from the last 80 calls).
 Price checks today (free daily allowance, separate from the headline bot's Gemini models): gemma-4-31b-it 0, gemma-4-26b-a4b-it 0.
 
 ## P&L by weekend (Friday date)
